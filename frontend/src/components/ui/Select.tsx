@@ -251,7 +251,7 @@ export default function Select({
                   {option.icon && <span className="flex flex-shrink-0 items-center">{option.icon}</span>}
                   <span className="truncate">{option.label}</span>
                 </span>
-                {isSelected && <Check size={16} aria-hidden style={{ flexShrink: 0, color: 'var(--ff-brand)' }} />}
+                {isSelected && <Check size={16} aria-hidden style={{ flexShrink: 0, color: 'var(--ff-brand-ink)' }} />}
               </div>
               </Fragment>
             )

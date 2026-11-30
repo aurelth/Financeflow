@@ -74,10 +74,10 @@ export default function LineChartCard({ data }: LineChartCardProps) {
           <Line
             type="monotone"
             dataKey="balance"
-            stroke="var(--ff-brand)"
+            stroke="var(--ff-brand-ink)"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: 'var(--ff-brand)' }}
+            activeDot={{ r: 4, fill: 'var(--ff-brand-ink)' }}
           />
           <Line
             type="monotone"

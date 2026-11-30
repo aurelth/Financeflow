@@ -33,7 +33,7 @@ export default function ResetPasswordPage() {
     return (
       <div className="w-full max-w-md mx-auto text-center">
         <p className="mb-4" style={{ color: 'var(--ff-expense)' }}>Link de redefinição inválido ou expirado.</p>
-        <Link to="/login" className="text-sm transition-colors" style={{ color: 'var(--ff-brand)' }}>
+        <Link to="/login" className="text-sm transition-colors" style={{ color: 'var(--ff-brand-ink)' }}>
           Voltar para o login
         </Link>
       </div>

@@ -145,7 +145,7 @@ export default function AdminCategoriesPage() {
               className="px-4 py-2 rounded-xl text-sm font-medium transition-colors"
               style={{
                 background: active ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
-                color:      active ? 'var(--ff-brand)'         : 'var(--ff-text-muted)',
+                color:      active ? 'var(--ff-brand-ink)'         : 'var(--ff-text-muted)',
                 border:     active ? '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' : '1px solid var(--ff-border)',
               }}
             >
@@ -162,7 +162,7 @@ export default function AdminCategoriesPage() {
       >
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
           </div>
         ) : (
           <table className="w-full min-w-[480px] text-sm">
@@ -215,7 +215,7 @@ export default function AdminCategoriesPage() {
                         className="p-1.5 rounded-lg transition-colors"
                         title="Editar"
                         style={{ color: 'var(--ff-text-muted)' }}
-                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                       >
                         <Pencil size={15} />
@@ -316,7 +316,7 @@ export default function AdminCategoriesPage() {
                       {/* Usa CategoryIcon no seletor de ícones */}
                       <CategoryIcon
                         icon={icon}
-                        color={form.icon === icon ? 'var(--ff-brand)' : 'var(--ff-text-muted)'}
+                        color={form.icon === icon ? 'var(--ff-brand-ink)' : 'var(--ff-text-muted)'}
                         size={16}
                       />
                     </button>

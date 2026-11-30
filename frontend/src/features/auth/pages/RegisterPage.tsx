@@ -415,7 +415,7 @@ export default function RegisterPage() {
         <Link
           to="/login"
           className="font-medium transition-colors"
-          style={{ color: "var(--ff-brand)" }}
+          style={{ color: "var(--ff-brand-ink)" }}
         >
           {t("register.login")}
         </Link>

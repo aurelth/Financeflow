@@ -3,8 +3,8 @@ import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes'
 
 export const THEME_STORAGE_KEY = 'ff-theme'
 
-// Cor da barra do navegador/PWA acompanha o tema resolvido (claro/escuro/sistema)
-const THEME_COLOR = { light: '#f1f2f8', dark: '#20233a' } as const
+// Cor da barra do navegador/PWA acompanha o fundo do tema resolvido (claro/escuro/sistema) e a paleta ativa
+const FALLBACK_THEME_COLOR = { light: '#f1f2f8', dark: '#20233a' } as const
 
 function ThemeColorMeta() {
   const { resolvedTheme } = useTheme()
@@ -16,7 +16,14 @@ function ThemeColorMeta() {
       meta.name = 'theme-color'
       document.head.appendChild(meta)
     }
-    meta.content = resolvedTheme === 'dark' ? THEME_COLOR.dark : THEME_COLOR.light
+    const target = meta
+    const dark = resolvedTheme === 'dark'
+    // Espera o next-themes aplicar a classe .dark no <html> antes de ler o token de fundo.
+    const frame = requestAnimationFrame(() => {
+      const base = getComputedStyle(document.documentElement).getPropertyValue('--ff-bg-base').trim()
+      target.content = base || (dark ? FALLBACK_THEME_COLOR.dark : FALLBACK_THEME_COLOR.light)
+    })
+    return () => cancelAnimationFrame(frame)
   }, [resolvedTheme])
 
   return null

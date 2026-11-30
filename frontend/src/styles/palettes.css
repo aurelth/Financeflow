@@ -1,0 +1,101 @@
+/* ── Paleta Verde (#00bfa5) ───────────────────────────────────────────────────
+   Substitui os tokens da marca e os neutros do tema Índigo (index.css).
+   Ativada por <html data-palette="teal">, definido a partir de PALETTE em vite.config.ts.
+   Cada tema (claro/escuro) tem seu bloco; a ordem importa: o escuro vem depois do claro.
+   Cores com significado financeiro (receita, despesa, pendente, agendado, transferência)
+   continuam as mesmas do Índigo. */
+
+:root[data-palette='teal'] {
+  /* shadcn/ui (HSL) */
+  --background: 162.9 25.9% 94.7%;
+  --foreground: 167.4 37.3% 10.0%;
+  --card: 150.0 25.0% 98.4%;
+  --card-foreground: 167.4 37.3% 10.0%;
+  --popover: 150.0 25.0% 98.4%;
+  --popover-foreground: 167.4 37.3% 10.0%;
+  --primary: 173.1 100.0% 23.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 165.0 22.2% 92.9%;
+  --secondary-foreground: 167.4 37.3% 10.0%;
+  --muted: 165.0 22.2% 92.9%;
+  --muted-foreground: 170.0 13.2% 35.7%;
+  --accent: 165.0 22.2% 92.9%;
+  --accent-foreground: 167.4 37.3% 10.0%;
+  --border: 167.1 20.0% 86.3%;
+  --input: 167.1 20.0% 86.3%;
+  --ring: 171.8 100.0% 37.5%;
+
+  --ff-bg-base:       #eef5f3;
+  --ff-bg-card:       #fafcfb;
+  --ff-bg-elevated:   #e9f1ef;
+  --ff-border:        #d5e3e0;
+  --ff-border-subtle: #e3eeeb;
+  --ff-border-strong: #678782;
+
+  --ff-brand:        #00bfa5;
+  --ff-brand-hover:  #00a891;
+  --ff-brand-soft:   #d3f3ed;
+  --ff-brand-ink:    #00705f;   /* texto e ícones da marca sobre fundo claro (5,8:1) */
+  --ff-on-brand:     #032b26;      /* texto sobre #00bfa5: branco só teria 2,3:1 */
+
+  --ff-hero:         #00796b;
+  --ff-on-hero:      #ffffff;
+  --ff-hero-ring:    rgba(255, 255, 255, 0.16);
+
+  --ff-text-primary:   #10231f;
+  --ff-text-secondary: #394f4b;
+  --ff-text-muted:     #4f6763;
+
+  --ff-chart-grid: #d5e3e0;
+  --ff-chart-6:    #5f7a75;
+
+  --ff-overlay:    rgba(10, 35, 32, 0.45);
+  --ff-shadow-pop: 0 12px 32px rgba(10, 40, 36, 0.16);
+}
+
+.dark[data-palette='teal'] {
+  --background: 175.0 30.0% 7.8%;
+  --foreground: 166.2 35.1% 92.7%;
+  --card: 172.5 26.7% 11.8%;
+  --card-foreground: 166.2 35.1% 92.7%;
+  --popover: 172.5 26.7% 11.8%;
+  --popover-foreground: 166.2 35.1% 92.7%;
+  --primary: 171.8 100.0% 37.5%;
+  --primary-foreground: 172.5 87.0% 9.0%;
+  --secondary: 174.0 25.0% 15.7%;
+  --secondary-foreground: 166.2 35.1% 92.7%;
+  --muted: 174.0 25.0% 15.7%;
+  --muted-foreground: 168.8 17.2% 63.5%;
+  --accent: 174.0 25.0% 15.7%;
+  --accent-foreground: 166.2 35.1% 92.7%;
+  --border: 170.8 22.8% 22.4%;
+  --input: 170.8 22.8% 22.4%;
+  --ring: 171.8 100.0% 37.5%;
+
+  --ff-bg-base:       #0e1a19;
+  --ff-bg-card:       #162624;
+  --ff-bg-elevated:   #1e3230;
+  --ff-border:        #2c4642;
+  --ff-border-subtle: #233b38;
+  --ff-border-strong: #5f8d86;
+
+  --ff-brand:        #00bfa5;
+  --ff-brand-hover:  #2bd6bf;
+  --ff-brand-soft:   #0f3f3a;
+  --ff-brand-ink:    #3fdcc6;
+  --ff-on-brand:     #032b26;
+
+  --ff-hero:         #0b6358;
+  --ff-on-hero:      #ffffff;
+  --ff-hero-ring:    rgba(255, 255, 255, 0.12);
+
+  --ff-text-primary:   #e6f3f0;
+  --ff-text-secondary: #bcd6d1;
+  --ff-text-muted:     #92b2ac;
+
+  --ff-chart-grid: #2c4642;
+  --ff-chart-6:    #92b2ac;
+
+  --ff-overlay:    rgba(0, 14, 12, 0.7);
+  --ff-shadow-pop: 0 25px 50px rgba(0, 0, 0, 0.5);
+}

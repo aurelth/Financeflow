@@ -187,7 +187,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
             }}
           />
           <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'var(--ff-bg-elevated)' }}>
-            <Upload size={22} style={{ color: 'var(--ff-brand)' }} />
+            <Upload size={22} style={{ color: 'var(--ff-brand-ink)' }} />
           </div>
           <div className="text-center">
             <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>{t('csv.drag')}</p>
@@ -203,7 +203,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
   const fileBar = (
     <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl" style={cardStyle}>
       <div className="flex items-center gap-3 min-w-0">
-        <FileText size={18} className="flex-shrink-0" style={{ color: 'var(--ff-brand)' }} />
+        <FileText size={18} className="flex-shrink-0" style={{ color: 'var(--ff-brand-ink)' }} />
         <div className="min-w-0">
           <p className="text-sm font-medium break-all" style={{ color: 'var(--ff-text-primary)' }}>{file.name}</p>
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
@@ -237,7 +237,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           </p>
         ) : (
           <div className="flex items-center gap-2 px-1 text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            <Loader2 size={16} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+            <Loader2 size={16} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
             {t('csv.analyzing')}
           </div>
         )}

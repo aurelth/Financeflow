@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { Toaster } from '@/components/ui/sonner'
 import AppRouter from './routes/AppRouter'
 import './index.css'
+import './styles/palettes.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

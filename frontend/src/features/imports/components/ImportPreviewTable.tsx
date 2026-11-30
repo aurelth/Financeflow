@@ -478,7 +478,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               <p
                 data-testid="learned-suggestion"
                 className="mt-1 text-[11px]"
-                style={{ color: "var(--ff-brand)" }}
+                style={{ color: "var(--ff-brand-ink)" }}
               >
                 {translate("preview.learnedSuggestion")}
               </p>

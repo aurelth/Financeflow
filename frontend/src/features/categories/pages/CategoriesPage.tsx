@@ -60,7 +60,7 @@ export default function CategoriesPage() {
             onClick={() => setFilter(f.value)}
             className="px-4 py-1.5 rounded-xl text-sm font-medium transition-all duration-200"
             style={filter === f.value
-              ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
+              ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand-ink)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
               : { color: 'var(--ff-text-muted)' }
             }
             onMouseEnter={e => {
@@ -84,7 +84,7 @@ export default function CategoriesPage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
         </div>
       )}
 

@@ -211,7 +211,7 @@ export default function ImportsPreviewPage() {
               className="w-9 h-9 rounded-xl flex items-center justify-center"
               style={{ background: "var(--ff-bg-elevated)" }}
             >
-              <FileText size={16} style={{ color: "var(--ff-brand)" }} />
+              <FileText size={16} style={{ color: "var(--ff-brand-ink)" }} />
             </div>
             <div>
               <p
@@ -264,7 +264,7 @@ export default function ImportsPreviewPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-brand)" }}
+            style={{ color: "var(--ff-brand-ink)" }}
           />
         </div>
       )}
@@ -278,7 +278,7 @@ export default function ImportsPreviewPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-brand)" }}
+            style={{ color: "var(--ff-brand-ink)" }}
           />
           <p className="text-sm" style={{ color: "var(--ff-text-muted)" }}>
             Processando o arquivo e verificando duplicatas...

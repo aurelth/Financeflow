@@ -78,7 +78,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
           className="w-12 h-12 rounded-xl flex items-center justify-center"
           style={{ background: 'var(--ff-bg-elevated)' }}
         >
-          <Upload size={22} style={{ color: 'var(--ff-brand)' }} />
+          <Upload size={22} style={{ color: 'var(--ff-brand-ink)' }} />
         </div>
 
         <div className="text-center">
@@ -119,7 +119,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <div className="flex items-center gap-3">
-            <FileText size={18} style={{ color: 'var(--ff-brand)' }} />
+            <FileText size={18} style={{ color: 'var(--ff-brand-ink)' }} />
             <div>
               <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                 {selectedFile.name}

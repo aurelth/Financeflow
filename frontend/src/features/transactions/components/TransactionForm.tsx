@@ -297,7 +297,7 @@ export default function TransactionForm({
               <div
                 data-testid="ai-draft-banner"
                 className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
-                style={{ background: 'color-mix(in srgb, var(--ff-brand) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-brand) 25%, transparent)', color: 'var(--ff-brand)' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-brand) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-brand) 25%, transparent)', color: 'var(--ff-brand-ink)' }}
               >
                 <Sparkles size={14} className="flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
@@ -481,7 +481,7 @@ export default function TransactionForm({
                 onChange={categoryId => setForm(f => ({ ...f, categoryId, subcategoryId: null }))}
               />
               {selectedCategory?.isGoalCategory && (
-                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--ff-brand)' }}>
+                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--ff-brand-ink)' }}>
                   🎯 Esta despesa será contabilizada no progresso da meta
                 </p>
               )}
@@ -616,8 +616,8 @@ export default function TransactionForm({
                     style={{ background: 'var(--ff-bg-card)' }}
                   >
                     {attachment.type.startsWith('image/')
-                      ? <Image size={16} style={{ color: 'var(--ff-brand)' }} />
-                      : <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
+                      ? <Image size={16} style={{ color: 'var(--ff-brand-ink)' }} />
+                      : <FileText size={16} style={{ color: 'var(--ff-brand-ink)' }} />
                     }
                   </div>
                   <span className="text-sm truncate flex-1" style={{ color: 'var(--ff-text-secondary)' }}>
@@ -655,9 +655,9 @@ export default function TransactionForm({
                     <button
                       onClick={() => attachmentInputRef.current?.click()}
                       className="text-xs transition-colors"
-                      style={{ color: 'var(--ff-brand)' }}
+                      style={{ color: 'var(--ff-brand-ink)' }}
                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                     >
                       Substituir
                     </button>
@@ -793,7 +793,7 @@ export default function TransactionForm({
               className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
               style={{ background: 'var(--ff-brand-soft)', border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)' }}
             >
-              <RefreshCw size={22} style={{ color: 'var(--ff-brand)' }} />
+              <RefreshCw size={22} style={{ color: 'var(--ff-brand-ink)' }} />
             </div>
 
             <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>

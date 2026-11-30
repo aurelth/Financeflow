@@ -106,9 +106,9 @@ export default function AnnualSummaryTab({ data }: Props) {
               yAxisId="line"
               type="monotone"
               dataKey="Saldo Acumulado"
-              stroke="var(--ff-brand)"
+              stroke="var(--ff-brand-ink)"
               strokeWidth={2}
-              dot={{ fill: 'var(--ff-brand)', r: 4 }}
+              dot={{ fill: 'var(--ff-brand-ink)', r: 4 }}
               activeDot={{ r: 6 }}
             />
           </ComposedChart>

@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
       </div>
     )
   }
@@ -60,7 +60,7 @@ export default function AdminDashboardPage() {
       label:  'Usuários ativos',
       value:  metrics?.activeUsers       ?? 0,
       icon:   <UserCheck size={22} />,
-      color:  'var(--ff-brand)',
+      color:  'var(--ff-brand-ink)',
       bg:     'var(--ff-brand-soft)',
       border: '1px solid color-mix(in srgb, var(--ff-income) 30%, transparent)',
     },
@@ -125,7 +125,7 @@ export default function AdminDashboardPage() {
             onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
           >
             <div className="flex items-center gap-3">
-              <Users size={16} style={{ color: 'var(--ff-brand)' }} />
+              <Users size={16} style={{ color: 'var(--ff-brand-ink)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                   Gerenciar usuários
@@ -146,7 +146,7 @@ export default function AdminDashboardPage() {
             onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
           >
             <div className="flex items-center gap-3">
-              <Tag size={16} style={{ color: 'var(--ff-brand)' }} />
+              <Tag size={16} style={{ color: 'var(--ff-brand-ink)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                   Categorias padrão
