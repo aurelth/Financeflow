@@ -19,10 +19,10 @@ export default function IconPicker({ value, onChange }: IconPickerProps) {
           onClick={() => onChange(icon)}
           className="w-9 h-9 rounded-lg text-lg flex items-center justify-center transition-all duration-200"
           style={value === icon
-            ? { background: 'var(--ff-emerald-subtle)', outline: '1px solid rgba(16,185,129,0.4)', transform: 'scale(1.1)' }
+            ? { background: 'var(--ff-brand-soft)', outline: '1px solid color-mix(in srgb, var(--ff-income) 40%, transparent)', transform: 'scale(1.1)' }
             : { background: 'var(--ff-bg-elevated)' }
           }
-          onMouseEnter={e => { if (value !== icon) e.currentTarget.style.background = '#222222' }}
+          onMouseEnter={e => { if (value !== icon) e.currentTarget.style.background = 'var(--ff-border)' }}
           onMouseLeave={e => { if (value !== icon) e.currentTarget.style.background = 'var(--ff-bg-elevated)' }}
         >
           {icon}

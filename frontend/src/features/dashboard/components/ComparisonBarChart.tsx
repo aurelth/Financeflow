@@ -14,7 +14,7 @@ const MONTHS = [
   'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
 ]
 
-const PERIOD_COLORS = ['#6366f1', '#10b981', '#f59e0b']
+const PERIOD_COLORS = ['var(--ff-brand)', 'var(--ff-income)', 'var(--ff-pending)']
 
 const formatCurrency = (value: number) =>
   value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -73,31 +73,31 @@ export default function ComparisonBarChart({ categories, periods }: ComparisonBa
 
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={chartData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }} barGap={2}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: '#52525b', fontSize: 11 }}
-            axisLine={{ stroke: '#222222' }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
+            axisLine={{ stroke: 'var(--ff-border)' }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
-            tick={{ fill: '#52525b', fontSize: 11 }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             width={60}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#111111',
-              border: '1px solid #222222',
+              backgroundColor: 'var(--ff-bg-card)',
+              border: '1px solid var(--ff-border)',
               borderRadius: '12px',
               fontSize: '12px',
-              color: '#a1a1aa',
+              color: 'var(--ff-text-secondary)',
             }}
             formatter={(value) => [formatCurrency(Number(value))]}
           />
-          <Legend wrapperStyle={{ fontSize: 12, color: '#52525b' }} />
+          <Legend wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }} />
           {periodLabels.map((label, i) => (
             <Bar key={label} dataKey={label} fill={PERIOD_COLORS[i]} radius={[4, 4, 0, 0]} maxBarSize={28} />
           ))}

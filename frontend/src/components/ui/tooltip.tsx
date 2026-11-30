@@ -40,7 +40,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-[60] rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-xl",
+          "z-[60] rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-[var(--ff-shadow-pop)]",
           "animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
           className
         )}

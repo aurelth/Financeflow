@@ -106,7 +106,7 @@ export default function ReportsPage() {
             onClick={() => setActiveTab(id)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap flex-shrink-0"
             style={activeTab === id
-              ? { background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }
+              ? { background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }
               : { color: 'var(--ff-text-muted)' }
             }
             onMouseEnter={e => {
@@ -172,7 +172,7 @@ export default function ReportsPage() {
                   onClick={() => setGroupBy(g)}
                   className="px-3 py-1 rounded-lg text-xs font-medium transition-all"
                   style={groupBy === g
-                    ? { background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }
+                    ? { background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }
                     : { color: 'var(--ff-text-muted)' }
                   }
                 >
@@ -191,7 +191,7 @@ export default function ReportsPage() {
                   onClick={() => setCategoryType(t)}
                   className="px-3 py-1 rounded-lg text-xs font-medium transition-all"
                   style={categoryType === t
-                    ? { background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }
+                    ? { background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }
                     : { color: 'var(--ff-text-muted)' }
                   }
                 >
@@ -246,7 +246,7 @@ export default function ReportsPage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 

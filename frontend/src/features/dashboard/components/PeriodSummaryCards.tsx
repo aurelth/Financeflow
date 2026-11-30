@@ -8,22 +8,22 @@ interface PeriodSummaryCardsProps {
 // Usa tokens CSS da nova paleta
 const PERIOD_STYLES = [
   {
-    bg:     'rgba(99, 102, 241, 0.08)',
-    border: 'rgba(99, 102, 241, 0.2)',
-    dot:    '#6366f1',
-    text:   '#6366f1',
+    bg:     'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)',
+    border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
+    dot:    'var(--ff-brand)',
+    text:   'var(--ff-brand)',
   },
   {
-    bg:     'rgba(16, 185, 129, 0.08)',
-    border: 'rgba(16, 185, 129, 0.2)',
-    dot:    '#10b981',
-    text:   '#10b981',
+    bg:     'color-mix(in srgb, var(--ff-income) 8%, transparent)',
+    border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
+    dot:    'var(--ff-income)',
+    text:   'var(--ff-income)',
   },
   {
-    bg:     'rgba(245, 158, 11, 0.08)',
-    border: 'rgba(245, 158, 11, 0.2)',
-    dot:    '#f59e0b',
-    text:   '#f59e0b',
+    bg:     'color-mix(in srgb, var(--ff-pending) 8%, transparent)',
+    border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
+    dot:    'var(--ff-pending)',
+    text:   'var(--ff-pending)',
   },
 ]
 
@@ -41,7 +41,7 @@ function VariationBadge({ value }: { value: number | null }) {
     <span
       className="flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-lg"
       style={{
-        background: isZero ? 'var(--ff-bg-elevated)' : isPositive ? 'rgba(244,63,94,0.1)' : 'rgba(16,185,129,0.1)',
+        background: isZero ? 'var(--ff-bg-elevated)' : isPositive ? 'color-mix(in srgb, var(--ff-expense) 10%, transparent)' : 'color-mix(in srgb, var(--ff-income) 10%, transparent)',
         color:      isZero ? 'var(--ff-text-muted)'  : isPositive ? 'var(--ff-expense)'    : 'var(--ff-income)',
       }}
     >

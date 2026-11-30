@@ -36,17 +36,17 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="installment-plan-title"
-        className="w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        className="w-full max-w-lg rounded-2xl shadow-[var(--ff-shadow-pop)] max-h-[calc(100dvh-2rem)] overflow-y-auto"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
           <h2 id="installment-plan-title" className="flex items-center gap-2 font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-            <CreditCard size={18} style={{ color: '#818cf8' }} />
+            <CreditCard size={18} style={{ color: 'var(--ff-transfer)' }} />
             {t('installments.planTitle')}
           </h2>
           <button
@@ -62,7 +62,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
         <div className="px-6 py-5 space-y-4">
           {isLoading && (
             <div className="flex justify-center py-6">
-              <Loader2 size={20} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+              <Loader2 size={20} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
             </div>
           )}
 
@@ -115,7 +115,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
                 <div
                   role="alertdialog"
                   className="rounded-xl px-3 py-3 text-sm space-y-3"
-                  style={{ background: 'rgba(244,63,94,0.06)', border: '1px solid rgba(244,63,94,0.3)', color: 'var(--ff-text-primary)' }}
+                  style={{ background: 'color-mix(in srgb, var(--ff-expense) 6%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)', color: 'var(--ff-text-primary)' }}
                 >
                   <p>{t('installments.cancelConfirm')}</p>
                   <div className="flex gap-2">
@@ -131,7 +131,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
                       onClick={handleCancel}
                       disabled={cancel.isPending}
                       className="flex-1 h-9 rounded-xl text-sm font-semibold disabled:opacity-50"
-                      style={{ background: 'var(--ff-expense)', color: '#fff' }}
+                      style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
                     >
                       {cancel.isPending ? t('installments.cancelling') : t('installments.confirmCancel')}
                     </button>
@@ -155,7 +155,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
               <button
                 onClick={() => setConfirming(true)}
                 className="flex-1 h-10 rounded-xl text-sm font-semibold"
-                style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.3)', color: 'var(--ff-expense)' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)', color: 'var(--ff-expense)' }}
               >
                 {t('installments.cancelPurchase')}
               </button>

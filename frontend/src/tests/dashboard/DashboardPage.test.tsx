@@ -22,7 +22,7 @@ const mockBalanceEvolution = [
 
 const mockExpensesByCategory = [
   { categoryId: 'cat-1', categoryName: 'Alimentação', categoryIcon: '🍔', categoryColor: '#f97316', total: 2000, percentage: 62.5 },
-  { categoryId: 'cat-2', categoryName: 'Transporte',  categoryIcon: '🚗', categoryColor: '#6366f1', total: 1200, percentage: 37.5 },
+  { categoryId: 'cat-2', categoryName: 'Transporte',  categoryIcon: '🚗', categoryColor: 'var(--ff-brand)', total: 1200, percentage: 37.5 },
 ]
 
 const mockWeeklyComparison = [
@@ -34,7 +34,7 @@ const mockWeeklyComparison = [
 
 const mockBudgetSummaries = [
   { id: 'budget-1', categoryId: 'cat-1', categoryName: 'Alimentação', categoryIcon: '🍔', categoryColor: '#f97316', month: 3, year: 2026, limitAmount: 500,  spentAmount: 450, percentage: 90   },
-  { id: 'budget-2', categoryId: 'cat-2', categoryName: 'Transporte',  categoryIcon: '🚗', categoryColor: '#6366f1', month: 3, year: 2026, limitAmount: 300,  spentAmount: 100, percentage: 33.3 },
+  { id: 'budget-2', categoryId: 'cat-2', categoryName: 'Transporte',  categoryIcon: '🚗', categoryColor: 'var(--ff-brand)', month: 3, year: 2026, limitAmount: 300,  spentAmount: 100, percentage: 33.3 },
   { id: 'budget-3', categoryId: 'cat-3', categoryName: 'Lazer',       categoryIcon: '🎮', categoryColor: '#8b5cf6', month: 3, year: 2026, limitAmount: 200,  spentAmount: 180, percentage: 90   },
 ]
 
@@ -98,7 +98,7 @@ describe('DashboardPage', () => {
 
   it('deve mostrar o alerta e o saldo por conta quando uma conta diverge do extrato', () => {
     mockAccounts = [
-      { id: 'a1', name: 'Conta principal', type: 'Checking', currency: 'BRL', color: '#10b981', balance: 1000, isDefault: true,  isArchived: false },
+      { id: 'a1', name: 'Conta principal', type: 'Checking', currency: 'BRL', color: 'var(--ff-income)', balance: 1000, isDefault: true,  isArchived: false },
       { id: 'a2', name: 'Nubank',          type: 'Checking', currency: 'BRL', color: '#8b5cf6', balance: 2500, isDefault: false, isArchived: false },
     ]
     mockReconciliations = [

@@ -5,8 +5,8 @@ interface ColorPickerProps {
 
 const COLORS = [
   '#6366f1', '#8b5cf6', '#ec4899', '#ef4444',
-  '#f97316', '#eab308', '#22c55e', '#10b981',
-  '#14b8a6', '#06b6d4', '#3b82f6', '#64748b',
+  '#ea580c', '#ca8a04', '#16a34a', '#10b981',
+  '#0d9488', '#0891b2', '#3b82f6', '#64748b',
 ]
 
 export default function ColorPicker({ value, onChange }: ColorPickerProps) {

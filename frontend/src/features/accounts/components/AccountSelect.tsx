@@ -47,7 +47,7 @@ export default function AccountSelect({
       value={value}
       onChange={e => onChange(e.target.value)}
       style={{ ...baseStyle, ...style }}
-      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
       onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
     >
       {emptyOption && (

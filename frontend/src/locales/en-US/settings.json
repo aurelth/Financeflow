@@ -6,6 +6,7 @@
     "ptBR": "Português (Brasil)", "enUS": "English (US)", "esES": "Español", "frFR": "Français"
   },
   "notifications": { "email": "Email notifications", "push": "Push notifications", "dueDates": "Due date alerts" },
+  "appearance": { "subtitle": "Choose how FinanceFlow looks for you. “System” follows your device setting." },
   "actions": { "save": "Save settings", "saved": "Settings saved" },
   "categoryRules": {
     "title": "Categorization rules",

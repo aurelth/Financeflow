@@ -40,7 +40,7 @@ export default class ErrorBoundary extends Component<Props, State> {
         <div className="flex flex-col items-center justify-center min-h-[400px] px-6 text-center">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-            style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.2)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
           >
             <AlertTriangle size={28} style={{ color: 'var(--ff-expense)' }} />
           </div>
@@ -95,9 +95,9 @@ export default class ErrorBoundary extends Component<Props, State> {
             <button
               onClick={() => { this.handleReset(); window.location.href = '/dashboard' }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
-              style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+              style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+              onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
             >
               <Home size={15} />
               Ir ao Dashboard

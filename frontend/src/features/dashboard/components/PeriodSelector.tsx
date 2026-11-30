@@ -14,9 +14,9 @@ interface PeriodSelectorProps {
 
 // Cores dos períodos com tokens da nova paleta
 const COLORS = [
-  { colorClass: 'text-indigo-400',  color: '#6366f1' },
-  { colorClass: 'text-emerald-400', color: '#10b981' },
-  { colorClass: 'text-amber-400',   color: '#f59e0b' },
+  { colorClass: 'text-ff-brand',  color: 'var(--ff-brand)' },
+  { colorClass: 'text-ff-income', color: 'var(--ff-income)' },
+  { colorClass: 'text-ff-pending',   color: 'var(--ff-pending)' },
 ]
 
 export default function PeriodSelector({
@@ -83,7 +83,7 @@ export default function PeriodSelector({
           }}
           onMouseEnter={e => {
             e.currentTarget.style.color       = 'var(--ff-text-secondary)'
-            e.currentTarget.style.borderColor = 'var(--ff-emerald)'
+            e.currentTarget.style.borderColor = 'var(--ff-brand)'
           }}
           onMouseLeave={e => {
             e.currentTarget.style.color       = 'var(--ff-text-muted)'

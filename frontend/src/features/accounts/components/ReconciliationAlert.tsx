@@ -24,7 +24,7 @@ export default function ReconciliationAlert() {
       role="alert"
       data-testid="reconciliation-alert"
       className="rounded-2xl px-5 py-3 flex items-start justify-between gap-3 flex-wrap"
-      style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)' }}
+      style={{ background: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-pending) 30%, transparent)' }}
     >
       <div className="flex items-start gap-2.5 min-w-0">
         <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--ff-pending)' }} />

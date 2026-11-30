@@ -25,17 +25,17 @@ export default function BatchDeleteDialog({ transactions, onClose, onDone }: Bat
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="batch-delete-title"
-        className="w-full max-w-md rounded-2xl p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl p-6 shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div
           className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl"
-          style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.2)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
         >
           <Trash2 size={22} style={{ color: 'var(--ff-expense)' }} />
         </div>
@@ -72,7 +72,7 @@ export default function BatchDeleteDialog({ transactions, onClose, onDone }: Bat
             onClick={handleDelete}
             disabled={batchDelete.isPending}
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
-            style={{ background: 'var(--ff-expense)', color: '#fff' }}
+            style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
           >
             {batchDelete.isPending ? 'Removendo...' : 'Remover'}
           </button>

@@ -41,9 +41,9 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
         <button
           onClick={() => navigate('/budgets')}
           className="flex items-center gap-1 text-xs transition-colors"
-          style={{ color: 'var(--ff-emerald)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+          style={{ color: 'var(--ff-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
         >
           Ver todos
           <ArrowRight size={12} />
@@ -57,9 +57,13 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {top3.map(summary => (
-            <div key={summary.id} className="space-y-2">
+        <div>
+          {top3.map((summary, idx) => (
+            <div
+              key={summary.id}
+              className="space-y-2 py-4 first:pt-0 last:pb-0"
+              style={{ borderTop: idx === 0 ? 'none' : '1px solid var(--ff-border)' }}
+            >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div

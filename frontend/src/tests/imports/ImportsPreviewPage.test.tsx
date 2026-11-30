@@ -51,7 +51,7 @@ const mockCategories = [
         id: 'cat-1',
         name: 'Alimentação',
         icon: 'utensils',
-        color: '#f59e0b',
+        color: 'var(--ff-pending)',
         type: 2,
         isDefault: true,
         isActive: true,

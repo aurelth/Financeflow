@@ -47,7 +47,7 @@ export default function AccountsPage() {
         <button
           onClick={() => setShowForm(true)}
           className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
         >
           <Plus size={16} />
           {t('page.new')}
@@ -75,7 +75,7 @@ export default function AccountsPage() {
             type="checkbox"
             checked={showArchived}
             onChange={e => setShowArchived(e.target.checked)}
-            style={{ accentColor: 'var(--ff-emerald)', width: 16, height: 16 }}
+            style={{ accentColor: 'var(--ff-brand)', width: 16, height: 16 }}
           />
           {t('page.showArchived')}
         </label>

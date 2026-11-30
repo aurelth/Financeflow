@@ -2,7 +2,8 @@ import '@/lib/i18n'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Toaster } from 'sonner'
+import { ThemeProvider } from '@/components/theme/ThemeProvider'
+import { Toaster } from '@/components/ui/sonner'
 import AppRouter from './routes/AppRouter'
 import './index.css'
 
@@ -18,20 +19,11 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <AppRouter />
-      <Toaster
-        position="top-right"
-        richColors
-        theme="dark"
-        toastOptions={{
-          style: {
-            background: '#1e293b',
-            border: '1px solid #334155',
-            color: '#f1f5f9',
-          },
-        }}
-      />      
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <AppRouter />
+        <Toaster position="top-right" />
+      </QueryClientProvider>
+    </ThemeProvider>
   </StrictMode>
 )

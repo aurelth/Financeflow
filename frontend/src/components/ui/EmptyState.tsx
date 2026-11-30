@@ -38,9 +38,9 @@ export default function EmptyState({ icon: Icon, title, description, action }: E
         <button
           onClick={action.onClick}
           className="mt-5 px-5 py-2.5 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           {action.label}
         </button>

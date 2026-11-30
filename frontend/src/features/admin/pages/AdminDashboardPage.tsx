@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
       </div>
     )
   }
@@ -52,41 +52,41 @@ export default function AdminDashboardPage() {
       label:  'Total de usuários',
       value:  metrics?.totalUsers        ?? 0,
       icon:   <Users size={22} />,
-      color:  '#818cf8',
-      bg:     'rgba(99,102,241,0.1)',
-      border: '1px solid rgba(99,102,241,0.2)',
+      color:  'var(--ff-transfer)',
+      bg:     'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
+      border: '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
     },
     {
       label:  'Usuários ativos',
       value:  metrics?.activeUsers       ?? 0,
       icon:   <UserCheck size={22} />,
-      color:  'var(--ff-emerald)',
-      bg:     'var(--ff-emerald-subtle)',
-      border: '1px solid rgba(16,185,129,0.3)',
+      color:  'var(--ff-brand)',
+      bg:     'var(--ff-brand-soft)',
+      border: '1px solid color-mix(in srgb, var(--ff-income) 30%, transparent)',
     },
     {
       label:  'Usuários inativos',
       value:  metrics?.inactiveUsers     ?? 0,
       icon:   <UserX size={22} />,
       color:  'var(--ff-expense)',
-      bg:     'rgba(244,63,94,0.1)',
-      border: '1px solid rgba(244,63,94,0.2)',
+      bg:     'color-mix(in srgb, var(--ff-expense) 10%, transparent)',
+      border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)',
     },
     {
       label:  'Admins ativos',
       value:  metrics?.totalAdmins       ?? 0,
       icon:   <ShieldCheck size={22} />,
-      color:  '#f59e0b',
-      bg:     'rgba(245,158,11,0.1)',
-      border: '1px solid rgba(245,158,11,0.2)',
+      color:  'var(--ff-pending)',
+      bg:     'color-mix(in srgb, var(--ff-pending) 10%, transparent)',
+      border: '1px solid color-mix(in srgb, var(--ff-pending) 20%, transparent)',
     },
     {
       label:  'Categorias padrão',
       value:  metrics?.defaultCategories ?? 0,
       icon:   <Tag size={22} />,
-      color:  '#06b6d4',
-      bg:     'rgba(6,182,212,0.1)',
-      border: '1px solid rgba(6,182,212,0.2)',
+      color:  'var(--ff-scheduled)',
+      bg:     'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
+      border: '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
     },
   ]
 
@@ -121,11 +121,11 @@ export default function AdminDashboardPage() {
             onClick={() => navigate('/admin/users')}
             className="flex items-center justify-between px-4 py-3 rounded-xl transition-colors text-left"
             style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
             onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
           >
             <div className="flex items-center gap-3">
-              <Users size={16} style={{ color: 'var(--ff-emerald)' }} />
+              <Users size={16} style={{ color: 'var(--ff-brand)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                   Gerenciar usuários
@@ -142,11 +142,11 @@ export default function AdminDashboardPage() {
             onClick={() => navigate('/admin/categories')}
             className="flex items-center justify-between px-4 py-3 rounded-xl transition-colors text-left"
             style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
             onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
           >
             <div className="flex items-center gap-3">
-              <Tag size={16} style={{ color: 'var(--ff-emerald)' }} />
+              <Tag size={16} style={{ color: 'var(--ff-brand)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                   Categorias padrão

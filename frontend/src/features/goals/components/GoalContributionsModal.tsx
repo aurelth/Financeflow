@@ -20,9 +20,9 @@ export default function GoalContributionsModal({
   const contributions = data?.items ?? [];
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
-        className="w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] flex flex-col"
+        className="w-full max-w-lg rounded-2xl shadow-[var(--ff-shadow-pop)] max-h-[calc(100dvh-2rem)] flex flex-col"
         style={{
           background: "var(--ff-bg-card)",
           border: "1px solid var(--ff-border)",
@@ -81,7 +81,7 @@ export default function GoalContributionsModal({
             </p>
             <p
               className="text-sm font-semibold"
-              style={{ color: "var(--ff-emerald)" }}
+              style={{ color: "var(--ff-brand)" }}
             >
               {fmt(goal.accumulatedAmount)}
             </p>
@@ -117,7 +117,7 @@ export default function GoalContributionsModal({
               <Loader2
                 size={20}
                 className="animate-spin"
-                style={{ color: "var(--ff-emerald)" }}
+                style={{ color: "var(--ff-brand)" }}
               />
             </div>
           )}
@@ -126,9 +126,9 @@ export default function GoalContributionsModal({
             <div className="flex flex-col items-center gap-3 py-10">
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center"
-                style={{ background: "rgba(16,185,129,0.1)" }}
+                style={{ background: "color-mix(in srgb, var(--ff-income) 10%, transparent)" }}
               >
-                <Receipt size={20} style={{ color: "var(--ff-emerald)" }} />
+                <Receipt size={20} style={{ color: "var(--ff-brand)" }} />
               </div>
               <p
                 className="text-sm text-center"
@@ -171,7 +171,7 @@ export default function GoalContributionsModal({
                     <div className="flex items-center gap-3">
                       <div
                         className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm"
-                        style={{ background: "rgba(16,185,129,0.1)" }}
+                        style={{ background: "color-mix(in srgb, var(--ff-income) 10%, transparent)" }}
                       >
                         🎯
                       </div>
@@ -192,7 +192,7 @@ export default function GoalContributionsModal({
                     </div>
                     <p
                       className="text-sm font-semibold"
-                      style={{ color: "var(--ff-emerald)" }}
+                      style={{ color: "var(--ff-brand)" }}
                     >
                       {fmt(tx.amount)}
                     </p>

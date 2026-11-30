@@ -48,7 +48,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
               {account.isDefault && (
                 <span
                   className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-full"
-                  style={{ background: 'var(--ff-emerald-subtle)', color: 'var(--ff-emerald)' }}
+                  style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand)' }}
                 >
                   <Star size={10} />
                   {t('card.default')}
@@ -90,7 +90,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
               aria-label={`${t('card.restore')} ${account.name}`}
               className="p-2 rounded-lg transition-colors"
               style={{ color: 'var(--ff-text-muted)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
             >
               <RotateCcw size={15} />
@@ -102,7 +102,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
               aria-label={`${t('card.archive')} ${account.name}`}
               className="p-2 rounded-lg transition-colors"
               style={{ color: 'var(--ff-text-muted)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#f87171')}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-expense)')}
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
             >
               <Archive size={15} />
@@ -129,7 +129,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
       )}
 
       <p className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-        <ShieldCheck size={12} style={{ color: account.hasBankKey ? 'var(--ff-emerald)' : 'var(--ff-text-muted)' }} />
+        <ShieldCheck size={12} style={{ color: account.hasBankKey ? 'var(--ff-income)' : 'var(--ff-text-muted)' }} />
         {account.hasBankKey ? t('card.recognized') : t('card.notRecognized')}
       </p>
     </div>

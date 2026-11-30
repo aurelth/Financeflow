@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 
 const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
   isActive
-    ? { background: 'var(--ff-emerald-subtle)', color: 'var(--ff-emerald)' }
+    ? { background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }
     : { color: 'var(--ff-text-muted)' }
 
 const navLinkClass = (compact: boolean) => ({ isActive }: { isActive: boolean }) =>
@@ -155,14 +155,13 @@ export default function Sidebar() {
             'flex h-16 flex-shrink-0 items-center transition-[padding] duration-200 motion-reduce:transition-none',
             compact ? 'justify-center px-3' : 'justify-between px-6'
           )}
-          style={{ borderBottom: '1px solid var(--ff-border)' }}
         >
           <div className={cn('flex items-center min-w-0', compact ? 'gap-0' : 'gap-3')}>
             <div
               className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--ff-emerald)' }}
+              style={{ background: 'var(--ff-brand)' }}
             >
-              <TrendingUp size={18} style={{ color: 'var(--ff-emerald-subtle)' }} />
+              <TrendingUp size={18} style={{ color: 'var(--ff-on-brand)' }} />
             </div>
             <div
               className={cn(
@@ -225,8 +224,8 @@ export default function Sidebar() {
               <div
                 className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold flex-shrink-0"
                 style={{
-                  background: user?.avatarUrl ? 'transparent' : 'var(--ff-emerald)',
-                  color:      'var(--ff-emerald-subtle)',
+                  background: user?.avatarUrl ? 'transparent' : 'var(--ff-brand)',
+                  color:      'var(--ff-on-brand)',
                   border:     '1px solid var(--ff-border)',
                 }}
               >
@@ -267,7 +266,7 @@ export default function Sidebar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="fixed inset-0 z-40 lg:hidden"
-              style={{ background: 'rgba(0,0,0,0.6)' }}
+              style={{ background: 'var(--ff-overlay)' }}
               onClick={close}
             />
             <motion.div

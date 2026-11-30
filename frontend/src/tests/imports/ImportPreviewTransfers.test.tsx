@@ -26,7 +26,7 @@ vi.mock('@/features/imports/api/useImports', () => ({
 vi.mock('@/features/categories/api/useCategories', () => ({
   useCategories: () => ({
     data: [
-      { id: 'cat-1', name: 'Mercado', icon: 'cart', color: '#f59e0b', type: 2, isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },
+      { id: 'cat-1', name: 'Mercado', icon: 'cart', color: 'var(--ff-pending)', type: 2, isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },
       { id: 'cat-2', name: 'Outras receitas', icon: 'plus', color: '#22c55e', type: 1, isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },
     ],
   }),

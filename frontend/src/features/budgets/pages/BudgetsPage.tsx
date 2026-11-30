@@ -76,9 +76,9 @@ export default function BudgetsPage() {
         <button
           onClick={() => setShowForm(true)}
           className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
           Novo orçamento

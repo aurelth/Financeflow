@@ -50,7 +50,7 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           {...register('name')}
           placeholder="Ex: Restaurante"
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
         {errors.name && (
@@ -64,7 +64,7 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           onClick={onCancel}
           className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors"
           style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
           Cancelar
@@ -73,9 +73,9 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           type="submit"
           disabled={isPending}
           className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
             ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Salvando...</span>

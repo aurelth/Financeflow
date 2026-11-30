@@ -22,7 +22,7 @@ export default function CategoryRulesCard() {
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
     >
       <div className="flex items-center gap-2 mb-2">
-        <Tags size={16} style={{ color: 'var(--ff-emerald)' }} />
+        <Tags size={16} style={{ color: 'var(--ff-brand)' }} />
         <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
           {t('categoryRules.title')}
         </h2>
@@ -33,7 +33,7 @@ export default function CategoryRulesCard() {
 
       {isLoading && (
         <div className="flex justify-center py-4">
-          <Loader2 size={18} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={18} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 
@@ -97,7 +97,7 @@ export default function CategoryRulesCard() {
           type="button"
           onClick={() => setShowAll(v => !v)}
           className="mt-3 text-xs font-medium"
-          style={{ color: 'var(--ff-emerald)' }}
+          style={{ color: 'var(--ff-brand)' }}
         >
           {showAll
             ? t('categoryRules.showLess')

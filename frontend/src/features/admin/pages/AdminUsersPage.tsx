@@ -10,9 +10,9 @@ import {
 import type { AdminUser } from '../types/admin.types'
 
 const badgeStyle = (isActive: boolean, role: string) => {
-  if (role === 'Admin') return { background: 'rgba(16,185,129,0.12)', color: 'var(--ff-emerald)', border: '1px solid rgba(16,185,129,0.3)' }
-  if (!isActive)        return { background: 'rgba(244,63,94,0.1)',   color: 'var(--ff-expense)',  border: '1px solid rgba(244,63,94,0.2)'  }
-  return                       { background: 'rgba(99,102,241,0.1)',  color: '#818cf8',             border: '1px solid rgba(99,102,241,0.2)' }
+  if (role === 'Admin') return { background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
+  if (!isActive)        return { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)',   color: 'var(--ff-expense)',  border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)'  }
+  return                       { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)',  color: 'var(--ff-transfer)',             border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }
 }
 
 const genderLabel = (g: string) => g === 'Male' ? 'Masculino' : g === 'Female' ? 'Feminino' : '—'
@@ -102,9 +102,9 @@ export default function AdminUsersPage() {
                 onClick={() => { setIsActive(val); setPage(1) }}
                 className="px-3 py-2 rounded-xl text-xs font-medium transition-colors"
                 style={{
-                  background: active ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-elevated)',
-                  color:      active ? 'var(--ff-emerald)'         : 'var(--ff-text-muted)',
-                  border:     active ? '1px solid rgba(16,185,129,0.3)' : '1px solid var(--ff-border)',
+                  background: active ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
+                  color:      active ? 'var(--ff-brand)'         : 'var(--ff-text-muted)',
+                  border:     active ? '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' : '1px solid var(--ff-border)',
                 }}
               >
                 {labels[i]}
@@ -121,7 +121,7 @@ export default function AdminUsersPage() {
       >
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
           </div>
         ) : (
           <>
@@ -185,7 +185,7 @@ export default function AdminUsersPage() {
                               className="p-1.5 rounded-lg transition-colors"
                               title="Reativar"
                               style={{ color: 'var(--ff-text-muted)' }}
-                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                             >
                               <UserCheck size={15} />
@@ -198,7 +198,7 @@ export default function AdminUsersPage() {
                               className="p-1.5 rounded-lg transition-colors"
                               title="Promover a Admin"
                               style={{ color: 'var(--ff-text-muted)' }}
-                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                             >
                               <ShieldCheck size={15} />
@@ -267,9 +267,9 @@ export default function AdminUsersPage() {
 
       {/* Modal de confirmação */}
       {confirm && (
-        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
           <div
-            className="w-full max-w-md rounded-2xl shadow-2xl"
+            className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
             style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
@@ -297,9 +297,9 @@ export default function AdminUsersPage() {
                 className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 style={{
                   background: confirm.type === 'deactivate' || confirm.type === 'demote'
-                    ? 'var(--ff-expense)' : 'var(--ff-emerald)',
+                    ? 'var(--ff-expense)' : 'var(--ff-brand)',
                   color: confirm.type === 'deactivate' || confirm.type === 'demote'
-                    ? '#fff' : 'var(--ff-emerald-subtle)',
+                    ? 'var(--ff-on-expense)' : 'var(--ff-on-brand)',
                 }}
               >
                 {isPending

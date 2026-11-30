@@ -24,7 +24,7 @@ vi.mock('@/features/transactions/api/useTransactions', () => ({
 vi.mock('@/features/categories/api/useCategories', () => ({
   useCategories: () => ({
     data: [
-      { id: 'cat-1', name: 'Restaurantes', icon: 'x', color: '#6366f1', type: TransactionType.Expense,
+      { id: 'cat-1', name: 'Restaurantes', icon: 'x', color: 'var(--ff-brand)', type: TransactionType.Expense,
         isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },
       { id: 'cat-2', name: 'Salário', icon: 'x', color: '#22c55e', type: TransactionType.Income,
         isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },

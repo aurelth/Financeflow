@@ -37,7 +37,7 @@ export default function AccountBalancesWidget() {
         <Link
           to="/accounts"
           className="text-xs font-medium"
-          style={{ color: 'var(--ff-emerald)' }}
+          style={{ color: 'var(--ff-brand)' }}
         >
           {t('dashboardWidget.viewAll')}
         </Link>
@@ -77,7 +77,7 @@ export default function AccountBalancesWidget() {
                   {reconciliation?.status === 'Matched' && (
                     <p
                       className="flex items-center gap-1 text-xs"
-                      style={{ color: 'var(--ff-emerald)' }}
+                      style={{ color: 'var(--ff-income)' }}
                     >
                       <CheckCircle2 size={11} />
                       {t('reconciliation.title')}

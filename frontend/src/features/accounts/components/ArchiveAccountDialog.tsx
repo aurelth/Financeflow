@@ -20,18 +20,18 @@ export default function ArchiveAccountDialog({ account, onClose }: ArchiveAccoun
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="alertdialog"
         aria-label={t('archiveDialog.title')}
-        className="rounded-2xl p-6 w-full max-w-md shadow-2xl"
+        className="rounded-2xl p-6 w-full max-w-md shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-          style={{ background: 'rgba(248,113,113,0.1)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)' }}
         >
-          <Archive size={22} style={{ color: '#f87171' }} />
+          <Archive size={22} style={{ color: 'var(--ff-expense)' }} />
         </div>
         <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
           {t('archiveDialog.title')}
@@ -51,7 +51,7 @@ export default function ArchiveAccountDialog({ account, onClose }: ArchiveAccoun
             onClick={handleConfirm}
             disabled={archive.isPending}
             className="h-9 px-5 rounded-xl text-sm font-medium disabled:opacity-50"
-            style={{ background: '#ef4444', color: '#fff' }}
+            style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
           >
             {t('archiveDialog.confirm')}
           </button>

@@ -3,6 +3,7 @@
   "sections": { "language": "Langue", "currency": "Devise", "timezone": "Fuseau horaire", "notifications": "Notifications", "appearance": "Apparence" },
   "language": { "label": "Langue du système", "subtitle": "Choisissez la langue pour les textes et le formatage", "ptBR": "Português (Brasil)", "enUS": "English (US)", "esES": "Español", "frFR": "Français" },
   "notifications": { "email": "Notifications par email", "push": "Notifications push", "dueDates": "Alertes d'échéance" },
+  "appearance": { "subtitle": "Choisissez l’apparence de FinanceFlow. « Système » suit le réglage de votre appareil." },
   "actions": { "save": "Enregistrer les paramètres", "saved": "Paramètres enregistrés" },
   "categoryRules": {
     "title": "Règles de catégorisation",

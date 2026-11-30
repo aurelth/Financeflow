@@ -49,9 +49,9 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
-        className="w-full max-w-md rounded-2xl shadow-2xl"
+        className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         {/* Header */}
@@ -114,10 +114,10 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
                     onClick={() => setCategoryId(cat.id)}
                     className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm transition-all"
                     style={categoryId === cat.id
-                      ? { border: '1px solid rgba(16,185,129,0.5)', background: 'var(--ff-emerald-subtle)', color: 'var(--ff-text-primary)' }
+                      ? { border: '1px solid color-mix(in srgb, var(--ff-income) 50%, transparent)', background: 'var(--ff-brand-soft)', color: 'var(--ff-text-primary)' }
                       : { border: '1px solid var(--ff-border)', background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-muted)' }
                     }
-                    onMouseEnter={e => { if (categoryId !== cat.id) e.currentTarget.style.borderColor = '#333333' }}
+                    onMouseEnter={e => { if (categoryId !== cat.id) e.currentTarget.style.borderColor = 'var(--ff-border-strong)' }}
                     onMouseLeave={e => { if (categoryId !== cat.id) e.currentTarget.style.borderColor = 'var(--ff-border)' }}
                   >
                     <CategoryIcon icon={cat.icon} color={cat.color} size={16} />
@@ -144,7 +144,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
               onChange={e => setLimitAmount(Number(e.target.value))}
               placeholder="0,00"
               style={inputStyle}
-              onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+              onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
               onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
             />
           </div>
@@ -168,9 +168,9 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
             onClick={handleSubmit}
             disabled={isPending || !categoryId || limitAmount <= 0}
             className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-            onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-            onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+            onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+            onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
           >
             {isPending ? 'Salvando...' : isEditing ? 'Atualizar' : 'Criar'}
           </button>

@@ -8,7 +8,7 @@ const mockCategory: Category = {
   id:            '1',
   name:          'Alimentação',
   icon:          '🍔',
-  color:         '#6366f1',
+  color:         'var(--ff-brand)',
   type:          TransactionType.Expense,
   isDefault:     false,
   isActive:      true,

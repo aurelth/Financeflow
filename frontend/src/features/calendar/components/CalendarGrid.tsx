@@ -89,13 +89,13 @@ export default function CalendarGrid({ year, month, days, today, selectedKey, on
                 onClick={() => onSelect(cell.key)}
                 className="h-14 sm:h-20 rounded-xl p-1.5 text-left flex flex-col justify-between transition-colors"
                 style={{
-                  background: isSelected ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-elevated)',
-                  border: `1px solid ${isSelected ? 'var(--ff-emerald)' : isToday ? 'var(--ff-text-muted)' : 'var(--ff-border)'}`,
+                  background: isSelected ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
+                  border: `1px solid ${isSelected ? 'var(--ff-brand)' : isToday ? 'var(--ff-text-muted)' : 'var(--ff-border)'}`,
                 }}
               >
                 <span
                   className="text-xs font-medium"
-                  style={{ color: isToday ? 'var(--ff-emerald)' : 'var(--ff-text-secondary)' }}
+                  style={{ color: isToday ? 'var(--ff-brand)' : 'var(--ff-text-secondary)' }}
                 >
                   {cell.day}
                 </span>
