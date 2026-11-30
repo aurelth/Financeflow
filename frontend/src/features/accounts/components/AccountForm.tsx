@@ -153,7 +153,7 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
                 step="0.01"
                 value={initialBalance}
                 onChange={e => setBalance(Number(e.target.value))}
-                style={inputStyle}
+                style={{ ...inputStyle, height: '44px' }}
               />
             </div>
             <div>
@@ -163,7 +163,7 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
                 type="date"
                 value={balanceDate}
                 onChange={e => setBalanceDate(e.target.value)}
-                style={inputStyle}
+                style={{ ...inputStyle, height: '44px' }}
               />
             </div>
           </div>

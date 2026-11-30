@@ -127,7 +127,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
                 value={amount}
                 onChange={e => setAmount(e.target.value)}
                 placeholder="0,00"
-                style={inputStyle}
+                style={{ ...inputStyle, height: '44px' }}
               />
             </div>
             <div>
@@ -137,7 +137,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
                 type="date"
                 value={date}
                 onChange={e => setDate(e.target.value)}
-                style={inputStyle}
+                style={{ ...inputStyle, height: '44px' }}
               />
             </div>
           </div>
