@@ -147,7 +147,7 @@ export default function TransactionsPage() {
             <button
               onClick={() => setShowTransferForm(true)}
               className="flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-xl text-sm font-medium transition-colors max-sm:flex-auto max-sm:px-3 whitespace-nowrap"
-              style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.3)' }}
+              style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 30%, transparent)' }}
             >
               <ArrowLeftRight size={15} />
               Transferir entre contas
@@ -156,7 +156,7 @@ export default function TransactionsPage() {
           <button
             onClick={() => setShowQuickEntry(true)}
             className="flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-xl text-sm font-medium transition-colors max-sm:flex-auto max-sm:px-3 whitespace-nowrap"
-            style={{ background: 'rgba(16,185,129,0.1)', color: 'var(--ff-emerald)', border: '1px solid rgba(16,185,129,0.3)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
           >
             <Sparkles size={15} />
             {t('quickEntry.button')}
@@ -164,9 +164,9 @@ export default function TransactionsPage() {
           <button
             onClick={() => setShowForm(true)}
             className="flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-xl text-sm font-medium transition-colors max-sm:flex-auto max-sm:px-3 whitespace-nowrap"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Plus size={16} />
             Nova transação
@@ -256,7 +256,7 @@ export default function TransactionsPage() {
               onClick={() => handlePageChange(page)}
               className="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors"
               style={page === currentPage
-                ? { background: 'rgba(16,185,129,0.1)', color: 'var(--ff-emerald)', outline: '1px solid rgba(16,185,129,0.3)' }
+                ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
                 : { color: 'var(--ff-text-muted)' }
               }
               onMouseEnter={e => {

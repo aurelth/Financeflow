@@ -34,9 +34,9 @@ export default function PasteImport({ onReady }: Props) {
 
   let status: { message: string; color: string } | null = null
   if (hasText) {
-    if (tooBig)                  status = { message: t('paste.tooBig'), color: '#f87171' }
-    else if (format === 'unknown') status = { message: t('paste.unknown'), color: '#facc15' }
-    else                          status = { message: t('paste.detected', { format: format.toUpperCase() }), color: '#34d399' }
+    if (tooBig)                  status = { message: t('paste.tooBig'), color: 'var(--ff-expense)' }
+    else if (format === 'unknown') status = { message: t('paste.unknown'), color: 'var(--ff-pending)' }
+    else                          status = { message: t('paste.detected', { format: format.toUpperCase() }), color: 'var(--ff-income)' }
   }
 
   return (
@@ -55,7 +55,7 @@ export default function PasteImport({ onReady }: Props) {
           autoCorrect="off"
           placeholder={t('paste.placeholder')}
           aria-describedby="paste-hint"
-          className="w-full rounded-xl p-3 font-mono text-base md:text-xs resize-y min-h-[10rem] max-h-[28rem] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-emerald)]"
+          className="w-full rounded-xl p-3 font-mono text-base md:text-xs resize-y min-h-[10rem] max-h-[28rem] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-brand)]"
           style={{
             background: 'var(--ff-bg-elevated)',
             border:     '1px solid var(--ff-border)',
@@ -97,7 +97,7 @@ export default function PasteImport({ onReady }: Props) {
           disabled={!canContinue}
           onClick={() => format !== 'unknown' && onReady(format, toStatementFile(normalized, format))}
           className="h-9 px-5 rounded-xl text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
         >
           {t('paste.continue')}
         </button>

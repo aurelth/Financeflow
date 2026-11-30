@@ -20,7 +20,7 @@ const base: Transaction = {
   description: 'Notebook', status: TransactionStatus.Scheduled, isRecurring: false,
   recurrenceType: RecurrenceType.None, recurrenceGroupId: null, attachmentPath: null, attachmentName: null,
   tags: [], accountId: 'acc-1', accountName: 'Conta principal', categoryId: 'cat-1', categoryName: 'Eletrônicos',
-  categoryIcon: '💻', categoryColor: '#6366f1', subcategoryId: null, subcategoryName: null,
+  categoryIcon: '💻', categoryColor: 'var(--ff-brand)', subcategoryId: null, subcategoryName: null,
   createdAt: '2026-11-24T00:00:00Z', updatedAt: null,
 }
 

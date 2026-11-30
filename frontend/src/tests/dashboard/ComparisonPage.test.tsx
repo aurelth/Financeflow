@@ -23,7 +23,7 @@ const mockPeriodComparison = {
       categoryId:    'cat-2',
       categoryName:  'Transporte',
       categoryIcon:  '🚗',
-      categoryColor: '#6366f1',
+      categoryColor: 'var(--ff-brand)',
       values:        [1500, 1500],
       variations:    [null, 0],
     },

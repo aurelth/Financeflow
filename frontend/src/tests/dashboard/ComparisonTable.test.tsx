@@ -22,7 +22,7 @@ const mockCategories: CategoryComparison[] = [
     categoryId:    'cat-2',
     categoryName:  'Transporte',
     categoryIcon:  '🚗',
-    categoryColor: '#6366f1',
+    categoryColor: 'var(--ff-brand)',
     values:        [800, 600],
     variations:    [null, -25],
   },

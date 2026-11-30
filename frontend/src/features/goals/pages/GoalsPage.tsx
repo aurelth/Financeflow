@@ -37,14 +37,14 @@ export default function GoalsPage() {
           onClick={() => setModal({ type: "create" })}
           className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
           style={{
-            background: "var(--ff-emerald)",
-            color: "var(--ff-emerald-subtle)",
+            background: "var(--ff-brand)",
+            color: "var(--ff-on-brand)",
           }}
           onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--ff-emerald-hover)")
+            (e.currentTarget.style.background = "var(--ff-brand-hover)")
           }
           onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "var(--ff-emerald)")
+            (e.currentTarget.style.background = "var(--ff-brand)")
           }
         >
           <Plus size={16} />
@@ -58,7 +58,7 @@ export default function GoalsPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-emerald)" }}
+            style={{ color: "var(--ff-brand)" }}
           />
         </div>
       )}
@@ -85,9 +85,9 @@ export default function GoalsPage() {
             >
               <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                style={{ background: "rgba(16,185,129,0.1)" }}
+                style={{ background: "color-mix(in srgb, var(--ff-income) 10%, transparent)" }}
               >
-                <Target size={28} style={{ color: "var(--ff-emerald)" }} />
+                <Target size={28} style={{ color: "var(--ff-brand)" }} />
               </div>
               <div className="text-center">
                 <p
@@ -108,14 +108,14 @@ export default function GoalsPage() {
                 onClick={() => setModal({ type: "create" })}
                 className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
                 style={{
-                  background: "var(--ff-emerald)",
-                  color: "var(--ff-emerald-subtle)",
+                  background: "var(--ff-brand)",
+                  color: "var(--ff-on-brand)",
                 }}
                 onMouseEnter={(e) =>
-                  (e.currentTarget.style.background = "var(--ff-emerald-hover)")
+                  (e.currentTarget.style.background = "var(--ff-brand-hover)")
                 }
                 onMouseLeave={(e) =>
-                  (e.currentTarget.style.background = "var(--ff-emerald)")
+                  (e.currentTarget.style.background = "var(--ff-brand)")
                 }
               >
                 <Plus size={15} />

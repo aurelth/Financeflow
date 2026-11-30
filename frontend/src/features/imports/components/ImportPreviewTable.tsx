@@ -68,9 +68,9 @@ function formatAmount(amount: number, type: string) {
 }
 
 function getAmountColor(type: string): string {
-  if (type === "Income") return "#34d399";
-  if (type === "Transfer") return "#818cf8";
-  return "#f87171";
+  if (type === "Income") return "var(--ff-income)";
+  if (type === "Transfer") return "var(--ff-transfer)";
+  return "var(--ff-expense)";
 }
 
 function formatDate(date: string) {
@@ -109,8 +109,8 @@ function isMissingCategory(row: RowState) {
 
 function SectionTitle({ text, tone }: { text: string; tone: "transfer" | "suggestion" | "plain" }) {
   const palette = {
-    transfer: { bg: "rgba(99,102,241,0.08)", color: "#818cf8" },
-    suggestion: { bg: "rgba(251,191,36,0.06)", color: "#fbbf24" },
+    transfer: { bg: "color-mix(in srgb, var(--ff-transfer) 8%, transparent)", color: "var(--ff-transfer)" },
+    suggestion: { bg: "color-mix(in srgb, var(--ff-pending) 6%, transparent)", color: "var(--ff-pending)" },
     plain: { bg: "var(--ff-bg-elevated)", color: "var(--ff-text-muted)" },
   }[tone];
 
@@ -259,14 +259,14 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           className="ff-import-grid grid gap-4 px-4 py-3 items-center transition-colors"
           style={{
             background: hasError
-              ? "rgba(248,113,113,0.06)"
+              ? "color-mix(in srgb, var(--ff-expense) 6%, transparent)"
               : t.isDuplicate
-                ? "rgba(251,191,36,0.04)"
+                ? "color-mix(in srgb, var(--ff-pending) 4%, transparent)"
                 : t.isSelected
                   ? "var(--ff-bg-card)"
                   : "var(--ff-bg-elevated)",
             borderLeft: hasError
-              ? "3px solid #f87171"
+              ? "3px solid var(--ff-expense)"
               : "3px solid transparent",
           }}
         >
@@ -281,7 +281,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             }
             onChange={(e) => toggleOne(t.id, e.target.checked)}
             className="rounded"
-            style={{ accentColor: "var(--ff-emerald)" }}
+            style={{ accentColor: "var(--ff-brand)" }}
           />
 
           {/* Descrição */}
@@ -290,17 +290,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               {isTransfer ? (
                 <ArrowLeftRight
                   size={15}
-                  style={{ color: "#818cf8", flexShrink: 0 }}
+                  style={{ color: "var(--ff-transfer)", flexShrink: 0 }}
                 />
               ) : t.type === "Expense" ? (
                 <ArrowDownCircle
                   size={15}
-                  style={{ color: "#f87171", flexShrink: 0 }}
+                  style={{ color: "var(--ff-expense)", flexShrink: 0 }}
                 />
               ) : (
                 <ArrowUpCircle
                   size={15}
-                  style={{ color: "#34d399", flexShrink: 0 }}
+                  style={{ color: "var(--ff-income)", flexShrink: 0 }}
                 />
               )}
               <span
@@ -314,8 +314,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 <span
                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs flex-shrink-0"
                   style={{
-                    background: "rgba(251,191,36,0.12)",
-                    color: "#fbbf24",
+                    background: "color-mix(in srgb, var(--ff-pending) 12%, transparent)",
+                    color: "var(--ff-pending)",
                   }}
                 >
                   <AlertCircle size={10} />
@@ -328,8 +328,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 <span
                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs flex-shrink-0"
                   style={{
-                    background: "rgba(99,102,241,0.1)",
-                    color: "#818cf8",
+                    background: "color-mix(in srgb, var(--ff-scheduled) 10%, transparent)",
+                    color: "var(--ff-transfer)",
                   }}
                 >
                   Transferência
@@ -346,13 +346,13 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   }
                   className="flex-shrink-0 p-1 rounded transition-colors"
                   style={{
-                    color: isTransfer ? "#818cf8" : "var(--ff-text-muted)",
+                    color: isTransfer ? "var(--ff-transfer)" : "var(--ff-text-muted)",
                     background: isTransfer
-                      ? "rgba(99,102,241,0.1)"
+                      ? "color-mix(in srgb, var(--ff-scheduled) 10%, transparent)"
                       : "transparent",
                   }}
                   onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "#818cf8")
+                    (e.currentTarget.style.color = "var(--ff-transfer)")
                   }
                   onMouseLeave={(e) => {
                     if (!isTransfer)
@@ -388,7 +388,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               <div
                 data-testid={`transfer-pair-${t.id}`}
                 className="flex flex-wrap items-center gap-2 text-xs pl-6"
-                style={{ color: t.linked ? "#818cf8" : "var(--ff-text-muted)" }}
+                style={{ color: t.linked ? "var(--ff-transfer)" : "var(--ff-text-muted)" }}
               >
                 <span>
                   {t.linked
@@ -406,7 +406,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                     onClick={() => setLinked(t.id, false)}
                     aria-label={`Desfazer vínculo: ${t.description}`}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-medium"
-                    style={{ border: "1px solid rgba(99,102,241,0.35)", color: "#818cf8" }}
+                    style={{ border: "1px solid color-mix(in srgb, var(--ff-transfer) 35%, transparent)", color: "var(--ff-transfer)" }}
                   >
                     <Unlink size={11} /> Desfazer vínculo
                   </button>
@@ -416,7 +416,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                     onClick={() => setLinked(t.id, true)}
                     aria-label={`Vincular: ${t.description}`}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-medium"
-                    style={{ border: "1px solid rgba(99,102,241,0.35)", color: "#818cf8" }}
+                    style={{ border: "1px solid color-mix(in srgb, var(--ff-transfer) 35%, transparent)", color: "var(--ff-transfer)" }}
                   >
                     <Link2 size={11} /> Vincular
                   </button>
@@ -428,7 +428,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               <p
                 role="alert"
                 className="text-xs pl-6"
-                style={{ color: "#f87171" }}
+                style={{ color: "var(--ff-expense)" }}
               >
                 {rejectedByServer && !missing
                   ? "A categoria desta linha é inválida. Escolha outra."
@@ -446,7 +446,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           {t.linked && pair ? (
             <span
               className="text-xs px-2 py-1.5"
-              style={{ color: "#818cf8" }}
+              style={{ color: "var(--ff-transfer)" }}
             >
               Transferência
             </span>
@@ -465,7 +465,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   ? "var(--ff-text-primary)"
                   : "var(--ff-text-muted)",
                 border: hasError
-                  ? "1px solid #f87171"
+                  ? "1px solid var(--ff-expense)"
                   : "1px solid var(--ff-border)",
               }}
             >
@@ -487,7 +487,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               <p
                 data-testid="learned-suggestion"
                 className="mt-1 text-[11px]"
-                style={{ color: "var(--ff-emerald)" }}
+                style={{ color: "var(--ff-brand)" }}
               >
                 {translate("preview.learnedSuggestion")}
               </p>
@@ -530,7 +530,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               checked={selectAll}
               onChange={(e) => toggleAll(e.target.checked)}
               className="rounded"
-              style={{ accentColor: "var(--ff-emerald)" }}
+              style={{ accentColor: "var(--ff-brand)" }}
             />
             <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
               Selecionar todas
@@ -544,9 +544,9 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             role="alert"
             className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-xs"
             style={{
-              background: "rgba(248,113,113,0.08)",
-              border: "1px solid rgba(248,113,113,0.25)",
-              color: "#f87171",
+              background: "color-mix(in srgb, var(--ff-expense) 8%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--ff-expense) 25%, transparent)",
+              color: "var(--ff-expense)",
             }}
           >
             <span className="flex items-start gap-2">
@@ -562,8 +562,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               onClick={deselectUncategorized}
               className="flex-shrink-0 px-2.5 py-1 rounded-lg font-medium transition-colors"
               style={{
-                border: "1px solid rgba(248,113,113,0.4)",
-                color: "#f87171",
+                border: "1px solid color-mix(in srgb, var(--ff-expense) 40%, transparent)",
+                color: "var(--ff-expense)",
               }}
             >
               Desmarcar sem categoria
@@ -575,9 +575,9 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         <div
           className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
           style={{
-            background: "rgba(99,102,241,0.06)",
-            border: "1px solid rgba(99,102,241,0.15)",
-            color: "#818cf8",
+            background: "color-mix(in srgb, var(--ff-scheduled) 6%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--ff-scheduled) 15%, transparent)",
+            color: "var(--ff-transfer)",
           }}
         >
           <ArrowLeftRight size={13} className="flex-shrink-0 mt-0.5" />
@@ -644,20 +644,20 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         {duplicateRows.length > 0 && (
           <div
             className="rounded-xl overflow-hidden"
-            style={{ border: "1px solid rgba(251,191,36,0.25)" }}
+            style={{ border: "1px solid color-mix(in srgb, var(--ff-pending) 25%, transparent)" }}
           >
             <button
               type="button"
               onClick={() => setShowDuplicates((v) => !v)}
               aria-expanded={showDuplicates}
               className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left"
-              style={{ background: "rgba(251,191,36,0.06)" }}
+              style={{ background: "color-mix(in srgb, var(--ff-pending) 6%, transparent)" }}
             >
               <span className="flex items-center gap-2 text-sm">
                 {showDuplicates ? (
-                  <ChevronDown size={15} style={{ color: "#fbbf24" }} />
+                  <ChevronDown size={15} style={{ color: "var(--ff-pending)" }} />
                 ) : (
-                  <ChevronRight size={15} style={{ color: "#fbbf24" }} />
+                  <ChevronRight size={15} style={{ color: "var(--ff-pending)" }} />
                 )}
                 <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
                   {duplicateRows.length} possível

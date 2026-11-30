@@ -21,18 +21,18 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
   // Modal de escolha para recorrentes
   if (isRecorrente) {
     return (
-      <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
         <div
-          className="rounded-2xl p-6 w-full max-w-md shadow-2xl"
+          className="rounded-2xl p-6 w-full max-w-md shadow-[var(--ff-shadow-pop)]"
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-            style={{ background: 'var(--ff-emerald-subtle)', border: '1px solid rgba(16,185,129,0.2)' }}
+            style={{ background: 'var(--ff-brand-soft)', border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)' }}
           >
             {isParcela
-              ? <CreditCard size={22} style={{ color: '#818cf8' }} />
-              : <RefreshCw size={22} style={{ color: 'var(--ff-emerald)' }} />}
+              ? <CreditCard size={22} style={{ color: 'var(--ff-transfer)' }} />
+              : <RefreshCw size={22} style={{ color: 'var(--ff-brand)' }} />}
           </div>
 
           <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
@@ -64,11 +64,11 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
               disabled={deleteTransaction.isPending}
               className="w-full px-4 py-3 rounded-xl text-sm font-medium transition-colors text-left disabled:opacity-50"
               style={{
-                border:     '1px solid rgba(244,63,94,0.3)',
-                background: 'rgba(244,63,94,0.05)',
+                border:     '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)',
+                background: 'color-mix(in srgb, var(--ff-expense) 5%, transparent)',
               }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.1)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.05)')}
+              onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 5%, transparent)')}
             >
               <p className="font-semibold" style={{ color: 'var(--ff-expense)' }}>
                 {isParcela ? t('installments.deleteFuture') : 'Esta e todas as futuras'}
@@ -94,14 +94,14 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
 
   // Modal padrão para não recorrentes
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
-        className="rounded-2xl p-6 w-full max-w-md shadow-2xl"
+        className="rounded-2xl p-6 w-full max-w-md shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-          style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.2)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
         >
           <Trash2 size={22} style={{ color: 'var(--ff-expense)' }} />
         </div>
@@ -131,8 +131,8 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
             onClick={() => handleDelete(false)}
             disabled={deleteTransaction.isPending}
             className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-            style={{ background: 'var(--ff-expense)', color: '#fff' }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#e11d48')}
+            style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-expense-hover)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-expense)')}
           >
             {deleteTransaction.isPending ? 'Removendo...' : 'Remover'}

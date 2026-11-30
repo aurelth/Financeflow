@@ -13,14 +13,14 @@ type ImportMode = 'ofx' | 'csv' | 'paste'
 
 function StatusBadge({ status }: { status: BankImportStatus }) {
   const map: Record<string, { label: string; color: string; bg: string; icon: React.ReactNode }> = {
-    'Pending':    { label: 'Pendente',    color: '#facc15', bg: 'rgba(250,204,21,0.1)',  icon: <Clock size={12} /> },
-    'Processing': { label: 'A processar', color: '#60a5fa', bg: 'rgba(96,165,250,0.1)',  icon: <Loader2 size={12} className="animate-spin" /> },
-    'Completed':  { label: 'Concluído',   color: '#34d399', bg: 'rgba(52,211,153,0.1)',  icon: <CheckCircle size={12} /> },
-    'Failed':     { label: 'Erro',        color: '#f87171', bg: 'rgba(248,113,113,0.1)', icon: <XCircle size={12} /> },
-    '1':          { label: 'Pendente',    color: '#facc15', bg: 'rgba(250,204,21,0.1)',  icon: <Clock size={12} /> },
-    '2':          { label: 'A processar', color: '#60a5fa', bg: 'rgba(96,165,250,0.1)',  icon: <Loader2 size={12} className="animate-spin" /> },
-    '3':          { label: 'Concluído',   color: '#34d399', bg: 'rgba(52,211,153,0.1)',  icon: <CheckCircle size={12} /> },
-    '4':          { label: 'Erro',        color: '#f87171', bg: 'rgba(248,113,113,0.1)', icon: <XCircle size={12} /> },
+    'Pending':    { label: 'Pendente',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
+    'Processing': { label: 'A processar', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
+    'Completed':  { label: 'Concluído',   color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
+    'Failed':     { label: 'Erro',        color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
+    '1':          { label: 'Pendente',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
+    '2':          { label: 'A processar', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
+    '3':          { label: 'Concluído',   color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
+    '4':          { label: 'Erro',        color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
   }
 
   const entry = map[String(status)]
@@ -63,7 +63,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
           style={{ background: 'var(--ff-bg-elevated)' }}
         >
-          <FileText size={16} style={{ color: 'var(--ff-emerald)' }} />
+          <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-medium break-all" style={{ color: 'var(--ff-text-primary)' }}>
@@ -79,7 +79,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
         {isCompleted && (
           <div className="w-full sm:w-auto sm:text-right">
             <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-              <span style={{ color: '#34d399' }}>{item.imported} importadas</span>
+              <span style={{ color: 'var(--ff-income)' }}>{item.imported} importadas</span>
               {item.duplicates > 0 && <> · {item.duplicates} duplicadas</>}
               {item.errors > 0 && <> · {item.errors} erros</>}
             </p>
@@ -108,8 +108,8 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
           className="p-2 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ color: 'var(--ff-text-muted)' }}
           onMouseEnter={e => {
-            e.currentTarget.style.color = '#f87171'
-            e.currentTarget.style.background = 'rgba(248,113,113,0.1)'
+            e.currentTarget.style.color = 'var(--ff-expense)'
+            e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)'
           }}
           onMouseLeave={e => {
             e.currentTarget.style.color = 'var(--ff-text-muted)'
@@ -226,7 +226,7 @@ export default function ImportsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <Upload size={16} style={{ color: 'var(--ff-emerald)' }} />
+            <Upload size={16} style={{ color: 'var(--ff-brand)' }} />
             <h2 className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
               Novo arquivo
             </h2>
@@ -249,7 +249,7 @@ export default function ImportsPage() {
                 className="h-8 px-4 rounded-[10px] text-xs font-semibold transition-colors"
                 style={
                   mode === m
-                    ? { background: 'var(--ff-emerald-subtle)', color: 'var(--ff-emerald)' }
+                    ? { background: 'var(--ff-brand-soft)', color: 'var(--ff-brand)' }
                     : { color: 'var(--ff-text-muted)' }
                 }
               >
@@ -285,7 +285,7 @@ export default function ImportsPage() {
 
         {isLoading && (
           <div className="flex items-center justify-center py-16">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
           </div>
         )}
 

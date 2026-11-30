@@ -61,8 +61,8 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
         onDrop={onDrop}
         className="relative border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center gap-3 transition-colors cursor-pointer"
         style={{
-          borderColor: dragging ? 'var(--ff-emerald)' : 'var(--ff-border)',
-          background:  dragging ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-card)',
+          borderColor: dragging ? 'var(--ff-brand)' : 'var(--ff-border)',
+          background:  dragging ? 'var(--ff-brand-soft)' : 'var(--ff-bg-card)',
         }}
         onClick={() => document.getElementById('ofx-input')?.click()}
       >
@@ -78,7 +78,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
           className="w-12 h-12 rounded-xl flex items-center justify-center"
           style={{ background: 'var(--ff-bg-elevated)' }}
         >
-          <Upload size={22} style={{ color: 'var(--ff-emerald)' }} />
+          <Upload size={22} style={{ color: 'var(--ff-brand)' }} />
         </div>
 
         <div className="text-center">
@@ -93,7 +93,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
 
       {/* Erro */}
       {error && (
-        <p className="text-xs px-1" style={{ color: '#f87171' }}>{error}</p>
+        <p className="text-xs px-1" style={{ color: 'var(--ff-expense)' }}>{error}</p>
       )}
 
       {/* Qual conta? — só aparece quando há mais de uma conta */}
@@ -119,7 +119,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <div className="flex items-center gap-3">
-            <FileText size={18} style={{ color: 'var(--ff-emerald)' }} />
+            <FileText size={18} style={{ color: 'var(--ff-brand)' }} />
             <div>
               <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
                 {selectedFile.name}
@@ -143,11 +143,11 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
               onClick={handleUpload}
               disabled={isLoading}
               className="flex items-center gap-2 h-8 px-4 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+              style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
               onMouseEnter={e => {
-                if (!isLoading) e.currentTarget.style.background = 'var(--ff-emerald-hover)'
+                if (!isLoading) e.currentTarget.style.background = 'var(--ff-brand-hover)'
               }}
-              onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
             >
               {isLoading ? 'A enviar...' : 'Enviar'}
             </button>

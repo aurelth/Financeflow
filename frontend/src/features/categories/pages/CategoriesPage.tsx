@@ -43,9 +43,9 @@ export default function CategoriesPage() {
         <button
           onClick={() => setModal({ type: 'create-category' })}
           className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
           Nova categoria
@@ -60,7 +60,7 @@ export default function CategoriesPage() {
             onClick={() => setFilter(f.value)}
             className="px-4 py-1.5 rounded-xl text-sm font-medium transition-all duration-200"
             style={filter === f.value
-              ? { background: 'rgba(16,185,129,0.1)', color: 'var(--ff-emerald)', outline: '1px solid rgba(16,185,129,0.3)' }
+              ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
               : { color: 'var(--ff-text-muted)' }
             }
             onMouseEnter={e => {
@@ -84,7 +84,7 @@ export default function CategoriesPage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 
@@ -124,9 +124,9 @@ export default function CategoriesPage() {
           <button
             onClick={() => setModal({ type: 'create-category' })}
             className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Plus size={15} />
             Criar primeira categoria

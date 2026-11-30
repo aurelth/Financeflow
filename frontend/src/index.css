@@ -3,70 +3,145 @@
 @tailwind utilities;
 
 @layer base {
+  /* ── Tema Índigo ─────────────────────────────────────────────────────────
+     Claro é o padrão (:root). O escuro entra com a classe .dark no <html>,
+     aplicada pelo next-themes (claro | escuro | sistema).
+     Os componentes só usam estes tokens: nenhuma cor fixa fora daqui. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    /* shadcn/ui (HSL) — alinhado à paleta */
+    --background: 231.4 33.3% 95.9%;
+    --foreground: 234.9 37.6% 18.2%;
+    --card: 240 60% 99%;
+    --card-foreground: 234.9 37.6% 18.2%;
+    --popover: 240 60% 99%;
+    --popover-foreground: 234.9 37.6% 18.2%;
+    --primary: 233.7 48.5% 53.5%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 41.7% 95.3%;
+    --secondary-foreground: 234.9 37.6% 18.2%;
+    --muted: 228 41.7% 95.3%;
+    --muted-foreground: 231.4 18.1% 45.5%;
+    --accent: 228 41.7% 95.3%;
+    --accent-foreground: 234.9 37.6% 18.2%;
+    --destructive: 353.1 52.6% 48.8%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 33.3% 91.2%;
+    --input: 228 33.3% 91.2%;
+    --ring: 233.7 48.5% 53.5%;
     --radius: 0.75rem;
 
-    /* Tokens semânticos FinanceFlow */
-    --ff-bg-base:       #0a0a0a;
-    --ff-bg-card:       #111111;
-    --ff-bg-elevated:   #1a1a1a;
-    --ff-border:        #222222;
-    --ff-border-subtle: #1a1a1a;
+    /* Superfícies e bordas */
+    --ff-bg-base:       #f1f2f8;
+    --ff-bg-card:       #fbfbfe;
+    --ff-bg-elevated:   #eef0f8;
+    --ff-border:        #e1e4f0;
+    --ff-border-subtle: #eceef7;
+    --ff-border-strong: #7f86ae;  /* contorno de campos: 3:1 sobre o card */
 
-    --ff-emerald:        #10b981;
-    --ff-emerald-hover:  #059669;
-    --ff-emerald-subtle: #064e3b;
-    --ff-emerald-text:   #d1fae5;
+    /* Marca */
+    --ff-brand:        #4f5bc2;
+    --ff-brand-hover:  #4350b5;
+    --ff-brand-soft:   #e4e7fa;
+    --ff-brand-ink:    #4350b5;
+    --ff-on-brand:     #ffffff;
 
-    --ff-text-primary:   #ffffff;
-    --ff-text-secondary: #a1a1aa;
-    --ff-text-muted:     #52525b;
+    /* Painel de destaque (cartão de saldo, login) */
+    --ff-hero:         #5461c9;
+    --ff-on-hero:      #ffffff;
+    --ff-hero-ring:    rgba(255, 255, 255, 0.16);
 
-    --ff-income:    #10b981;
-    --ff-expense:   #f43f5e;
-    --ff-pending:   #f59e0b;
-    --ff-scheduled: #6366f1;
+    /* Texto */
+    --ff-text-primary:   #1d2040;
+    --ff-text-secondary: #4a4f73;
+    --ff-text-muted:     #5f6589;
+
+    /* Significado financeiro */
+    --ff-income:    #1b7050;
+    --ff-expense:   #b0303f;
+    --ff-expense-hover: #a8303e;
+    --ff-on-expense:    #ffffff;
+    --ff-pending:   #9a5c06;
+    --ff-scheduled: #25679c;
+    --ff-transfer:  #7a4fb5;
+
+    /* Categorias e gráficos */
+    --ff-chart-1: #4a78d6;
+    --ff-chart-2: #b3701a;
+    --ff-chart-3: #1f8a8a;
+    --ff-chart-4: #c2447f;
+    --ff-chart-5: #7a4fb5;
+    --ff-chart-6: #6b7194;
+    --ff-chart-7: #5b8a1f;
+    --ff-chart-8: #c0502a;
+    --ff-chart-grid: #e1e4f0;
+
+    /* Camadas */
+    --ff-overlay:    rgba(29, 32, 64, 0.45);
+    --ff-shadow-pop: 0 12px 32px rgba(29, 32, 64, 0.16);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 233.1 28.9% 17.6%;
+    --foreground: 231.4 58.3% 95.3%;
+    --card: 232.5 28.1% 22.4%;
+    --card-foreground: 231.4 58.3% 95.3%;
+    --popover: 232.5 28.1% 22.4%;
+    --popover-foreground: 231.4 58.3% 95.3%;
+    --primary: 233.4 76.9% 74.5%;
+    --primary-foreground: 234 56.8% 17.3%;
+    --secondary: 231.7 26.1% 27.1%;
+    --secondary-foreground: 231.4 58.3% 95.3%;
+    --muted: 231.7 26.1% 27.1%;
+    --muted-foreground: 231.4 27.6% 70.2%;
+    --accent: 231.7 26.1% 27.1%;
+    --accent-foreground: 231.4 58.3% 95.3%;
+    --destructive: 352.1 82% 78.2%;
+    --destructive-foreground: 233.1 28.9% 17.6%;
+    --border: 231.4 24.7% 33.3%;
+    --input: 231.4 24.7% 33.3%;
+    --ring: 233.4 76.9% 74.5%;
+
+    --ff-bg-base:       #20233a;
+    --ff-bg-card:       #292d49;
+    --ff-bg-elevated:   #333857;
+    --ff-border:        #40466a;
+    --ff-border-subtle: #353a5c;
+    --ff-border-strong: #7780bc;
+
+    --ff-brand:        #8c97f0;
+    --ff-brand-hover:  #a5aef7;
+    --ff-brand-soft:   #2b3162;
+    --ff-brand-ink:    #a5aef7;
+    --ff-on-brand:     #131845;
+
+    --ff-hero:         #3a43a0;
+    --ff-on-hero:      #ffffff;
+    --ff-hero-ring:    rgba(255, 255, 255, 0.12);
+
+    --ff-text-primary:   #eceefa;
+    --ff-text-secondary: #c5c9e6;
+    --ff-text-muted:     #9ea4c8;
+
+    --ff-income:    #7fd7ae;
+    --ff-expense:   #f59aa6;
+    --ff-expense-hover: #f7b0ba;
+    --ff-on-expense:    #3a0f18;
+    --ff-pending:   #f0b05a;
+    --ff-scheduled: #8cc4ee;
+    --ff-transfer:  #c0a0f0;
+
+    --ff-chart-1: #8fb0f5;
+    --ff-chart-2: #f0b05a;
+    --ff-chart-3: #5fd0d0;
+    --ff-chart-4: #ee88ba;
+    --ff-chart-5: #c0a0f0;
+    --ff-chart-6: #9ea4c8;
+    --ff-chart-7: #a8d26a;
+    --ff-chart-8: #f59a6a;
+    --ff-chart-grid: #40466a;
+
+    --ff-overlay:    rgba(10, 12, 28, 0.7);
+    --ff-shadow-pop: 0 25px 50px rgba(0, 0, 0, 0.5);
   }
 }
 
@@ -87,7 +162,7 @@
   border:        1px solid var(--ff-border) !important;
   border-radius: 16px !important;
   padding:       20px !important;
-  box-shadow:    0 25px 50px rgba(0, 0, 0, 0.5) !important;
+  box-shadow:    var(--ff-shadow-pop) !important;
   min-width:     280px !important;
   max-width:     340px !important;
 }
@@ -121,8 +196,8 @@
 .ff-driver-popover .driver-popover-prev-btn,
 .ff-driver-popover .driver-popover-next-btn,
 .ff-driver-popover .driver-popover-done-btn {
-  background:    var(--ff-emerald) !important;
-  color:         var(--ff-emerald-subtle) !important;
+  background:    var(--ff-brand) !important;
+  color:         var(--ff-on-brand) !important;
   border:        none !important;
   border-radius: 8px !important;
   padding:       6px 14px !important;
@@ -143,7 +218,7 @@
 
 .ff-driver-popover .driver-popover-next-btn:hover,
 .ff-driver-popover .driver-popover-done-btn:hover {
-  background: var(--ff-emerald-hover) !important;
+  background: var(--ff-brand-hover) !important;
 }
 
 .ff-driver-popover .driver-popover-close-btn {
@@ -158,7 +233,7 @@
 }
 
 .driver-overlay {
-  background: rgba(0, 0, 0, 0.6) !important;
+  background: var(--ff-overlay) !important;
 }
 
 /* ─── Otimizações mobile ─────────────────────────────────────────────── */

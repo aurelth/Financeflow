@@ -242,9 +242,9 @@ export default function TransactionForm({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
         <div
-          className="w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto"
+          className="w-full max-w-lg rounded-2xl shadow-[var(--ff-shadow-pop)] max-h-[calc(100dvh-2rem)] overflow-y-auto"
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           {/* Header */}
@@ -280,7 +280,7 @@ export default function TransactionForm({
               <div
                 data-testid="installment-edit-banner"
                 className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
-                style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)', color: '#818cf8' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-transfer) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)', color: 'var(--ff-transfer)' }}
               >
                 <CreditCard size={14} className="flex-shrink-0 mt-0.5" />
                 <span>
@@ -294,7 +294,7 @@ export default function TransactionForm({
               <div
                 data-testid="ai-draft-banner"
                 className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
-                style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)', color: 'var(--ff-emerald)' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-brand) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-brand) 25%, transparent)', color: 'var(--ff-brand)' }}
               >
                 <Sparkles size={14} className="flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
@@ -328,10 +328,10 @@ export default function TransactionForm({
                   className="py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                   style={form.type === t
                     ? t === TransactionType.Income
-                      ? { background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.4)', color: 'var(--ff-income)' }
+                      ? { background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-income) 40%, transparent)', color: 'var(--ff-income)' }
                       : t === TransactionType.Expense
-                        ? { background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.4)', color: 'var(--ff-expense)' }
-                        : { background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.4)', color: '#818cf8' }
+                        ? { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 40%, transparent)', color: 'var(--ff-expense)' }
+                        : { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 40%, transparent)', color: 'var(--ff-transfer)' }
                     : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-muted)' }
                   }
                 >
@@ -349,7 +349,7 @@ export default function TransactionForm({
             {form.type === TransactionType.Transfer && (
               <div
                 className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
-                style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)', color: '#818cf8' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-transfer) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)', color: 'var(--ff-transfer)' }}
               >
                 <ArrowLeftRight size={14} className="flex-shrink-0 mt-0.5" />
                 <span>
@@ -372,7 +372,7 @@ export default function TransactionForm({
                       onClick={() => setForm(f => ({ ...f, transferDirection: dir }))}
                       className="py-2 rounded-xl text-sm font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                       style={form.transferDirection === dir
-                        ? { background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.4)', color: '#818cf8' }
+                        ? { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 40%, transparent)', color: 'var(--ff-transfer)' }
                         : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-muted)' }}
                     >
                       {label}
@@ -402,7 +402,7 @@ export default function TransactionForm({
                 onChange={e => setForm(f => ({ ...f, amount: Number(e.target.value) }))}
                 placeholder="0,00"
                 style={inputStyle}
-                onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                 onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
               />
             </div>
@@ -416,7 +416,7 @@ export default function TransactionForm({
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                 placeholder="Ex: Almoço, Salário, Transferência..."
                 style={inputStyle}
-                onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                 onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
               />
               {isLikelyTransfer(form.description) && form.type !== TransactionType.Transfer && (
@@ -424,9 +424,9 @@ export default function TransactionForm({
                   type="button"
                   onClick={() => setForm(f => ({ ...f, type: TransactionType.Transfer, transferDirection: f.transferDirection ?? 'Out' }))}
                   className="flex items-center gap-1.5 mt-1.5 text-xs transition-colors"
-                  style={{ color: '#818cf8' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#a5b4fc')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#818cf8')}
+                  style={{ color: 'var(--ff-transfer)' }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-transfer)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-transfer)')}
                 >
                   <ArrowLeftRight size={12} />
                   Esta parece uma transferência — clique para marcar
@@ -443,7 +443,7 @@ export default function TransactionForm({
                   value={form.date}
                   onChange={e => setForm(f => ({ ...f, date: e.target.value }))}
                   style={inputStyle}
-                  onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                  onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
                 />
               </div>
@@ -453,7 +453,7 @@ export default function TransactionForm({
                   value={form.status}
                   onChange={e => setForm(f => ({ ...f, status: Number(e.target.value) as TransactionStatus }))}
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
                 >
                   <option value={TransactionStatus.Paid}>Pago</option>
@@ -487,7 +487,7 @@ export default function TransactionForm({
                 onChange={categoryId => setForm(f => ({ ...f, categoryId, subcategoryId: null }))}
               />
               {selectedCategory?.isGoalCategory && (
-                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--ff-emerald)' }}>
+                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--ff-brand)' }}>
                   🎯 Esta despesa será contabilizada no progresso da meta
                 </p>
               )}
@@ -503,7 +503,7 @@ export default function TransactionForm({
                   value={form.subcategoryId ?? ''}
                   onChange={e => setForm(f => ({ ...f, subcategoryId: e.target.value || null }))}
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
                 >
                   <option value="">Nenhuma</option>
@@ -525,7 +525,7 @@ export default function TransactionForm({
                       isRecurring:    e.target.checked,
                       recurrenceType: e.target.checked ? RecurrenceType.Monthly : RecurrenceType.None,
                     }))}
-                    style={{ accentColor: 'var(--ff-emerald)', width: 16, height: 16 }}
+                    style={{ accentColor: 'var(--ff-brand)', width: 16, height: 16 }}
                   />
                   <span className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
                     Transação recorrente
@@ -536,7 +536,7 @@ export default function TransactionForm({
                     value={form.recurrenceType}
                     onChange={e => setForm(f => ({ ...f, recurrenceType: Number(e.target.value) as RecurrenceType }))}
                     style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+                    onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                     onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
                   >
                     <option value={RecurrenceType.Daily}>Diária</option>
@@ -556,7 +556,7 @@ export default function TransactionForm({
                     type="checkbox"
                     checked={installmentsEnabled}
                     onChange={e => setInstallmentsEnabled(e.target.checked)}
-                    style={{ accentColor: 'var(--ff-emerald)', width: 16, height: 16 }}
+                    style={{ accentColor: 'var(--ff-brand)', width: 16, height: 16 }}
                   />
                   <span className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
                     {t('installments.toggle')}
@@ -576,7 +576,7 @@ export default function TransactionForm({
                         value={installmentCountInput}
                         onChange={e => setInstallmentCountInput(e.target.value)}
                         style={inputStyle}
-                        onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                        onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                         onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
                       />
                     </div>
@@ -626,8 +626,8 @@ export default function TransactionForm({
                     style={{ background: 'var(--ff-bg-card)' }}
                   >
                     {attachment.type.startsWith('image/')
-                      ? <Image size={16} style={{ color: 'var(--ff-emerald)' }} />
-                      : <FileText size={16} style={{ color: 'var(--ff-emerald)' }} />
+                      ? <Image size={16} style={{ color: 'var(--ff-brand)' }} />
+                      : <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
                     }
                   </div>
                   <span className="text-sm truncate flex-1" style={{ color: 'var(--ff-text-secondary)' }}>
@@ -665,9 +665,9 @@ export default function TransactionForm({
                     <button
                       onClick={() => attachmentInputRef.current?.click()}
                       className="text-xs transition-colors"
-                      style={{ color: 'var(--ff-emerald)' }}
-                      onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald-hover)')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                      style={{ color: 'var(--ff-brand)' }}
+                      onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
+                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                     >
                       Substituir
                     </button>
@@ -691,7 +691,7 @@ export default function TransactionForm({
                   style={{ border: '1px dashed var(--ff-border)', color: 'var(--ff-text-muted)' }}
                   onMouseEnter={e => {
                     e.currentTarget.style.color       = 'var(--ff-text-secondary)'
-                    e.currentTarget.style.borderColor = 'var(--ff-emerald)'
+                    e.currentTarget.style.borderColor = 'var(--ff-brand)'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.color       = 'var(--ff-text-muted)'
@@ -722,14 +722,14 @@ export default function TransactionForm({
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addTag())}
                   placeholder="Adicionar tag..."
                   style={inputStyle}
-                  onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                  onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
                 />
                 <button
                   onClick={addTag}
                   className="px-4 py-2.5 rounded-xl text-sm transition-colors"
                   style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }}
-                  onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+                  onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                   onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
                 >
                   +
@@ -782,9 +782,9 @@ export default function TransactionForm({
               onClick={isEditing ? handleSubmit : handleCreate}
               disabled={isPending || !form.categoryId || form.amount <= 0 || installmentsBlocked}
               className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-              style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-              onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-              onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+              style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+              onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+              onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
             >
               {isPending ? 'Salvando...' : isEditing ? 'Atualizar' : 'Criar'}
             </button>
@@ -794,16 +794,16 @@ export default function TransactionForm({
 
       {/* Modal de propagação */}
       {showPropagateModal && (
-        <div className="fixed inset-0 z-[60] flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[60] flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
           <div
-            className="rounded-2xl p-6 w-full max-w-md shadow-2xl"
+            className="rounded-2xl p-6 w-full max-w-md shadow-[var(--ff-shadow-pop)]"
             style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
           >
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-              style={{ background: 'var(--ff-emerald-subtle)', border: '1px solid rgba(16,185,129,0.2)' }}
+              style={{ background: 'var(--ff-brand-soft)', border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)' }}
             >
-              <RefreshCw size={22} style={{ color: 'var(--ff-emerald)' }} />
+              <RefreshCw size={22} style={{ color: 'var(--ff-brand)' }} />
             </div>
 
             <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
@@ -836,14 +836,14 @@ export default function TransactionForm({
                 disabled={isPending}
                 className="w-full px-4 py-3 rounded-xl text-sm font-medium transition-colors text-left disabled:opacity-50"
                 style={{
-                  border:     '1px solid rgba(16,185,129,0.3)',
-                  background: 'rgba(16,185,129,0.05)',
+                  border:     '1px solid color-mix(in srgb, var(--ff-income) 30%, transparent)',
+                  background: 'color-mix(in srgb, var(--ff-income) 5%, transparent)',
                   color:      'var(--ff-text-primary)',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(16,185,129,0.1)')}
-                onMouseLeave={e => (e.currentTarget.style.background = 'rgba(16,185,129,0.05)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-income) 10%, transparent)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-income) 5%, transparent)')}
               >
-                <p className="font-semibold" style={{ color: 'var(--ff-emerald)' }}>
+                <p className="font-semibold" style={{ color: 'var(--ff-income)' }}>
                   {isInstallment ? t('installments.propagateFuture') : 'Esta e todas as futuras'}
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>

@@ -40,7 +40,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
             {entry.installmentNumber && entry.installmentCount && (
               <span
                 className="flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded-md flex-shrink-0"
-                style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)' }}
               >
                 <CreditCard size={10} />
                 {entry.installmentNumber}/{entry.installmentCount}
@@ -50,7 +50,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
               <span
                 title={t('entry.recurring')}
                 className="flex-shrink-0"
-                style={{ color: 'var(--ff-emerald)' }}
+                style={{ color: 'var(--ff-brand)' }}
               >
                 <RefreshCw size={11} aria-label={t('entry.recurring')} />
               </span>
@@ -87,7 +87,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
             disabled={isPaying}
             aria-label={`${t(isIncome ? 'entry.receive' : 'entry.pay')} ${entry.description}`}
             className="flex items-center gap-1.5 h-10 sm:h-8 px-3 rounded-lg text-xs font-medium disabled:opacity-50"
-            style={{ background: 'rgba(16,185,129,0.12)', color: 'var(--ff-emerald)', border: '1px solid rgba(16,185,129,0.3)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
           >
             {isPaying && <Loader2 size={12} className="animate-spin" />}
             {t(isIncome ? 'entry.receive' : 'entry.pay')}

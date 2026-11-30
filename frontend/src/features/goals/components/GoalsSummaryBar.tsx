@@ -49,7 +49,7 @@ export default function GoalsSummaryBar({
         </span>
         <span
           className="text-lg font-semibold"
-          style={{ color: "var(--ff-emerald)" }}
+          style={{ color: "var(--ff-brand)" }}
         >
           {fmt(available)}
         </span>

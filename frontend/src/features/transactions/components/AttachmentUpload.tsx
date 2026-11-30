@@ -43,8 +43,8 @@ export default function AttachmentUpload({ transactionId, attachmentPath }: Atta
             style={{ background: 'var(--ff-bg-card)' }}
           >
             {isImage(attachmentPath)
-              ? <Image size={16} style={{ color: 'var(--ff-emerald)' }} />
-              : <FileText size={16} style={{ color: 'var(--ff-emerald)' }} />
+              ? <Image size={16} style={{ color: 'var(--ff-brand)' }} />
+              : <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
             }
           </div>
           <span
@@ -56,9 +56,9 @@ export default function AttachmentUpload({ transactionId, attachmentPath }: Atta
           <button
             onClick={() => uploadRef.current?.click()}
             className="text-xs flex-shrink-0 transition-colors"
-            style={{ color: 'var(--ff-emerald)' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald-hover)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+            style={{ color: 'var(--ff-brand)' }}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
+            onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
           >
             Substituir
           </button>
@@ -71,7 +71,7 @@ export default function AttachmentUpload({ transactionId, attachmentPath }: Atta
           style={{ border: '1px dashed var(--ff-border)', color: 'var(--ff-text-muted)' }}
           onMouseEnter={e => {
             e.currentTarget.style.color = 'var(--ff-text-secondary)'
-            e.currentTarget.style.borderColor = 'var(--ff-emerald)'
+            e.currentTarget.style.borderColor = 'var(--ff-brand)'
           }}
           onMouseLeave={e => {
             e.currentTarget.style.color = 'var(--ff-text-muted)'

@@ -16,7 +16,7 @@ export default function PageLoader({ message }: PageLoaderProps) {
       <Loader2
         size={28}
         className="animate-spin"
-        style={{ color: 'var(--ff-emerald)' }}
+        style={{ color: 'var(--ff-brand)' }}
       />
       {message && (
         <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>

@@ -30,7 +30,7 @@ export default function ExportsPage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 

@@ -40,7 +40,7 @@ const mockByCategory = {
         },
         {
             categoryId: 'cat-2', categoryName: 'Transporte', categoryIcon: '🚗',
-            categoryColor: '#6366f1', type: 'Expense' as const,
+            categoryColor: 'var(--ff-brand)', type: 'Expense' as const,
             amount: 4500, percentage: 50, transactionCount: 8,
             subcategories: [],
         },

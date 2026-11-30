@@ -12,21 +12,21 @@ interface RecentTransactionsWidgetProps {
 
 const statusStyles: Record<TransactionStatus, { bg: string; color: string; border: string; label: string }> = {
   [TransactionStatus.Paid]: {
-    bg:     'rgba(16, 185, 129, 0.1)',
+    bg:     'color-mix(in srgb, var(--ff-income) 10%, transparent)',
     color:  'var(--ff-income)',
-    border: 'rgba(16, 185, 129, 0.2)',
+    border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
     label:  'Pago',
   },
   [TransactionStatus.Pending]: {
-    bg:     'rgba(245, 158, 11, 0.1)',
+    bg:     'color-mix(in srgb, var(--ff-pending) 10%, transparent)',
     color:  'var(--ff-pending)',
-    border: 'rgba(245, 158, 11, 0.2)',
+    border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
     label:  'Pendente',
   },
   [TransactionStatus.Scheduled]: {
-    bg:     'rgba(99, 102, 241, 0.1)',
+    bg:     'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
     color:  'var(--ff-scheduled)',
-    border: 'rgba(99, 102, 241, 0.2)',
+    border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
     label:  'Agendado',
   },
 }
@@ -34,7 +34,7 @@ const statusStyles: Record<TransactionStatus, { bg: string; color: string; borde
 // Cor e formatação para Transfer
 function getAmountColor(type: TransactionType): string {
   if (type === TransactionType.Income)   return 'var(--ff-income)'
-  if (type === TransactionType.Transfer) return '#818cf8'
+  if (type === TransactionType.Transfer) return 'var(--ff-transfer)'
   return 'var(--ff-expense)'
 }
 
@@ -71,9 +71,9 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
         <button
           onClick={() => navigate('/transactions')}
           className="flex items-center gap-1 text-xs transition-colors"
-          style={{ color: 'var(--ff-emerald)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+          style={{ color: 'var(--ff-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
         >
           Ver todas
           <ArrowRight size={12} />
@@ -87,8 +87,8 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
           </p>
         </div>
       ) : (
-        <div className="space-y-2">
-          {transactions.map(tx => {
+        <div className="-mx-2">
+          {transactions.map((tx, idx) => {
             const type   = resolveType(tx.type)
             const status = resolveStatus(tx.status)
             const s      = statusStyles[status] ?? statusStyles[TransactionStatus.Paid]
@@ -96,18 +96,18 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
             return (
               <div
                 key={tx.id}
-                className="flex items-center gap-3 p-3 rounded-xl transition-colors"
-                style={{ background: 'var(--ff-bg-elevated)' }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
-                onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
+                className="flex items-center gap-3 px-2 py-3 rounded-lg transition-colors"
+                style={{ borderTop: idx === 0 ? 'none' : '1px solid var(--ff-border)' }}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
                 {/* Ícone especial para Transfer */}
                 {type === TransactionType.Transfer ? (
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)' }}
+                    style={{ background: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)' }}
                   >
-                    <ArrowLeftRight size={16} style={{ color: '#818cf8' }} />
+                    <ArrowLeftRight size={16} style={{ color: 'var(--ff-transfer)' }} />
                   </div>
                 ) : (
                   <div
@@ -137,7 +137,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
                     {type === TransactionType.Transfer && (
                       <span
                         className="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                        style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.2)' }}
+                        style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }}
                       >
                         Transferência
                       </span>

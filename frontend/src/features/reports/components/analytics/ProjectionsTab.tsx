@@ -19,7 +19,7 @@ function MonthRow({ m, isProjected }: { m: ProjectionMonthDto; isProjected: bool
       className="grid px-4 py-3 text-sm"
       style={{
         gridTemplateColumns: '1.5fr 1fr 1fr 1fr',
-        background: isProjected ? 'rgba(99,102,241,0.04)' : 'var(--ff-bg-card)',
+        background: isProjected ? 'color-mix(in srgb, var(--ff-scheduled) 4%, transparent)' : 'var(--ff-bg-card)',
       }}
     >
       <div className="flex items-center gap-2">
@@ -29,15 +29,15 @@ function MonthRow({ m, isProjected }: { m: ProjectionMonthDto; isProjected: bool
         {isProjected && (
           <span
             className="px-1.5 py-0.5 rounded text-xs"
-            style={{ background: 'rgba(99,102,241,0.15)', color: '#818cf8' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-transfer) 15%, transparent)', color: 'var(--ff-transfer)' }}
           >
             proj.
           </span>
         )}
       </div>
-      <span className="text-right" style={{ color: '#34d399' }}>{formatCurrency(m.income)}</span>
-      <span className="text-right" style={{ color: '#f87171' }}>{formatCurrency(m.expenses)}</span>
-      <span className="text-right" style={{ color: m.balance >= 0 ? '#34d399' : '#f87171' }}>
+      <span className="text-right" style={{ color: 'var(--ff-income)' }}>{formatCurrency(m.income)}</span>
+      <span className="text-right" style={{ color: 'var(--ff-expense)' }}>{formatCurrency(m.expenses)}</span>
+      <span className="text-right" style={{ color: m.balance >= 0 ? 'var(--ff-income)' : 'var(--ff-expense)' }}>
         {formatCurrency(m.balance)}
       </span>
     </div>
@@ -92,7 +92,7 @@ export default function ProjectionsTab({ data }: Props) {
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
             Meses projectados
           </p>
-          <p className="text-lg font-semibold" style={{ color: '#818cf8' }}>
+          <p className="text-lg font-semibold" style={{ color: 'var(--ff-transfer)' }}>
             {data.monthsAhead}
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function ProjectionsTab({ data }: Props) {
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
             Média rec. histórica
           </p>
-          <p className="text-lg font-semibold" style={{ color: '#34d399' }}>
+          <p className="text-lg font-semibold" style={{ color: 'var(--ff-income)' }}>
             {formatCurrency(avgIncome)}
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function ProjectionsTab({ data }: Props) {
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
             Média desp. histórica
           </p>
-          <p className="text-lg font-semibold" style={{ color: '#f87171' }}>
+          <p className="text-lg font-semibold" style={{ color: 'var(--ff-expense)' }}>
             {formatCurrency(avgExpenses)}
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function ProjectionsTab({ data }: Props) {
       {/* Nota explicativa */}
       <div
         className="flex items-start gap-3 px-4 py-3 rounded-xl text-xs"
-        style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)', color: '#a5b4fc' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)', color: 'var(--ff-transfer)' }}
       >
         <span className="text-base">✦</span>
         <span>
@@ -149,17 +149,17 @@ export default function ProjectionsTab({ data }: Props) {
 
         <ResponsiveContainer width="100%" height={320}>
           <ComposedChart data={chartData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#52525b', fontSize: 10 }}
-              axisLine={{ stroke: '#222222' }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 10 }}
+              axisLine={{ stroke: 'var(--ff-border)' }}
               tickLine={false}
             />
             <YAxis
               yAxisId="bars"
               tickFormatter={formatK}
-              tick={{ fill: '#52525b', fontSize: 11 }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               width={60}
@@ -168,52 +168,52 @@ export default function ProjectionsTab({ data }: Props) {
               yAxisId="line"
               orientation="right"
               tickFormatter={formatK}
-              tick={{ fill: '#52525b', fontSize: 11 }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               width={60}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#111111',
-                border: '1px solid #222222',
+                backgroundColor: 'var(--ff-bg-card)',
+                border: '1px solid var(--ff-border)',
                 borderRadius: '12px',
                 fontSize: '12px',
-                color: '#a1a1aa',
+                color: 'var(--ff-text-secondary)',
               }}
               formatter={(value, name) => [
                 value !== undefined ? formatCurrency(Number(value)) : '—',
                 name,
               ]}
             />
-            <Legend wrapperStyle={{ fontSize: 11, color: '#52525b' }} />
+            <Legend wrapperStyle={{ fontSize: 11, color: 'var(--ff-text-muted)' }} />
 
             {/* Linha de separação histórico/projecção */}
             {projectionStartIndex > 0 && projectionStartIndex < chartData.length && (
               <ReferenceLine
                 yAxisId="bars"
                 x={chartData[projectionStartIndex]?.name}
-                stroke="#6366f1"
+                stroke="var(--ff-brand)"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
-                label={{ value: 'Projecção →', fill: '#818cf8', fontSize: 10, position: 'top' }}
+                label={{ value: 'Projecção →', fill: 'var(--ff-transfer)', fontSize: 10, position: 'top' }}
               />
             )}
 
             {/* Barras históricas */}
-            <Bar yAxisId="bars" dataKey="Receitas"          fill="#34d399" radius={[4,4,0,0]} maxBarSize={24} />
-            <Bar yAxisId="bars" dataKey="Despesas"          fill="#f87171" radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="Receitas"          fill="var(--ff-income)" radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="Despesas"          fill="var(--ff-expense)" radius={[4,4,0,0]} maxBarSize={24} />
 
             {/* Barras projectadas — mais transparentes */}
-            <Bar yAxisId="bars" dataKey="Rec. Projectada"   fill="#34d399" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
-            <Bar yAxisId="bars" dataKey="Desp. Projectada"  fill="#f87171" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="Rec. Projectada"   fill="var(--ff-income)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="Desp. Projectada"  fill="var(--ff-expense)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
 
             {/* Linha de saldo */}
             <Line
               yAxisId="line"
               type="monotone"
               dataKey="Saldo"
-              stroke="#6366f1"
+              stroke="var(--ff-brand)"
               strokeWidth={2}
               strokeDasharray="0"
               dot={(props: { cx?: number; cy?: number; payload?: { isProjected?: boolean } }) => {
@@ -225,8 +225,8 @@ export default function ProjectionsTab({ data }: Props) {
                     cx={cx}
                     cy={cy}
                     r={projected ? 5 : 4}
-                    fill={projected ? '#818cf8' : '#6366f1'}
-                    stroke={projected ? '#6366f1' : 'none'}
+                    fill={projected ? 'var(--ff-transfer)' : 'var(--ff-brand)'}
+                    stroke={projected ? 'var(--ff-brand)' : 'none'}
                     strokeWidth={projected ? 1.5 : 0}
                     strokeDasharray={projected ? '3 2' : '0'}
                   />

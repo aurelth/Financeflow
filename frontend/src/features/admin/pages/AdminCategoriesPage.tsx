@@ -123,9 +123,9 @@ export default function AdminCategoriesPage() {
         <button
           onClick={openCreate}
           className="flex items-center gap-2 px-4 h-10 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
           Nova categoria
@@ -143,9 +143,9 @@ export default function AdminCategoriesPage() {
               onClick={() => setFilterType(type)}
               className="px-4 py-2 rounded-xl text-sm font-medium transition-colors"
               style={{
-                background: active ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-elevated)',
-                color:      active ? 'var(--ff-emerald)'         : 'var(--ff-text-muted)',
-                border:     active ? '1px solid rgba(16,185,129,0.3)' : '1px solid var(--ff-border)',
+                background: active ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
+                color:      active ? 'var(--ff-brand)'         : 'var(--ff-text-muted)',
+                border:     active ? '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' : '1px solid var(--ff-border)',
               }}
             >
               {labels[type]}
@@ -161,7 +161,7 @@ export default function AdminCategoriesPage() {
       >
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
           </div>
         ) : (
           <table className="w-full min-w-[480px] text-sm">
@@ -197,8 +197,8 @@ export default function AdminCategoriesPage() {
                     <span
                       className="px-2 py-0.5 rounded-full text-xs font-medium"
                       style={cat.type === 'Expense'
-                        ? { background: 'rgba(244,63,94,0.1)',  color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.2)'  }
-                        : { background: 'rgba(34,197,94,0.1)',  color: 'var(--ff-income)',  border: '1px solid rgba(34,197,94,0.2)'  }
+                        ? { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)',  color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)'  }
+                        : { background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  color: 'var(--ff-income)',  border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)'  }
                       }
                     >
                       {cat.type === 'Expense' ? 'Despesa' : 'Receita'}
@@ -214,7 +214,7 @@ export default function AdminCategoriesPage() {
                         className="p-1.5 rounded-lg transition-colors"
                         title="Editar"
                         style={{ color: 'var(--ff-text-muted)' }}
-                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                       >
                         <Pencil size={15} />
@@ -240,9 +240,9 @@ export default function AdminCategoriesPage() {
 
       {/* Modal de formulário */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
           <div
-            className="w-full max-w-md rounded-2xl shadow-2xl"
+            className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
             style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
@@ -260,7 +260,7 @@ export default function AdminCategoriesPage() {
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                   placeholder="Nome da categoria"
                   style={inputStyle}
-                  onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+                  onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e  => (e.target.style.borderColor = 'var(--ff-border)')}
                 />
               </div>
@@ -289,11 +289,11 @@ export default function AdminCategoriesPage() {
                       value={form.type}
                       onChange={e => setForm(f => ({ ...f, type: e.target.value as 'Expense' | 'Income' }))}
                       style={inputStyle}
-                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                       onBlur={e  => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
                     >
-                      <option value="Expense" style={{ background: '#111' }}>Despesa</option>
-                      <option value="Income"  style={{ background: '#111' }}>Receita</option>
+                      <option value="Expense" style={{ background: 'var(--ff-bg-card)' }}>Despesa</option>
+                      <option value="Income"  style={{ background: 'var(--ff-bg-card)' }}>Receita</option>
                     </select>
                   </div>
                 )}
@@ -309,15 +309,15 @@ export default function AdminCategoriesPage() {
                       onClick={() => setForm(f => ({ ...f, icon }))}
                       className="h-10 rounded-lg flex items-center justify-center transition-colors"
                       style={{
-                        background: form.icon === icon ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-elevated)',
-                        border:     form.icon === icon ? '1px solid rgba(16,185,129,0.3)' : '1px solid var(--ff-border)',
+                        background: form.icon === icon ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
+                        border:     form.icon === icon ? '1px solid color-mix(in srgb, var(--ff-income) 30%, transparent)' : '1px solid var(--ff-border)',
                       }}
                       title={icon}
                     >
                       {/* Usa CategoryIcon no seletor de ícones */}
                       <CategoryIcon
                         icon={icon}
-                        color={form.icon === icon ? 'var(--ff-emerald)' : 'var(--ff-text-muted)'}
+                        color={form.icon === icon ? 'var(--ff-brand)' : 'var(--ff-text-muted)'}
                         size={16}
                       />
                     </button>
@@ -339,9 +339,9 @@ export default function AdminCategoriesPage() {
                 onClick={handleSubmit}
                 disabled={isPending || !form.name.trim()}
                 className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-                onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-                onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+                style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+                onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+                onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
               >
                 {isPending
                   ? <><Loader2 size={14} className="animate-spin" />Salvando...</>
@@ -355,10 +355,10 @@ export default function AdminCategoriesPage() {
 
       {/* Modal de confirmação de exclusão */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
           <div
-            className="w-full max-w-md rounded-2xl shadow-2xl"
-            style={{ background: 'var(--ff-bg-card)', border: '1px solid rgba(244,63,94,0.3)' }}
+            className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
+            style={{ background: 'var(--ff-bg-card)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
               <h2 className="font-semibold" style={{ color: 'var(--ff-expense)' }}>
@@ -384,8 +384,8 @@ export default function AdminCategoriesPage() {
                 onClick={handleDelete}
                 disabled={isPending}
                 className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                style={{ background: 'var(--ff-expense)', color: '#fff' }}
-                onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = '#e11d48' }}
+                style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
+                onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense-hover)' }}
                 onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
               >
                 {isPending

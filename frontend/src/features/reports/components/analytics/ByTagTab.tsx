@@ -14,8 +14,8 @@ const formatK = (v: number) =>
   Math.abs(v) >= 1000 ? `R$ ${(v / 1000).toFixed(0)}k` : `R$ ${v.toFixed(0)}`
 
 const TAG_COLORS = [
-  '#6366f1', '#10b981', '#f59e0b', '#f43f5e', '#3b82f6',
-  '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#84cc16',
+  'var(--ff-chart-1)', 'var(--ff-chart-2)', 'var(--ff-chart-3)', 'var(--ff-chart-4)', 'var(--ff-chart-5)',
+  'var(--ff-chart-6)', 'var(--ff-chart-7)', 'var(--ff-chart-8)', 'var(--ff-brand)', 'var(--ff-income)',
 ]
 
 export default function ByTagTab({ data }: Props) {
@@ -72,29 +72,29 @@ export default function ByTagTab({ data }: Props) {
                 layout="vertical"
                 margin={{ top: 5, right: 10, left: 60, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" horizontal={false} />
                 <XAxis
                   type="number"
                   tickFormatter={formatK}
-                  tick={{ fill: '#52525b', fontSize: 11 }}
+                  tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  tick={{ fill: '#a1a1aa', fontSize: 11 }}
+                  tick={{ fill: 'var(--ff-text-secondary)', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   width={55}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111111',
-                    border: '1px solid #222222',
+                    backgroundColor: 'var(--ff-bg-card)',
+                    border: '1px solid var(--ff-border)',
                     borderRadius: '12px',
                     fontSize: '12px',
-                    color: '#a1a1aa',
+                    color: 'var(--ff-text-secondary)',
                   }}
                   formatter={(value) => [formatCurrency(Number(value))]}
                 />

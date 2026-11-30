@@ -181,8 +181,8 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           onClick={() => document.getElementById('csv-input')?.click()}
           className="border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center gap-3 transition-colors cursor-pointer"
           style={{
-            borderColor: dragging ? 'var(--ff-emerald)' : 'var(--ff-border)',
-            background:  dragging ? 'var(--ff-emerald-subtle)' : 'var(--ff-bg-card)',
+            borderColor: dragging ? 'var(--ff-brand)' : 'var(--ff-border)',
+            background:  dragging ? 'var(--ff-brand-soft)' : 'var(--ff-bg-card)',
           }}
         >
           <input
@@ -197,7 +197,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
             }}
           />
           <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'var(--ff-bg-elevated)' }}>
-            <Upload size={22} style={{ color: 'var(--ff-emerald)' }} />
+            <Upload size={22} style={{ color: 'var(--ff-brand)' }} />
           </div>
           <div className="text-center">
             <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>{t('csv.drag')}</p>
@@ -205,7 +205,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           </div>
         </div>
         <p className="text-xs px-1" style={{ color: 'var(--ff-text-muted)' }}>{t('csv.hint')}</p>
-        {fileError && <p className="text-xs px-1" style={{ color: '#f87171' }}>{fileError}</p>}
+        {fileError && <p className="text-xs px-1" style={{ color: 'var(--ff-expense)' }}>{fileError}</p>}
       </div>
     )
   }
@@ -213,7 +213,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
   const fileBar = (
     <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl" style={cardStyle}>
       <div className="flex items-center gap-3 min-w-0">
-        <FileText size={18} className="flex-shrink-0" style={{ color: 'var(--ff-emerald)' }} />
+        <FileText size={18} className="flex-shrink-0" style={{ color: 'var(--ff-brand)' }} />
         <div className="min-w-0">
           <p className="text-sm font-medium break-all" style={{ color: 'var(--ff-text-primary)' }}>{file.name}</p>
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
@@ -242,12 +242,12 @@ export default function CsvImport({ onImported, initialFile }: Props) {
       <div className="space-y-3">
         {fileBar}
         {error ? (
-          <p role="alert" className="text-sm px-1" style={{ color: '#f87171' }}>
+          <p role="alert" className="text-sm px-1" style={{ color: 'var(--ff-expense)' }}>
             {errorText(error, t('csv.analyzeError'))}
           </p>
         ) : (
           <div className="flex items-center gap-2 px-1 text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            <Loader2 size={16} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+            <Loader2 size={16} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
             {t('csv.analyzing')}
           </div>
         )}
@@ -362,7 +362,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
               type="checkbox"
               checked={mapping.hasHeader}
               onChange={e => update({ hasHeader: e.target.checked })}
-              className="w-4 h-4 accent-[var(--ff-emerald)]"
+              className="w-4 h-4 accent-[var(--ff-brand)]"
             />
             {t('csv.mapping.hasHeader')}
           </label>
@@ -372,7 +372,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
                 type="checkbox"
                 checked={mapping.invertSign}
                 onChange={e => update({ invertSign: e.target.checked })}
-                className="w-4 h-4 accent-[var(--ff-emerald)]"
+                className="w-4 h-4 accent-[var(--ff-brand)]"
               />
               {t('csv.mapping.invertSign')}
             </label>
@@ -395,7 +395,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
                         <span
                           key={r}
                           className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold"
-                          style={{ background: 'var(--ff-emerald-subtle)', color: 'var(--ff-emerald-text)' }}
+                          style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }}
                         >
                           {r}
                         </span>
@@ -424,9 +424,9 @@ export default function CsvImport({ onImported, initialFile }: Props) {
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <h3 className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>{t('csv.result.title')}</h3>
-          <span className="text-xs" style={{ color: '#34d399' }}>{t('csv.result.ready', { count: data.validRows })}</span>
+          <span className="text-xs" style={{ color: 'var(--ff-income)' }}>{t('csv.result.ready', { count: data.validRows })}</span>
           {data.invalidRows > 0 && (
-            <span className="text-xs" style={{ color: '#facc15' }}>{t('csv.result.ignored', { count: data.invalidRows })}</span>
+            <span className="text-xs" style={{ color: 'var(--ff-pending)' }}>{t('csv.result.ignored', { count: data.invalidRows })}</span>
           )}
           {(isFetching || pending) && (
             <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-text-muted)' }} aria-label={t('csv.analyzing')} />
@@ -434,7 +434,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
         </div>
 
         {data.validRows === 0 ? (
-          <p role="status" className="text-sm px-1" style={{ color: '#f87171' }}>{t('csv.result.none')}</p>
+          <p role="status" className="text-sm px-1" style={{ color: 'var(--ff-expense)' }}>{t('csv.result.none')}</p>
         ) : (
           <div className="overflow-x-auto rounded-xl" style={cardStyle}>
             <table className="w-full text-xs">
@@ -459,7 +459,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
                       </td>
                       <td
                         className="px-2 sm:px-3 py-1.5 text-right whitespace-nowrap tabular-nums"
-                        style={{ color: income ? '#34d399' : '#f87171' }}
+                        style={{ color: income ? 'var(--ff-income)' : 'var(--ff-expense)' }}
                       >
                         {income ? '+' : '−'} {formatCurrency(Math.abs(row.amount))}
                       </td>
@@ -516,7 +516,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           onClick={handleImport}
           disabled={!canImport}
           className="flex items-center gap-2 h-9 px-5 rounded-xl text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
         >
           {isUploading && <Loader2 size={14} className="animate-spin" />}
           {isUploading ? t('csv.importing') : t('csv.import')}

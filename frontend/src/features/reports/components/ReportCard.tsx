@@ -20,22 +20,22 @@ const statusConfig = {
   [ReportStatus.Pending]: {
     label: 'Aguardando',  icon: Clock,
     color: 'var(--ff-pending)',
-    bg:    'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.2)',
+    bg:    'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
   },
   [ReportStatus.Processing]: {
     label: 'Processando', icon: Loader2,
     color: 'var(--ff-scheduled)',
-    bg:    'rgba(99,102,241,0.08)', border: 'rgba(99,102,241,0.2)',
+    bg:    'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
   },
   [ReportStatus.Completed]: {
     label: 'Concluído',   icon: CheckCircle2,
     color: 'var(--ff-income)',
-    bg:    'rgba(16,185,129,0.08)', border: 'rgba(16,185,129,0.2)',
+    bg:    'color-mix(in srgb, var(--ff-income) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
   },
   [ReportStatus.Failed]: {
     label: 'Falhou',      icon: AlertCircle,
     color: 'var(--ff-expense)',
-    bg:    'rgba(244,63,94,0.08)', border: 'rgba(244,63,94,0.2)',
+    bg:    'color-mix(in srgb, var(--ff-expense) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',
   },
 }
 
@@ -74,16 +74,16 @@ export default function ReportCard({ report }: ReportCardProps) {
     <div
       className="rounded-2xl p-5 flex items-center justify-between gap-4 transition-colors"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = '#333333')}
+      onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-border-strong)')}
       onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
     >
       {/* Info */}
       <div className="flex items-center gap-4">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: 'var(--ff-emerald-subtle)', border: '1px solid rgba(16,185,129,0.2)' }}
+          style={{ background: 'var(--ff-brand-soft)', border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)' }}
         >
-          <span className="text-xs font-bold" style={{ color: 'var(--ff-emerald)' }}>CSV</span>
+          <span className="text-xs font-bold" style={{ color: 'var(--ff-brand)' }}>CSV</span>
         </div>
         <div>
           <p className="font-medium text-sm" style={{ color: 'var(--ff-text-primary)' }}>
@@ -115,9 +115,9 @@ export default function ReportCard({ report }: ReportCardProps) {
           <button
             onClick={handleDownload}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-emerald-hover)')}
-            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-emerald)')}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-brand-hover)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Download size={12} />
             Baixar CSV
@@ -148,9 +148,9 @@ export default function ReportCard({ report }: ReportCardProps) {
               onClick={() => deleteReport.mutate(report.id, { onSettled: () => setConfirmDelete(false) })}
               disabled={deleteReport.isPending}
               className="text-xs px-2 py-1 rounded-lg transition-colors"
-              style={{ background: 'rgba(244,63,94,0.1)', color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.2)' }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.2)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.1)')}
+              style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
+              onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 20%, transparent)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)')}
             >
               {deleteReport.isPending ? 'Removendo...' : 'Sim'}
             </button>
@@ -158,7 +158,7 @@ export default function ReportCard({ report }: ReportCardProps) {
               onClick={() => setConfirmDelete(false)}
               className="text-xs px-2 py-1 rounded-lg transition-colors"
               style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-muted)' }}
-              onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+              onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
             >
               Não

@@ -47,7 +47,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
             value={filters.search ?? ''}
             onChange={e => onChange({ ...filters, search: e.target.value || undefined })}
             style={{ ...inputStyle, paddingLeft: '34px' }}
-            onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+            onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
             onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
           />
         </div>
@@ -58,7 +58,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.type ?? ''}
           onChange={e => onChange({ ...filters, type: e.target.value ? Number(e.target.value) as TransactionType : undefined })}
           style={inputStyle}
-          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
         >
           <option value="">Todos os tipos</option>
@@ -73,7 +73,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.status ?? ''}
           onChange={e => onChange({ ...filters, status: e.target.value ? Number(e.target.value) as TransactionStatus : undefined })}
           style={inputStyle}
-          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
         >
           <option value="">Todos os status</option>
@@ -110,7 +110,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.dateFrom ?? ''}
           onChange={e => onChange({ ...filters, dateFrom: e.target.value || undefined })}
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
 
@@ -120,7 +120,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.dateTo ?? ''}
           onChange={e => onChange({ ...filters, dateTo: e.target.value || undefined })}
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
 
@@ -131,7 +131,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.amountMin ?? ''}
           onChange={e => onChange({ ...filters, amountMin: e.target.value ? Number(e.target.value) : undefined })}
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
 
@@ -142,7 +142,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           value={filters.amountMax ?? ''}
           onChange={e => onChange({ ...filters, amountMax: e.target.value ? Number(e.target.value) : undefined })}
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
       </div>

@@ -87,9 +87,9 @@ export default function AssistantPage() {
           <div className="flex flex-col items-center justify-center h-full gap-6 py-8">
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center"
-              style={{ background: 'rgba(16,185,129,0.1)' }}
+              style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
             >
-              <Sparkles size={28} style={{ color: 'var(--ff-emerald)' }} />
+              <Sparkles size={28} style={{ color: 'var(--ff-brand)' }} />
             </div>
             <div className="text-center">
               <p className="text-base font-semibold mb-1" style={{ color: 'var(--ff-text-primary)' }}>
@@ -111,9 +111,9 @@ export default function AssistantPage() {
                     border:     '1px solid var(--ff-border)',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.color      = 'var(--ff-emerald)'
-                    e.currentTarget.style.background = 'rgba(16,185,129,0.08)'
-                    e.currentTarget.style.borderColor = 'rgba(16,185,129,0.3)'
+                    e.currentTarget.style.color      = 'var(--ff-brand)'
+                    e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-brand) 8%, transparent)'
+                    e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--ff-income) 30%, transparent)'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.color       = 'var(--ff-text-secondary)'
@@ -138,9 +138,9 @@ export default function AssistantPage() {
             {msg.role === 'assistant' && (
               <div
                 className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-                style={{ background: 'rgba(16,185,129,0.1)' }}
+                style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
               >
-                <Bot size={16} style={{ color: 'var(--ff-emerald)' }} />
+                <Bot size={16} style={{ color: 'var(--ff-brand)' }} />
               </div>
             )}
 
@@ -149,8 +149,8 @@ export default function AssistantPage() {
               className="max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed"
               style={msg.role === 'user'
                 ? {
-                    background: 'var(--ff-emerald)',
-                    color:      'var(--ff-emerald-subtle)',
+                    background: 'var(--ff-brand)',
+                    color:      'var(--ff-on-brand)',
                     borderBottomRightRadius: '4px',
                   }
                 : {
@@ -172,9 +172,9 @@ export default function AssistantPage() {
           <div className="flex gap-3 justify-start">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-              style={{ background: 'rgba(16,185,129,0.1)' }}
+              style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
             >
-              <Bot size={16} style={{ color: 'var(--ff-emerald)' }} />
+              <Bot size={16} style={{ color: 'var(--ff-brand)' }} />
             </div>
             <div
               className="rounded-2xl px-4 py-3 flex items-center gap-1.5"
@@ -184,7 +184,7 @@ export default function AssistantPage() {
                 borderBottomLeftRadius: '4px',
               }}
             >
-              <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+              <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
               <span className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
                 A analisar os seus dados...
               </span>
@@ -196,7 +196,7 @@ export default function AssistantPage() {
         {error && (
           <div
             className="text-sm text-center py-2 px-4 rounded-xl"
-            style={{ background: 'rgba(244,63,94,0.1)', color: 'var(--ff-expense)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', color: 'var(--ff-expense)' }}
           >
             {error}
           </div>
@@ -232,16 +232,16 @@ export default function AssistantPage() {
           onClick={handleSend}
           disabled={!input.trim() || isLoading}
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ background: 'var(--ff-emerald)' }}
+          style={{ background: 'var(--ff-brand)' }}
           onMouseEnter={e => {
             if (!e.currentTarget.disabled)
-              e.currentTarget.style.background = 'var(--ff-emerald-hover)'
+              e.currentTarget.style.background = 'var(--ff-brand-hover)'
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.background = 'var(--ff-emerald)'
+            e.currentTarget.style.background = 'var(--ff-brand)'
           }}
         >
-          <Send size={16} style={{ color: 'var(--ff-emerald-subtle)' }} />
+          <Send size={16} style={{ color: 'var(--ff-on-brand)' }} />
         </button>
       </div>
 

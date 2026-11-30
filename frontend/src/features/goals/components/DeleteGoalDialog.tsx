@@ -24,7 +24,7 @@ export default function DeleteGoalDialog({ goal, isPending, onCancel, onConfirm 
           onClick={onCancel}
           className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors"
           style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
           Cancelar
@@ -33,9 +33,9 @@ export default function DeleteGoalDialog({ goal, isPending, onCancel, onConfirm 
           onClick={onConfirm}
           disabled={isPending}
           className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-          style={{ background: 'rgba(244,63,94,0.15)', color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.3)' }}
-          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'rgba(244,63,94,0.25)' }}
-          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'rgba(244,63,94,0.15)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 15%, transparent)', color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
+          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 25%, transparent)' }}
+          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 15%, transparent)' }}
         >
           {isPending
             ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Removendo...</span>

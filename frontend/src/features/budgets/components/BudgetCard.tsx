@@ -28,7 +28,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
     <div
       className="rounded-2xl p-5 flex flex-col gap-4 transition-colors"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = '#333333')}
+      onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--ff-border-strong)')}
       onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
     >
       {/* Header */}
@@ -127,7 +127,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
       {summary.percentage >= 100 && (
         <div
           className="flex items-center gap-2 rounded-xl px-3 py-2"
-          style={{ background: 'rgba(244,63,94,0.08)', border: '1px solid rgba(244,63,94,0.2)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
         >
           <span className="text-xs font-medium" style={{ color: 'var(--ff-expense)' }}>
             ⚠️ Limite atingido!
@@ -137,7 +137,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
       {summary.percentage >= 80 && summary.percentage < 100 && (
         <div
           className="flex items-center gap-2 rounded-xl px-3 py-2"
-          style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}
+          style={{ background: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-pending) 20%, transparent)' }}
         >
           <span className="text-xs font-medium" style={{ color: 'var(--ff-pending)' }}>
             🔔 Atenção: 80% do limite atingido

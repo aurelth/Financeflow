@@ -42,5 +42,8 @@
       "Income": "Receita",
       "Expense": "Despesa"
     }
+  },
+  "appearance": {
+    "subtitle": "Escolha como o FinanceFlow aparece para você. “Sistema” acompanha a configuração do seu aparelho."
   }
 }

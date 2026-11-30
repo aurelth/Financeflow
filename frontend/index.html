@@ -4,7 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+    <meta name="theme-color" content="#f1f2f8" />
+    <meta name="color-scheme" content="light dark" />
     <title>Financeflow</title>
+    <!-- Aplica o tema salvo antes da primeira pintura (evita piscar claro→escuro). Padrão: claro. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ff-theme') || 'light';
+          var dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

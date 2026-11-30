@@ -24,14 +24,14 @@ export default function OverduePanel({ overdue, onPay, payingId }: OverduePanelP
     <section
       aria-label={t('overdue.title')}
       className="rounded-xl overflow-hidden"
-      style={{ border: '1px solid rgba(244,63,94,0.3)' }}
+      style={{ border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
     >
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         className="w-full flex flex-wrap items-center gap-2 px-4 py-3 text-sm text-left"
-        style={{ background: 'rgba(244,63,94,0.08)', color: 'var(--ff-expense)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)', color: 'var(--ff-expense)' }}
       >
         <AlertTriangle size={15} />
         <span className="font-medium" data-testid="overdue-summary">
