@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ImportsPreviewPage from '@/features/imports/pages/ImportsPreviewPage'
 import type { BankImportPreviewDto } from '@/features/imports/types/imports.types'
+import { chooseOption } from '../selectOption'
 
 const mockNavigate = vi.fn()
 
@@ -214,8 +215,8 @@ describe('ImportsPreviewPage', () => {
 
     it('deve exibir select de categoria preenchido para transações com sugestão', async () => {
         renderPage()
-        const select = screen.getByRole('combobox', { name: 'Categoria de IFOOD RESTAURANTE' }) as HTMLSelectElement
-        expect(select.value).toBe('cat-1')
+        const select = screen.getByRole('combobox', { name: 'Categoria de IFOOD RESTAURANTE' })
+        expect(select).toHaveAttribute('data-value', 'cat-1')
     })
 
     describe('confirmação', () => {
@@ -332,7 +333,7 @@ describe('ImportsPreviewPage', () => {
 
             await user.click(screen.getByRole('button', { name: /possível duplicada/ }))
             await user.click(screen.getByRole('checkbox', { name: 'Importar mesmo assim: UBER TRIP' }))
-            await user.selectOptions(
+            await chooseOption(user, 
                 screen.getByRole('combobox', { name: 'Categoria de UBER TRIP' }),
                 'cat-1'
             )
@@ -395,7 +396,7 @@ describe('ImportsPreviewPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(
+            await chooseOption(user, 
                 screen.getByRole('combobox', { name: 'Categoria de LOJA SEM CATEGORIA' }),
                 'cat-1'
             )
@@ -474,15 +475,15 @@ describe('ImportsPreviewPage', () => {
     describe('conta de destino', () => {
         it('deve exibir a conta atual da importação', () => {
             renderPage()
-            const select = screen.getByRole('combobox', { name: 'select.label' }) as HTMLSelectElement
-            expect(select.value).toBe('acc-1')
+            const select = screen.getByRole('combobox', { name: 'select.label' })
+            expect(select).toHaveAttribute('data-value', 'acc-1')
         })
 
         it('deve trocar a conta e refazer a verificação de duplicatas', async () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(
+            await chooseOption(user, 
                 screen.getByRole('combobox', { name: 'select.label' }),
                 'acc-2'
             )
@@ -516,7 +517,7 @@ describe('ImportsPreviewPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(
+            await chooseOption(user, 
                 screen.getByRole('combobox', { name: 'Categoria de IFOOD RESTAURANTE' }),
                 '')
 

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { toast } from 'sonner'
 import AccountForm from '@/features/accounts/components/AccountForm'
 import { nubank } from './fixtures'
+import { chooseOption } from '../selectOption'
 
 vi.mock('react-i18next', async () => (await import('./i18nMock')).accountsI18nMock)
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
@@ -34,7 +35,7 @@ describe('AccountForm', () => {
     const user = userEvent.setup()
 
     await user.type(screen.getByLabelText('Nome'), '  Itaú  ')
-    await user.selectOptions(screen.getByLabelText('Tipo'), 'Savings')
+    await chooseOption(user, screen.getByLabelText('Tipo'), 'Savings')
     await user.clear(screen.getByLabelText('Saldo inicial'))
     await user.type(screen.getByLabelText('Saldo inicial'), '150.5')
     await user.click(screen.getByRole('button', { name: 'Salvar' }))

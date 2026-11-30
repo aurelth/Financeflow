@@ -173,18 +173,18 @@ describe('ProfilePage', () => {
     })
   })
 
-  it('deve renderizar o seletor de idioma com 4 opções', () => {
+  it('deve renderizar o seletor de idioma com 4 opções', async () => {
     renderPage()
     const languageSelect = screen.getByLabelText(/idioma/i)
     expect(languageSelect).toBeInTheDocument()
-    const options = languageSelect.querySelectorAll('option')
-    expect(options).toHaveLength(4)
+    await userEvent.setup().click(languageSelect)
+    expect(screen.getAllByRole('option')).toHaveLength(4)
   })
 
   it('deve ter pt-BR como idioma pré-seleccionado', () => {
     renderPage()
-    const languageSelect = screen.getByLabelText(/idioma/i) as HTMLSelectElement
-    expect(languageSelect.value).toBe('pt-BR')
+    const languageSelect = screen.getByLabelText(/idioma/i)
+    expect(languageSelect).toHaveAttribute('data-value', 'pt-BR')
   })
 
   it('deve exibir secção de foto de perfil', () => {

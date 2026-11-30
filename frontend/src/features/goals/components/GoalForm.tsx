@@ -2,6 +2,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Loader2 } from 'lucide-react'
+import DatePicker from '@/components/ui/DatePicker'
 import type { GoalProgressResultDto } from '../types/goal.types'
 
 const EMOJIS = [
@@ -147,12 +148,16 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
       {/* Prazo */}
       <div className="space-y-1.5">
         <label style={labelStyle}>Prazo</label>
-        <input
-          {...register('deadline')}
-          type="date"
-          style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
-          onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
+        <Controller
+          name="deadline"
+          control={control}
+          render={({ field }) => (
+            <DatePicker
+              value={field.value ?? ''}
+              onChange={field.onChange}
+              placeholder="Selecionar data"
+            />
+          )}
         />
         {errors.deadline && <p className="text-xs" style={{ color: 'var(--ff-expense)' }}>{errors.deadline.message}</p>}
       </div>

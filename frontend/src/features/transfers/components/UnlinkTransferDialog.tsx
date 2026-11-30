@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Unlink, X } from 'lucide-react'
 import { useCategories } from '@/features/categories/api/useCategories'
 import { TransactionType } from '@/features/categories/types/category.types'
+import Select from '@/components/ui/Select'
 import { useUnlinkTransfer } from '../api/useTransfers'
 
 interface UnlinkTransferDialogProps {
@@ -9,17 +10,6 @@ interface UnlinkTransferDialogProps {
   /** Descrição curta do par, ex.: "Conta A → Conta B" */
   summary?:       string
   onClose:        () => void
-}
-
-const selectStyle: React.CSSProperties = {
-  width: '100%',
-  background: 'var(--ff-bg-elevated)',
-  border: '1px solid var(--ff-border)',
-  borderRadius: '12px',
-  padding: '10px 16px',
-  color: 'var(--ff-text-primary)',
-  fontSize: '14px',
-  outline: 'none',
 }
 
 const labelStyle: React.CSSProperties = {
@@ -86,28 +76,24 @@ export default function UnlinkTransferDialog({ linkId, summary, onClose }: Unlin
 
           <div>
             <label htmlFor="unlink-out-category" style={labelStyle}>Categoria da saída (despesa)</label>
-            <select
+            <Select
               id="unlink-out-category"
               value={outCategoryId}
-              onChange={e => setOutCategoryId(e.target.value)}
-              style={selectStyle}
-            >
-              <option value="">Selecione</option>
-              {expenseCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+              onChange={setOutCategoryId}
+              placeholder="Selecione"
+              options={expenseCategories.map(c => ({ value: c.id, label: c.name }))}
+            />
           </div>
 
           <div>
             <label htmlFor="unlink-in-category" style={labelStyle}>Categoria da entrada (receita)</label>
-            <select
+            <Select
               id="unlink-in-category"
               value={inCategoryId}
-              onChange={e => setInCategoryId(e.target.value)}
-              style={selectStyle}
-            >
-              <option value="">Selecione</option>
-              {incomeCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+              onChange={setInCategoryId}
+              placeholder="Selecione"
+              options={incomeCategories.map(c => ({ value: c.id, label: c.name }))}
+            />
           </div>
         </div>
 

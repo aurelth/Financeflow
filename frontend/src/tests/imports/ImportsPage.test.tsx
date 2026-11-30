@@ -8,6 +8,7 @@ import type { BankImportDto } from '@/features/imports/types/imports.types'
 import type { Account } from '@/features/accounts/types/account.types'
 import { toast } from 'sonner'
 import { makeAccount, nubank } from './../accounts/fixtures'
+import { chooseOption } from '../selectOption'
 
 vi.mock('sonner', () => ({
     toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
@@ -208,7 +209,7 @@ describe('ImportsPage', () => {
             const file = await selectFile(user)
 
             expect(screen.getByText('import.question')).toBeInTheDocument()
-            await user.selectOptions(screen.getByLabelText('import.question'), 'acc-2')
+            await chooseOption(user, screen.getByLabelText('import.question'), 'acc-2')
             await user.click(screen.getByRole('button', { name: /enviar/i }))
 
             expect(mockUploadMutate).toHaveBeenCalledWith({ file, accountId: 'acc-2' }, expect.any(Object))

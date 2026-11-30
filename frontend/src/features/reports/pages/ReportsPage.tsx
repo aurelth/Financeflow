@@ -1,3 +1,4 @@
+import DatePicker from '@/components/ui/DatePicker'
 import { useState } from 'react'
 import {
   TrendingUp, TrendingDown, BarChart3, Tag, Sparkles, Loader2,
@@ -136,31 +137,27 @@ export default function ReportsPage() {
         >
           <div className="flex items-center gap-2">
             <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>De</label>
-            <input
-              type="date"
-              value={range.from}
-              onChange={e => setRange(r => ({ ...r, from: e.target.value }))}
-              className="text-sm rounded-lg px-3 py-1.5 outline-none"
-              style={{
-                background: 'var(--ff-bg-elevated)',
-                color: 'var(--ff-text-primary)',
-                border: '1px solid var(--ff-border)',
-              }}
-            />
+            <div className="w-[150px]">
+              <DatePicker
+                size="sm"
+                aria-label="De"
+                value={range.from}
+                onChange={v => setRange(r => ({ ...r, from: v }))}
+                max={range.to}
+              />
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Até</label>
-            <input
-              type="date"
-              value={range.to}
-              onChange={e => setRange(r => ({ ...r, to: e.target.value }))}
-              className="text-sm rounded-lg px-3 py-1.5 outline-none"
-              style={{
-                background: 'var(--ff-bg-elevated)',
-                color: 'var(--ff-text-primary)',
-                border: '1px solid var(--ff-border)',
-              }}
-            />
+            <div className="w-[150px]">
+              <DatePicker
+                size="sm"
+                aria-label="Até"
+                value={range.to}
+                onChange={v => setRange(r => ({ ...r, to: v }))}
+                min={range.from}
+              />
+            </div>
           </div>
 
           {/* Agrupamento — só no fluxo de caixa */}

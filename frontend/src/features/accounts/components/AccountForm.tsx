@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import ColorPicker from '@/features/categories/components/ColorPicker'
 import { useCreateAccount, useUpdateAccount } from '../api/useAccounts'
+import Select from '@/components/ui/Select'
+import DatePicker from '@/components/ui/DatePicker'
 import { ACCOUNT_TYPES, type Account, type AccountType } from '../types/account.types'
 
 interface AccountFormProps {
@@ -119,16 +121,12 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <div>
               <label htmlFor="account-type" style={labelStyle}>{t('form.type')}</label>
-              <select
+              <Select
                 id="account-type"
                 value={type}
-                onChange={e => setType(e.target.value as AccountType)}
-                style={inputStyle}
-              >
-                {ACCOUNT_TYPES.map(at => (
-                  <option key={at} value={at}>{t(`types.${at}`)}</option>
-                ))}
-              </select>
+                onChange={v => setType(v as AccountType)}
+                options={ACCOUNT_TYPES.map(at => ({ value: at, label: t(`types.${at}`) }))}
+              />
             </div>
             <div>
               <label htmlFor="account-bank" style={labelStyle}>{t('form.bankName')}</label>
@@ -158,12 +156,10 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
             </div>
             <div>
               <label htmlFor="account-balance-date" style={labelStyle}>{t('form.initialBalanceDate')}</label>
-              <input
+              <DatePicker
                 id="account-balance-date"
-                type="date"
                 value={balanceDate}
-                onChange={e => setBalanceDate(e.target.value)}
-                style={{ ...inputStyle, height: '44px' }}
+                onChange={setBalanceDate}
               />
             </div>
           </div>

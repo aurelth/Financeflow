@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import TransferFormDialog from '@/features/transfers/components/TransferFormDialog'
+import { chooseOption } from '../selectOption'
 
 const mockCreate = vi.fn()
 
@@ -32,8 +33,8 @@ describe('TransferFormDialog', () => {
     render(<TransferFormDialog onClose={vi.fn()} />)
     const user = userEvent.setup()
 
-    await user.selectOptions(screen.getByLabelText('De'), 'acc-a')
-    await user.selectOptions(screen.getByLabelText('Para'), 'acc-a')
+    await chooseOption(user, screen.getByLabelText('De'), 'acc-a')
+    await chooseOption(user, screen.getByLabelText('Para'), 'acc-a')
     await user.type(screen.getByLabelText('Valor'), '100')
 
     expect(screen.getByRole('alert')).toHaveTextContent('devem ser diferentes')
@@ -44,8 +45,8 @@ describe('TransferFormDialog', () => {
     render(<TransferFormDialog onClose={vi.fn()} />)
     const user = userEvent.setup()
 
-    await user.selectOptions(screen.getByLabelText('De'), 'acc-a')
-    await user.selectOptions(screen.getByLabelText('Para'), 'acc-b')
+    await chooseOption(user, screen.getByLabelText('De'), 'acc-a')
+    await chooseOption(user, screen.getByLabelText('Para'), 'acc-b')
     await user.type(screen.getByLabelText('Valor'), '0')
 
     expect(submit()).toBeDisabled()
@@ -55,8 +56,8 @@ describe('TransferFormDialog', () => {
     render(<TransferFormDialog onClose={vi.fn()} />)
     const user = userEvent.setup()
 
-    await user.selectOptions(screen.getByLabelText('De'), 'acc-a')
-    await user.selectOptions(screen.getByLabelText('Para'), 'acc-b')
+    await chooseOption(user, screen.getByLabelText('De'), 'acc-a')
+    await chooseOption(user, screen.getByLabelText('Para'), 'acc-b')
     await user.type(screen.getByLabelText('Valor'), '250.50')
     await user.type(screen.getByLabelText(/Descrição/), '  Reserva  ')
 
@@ -78,8 +79,8 @@ describe('TransferFormDialog', () => {
     render(<TransferFormDialog onClose={vi.fn()} />)
     const user = userEvent.setup()
 
-    await user.selectOptions(screen.getByLabelText('De'), 'acc-b')
-    await user.selectOptions(screen.getByLabelText('Para'), 'acc-a')
+    await chooseOption(user, screen.getByLabelText('De'), 'acc-b')
+    await chooseOption(user, screen.getByLabelText('Para'), 'acc-a')
     await user.type(screen.getByLabelText('Valor'), '10')
     await user.click(submit())
 

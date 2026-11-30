@@ -42,9 +42,10 @@ const statusConfig: Record<TransactionStatus, { label: string; bg: string; color
   },
   [TransactionStatus.Scheduled]: {
     label:  'Agendado',
-    bg:     'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
-    color:  'var(--ff-scheduled)',
-    border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
+    // Agendado é neutro (sem cor própria), igual ao campo Status do formulário.
+    bg:     'var(--ff-bg-elevated)',
+    color:  'var(--ff-text-secondary)',
+    border: 'var(--ff-border)',
   },
 }
 
