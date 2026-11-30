@@ -442,7 +442,7 @@ export default function TransactionForm({
                   type="date"
                   value={form.date}
                   onChange={e => setForm(f => ({ ...f, date: e.target.value }))}
-                  style={inputStyle}
+                  style={{ ...inputStyle, height: '44px' }}
                   onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
                 />
@@ -452,7 +452,7 @@ export default function TransactionForm({
                 <select
                   value={form.status}
                   onChange={e => setForm(f => ({ ...f, status: Number(e.target.value) as TransactionStatus }))}
-                  style={inputStyle}
+                  style={{ ...inputStyle, height: '44px' }}
                   onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
                 >
