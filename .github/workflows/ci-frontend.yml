@@ -11,15 +11,14 @@ on:
     paths:
       - 'frontend/**'
       - '.github/workflows/ci-frontend.yml'
+  # Sem filtro de caminhos: os checks são obrigatórios nas branches protegidas,
+  # e um check que não roda deixaria o PR esperando para sempre.
   pull_request:
     branches: [ develop, master ]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/ci-frontend.yml'
 
 jobs:
   build-and-test:
-    name: Build & Test
+    name: Frontend - Build e Testes
     runs-on: ubuntu-latest
 
     steps:
