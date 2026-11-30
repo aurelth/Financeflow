@@ -247,6 +247,33 @@
   }
 }
 
+/* Campos de data/hora: no iOS/Safari o <input type="date"> tem largura intrínseca própria e vaza da
+   coluna do grid, sobrepondo o campo vizinho. Sem aparência nativa e com min-width 0 ele respeita a coluna. */
+input[type='date'],
+input[type='month'],
+input[type='time'],
+input[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  box-sizing: border-box;
+}
+
+input[type='date']::-webkit-date-and-time-value,
+input[type='month']::-webkit-date-and-time-value,
+input[type='time']::-webkit-date-and-time-value,
+input[type='datetime-local']::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.25em;
+}
+
+/* Itens de grid podem encolher abaixo do conteúdo (evita que um campo largo empurre o vizinho). */
+.grid > * {
+  min-width: 0;
+}
+
 /* Remove o flash cinza ao tocar e o atraso de duplo-toque em controles. */
 html {
   -webkit-tap-highlight-color: transparent;
