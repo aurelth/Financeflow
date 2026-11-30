@@ -63,7 +63,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
           style={{ background: 'var(--ff-bg-elevated)' }}
         >
-          <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
+          <FileText size={16} style={{ color: 'var(--ff-brand-ink)' }} />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-medium break-all" style={{ color: 'var(--ff-text-primary)' }}>
@@ -226,7 +226,7 @@ export default function ImportsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <Upload size={16} style={{ color: 'var(--ff-brand)' }} />
+            <Upload size={16} style={{ color: 'var(--ff-brand-ink)' }} />
             <h2 className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
               Novo arquivo
             </h2>
@@ -249,7 +249,7 @@ export default function ImportsPage() {
                 className="h-8 px-4 rounded-[10px] text-xs font-semibold transition-colors"
                 style={
                   mode === m
-                    ? { background: 'var(--ff-brand-soft)', color: 'var(--ff-brand)' }
+                    ? { background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }
                     : { color: 'var(--ff-text-muted)' }
                 }
               >
@@ -285,7 +285,7 @@ export default function ImportsPage() {
 
         {isLoading && (
           <div className="flex items-center justify-center py-16">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
           </div>
         )}
 

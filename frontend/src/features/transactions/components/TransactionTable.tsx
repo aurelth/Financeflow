@@ -213,7 +213,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-md flex-shrink-0"
                         style={{
                           background: 'var(--ff-brand-soft)',
-                          color:      'var(--ff-brand)',
+                          color:      'var(--ff-brand-ink)',
                           border:     '1px solid color-mix(in srgb, var(--ff-brand) 20%, transparent)',
                         }}
                       >

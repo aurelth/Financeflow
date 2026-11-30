@@ -42,7 +42,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
           >
             <Icon size={14} className="mr-2" />
             <span className="flex-1">{t(labelKey)}</span>
-            {theme === value && <Check size={14} style={{ color: 'var(--ff-brand)' }} />}
+            {theme === value && <Check size={14} style={{ color: 'var(--ff-brand-ink)' }} />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

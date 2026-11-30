@@ -90,7 +90,7 @@ export default function CalendarPage() {
           <button
             onClick={goToday}
             className="h-9 px-3 rounded-xl text-sm font-medium flex-shrink-0"
-            style={{ background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
           >
             {t('nav.today')}
           </button>

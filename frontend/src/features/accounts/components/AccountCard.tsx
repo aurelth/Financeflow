@@ -48,7 +48,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
               {account.isDefault && (
                 <span
                   className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-full"
-                  style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand)' }}
+                  style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }}
                 >
                   <Star size={10} />
                   {t('card.default')}
@@ -90,7 +90,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
               aria-label={`${t('card.restore')} ${account.name}`}
               className="p-2 rounded-lg transition-colors"
               style={{ color: 'var(--ff-text-muted)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
             >
               <RotateCcw size={15} />

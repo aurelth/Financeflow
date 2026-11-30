@@ -9,7 +9,7 @@ import type { ScoreDetail } from '../types/healthscore.types'
 // Cores por classificação
 function getScoreColor(score: number): string {
   if (score >= 80) return 'var(--ff-income)' // verde — Excelente
-  if (score >= 60) return 'var(--ff-brand)' // índigo — Bom
+  if (score >= 60) return 'var(--ff-scheduled)' // azul — Bom (distinto do verde de Excelente em qualquer paleta)
   if (score >= 40) return 'var(--ff-pending)' // amarelo — Regular
   if (score >= 20) return 'var(--ff-chart-8)' // laranja — Atenção
   return 'var(--ff-expense)'                  // vermelho — Crítico
@@ -17,7 +17,7 @@ function getScoreColor(score: number): string {
 
 function getScoreBg(score: number): string {
   if (score >= 80) return 'color-mix(in srgb, var(--ff-income) 10%, transparent)'
-  if (score >= 60) return 'color-mix(in srgb, var(--ff-brand) 6%, transparent)'
+  if (score >= 60) return 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)'
   if (score >= 40) return 'color-mix(in srgb, var(--ff-pending) 10%, transparent)'
   if (score >= 20) return 'color-mix(in srgb, var(--ff-pending) 10%, transparent)'
   return 'color-mix(in srgb, var(--ff-expense) 10%, transparent)'
@@ -151,7 +151,7 @@ export default function HealthScorePage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
         </div>
       )}
 
@@ -227,9 +227,9 @@ export default function HealthScorePage() {
                   <Line
                     type="monotone"
                     dataKey="score"
-                    stroke="var(--ff-brand)"
+                    stroke="var(--ff-brand-ink)"
                     strokeWidth={2}
-                    dot={{ fill: 'var(--ff-brand)', strokeWidth: 0, r: 4 }}
+                    dot={{ fill: 'var(--ff-brand-ink)', strokeWidth: 0, r: 4 }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>

@@ -36,13 +36,13 @@ public class SendGridEmailService(
 
         var htmlContent = $"""
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                <h2 style="color: #6366f1;">Redefinição de senha</h2>
+                <h2 style="color: #00705f;">Redefinição de senha</h2>
                 <p>Olá, <strong>{toName}</strong>!</p>
                 <p>Recebemos uma solicitação para redefinir a senha da sua conta no FinanceFlow.</p>
                 <p>Clique no botão abaixo para criar uma nova senha. O link expira em <strong>1 hora</strong>.</p>
                 <div style="text-align: center; margin: 32px 0;">
                     <a href="{resetLink}"
-                       style="background-color: #6366f1; color: white; padding: 14px 28px;
+                       style="background-color: #00bfa5; color: #032b26; padding: 14px 28px;
                               text-decoration: none; border-radius: 8px; font-weight: bold;">
                         Redefinir senha
                     </a>
@@ -166,7 +166,7 @@ public class SendGridEmailService(
 
         html.Append($$"""
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color:#0f172a;">
-              <h2 style="color:#6366f1;margin-bottom:4px;">Seu resumo da semana</h2>
+              <h2 style="color:#00705f;margin-bottom:4px;">Seu resumo da semana</h2>
               <p style="color:#64748b;margin-top:0;">{{E(WeeklySummaryText.Period(s))}}</p>
               <p>Olá, <strong>{{E(toName)}}</strong>! Veja como foi a sua semana e o que vem pela frente.</p>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:16px 0;">
@@ -230,13 +230,13 @@ public class SendGridEmailService(
         html.Append($$"""
               <div style="text-align:center;margin:32px 0;">
                 <a href="{{E(dashboardUrl)}}"
-                   style="background-color:#6366f1;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">
+                   style="background-color:#00bfa5;color:#032b26;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">
                   Abrir o FinanceFlow
                 </a>
               </div>
               <p style="color:#64748b;font-size:12px;">
                 Você recebe este resumo toda segunda-feira. Para deixar de recebê-lo ou escolher outros avisos,
-                <a href="{{E(settingsUrl)}}" style="color:#6366f1;">ajuste suas notificações</a>.
+                <a href="{{E(settingsUrl)}}" style="color:#00705f;">ajuste suas notificações</a>.
               </p>
             </div>
             """);

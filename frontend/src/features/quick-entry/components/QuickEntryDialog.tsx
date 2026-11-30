@@ -82,7 +82,7 @@ export default function QuickEntryDialog({ onClose, onResult }: QuickEntryDialog
           style={{ borderBottom: '1px solid var(--ff-border)' }}
         >
           <h2 id="quick-entry-title" className="flex items-center gap-2 font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-            <Sparkles size={18} style={{ color: 'var(--ff-brand)' }} />
+            <Sparkles size={18} style={{ color: 'var(--ff-brand-ink)' }} />
             {t('quickEntry.title')}
           </h2>
           <button

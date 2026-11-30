@@ -62,7 +62,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
         <div className="px-6 py-5 space-y-4">
           {isLoading && (
             <div className="flex justify-center py-6">
-              <Loader2 size={20} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+              <Loader2 size={20} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
             </div>
           )}
 

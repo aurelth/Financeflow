@@ -50,7 +50,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
               <span
                 title={t('entry.recurring')}
                 className="flex-shrink-0"
-                style={{ color: 'var(--ff-brand)' }}
+                style={{ color: 'var(--ff-brand-ink)' }}
               >
                 <RefreshCw size={11} aria-label={t('entry.recurring')} />
               </span>
@@ -87,7 +87,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
             disabled={isPaying}
             aria-label={`${t(isIncome ? 'entry.receive' : 'entry.pay')} ${entry.description}`}
             className="flex items-center gap-1.5 h-10 sm:h-8 px-3 rounded-lg text-xs font-medium disabled:opacity-50"
-            style={{ background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
           >
             {isPaying && <Loader2 size={12} className="animate-spin" />}
             {t(isIncome ? 'entry.receive' : 'entry.pay')}

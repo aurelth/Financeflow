@@ -32,7 +32,7 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
           >
             {isParcela
               ? <CreditCard size={22} style={{ color: 'var(--ff-transfer)' }} />
-              : <RefreshCw size={22} style={{ color: 'var(--ff-brand)' }} />}
+              : <RefreshCw size={22} style={{ color: 'var(--ff-brand-ink)' }} />}
           </div>
 
           <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>

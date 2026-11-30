@@ -85,7 +85,7 @@ export default function NotificationDropdown() {
             {unreadCount > 0 && (
               <span
                 className="text-xs px-2 py-0.5 rounded-full font-medium"
-                style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand)' }}
+                style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }}
               >
                 {unreadCount} nova{unreadCount > 1 ? 's' : ''}
               </span>
@@ -95,9 +95,9 @@ export default function NotificationDropdown() {
             <button
               onClick={handleMarkAllAsRead}
               className="flex items-center gap-1 text-xs transition-colors"
-              style={{ color: 'var(--ff-brand)' }}
+              style={{ color: 'var(--ff-brand-ink)' }}
               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
             >
               <CheckCheck size={13} />
               Marcar todas
@@ -180,7 +180,7 @@ function NotificationItem({ notification, config, onMarkAsRead }: NotificationIt
             title="Marcar como lida"
             className="mt-1 flex-shrink-0 transition-colors"
             style={{ color: 'var(--ff-text-muted)' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
           >
             <Check size={14} />

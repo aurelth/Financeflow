@@ -14,7 +14,7 @@ interface PeriodSelectorProps {
 
 // Cores dos períodos com tokens da nova paleta
 const COLORS = [
-  { colorClass: 'text-ff-brand',  color: 'var(--ff-brand)' },
+  { colorClass: 'text-ff-brand-ink',  color: 'var(--ff-brand-ink)' },
   { colorClass: 'text-ff-income', color: 'var(--ff-income)' },
   { colorClass: 'text-ff-pending',   color: 'var(--ff-pending)' },
 ]

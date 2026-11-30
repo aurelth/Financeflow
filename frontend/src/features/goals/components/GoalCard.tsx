@@ -20,7 +20,7 @@ function getStatusStyle(status: GoalProgressResultDto['status']): { color: strin
 
 function getProgressColor(percentage: number): string {
   if (percentage >= 80) return 'var(--ff-income)'
-  if (percentage >= 50) return 'var(--ff-brand)'
+  if (percentage >= 50) return 'var(--ff-scheduled)'
   if (percentage >= 25) return 'var(--ff-pending)'
   return 'var(--ff-expense)'
 }
@@ -189,7 +189,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                 onClick={() => setShowContributions(true)}
                 className="flex items-center gap-1 text-xs transition-colors"
                 style={{ color: 'var(--ff-text-muted)' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
               >
                 <History size={12} />

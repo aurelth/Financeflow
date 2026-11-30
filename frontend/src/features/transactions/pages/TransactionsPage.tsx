@@ -156,7 +156,7 @@ export default function TransactionsPage() {
           <button
             onClick={() => setShowQuickEntry(true)}
             className="flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-xl text-sm font-medium transition-colors max-sm:flex-auto max-sm:px-3 whitespace-nowrap"
-            style={{ background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
           >
             <Sparkles size={15} />
             {t('quickEntry.button')}
@@ -256,7 +256,7 @@ export default function TransactionsPage() {
               onClick={() => handlePageChange(page)}
               className="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors"
               style={page === currentPage
-                ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
+                ? { background: 'color-mix(in srgb, var(--ff-brand) 10%, transparent)', color: 'var(--ff-brand-ink)', outline: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
                 : { color: 'var(--ff-text-muted)' }
               }
               onMouseEnter={e => {

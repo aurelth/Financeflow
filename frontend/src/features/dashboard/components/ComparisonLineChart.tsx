@@ -13,7 +13,7 @@ const MONTHS = [
   'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
 ]
 
-const PERIOD_COLORS = ['var(--ff-brand)', 'var(--ff-income)', 'var(--ff-pending)']
+const PERIOD_COLORS = ['var(--ff-scheduled)', 'var(--ff-income)', 'var(--ff-pending)']
 
 const formatCurrency = (value: number) =>
   value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

@@ -235,7 +235,7 @@ export default function DatePicker({
                   onClick={() => { setCursor(new Date(cursor.getFullYear(), m, Math.min(cursor.getDate(), endOfMonth(d).getDate()))); setView('days') }}
                   className="rounded-[10px] py-2.5 text-sm transition-colors hover:bg-[var(--ff-bg-elevated)]"
                   style={{
-                    color:      current ? 'var(--ff-brand)' : 'var(--ff-text-primary)',
+                    color:      current ? 'var(--ff-brand-ink)' : 'var(--ff-text-primary)',
                     fontWeight: current ? 600 : 400,
                     background: current ? 'color-mix(in srgb, var(--ff-brand) 12%, transparent)' : undefined,
                   }}
@@ -287,7 +287,7 @@ export default function DatePicker({
                       color:        isSel
                         ? 'var(--ff-on-brand)'
                         : isToday
-                          ? 'var(--ff-brand)'
+                          ? 'var(--ff-brand-ink)'
                           : inMonth ? 'var(--ff-text-primary)' : 'var(--ff-text-muted)',
                       opacity:      blocked ? 0.35 : inMonth || isSel ? 1 : 0.6,
                       background:   isSel ? 'var(--ff-brand)' : 'transparent',
@@ -309,7 +309,7 @@ export default function DatePicker({
             disabled={isOutOfRange(today)}
             onClick={() => pick(today)}
             className="rounded-[10px] px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--ff-bg-elevated)] disabled:opacity-40"
-            style={{ color: 'var(--ff-brand)' }}
+            style={{ color: 'var(--ff-brand-ink)' }}
           >
             {t('datePicker.today')}
           </button>

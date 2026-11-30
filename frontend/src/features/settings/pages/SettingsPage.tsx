@@ -135,7 +135,7 @@ export default function SettingsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
       </div>
     )
   }
@@ -158,7 +158,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <Globe size={16} style={{ color: 'var(--ff-brand)' }} />
+          <Globe size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {t('settings:sections.language')}
           </h2>
@@ -175,7 +175,7 @@ export default function SettingsPage() {
               disabled={isSavingLang}
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all disabled:opacity-50"
               style={selectedLanguage === lang
-                ? { background: 'var(--ff-brand-soft)', border: '1px solid var(--ff-brand)', color: 'var(--ff-brand)' }
+                ? { background: 'var(--ff-brand-soft)', border: '1px solid var(--ff-brand)', color: 'var(--ff-brand-ink)' }
                 : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }
               }
               onMouseEnter={e => {
@@ -192,7 +192,7 @@ export default function SettingsPage() {
               </span>
               {LANGUAGE_LABELS[lang]}
               {selectedLanguage === lang && (
-                <span className="ml-auto text-xs" style={{ color: 'var(--ff-brand)' }}>✓</span>
+                <span className="ml-auto text-xs" style={{ color: 'var(--ff-brand-ink)' }}>✓</span>
               )}
             </button>
           ))}
@@ -205,7 +205,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <Palette size={16} style={{ color: 'var(--ff-brand)' }} />
+          <Palette size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {t('settings:sections.appearance')}
           </h2>
@@ -222,7 +222,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <Bell size={16} style={{ color: 'var(--ff-brand)' }} />
+          <Bell size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {t('settings:sections.notifications')}
           </h2>
@@ -303,7 +303,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <PlayCircle size={16} style={{ color: 'var(--ff-brand)' }} />
+          <PlayCircle size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             Tutorial
           </h2>
@@ -344,7 +344,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <LogOut size={16} style={{ color: 'var(--ff-brand)' }} />
+          <LogOut size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             Sessão
           </h2>
