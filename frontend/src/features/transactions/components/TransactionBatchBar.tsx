@@ -13,7 +13,7 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
     <div
       role="toolbar"
       aria-label="Ações em lote"
-      className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center gap-2 rounded-2xl p-2 pl-4 shadow-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center gap-2 rounded-2xl p-2 pl-4 shadow-[var(--ff-shadow-pop)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
     >
       <span
@@ -28,7 +28,7 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
         type="button"
         onClick={onEdit}
         className="flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium sm:h-9"
-        style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+        style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
       >
         <Pencil size={14} />
         Editar
@@ -38,7 +38,7 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
         type="button"
         onClick={onDelete}
         className="flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium sm:h-9"
-        style={{ background: 'rgba(244,63,94,0.1)', color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.3)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
       >
         <Trash2 size={14} />
         {/* Em telas estreitas só o ícone: o texto continua para leitores de tela */}

@@ -82,13 +82,13 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <form
         onSubmit={handleSubmit}
         role="dialog"
         aria-modal="true"
         aria-labelledby="batch-edit-title"
-        className="w-full max-w-md rounded-2xl p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl p-6 shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <h2 id="batch-edit-title" className="mb-1 text-lg font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
@@ -181,7 +181,7 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
             type="submit"
             disabled={!hasChange || batchUpdate.isPending}
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
           >
             {batchUpdate.isPending ? 'Aplicando...' : 'Aplicar'}
           </button>

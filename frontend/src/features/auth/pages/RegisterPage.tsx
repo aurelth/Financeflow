@@ -2,7 +2,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link } from "react-router-dom";
-import { Eye, EyeOff, Loader2, Sparkles, Check, X } from "lucide-react";
+import { Eye, EyeOff, Loader2, Check, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRegister } from "../api/useAuth";
@@ -61,15 +61,15 @@ type FormData = z.infer<typeof schema>;
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  background: "rgba(26,26,26,0.8)",
-  border: "1px solid var(--ff-border)",
+  background: "var(--ff-bg-card)",
+  border: "1px solid var(--ff-border-strong)",
   borderRadius: "12px",
   padding: "11px 16px",
   color: "var(--ff-text-primary)",
   fontSize: "14px",
   outline: "none",
   transition: "border-color 0.15s",
-  height: "44px",
+  height: "48px",
 };
 
 const selectStyle: React.CSSProperties = { ...inputStyle, cursor: "pointer" };
@@ -81,7 +81,7 @@ function PasswordRequirement({ met, label }: { met: boolean; label: string }) {
       {met ? (
         <Check
           size={11}
-          style={{ color: "var(--ff-emerald)", flexShrink: 0 }}
+          style={{ color: "var(--ff-income)", flexShrink: 0 }}
         />
       ) : (
         <X size={11} style={{ color: "var(--ff-text-muted)", flexShrink: 0 }} />
@@ -89,7 +89,7 @@ function PasswordRequirement({ met, label }: { met: boolean; label: string }) {
       <span
         style={{
           fontSize: "11px",
-          color: met ? "var(--ff-emerald)" : "var(--ff-text-muted)",
+          color: met ? "var(--ff-income)" : "var(--ff-text-muted)",
           transition: "color 0.15s",
         }}
       >
@@ -137,26 +137,10 @@ export default function RegisterPage() {
     });
 
   return (
-    <div
-      className="rounded-2xl p-6 sm:p-8 shadow-2xl"
-      style={{
-        background: "rgba(17,17,17,0.9)",
-        border: "1px solid var(--ff-border)",
-        backdropFilter: "blur(20px)",
-      }}
-    >
-      <div className="text-center mb-8">
-        <div
-          className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4"
-          style={{
-            background: "var(--ff-emerald-subtle)",
-            border: "1px solid rgba(16,185,129,0.3)",
-          }}
-        >
-          <Sparkles style={{ color: "var(--ff-emerald)" }} size={26} />
-        </div>
+    <div className="w-full">
+      <div className="mb-8">
         <h1
-          className="text-2xl font-bold"
+          className="text-3xl font-semibold"
           style={{ color: "var(--ff-text-primary)" }}
         >
           {t("register.title")}
@@ -180,8 +164,8 @@ export default function RegisterPage() {
             placeholder="Seu nome completo"
             {...register("name")}
             style={inputStyle}
-            onFocus={(e) => (e.target.style.borderColor = "var(--ff-emerald)")}
-            onBlur={(e) => (e.target.style.borderColor = "var(--ff-border)")}
+            onFocus={(e) => (e.target.style.borderColor = "var(--ff-brand)")}
+            onBlur={(e) => (e.target.style.borderColor = "var(--ff-border-strong)")}
           />
           {errors.name && (
             <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
@@ -210,9 +194,9 @@ export default function RegisterPage() {
               }
               style={inputStyle}
               onFocus={(e) =>
-                (e.target.style.borderColor = "var(--ff-emerald)")
+                (e.target.style.borderColor = "var(--ff-brand)")
               }
-              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border-strong)")}
             />
             {errors.cpf && (
               <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
@@ -234,19 +218,19 @@ export default function RegisterPage() {
               {...register("gender")}
               style={selectStyle}
               onFocus={(e) =>
-                (e.currentTarget.style.borderColor = "var(--ff-emerald)")
+                (e.currentTarget.style.borderColor = "var(--ff-brand)")
               }
               onBlur={(e) =>
-                (e.currentTarget.style.borderColor = "var(--ff-border)")
+                (e.currentTarget.style.borderColor = "var(--ff-border-strong)")
               }
             >
-              <option value="" style={{ background: "#111" }}>
+              <option value="" style={{ background: "var(--ff-bg-card)" }}>
                 Selecione
               </option>
-              <option value="Male" style={{ background: "#111" }}>
+              <option value="Male" style={{ background: "var(--ff-bg-card)" }}>
                 {t("register.genderMale")}
               </option>
-              <option value="Female" style={{ background: "#111" }}>
+              <option value="Female" style={{ background: "var(--ff-bg-card)" }}>
                 {t("register.genderFemale")}
               </option>
             </select>
@@ -272,8 +256,8 @@ export default function RegisterPage() {
             placeholder="seu@email.com"
             {...register("email")}
             style={inputStyle}
-            onFocus={(e) => (e.target.style.borderColor = "var(--ff-emerald)")}
-            onBlur={(e) => (e.target.style.borderColor = "var(--ff-border)")}
+            onFocus={(e) => (e.target.style.borderColor = "var(--ff-brand)")}
+            onBlur={(e) => (e.target.style.borderColor = "var(--ff-border-strong)")}
           />
           {errors.email && (
             <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
@@ -298,9 +282,9 @@ export default function RegisterPage() {
               {...register("password")}
               style={{ ...inputStyle, paddingRight: "44px" }}
               onFocus={(e) =>
-                (e.target.style.borderColor = "var(--ff-emerald)")
+                (e.target.style.borderColor = "var(--ff-brand)")
               }
-              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border-strong)")}
             />
             <button
               type="button"
@@ -322,8 +306,8 @@ export default function RegisterPage() {
           <div
             className="rounded-xl p-3 mt-1"
             style={{
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid var(--ff-border)",
+              background: "var(--ff-bg-elevated)",
+              border: "1px solid var(--ff-border-strong)",
             }}
           >
             <p
@@ -370,9 +354,9 @@ export default function RegisterPage() {
               {...register("confirmPassword")}
               style={{ ...inputStyle, paddingRight: "44px" }}
               onFocus={(e) =>
-                (e.target.style.borderColor = "var(--ff-emerald)")
+                (e.target.style.borderColor = "var(--ff-brand)")
               }
-              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border)")}
+              onBlur={(e) => (e.target.style.borderColor = "var(--ff-border-strong)")}
             />
             <button
               type="button"
@@ -399,18 +383,18 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full h-11 rounded-xl font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
+          className="w-full h-12 rounded-xl font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
           style={{
-            background: "var(--ff-emerald)",
-            color: "var(--ff-emerald-subtle)",
+            background: "var(--ff-brand)",
+            color: "var(--ff-on-brand)",
           }}
           onMouseEnter={(e) => {
             if (!isPending)
-              e.currentTarget.style.background = "var(--ff-emerald-hover)";
+              e.currentTarget.style.background = "var(--ff-brand-hover)";
           }}
           onMouseLeave={(e) => {
             if (!isPending)
-              e.currentTarget.style.background = "var(--ff-emerald)";
+              e.currentTarget.style.background = "var(--ff-brand)";
           }}
         >
           {isPending ? (
@@ -432,7 +416,7 @@ export default function RegisterPage() {
         <Link
           to="/login"
           className="font-medium transition-colors"
-          style={{ color: "var(--ff-emerald)" }}
+          style={{ color: "var(--ff-brand)" }}
         >
           {t("register.login")}
         </Link>

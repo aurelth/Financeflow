@@ -22,7 +22,7 @@ export default function ReconciliationStatusLine({ reconciliation, currency }: R
       <p
         data-testid="reconciliation-matched"
         className="flex items-center gap-1.5 text-xs"
-        style={{ color: 'var(--ff-emerald)' }}
+        style={{ color: 'var(--ff-income)' }}
       >
         <CheckCircle2 size={12} />
         {t('reconciliation.matched', { date })}
@@ -39,7 +39,7 @@ export default function ReconciliationStatusLine({ reconciliation, currency }: R
         data-testid="reconciliation-divergent"
         role="status"
         className="rounded-xl px-3 py-2.5 space-y-1.5"
-        style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-pending) 30%, transparent)' }}
       >
         <p className="flex items-start gap-1.5 text-xs font-medium" style={{ color: 'var(--ff-pending)' }}>
           <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />

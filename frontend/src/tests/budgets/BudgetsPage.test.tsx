@@ -23,7 +23,7 @@ const mockSummaries = [
     categoryId:    'cat-2',
     categoryName:  'Transporte',
     categoryIcon:  '🚗',
-    categoryColor: '#6366f1',
+    categoryColor: 'var(--ff-brand)',
     month:         3,
     year:          2026,
     limitAmount:   300,

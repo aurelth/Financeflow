@@ -34,31 +34,31 @@ export default function LineChartCard({ data }: LineChartCardProps) {
 
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={data} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
           <XAxis
             dataKey="date"
             tickFormatter={formatDate}
-            tick={{ fill: '#52525b', fontSize: 11 }}
-            axisLine={{ stroke: '#222222' }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
+            axisLine={{ stroke: 'var(--ff-border)' }}
             tickLine={false}
             interval="preserveStartEnd"
           />
           <YAxis
             tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
-            tick={{ fill: '#52525b', fontSize: 11 }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             width={60}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#111111',
-              border: '1px solid #222222',
+              backgroundColor: 'var(--ff-bg-card)',
+              border: '1px solid var(--ff-border)',
               borderRadius: '12px',
               fontSize: '12px',
-              color: '#a1a1aa',
+              color: 'var(--ff-text-secondary)',
             }}
-            labelStyle={{ color: '#a1a1aa', marginBottom: 4 }}
+            labelStyle={{ color: 'var(--ff-text-secondary)', marginBottom: 4 }}
             labelFormatter={(label) => formatDate(String(label))}
             formatter={(value, name) => [
               formatCurrency(Number(value)),
@@ -69,33 +69,33 @@ export default function LineChartCard({ data }: LineChartCardProps) {
             formatter={(value) =>
               value === 'balance' ? 'Saldo' : value === 'income' ? 'Receita' : 'Despesa'
             }
-            wrapperStyle={{ fontSize: 12, color: '#52525b' }}
+            wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }}
           />
           <Line
             type="monotone"
             dataKey="balance"
-            stroke="#6366f1"
+            stroke="var(--ff-brand)"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: '#6366f1' }}
+            activeDot={{ r: 4, fill: 'var(--ff-brand)' }}
           />
           <Line
             type="monotone"
             dataKey="income"
-            stroke="#10b981"
+            stroke="var(--ff-income)"
             strokeWidth={1.5}
             dot={false}
             strokeDasharray="4 4"
-            activeDot={{ r: 3, fill: '#10b981' }}
+            activeDot={{ r: 3, fill: 'var(--ff-income)' }}
           />
           <Line
             type="monotone"
             dataKey="expenses"
-            stroke="#f43f5e"
+            stroke="var(--ff-expense)"
             strokeWidth={1.5}
             dot={false}
             strokeDasharray="4 4"
-            activeDot={{ r: 3, fill: '#f43f5e' }}
+            activeDot={{ r: 3, fill: 'var(--ff-expense)' }}
           />
         </LineChart>
       </ResponsiveContainer>

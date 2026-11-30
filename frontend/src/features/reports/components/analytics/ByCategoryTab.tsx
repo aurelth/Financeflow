@@ -12,8 +12,8 @@ const formatCurrency = (value: number) =>
   value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 const FALLBACK_COLORS = [
-  '#6366f1', '#10b981', '#f59e0b', '#f43f5e', '#3b82f6',
-  '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#84cc16',
+  'var(--ff-chart-1)', 'var(--ff-chart-2)', 'var(--ff-chart-3)', 'var(--ff-chart-4)', 'var(--ff-chart-5)',
+  'var(--ff-chart-6)', 'var(--ff-chart-7)', 'var(--ff-chart-8)', 'var(--ff-brand)', 'var(--ff-income)',
 ]
 
 function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: number }) {
@@ -42,7 +42,7 @@ function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: numb
             {item.categoryIcon} {item.categoryName}
           </span>
         </div>
-        <span className="text-right" style={{ color: item.type === 'Expense' ? '#f87171' : '#34d399' }}>
+        <span className="text-right" style={{ color: item.type === 'Expense' ? 'var(--ff-expense)' : 'var(--ff-income)' }}>
           {formatCurrency(item.amount)}
         </span>
         <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
@@ -73,7 +73,7 @@ function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: numb
           <span className="pl-6" style={{ color: 'var(--ff-text-muted)' }}>
             └ {sub.subcategoryName}
           </span>
-          <span className="text-right" style={{ color: item.type === 'Expense' ? '#f87171' : '#34d399' }}>
+          <span className="text-right" style={{ color: item.type === 'Expense' ? 'var(--ff-expense)' : 'var(--ff-income)' }}>
             {formatCurrency(sub.amount)}
           </span>
           <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
@@ -111,7 +111,7 @@ export default function ByCategoryTab({ data }: Props) {
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
             Total Despesas
           </p>
-          <p className="text-lg font-semibold" style={{ color: '#f87171' }}>
+          <p className="text-lg font-semibold" style={{ color: 'var(--ff-expense)' }}>
             {formatCurrency(data.totalExpenses)}
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function ByCategoryTab({ data }: Props) {
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
             Total Receitas
           </p>
-          <p className="text-lg font-semibold" style={{ color: '#34d399' }}>
+          <p className="text-lg font-semibold" style={{ color: 'var(--ff-income)' }}>
             {formatCurrency(data.totalIncome)}
           </p>
         </div>
@@ -170,11 +170,11 @@ export default function ByCategoryTab({ data }: Props) {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#111111',
-                    border: '1px solid #222222',
+                    backgroundColor: 'var(--ff-bg-card)',
+                    border: '1px solid var(--ff-border)',
                     borderRadius: '12px',
                     fontSize: '12px',
-                    color: '#a1a1aa',
+                    color: 'var(--ff-text-secondary)',
                   }}
                   formatter={(value, name) => [formatCurrency(Number(value)), name]}
                 />
@@ -182,7 +182,7 @@ export default function ByCategoryTab({ data }: Props) {
                   formatter={(value, entry) =>
                     `${value} (${(entry?.payload as { percentage?: number } | undefined)?.percentage?.toFixed(1) ?? 0}%)`
                   }
-                  wrapperStyle={{ fontSize: 11, color: '#52525b' }}
+                  wrapperStyle={{ fontSize: 11, color: 'var(--ff-text-muted)' }}
                 />
               </PieChart>
             </ResponsiveContainer>

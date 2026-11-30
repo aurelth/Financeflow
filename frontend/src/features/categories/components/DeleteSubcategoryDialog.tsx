@@ -13,7 +13,7 @@ export default function DeleteSubcategoryDialog({ subcategory, isPending, onConf
     <div className="space-y-5">
       <div
         className="flex gap-3 p-4 rounded-xl"
-        style={{ background: 'rgba(244,63,94,0.08)', border: '1px solid rgba(244,63,94,0.2)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
       >
         <TriangleAlert size={18} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--ff-expense)' }} />
         <div className="space-y-1">
@@ -34,7 +34,7 @@ export default function DeleteSubcategoryDialog({ subcategory, isPending, onConf
           onClick={onCancel}
           className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors"
           style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
           Cancelar
@@ -43,8 +43,8 @@ export default function DeleteSubcategoryDialog({ subcategory, isPending, onConf
           onClick={onConfirm}
           disabled={isPending}
           className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-          style={{ background: 'var(--ff-expense)', color: '#fff' }}
-          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = '#e11d48' }}
+          style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
+          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense-hover)' }}
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
         >
           {isPending

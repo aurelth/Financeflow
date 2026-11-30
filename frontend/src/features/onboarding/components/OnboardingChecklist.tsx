@@ -57,7 +57,7 @@ export default function OnboardingChecklist() {
       >
         <div
           className="h-full rounded-full transition-[width] duration-500"
-          style={{ width: `${percent}%`, background: 'var(--ff-emerald)' }}
+          style={{ width: `${percent}%`, background: 'var(--ff-brand)' }}
         />
       </div>
 
@@ -72,14 +72,14 @@ export default function OnboardingChecklist() {
               <li key={step.key}>
                 <Link
                   to={meta.to}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-emerald)]"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-brand)]"
                   style={{ background: 'var(--ff-bg-elevated)' }}
                 >
                   <span
                     className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{
-                      background: step.done ? 'var(--ff-emerald)' : 'var(--ff-bg-card)',
-                      color:      step.done ? 'var(--ff-emerald-subtle)' : 'var(--ff-text-muted)',
+                      background: step.done ? 'var(--ff-brand)' : 'var(--ff-bg-card)',
+                      color:      step.done ? 'var(--ff-on-brand)' : 'var(--ff-text-muted)',
                     }}
                   >
                     {step.done ? <Check size={16} /> : <Icon size={16} />}
@@ -112,7 +112,7 @@ export default function OnboardingChecklist() {
           onClick={() => setDismissed(true)}
           disabled={isPending}
           className="h-9 px-4 rounded-xl text-sm font-medium disabled:opacity-50"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
         >
           {t('checklist.close')}
         </button>

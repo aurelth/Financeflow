@@ -37,7 +37,7 @@ vi.mock('@/features/transactions/api/useTransactions', () => ({
 vi.mock('@/features/categories/api/useCategories', () => ({
   useCategories: () => ({
     data: [
-      { id: 'cat-1', name: 'Eletrônicos', icon: 'x', color: '#6366f1', type: TransactionType.Expense,
+      { id: 'cat-1', name: 'Eletrônicos', icon: 'x', color: 'var(--ff-brand)', type: TransactionType.Expense,
         isDefault: true, isActive: true, isOwner: false, isGoalCategory: false, subcategories: [] },
     ],
   }),
@@ -54,7 +54,7 @@ const installmentTx: Transaction = {
   description: 'Notebook', status: TransactionStatus.Scheduled, isRecurring: false,
   recurrenceType: RecurrenceType.None, recurrenceGroupId: null, attachmentPath: null, attachmentName: null,
   tags: [], accountId: 'acc-1', accountName: 'Conta principal', categoryId: 'cat-1', categoryName: 'Eletrônicos',
-  categoryIcon: 'x', categoryColor: '#6366f1', subcategoryId: null, subcategoryName: null,
+  categoryIcon: 'x', categoryColor: 'var(--ff-brand)', subcategoryId: null, subcategoryName: null,
   createdAt: '2026-11-24T00:00:00Z', updatedAt: null,
   installmentGroupId: 'grp-1', installmentNumber: 2, installmentCount: 12,
 }

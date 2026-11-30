@@ -88,10 +88,10 @@ const labelStyle: React.CSSProperties = {
 };
 
 function onHoverEnterBtnEmerald(e: React.MouseEvent<HTMLButtonElement>) {
-  e.currentTarget.style.background = "var(--ff-emerald-hover)";
+  e.currentTarget.style.background = "var(--ff-brand-hover)";
 }
 function onHoverLeaveBtnEmerald(e: React.MouseEvent<HTMLButtonElement>) {
-  e.currentTarget.style.background = "var(--ff-emerald)";
+  e.currentTarget.style.background = "var(--ff-brand)";
 }
 function onHoverEnterTextPrimary(e: React.MouseEvent<HTMLButtonElement>) {
   e.currentTarget.style.color = "var(--ff-text-primary)";
@@ -102,7 +102,7 @@ function onHoverLeaveTextMuted(e: React.MouseEvent<HTMLButtonElement>) {
 function onFocusEmerald(
   e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>,
 ) {
-  e.currentTarget.style.borderColor = "var(--ff-emerald)";
+  e.currentTarget.style.borderColor = "var(--ff-brand)";
 }
 function onBlurBorder(
   e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>,
@@ -191,7 +191,7 @@ export default function ProfilePage() {
         <Loader2
           size={24}
           className="animate-spin"
-          style={{ color: "var(--ff-emerald)" }}
+          style={{ color: "var(--ff-brand)" }}
         />
       </div>
     );
@@ -223,7 +223,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Camera size={16} style={{ color: "var(--ff-emerald)" }} />
+          <Camera size={16} style={{ color: "var(--ff-brand)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -238,8 +238,8 @@ export default function ProfilePage() {
             <div
               className="w-20 h-20 rounded-full overflow-hidden flex items-center justify-center text-xl font-bold"
               style={{
-                background: currentAvatar ? "transparent" : "var(--ff-emerald)",
-                color: "var(--ff-emerald-subtle)",
+                background: currentAvatar ? "transparent" : "var(--ff-brand)",
+                color: "var(--ff-on-brand)",
                 border: "2px solid var(--ff-border)",
                 cursor: currentAvatar ? "pointer" : "default",
               }}
@@ -270,8 +270,8 @@ export default function ProfilePage() {
               disabled={isUploading || isDeleting}
               className="flex items-center gap-2 px-4 h-9 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
               style={{
-                background: "var(--ff-emerald)",
-                color: "var(--ff-emerald-subtle)",
+                background: "var(--ff-brand)",
+                color: "var(--ff-on-brand)",
               }}
               onMouseEnter={onHoverEnterBtnEmerald}
               onMouseLeave={onHoverLeaveBtnEmerald}
@@ -290,7 +290,7 @@ export default function ProfilePage() {
                   color: "var(--ff-expense)",
                 }}
                 onMouseEnter={(e) =>
-                  (e.currentTarget.style.background = "rgba(244,63,94,0.08)")
+                  (e.currentTarget.style.background = "color-mix(in srgb, var(--ff-expense) 8%, transparent)")
                 }
                 onMouseLeave={(e) =>
                   (e.currentTarget.style.background = "transparent")
@@ -325,7 +325,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <User size={16} style={{ color: "var(--ff-emerald)" }} />
+          <User size={16} style={{ color: "var(--ff-brand)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -364,7 +364,7 @@ export default function ProfilePage() {
           <a
             href="mailto:contato@financeflowapp.io"
             className="transition-opacity hover:opacity-75"
-            style={{ color: "var(--ff-emerald)" }}
+            style={{ color: "var(--ff-brand)" }}
           >
             contato@financeflowapp.io
           </a>
@@ -380,7 +380,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Settings size={16} style={{ color: "var(--ff-emerald)" }} />
+          <Settings size={16} style={{ color: "var(--ff-brand)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -409,7 +409,7 @@ export default function ProfilePage() {
                   <option
                     key={c.value}
                     value={c.value}
-                    style={{ background: "#111" }}
+                    style={{ background: "var(--ff-bg-card)" }}
                   >
                     {c.label}
                   </option>
@@ -437,7 +437,7 @@ export default function ProfilePage() {
                   <option
                     key={tz.value}
                     value={tz.value}
-                    style={{ background: "#111" }}
+                    style={{ background: "var(--ff-bg-card)" }}
                   >
                     {tz.label}
                   </option>
@@ -465,7 +465,7 @@ export default function ProfilePage() {
                   <option
                     key={l.value}
                     value={l.value}
-                    style={{ background: "#111" }}
+                    style={{ background: "var(--ff-bg-card)" }}
                   >
                     {l.label}
                   </option>
@@ -485,8 +485,8 @@ export default function ProfilePage() {
               disabled={isUpdating}
               className="px-6 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
               style={{
-                background: "var(--ff-emerald)",
-                color: "var(--ff-emerald-subtle)",
+                background: "var(--ff-brand)",
+                color: "var(--ff-on-brand)",
               }}
               onMouseEnter={isUpdating ? undefined : onHoverEnterBtnEmerald}
               onMouseLeave={isUpdating ? undefined : onHoverLeaveBtnEmerald}
@@ -508,7 +508,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Lock size={16} style={{ color: "var(--ff-emerald)" }} />
+          <Lock size={16} style={{ color: "var(--ff-brand)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -630,8 +630,8 @@ export default function ProfilePage() {
               disabled={isChanging}
               className="px-6 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
               style={{
-                background: "var(--ff-emerald)",
-                color: "var(--ff-emerald-subtle)",
+                background: "var(--ff-brand)",
+                color: "var(--ff-on-brand)",
               }}
               onMouseEnter={isChanging ? undefined : onHoverEnterBtnEmerald}
               onMouseLeave={isChanging ? undefined : onHoverLeaveBtnEmerald}
@@ -647,14 +647,14 @@ export default function ProfilePage() {
       {/* Modal de zoom do avatar */}
       {showZoom && currentAvatar && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ff-overlay)] backdrop-blur-sm"
           onClick={() => setShowZoom(false)}
         >
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <img
               src={currentAvatar}
               alt="Avatar"
-              className="rounded-2xl shadow-2xl"
+              className="rounded-2xl shadow-[var(--ff-shadow-pop)]"
               style={{
                 maxWidth: "80vw",
                 maxHeight: "80dvh",

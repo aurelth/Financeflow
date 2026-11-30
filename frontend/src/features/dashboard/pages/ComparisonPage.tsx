@@ -65,7 +65,7 @@ export default function ComparisonPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2">
-          <GitCompare size={16} style={{ color: 'var(--ff-emerald)' }} /> {/* Verde */}
+          <GitCompare size={16} style={{ color: 'var(--ff-brand)' }} /> {/* Verde */}
           <span className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
             Períodos selecionados
           </span>
@@ -76,7 +76,7 @@ export default function ComparisonPage() {
       {/* Loading spinner verde */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 

@@ -60,11 +60,11 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="dialog"
         aria-label="Transferir entre contas"
-        className="w-full max-w-md rounded-2xl shadow-2xl"
+        className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div
@@ -72,7 +72,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
           style={{ borderBottom: '1px solid var(--ff-border)' }}
         >
           <h2 className="font-semibold flex items-center gap-2" style={{ color: 'var(--ff-text-primary)' }}>
-            <ArrowLeftRight size={16} style={{ color: '#818cf8' }} />
+            <ArrowLeftRight size={16} style={{ color: 'var(--ff-transfer)' }} />
             Transferir entre contas
           </h2>
           <button onClick={onClose} aria-label="Fechar" style={{ color: 'var(--ff-text-muted)' }}>
@@ -113,7 +113,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
           </div>
 
           {sameAccount && (
-            <p role="alert" className="text-xs" style={{ color: '#f87171' }}>
+            <p role="alert" className="text-xs" style={{ color: 'var(--ff-expense)' }}>
               A conta de origem e a de destino devem ser diferentes.
             </p>
           )}
@@ -174,7 +174,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
             onClick={handleSubmit}
             disabled={!canSubmit}
             className="h-9 px-4 rounded-xl text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
           >
             {createTransfer.isPending ? 'Salvando...' : 'Transferir'}
           </button>

@@ -72,7 +72,7 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
           {...register('name')}
           placeholder="Ex: Alimentação"
           style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
+          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
         />
         {errors.name && <p className="text-xs" style={{ color: 'var(--ff-expense)' }}>{errors.name.message}</p>}
@@ -98,8 +98,8 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
                     className="flex-1 py-2 rounded-xl text-sm font-medium transition-all duration-200"
                     style={field.value === opt.value
                       ? opt.value === TransactionType.Income
-                        ? { background: 'rgba(16,185,129,0.1)', color: 'var(--ff-income)', border: '1px solid rgba(16,185,129,0.4)' }
-                        : { background: 'rgba(244,63,94,0.1)', color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.4)' }
+                        ? { background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)', color: 'var(--ff-income)', border: '1px solid color-mix(in srgb, var(--ff-income) 40%, transparent)' }
+                        : { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 40%, transparent)' }
                       : { background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-muted)', border: '1px solid var(--ff-border)' }
                     }
                   >
@@ -141,7 +141,7 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
           onClick={onCancel}
           className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors"
           style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
           Cancelar
@@ -150,9 +150,9 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
           type="submit"
           disabled={isPending}
           className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
             ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Salvando...</span>

@@ -27,7 +27,7 @@ export default function MonthYearPicker({
   onChange,
   maxMonth,
   maxYear,
-  colorClass = 'text-slate-200',
+  colorClass = 'text-ff-text-primary',
 }: MonthYearPickerProps) {
   const [showPicker, setShowPicker] = useState(false)
   const [pickerYear, setPickerYear] = useState(year)
@@ -73,11 +73,11 @@ export default function MonthYearPicker({
 
   return (
     <div className="relative">
-      <div className="flex items-center justify-between bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 gap-2">
+      <div className="flex items-center justify-between bg-ff-elevated border border-ff-border rounded-xl px-4 py-2.5 gap-2">
         {/* Seta esquerda */}
         <button
           onClick={handlePrevMonth}
-          className="p-1 text-slate-400 hover:text-slate-200 transition-colors flex-shrink-0"
+          className="p-1 text-ff-text-muted hover:text-ff-text-primary transition-colors flex-shrink-0"
         >
           <ChevronLeft size={16} />
         </button>
@@ -97,7 +97,7 @@ export default function MonthYearPicker({
           <ChevronDown
             size={14}
             className={cn(
-              'transition-transform duration-200 text-slate-400',
+              'transition-transform duration-200 text-ff-text-muted',
               showPicker && 'rotate-180'
             )}
           />
@@ -107,7 +107,7 @@ export default function MonthYearPicker({
         <button
           onClick={handleNextMonth}
           disabled={!!isAtMax}
-          className="p-1 text-slate-400 hover:text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+          className="p-1 text-ff-text-muted hover:text-ff-text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex-shrink-0"
         >
           <ChevronRight size={16} />
         </button>
@@ -115,21 +115,21 @@ export default function MonthYearPicker({
 
       {/* Picker dropdown */}
       {showPicker && (
-        <div className="absolute z-50 top-full mt-2 left-0 right-0 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-4 min-w-[240px]">
+        <div className="absolute z-50 top-full mt-2 left-0 right-0 bg-ff-card border border-ff-border rounded-2xl shadow-[var(--ff-shadow-pop)] p-4 min-w-[240px]">
 
           {/* Seletor de ano */}
           <div className="flex items-center justify-between mb-3">
             <button
               onClick={handlePrevYear}
-              className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all"
+              className="p-1.5 text-ff-text-muted hover:text-ff-text-primary hover:bg-ff-elevated rounded-lg transition-all"
             >
               <ChevronLeft size={14} />
             </button>
-            <span className="text-slate-200 font-semibold text-sm">{pickerYear}</span>
+            <span className="text-ff-text-primary font-semibold text-sm">{pickerYear}</span>
             <button
               onClick={handleNextYear}
               disabled={pickerYear >= currentYear}
-              className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="p-1.5 text-ff-text-muted hover:text-ff-text-primary hover:bg-ff-elevated rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-all"
             >
               <ChevronRight size={14} />
             </button>
@@ -150,10 +150,10 @@ export default function MonthYearPicker({
                   className={cn(
                     'py-1.5 rounded-lg text-xs font-medium transition-all',
                     isSelected
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-ff-brand text-ff-on-brand'
                       : disabled
-                        ? 'text-slate-600 cursor-not-allowed'
-                        : 'text-slate-300 hover:bg-slate-800 hover:text-slate-100'
+                        ? 'text-ff-text-muted opacity-40 cursor-not-allowed'
+                        : 'text-ff-text-secondary hover:bg-ff-elevated hover:text-ff-text-primary'
                   )}
                 >
                   {label}

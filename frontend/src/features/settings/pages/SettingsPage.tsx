@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Bell, LogOut, Trash2, Loader2, TriangleAlert, Globe, PlayCircle } from 'lucide-react'
+import { Bell, LogOut, Trash2, Loader2, TriangleAlert, Globe, PlayCircle, Palette } from 'lucide-react'
+import ThemeOptions from '@/components/theme/ThemeOptions'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import i18n, { SUPPORTED_LANGUAGES, LANGUAGE_LABELS } from '@/lib/i18n'
@@ -52,12 +53,12 @@ function Toggle({ label, description, checked, onChange }: ToggleProps) {
         type="button"
         onClick={() => onChange(!checked)}
         className="relative flex-shrink-0 w-11 h-6 rounded-full transition-colors duration-200 focus:outline-none"
-        style={{ background: checked ? 'var(--ff-emerald)' : 'var(--ff-bg-elevated)' }}
+        style={{ background: checked ? 'var(--ff-brand)' : 'var(--ff-bg-elevated)' }}
       >
         <span
           className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-transform duration-200"
           style={{
-            background: '#fff',
+            background: checked ? 'var(--ff-on-brand)' : 'var(--ff-text-muted)',
             transform:  checked ? 'translateX(20px)' : 'translateX(0)',
             boxShadow:  '0 1px 3px rgba(0,0,0,0.3)',
           }}
@@ -134,7 +135,7 @@ export default function SettingsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
       </div>
     )
   }
@@ -157,7 +158,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <Globe size={16} style={{ color: 'var(--ff-emerald)' }} />
+          <Globe size={16} style={{ color: 'var(--ff-brand)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {t('settings:sections.language')}
           </h2>
@@ -174,12 +175,12 @@ export default function SettingsPage() {
               disabled={isSavingLang}
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all disabled:opacity-50"
               style={selectedLanguage === lang
-                ? { background: 'var(--ff-emerald-subtle)', border: '1px solid var(--ff-emerald)', color: 'var(--ff-emerald)' }
+                ? { background: 'var(--ff-brand-soft)', border: '1px solid var(--ff-brand)', color: 'var(--ff-brand)' }
                 : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }
               }
               onMouseEnter={e => {
                 if (selectedLanguage !== lang)
-                  e.currentTarget.style.borderColor = 'var(--ff-emerald)'
+                  e.currentTarget.style.borderColor = 'var(--ff-brand)'
               }}
               onMouseLeave={e => {
                 if (selectedLanguage !== lang)
@@ -191,11 +192,28 @@ export default function SettingsPage() {
               </span>
               {LANGUAGE_LABELS[lang]}
               {selectedLanguage === lang && (
-                <span className="ml-auto text-xs" style={{ color: 'var(--ff-emerald)' }}>✓</span>
+                <span className="ml-auto text-xs" style={{ color: 'var(--ff-brand)' }}>✓</span>
               )}
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Aparência */}
+      <div
+        className="rounded-2xl p-6"
+        style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
+      >
+        <div className="flex items-center gap-2 mb-2">
+          <Palette size={16} style={{ color: 'var(--ff-brand)' }} />
+          <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
+            {t('settings:sections.appearance')}
+          </h2>
+        </div>
+        <p className="text-xs mb-5" style={{ color: 'var(--ff-text-muted)' }}>
+          {t('settings:appearance.subtitle')}
+        </p>
+        <ThemeOptions />
       </div>
 
       {/* Notificações */}
@@ -204,7 +222,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <Bell size={16} style={{ color: 'var(--ff-emerald)' }} />
+          <Bell size={16} style={{ color: 'var(--ff-brand)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {t('settings:sections.notifications')}
           </h2>
@@ -285,7 +303,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <PlayCircle size={16} style={{ color: 'var(--ff-emerald)' }} />
+          <PlayCircle size={16} style={{ color: 'var(--ff-brand)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             Tutorial
           </h2>
@@ -326,7 +344,7 @@ export default function SettingsPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div className="flex items-center gap-2 mb-2">
-          <LogOut size={16} style={{ color: 'var(--ff-emerald)' }} />
+          <LogOut size={16} style={{ color: 'var(--ff-brand)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             Sessão
           </h2>
@@ -357,7 +375,7 @@ export default function SettingsPage() {
       {/* Zona de perigo */}
       <div
         className="rounded-2xl p-6"
-        style={{ background: 'rgba(244,63,94,0.04)', border: '1px solid rgba(244,63,94,0.2)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-expense) 4%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
       >
         <div className="flex items-center gap-2 mb-2">
           <TriangleAlert size={16} style={{ color: 'var(--ff-expense)' }} />
@@ -372,9 +390,9 @@ export default function SettingsPage() {
         <button
           onClick={() => setShowDeleteDialog(true)}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
-          style={{ background: 'rgba(244,63,94,0.1)', color: 'var(--ff-expense)', border: '1px solid rgba(244,63,94,0.3)' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.18)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(244,63,94,0.1)')}
+          style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', color: 'var(--ff-expense)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
+          onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 18%, transparent)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)')}
         >
           <Trash2 size={15} />
           Excluir conta

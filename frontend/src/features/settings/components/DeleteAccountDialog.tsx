@@ -29,10 +29,10 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
-        className="w-full max-w-md rounded-2xl shadow-2xl"
-        style={{ background: 'var(--ff-bg-card)', border: '1px solid rgba(244,63,94,0.3)' }}
+        className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
+        style={{ background: 'var(--ff-bg-card)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)' }}
       >
         {/* Header */}
         <div
@@ -41,7 +41,7 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
         >
           <div
             className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.2)' }}
+            style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
           >
             <Trash2 size={18} style={{ color: 'var(--ff-expense)' }} />
           </div>
@@ -105,7 +105,7 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
             disabled={deleteAccount.isPending}
             className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
             style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#222222')}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
           >
             Cancelar
@@ -114,8 +114,8 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
             onClick={handleConfirm}
             disabled={deleteAccount.isPending || !password}
             className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-            style={{ background: 'var(--ff-expense)', color: '#fff' }}
-            onMouseEnter={e => { if (!deleteAccount.isPending) e.currentTarget.style.background = '#e11d48' }}
+            style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
+            onMouseEnter={e => { if (!deleteAccount.isPending) e.currentTarget.style.background = 'var(--ff-expense-hover)' }}
             onMouseLeave={e => { if (!deleteAccount.isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
           >
             {deleteAccount.isPending

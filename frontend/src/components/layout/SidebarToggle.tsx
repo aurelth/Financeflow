@@ -26,7 +26,7 @@ export default function SidebarToggle({ className }: { className?: string }) {
             className={cn(
               'w-9 h-9 flex items-center justify-center rounded-xl transition-colors',
               'hover:bg-[var(--ff-bg-elevated)] hover:text-[var(--ff-text-primary)]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-emerald)]',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-brand)]',
               className
             )}
             style={{ color: 'var(--ff-text-muted)' }}

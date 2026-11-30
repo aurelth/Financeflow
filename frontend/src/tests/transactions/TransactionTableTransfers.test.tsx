@@ -24,7 +24,7 @@ const base: Transaction = {
   categoryId: 'cat-transfer',
   categoryName: 'Transferência',
   categoryIcon: '↔',
-  categoryColor: '#818cf8',
+  categoryColor: 'var(--ff-transfer)',
   subcategoryId: null,
   subcategoryName: null,
   createdAt: '2026-02-12T00:00:00Z',

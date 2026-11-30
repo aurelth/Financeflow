@@ -14,6 +14,7 @@ import { useTranslation }  from 'react-i18next'
 import { useSidebarStore } from '@/store/sidebarStore'
 import NotificationDropdown from '@/features/notifications/components/NotificationDropdown'
 import SidebarToggle from './SidebarToggle'
+import ThemeToggle from '@/components/theme/ThemeToggle'
 
 export default function Header() {
   const { t }              = useTranslation('common')
@@ -33,8 +34,7 @@ export default function Header() {
     <header
       className="h-16 px-4 md:px-6 flex items-center justify-between"
       style={{
-        background:   'var(--ff-bg-card)',
-        borderBottom: '1px solid var(--ff-border)',
+        background:   'var(--ff-bg-base)',
       }}
     >
       {/* Menu: hambúrguer no celular/tablet, recolher/expandir no desktop */}
@@ -58,6 +58,7 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         <NotificationDropdown />
 
         <DropdownMenu>
@@ -71,8 +72,8 @@ export default function Header() {
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0"
                 style={{
-                  background: 'var(--ff-emerald-subtle)',
-                  color:      'var(--ff-emerald)',
+                  background: 'var(--ff-brand-soft)',
+                  color:      'var(--ff-brand-ink)',
                 }}
               >
                 {initials}

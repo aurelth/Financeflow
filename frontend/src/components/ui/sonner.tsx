@@ -5,24 +5,24 @@ import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const { resolvedTheme } = useTheme()
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={(resolvedTheme === "dark" ? "dark" : "light") as ToasterProps["theme"]}
       className="toaster group"
       icons={{
         success: (
-          <CircleCheckIcon className="size-4" />
+          <CircleCheckIcon className="size-4" style={{ color: "var(--ff-income)" }} />
         ),
         info: (
-          <InfoIcon className="size-4" />
+          <InfoIcon className="size-4" style={{ color: "var(--ff-scheduled)" }} />
         ),
         warning: (
-          <TriangleAlertIcon className="size-4" />
+          <TriangleAlertIcon className="size-4" style={{ color: "var(--ff-pending)" }} />
         ),
         error: (
-          <OctagonXIcon className="size-4" />
+          <OctagonXIcon className="size-4" style={{ color: "var(--ff-expense)" }} />
         ),
         loading: (
           <Loader2Icon className="size-4 animate-spin" />
@@ -30,9 +30,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": "var(--ff-bg-card)",
+          "--normal-text": "var(--ff-text-primary)",
+          "--normal-border": "var(--ff-border)",
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }

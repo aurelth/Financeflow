@@ -46,7 +46,7 @@ export default function CategorySelect({
           className="w-full flex items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm transition-colors focus:outline-none"
           style={{
             background: "var(--ff-bg-elevated)",
-            border: `1px solid ${open ? "var(--ff-emerald)" : "var(--ff-border)"}`,
+            border: `1px solid ${open ? "var(--ff-brand)" : "var(--ff-border)"}`,
             color: selected ? "var(--ff-text-primary)" : "var(--ff-text-muted)",
           }}
         >
@@ -72,7 +72,7 @@ export default function CategorySelect({
       </PopoverTrigger>
 
       <PopoverContent
-        className="p-0 rounded-xl shadow-xl w-[var(--radix-popover-trigger-width)]"
+        className="p-0 rounded-xl shadow-[var(--ff-shadow-pop)] w-[var(--radix-popover-trigger-width)]"
         style={{
           background: "var(--ff-bg-card)",
           border: "1px solid var(--ff-border)",
@@ -105,8 +105,8 @@ export default function CategorySelect({
               onClick={() => handleSelect("")}
               className="w-full flex items-center gap-2 px-3 py-2 text-sm transition-colors"
               style={{
-                color: !value ? "var(--ff-emerald)" : "var(--ff-text-muted)",
-                background: !value ? "var(--ff-emerald-subtle)" : "transparent",
+                color: !value ? "var(--ff-brand)" : "var(--ff-text-muted)",
+                background: !value ? "var(--ff-brand-soft)" : "transparent",
               }}
               onMouseEnter={(e) => {
                 if (value)
@@ -140,10 +140,10 @@ export default function CategorySelect({
                 style={{
                   color:
                     value === c.id
-                      ? "var(--ff-emerald)"
+                      ? "var(--ff-brand)"
                       : "var(--ff-text-secondary)",
                   background:
-                    value === c.id ? "var(--ff-emerald-subtle)" : "transparent",
+                    value === c.id ? "var(--ff-brand-soft)" : "transparent",
                 }}
                 onMouseEnter={(e) => {
                   if (value !== c.id)

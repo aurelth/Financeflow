@@ -38,9 +38,9 @@ export default function AnnualSummaryTab({ data }: Props) {
 
       {/* Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <SummaryCard label="Total Receitas"   value={data.totalIncome}            color="#34d399" />
-        <SummaryCard label="Total Despesas"   value={data.totalExpenses}          color="#f87171" />
-        <SummaryCard label="Saldo Anual"      value={data.netBalance}             color={data.netBalance >= 0 ? '#34d399' : '#f87171'} />
+        <SummaryCard label="Total Receitas"   value={data.totalIncome}            color="var(--ff-income)" />
+        <SummaryCard label="Total Despesas"   value={data.totalExpenses}          color="var(--ff-expense)" />
+        <SummaryCard label="Saldo Anual"      value={data.netBalance}             color={data.netBalance >= 0 ? 'var(--ff-income)' : 'var(--ff-expense)'} />
         <SummaryCard
           label="Média Mensal"
           value={data.averageMonthlyIncome - data.averageMonthlyExpenses}
@@ -65,17 +65,17 @@ export default function AnnualSummaryTab({ data }: Props) {
 
         <ResponsiveContainer width="100%" height={300}>
           <ComposedChart data={chartData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#52525b', fontSize: 11 }}
-              axisLine={{ stroke: '#222222' }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
+              axisLine={{ stroke: 'var(--ff-border)' }}
               tickLine={false}
             />
             <YAxis
               yAxisId="bars"
               tickFormatter={formatK}
-              tick={{ fill: '#52525b', fontSize: 11 }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               width={60}
@@ -84,31 +84,31 @@ export default function AnnualSummaryTab({ data }: Props) {
               yAxisId="line"
               orientation="right"
               tickFormatter={formatK}
-              tick={{ fill: '#52525b', fontSize: 11 }}
+              tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               width={60}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#111111',
-                border: '1px solid #222222',
+                backgroundColor: 'var(--ff-bg-card)',
+                border: '1px solid var(--ff-border)',
                 borderRadius: '12px',
                 fontSize: '12px',
-                color: '#a1a1aa',
+                color: 'var(--ff-text-secondary)',
               }}
               formatter={(value) => [formatCurrency(Number(value))]}
             />
-            <Legend wrapperStyle={{ fontSize: 12, color: '#52525b' }} />
-            <Bar yAxisId="bars" dataKey="Receitas" fill="#34d399" radius={[4, 4, 0, 0]} maxBarSize={28} />
-            <Bar yAxisId="bars" dataKey="Despesas" fill="#f87171" radius={[4, 4, 0, 0]} maxBarSize={28} />
+            <Legend wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }} />
+            <Bar yAxisId="bars" dataKey="Receitas" fill="var(--ff-income)" radius={[4, 4, 0, 0]} maxBarSize={28} />
+            <Bar yAxisId="bars" dataKey="Despesas" fill="var(--ff-expense)" radius={[4, 4, 0, 0]} maxBarSize={28} />
             <Line
               yAxisId="line"
               type="monotone"
               dataKey="Saldo Acumulado"
-              stroke="#6366f1"
+              stroke="var(--ff-brand)"
               strokeWidth={2}
-              dot={{ fill: '#6366f1', r: 4 }}
+              dot={{ fill: 'var(--ff-brand)', r: 4 }}
               activeDot={{ r: 6 }}
             />
           </ComposedChart>
@@ -145,12 +145,12 @@ export default function AnnualSummaryTab({ data }: Props) {
               }}
             >
               <span style={{ color: 'var(--ff-text-primary)' }}>{m.monthName}</span>
-              <span className="text-right" style={{ color: '#34d399' }}>{formatCurrency(m.income)}</span>
-              <span className="text-right" style={{ color: '#f87171' }}>{formatCurrency(m.expenses)}</span>
-              <span className="text-right" style={{ color: m.balance >= 0 ? '#34d399' : '#f87171' }}>
+              <span className="text-right" style={{ color: 'var(--ff-income)' }}>{formatCurrency(m.income)}</span>
+              <span className="text-right" style={{ color: 'var(--ff-expense)' }}>{formatCurrency(m.expenses)}</span>
+              <span className="text-right" style={{ color: m.balance >= 0 ? 'var(--ff-income)' : 'var(--ff-expense)' }}>
                 {formatCurrency(m.balance)}
               </span>
-              <span className="text-right" style={{ color: m.cumulativeBalance >= 0 ? '#34d399' : '#f87171' }}>
+              <span className="text-right" style={{ color: m.cumulativeBalance >= 0 ? 'var(--ff-income)' : 'var(--ff-expense)' }}>
                 {formatCurrency(m.cumulativeBalance)}
               </span>
             </div>

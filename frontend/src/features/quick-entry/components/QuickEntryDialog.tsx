@@ -69,12 +69,12 @@ export default function QuickEntryDialog({ onClose, onResult }: QuickEntryDialog
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quick-entry-title"
-        className="w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        className="w-full max-w-lg rounded-2xl shadow-[var(--ff-shadow-pop)] max-h-[calc(100dvh-2rem)] overflow-y-auto"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <div
@@ -82,7 +82,7 @@ export default function QuickEntryDialog({ onClose, onResult }: QuickEntryDialog
           style={{ borderBottom: '1px solid var(--ff-border)' }}
         >
           <h2 id="quick-entry-title" className="flex items-center gap-2 font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-            <Sparkles size={18} style={{ color: 'var(--ff-emerald)' }} />
+            <Sparkles size={18} style={{ color: 'var(--ff-brand)' }} />
             {t('quickEntry.title')}
           </h2>
           <button
@@ -160,7 +160,7 @@ export default function QuickEntryDialog({ onClose, onResult }: QuickEntryDialog
 
           {error && (
             <p role="alert" className="text-sm rounded-xl px-3 py-2"
-              style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.3)', color: 'var(--ff-expense)' }}>
+              style={{ background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 30%, transparent)', color: 'var(--ff-expense)' }}>
               {error}
             </p>
           )}
@@ -194,7 +194,7 @@ export default function QuickEntryDialog({ onClose, onResult }: QuickEntryDialog
             onClick={handleSubmit}
             disabled={!canSubmit}
             className="flex-1 h-10 rounded-xl text-sm font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
+            style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
           >
             {busy && <Loader2 size={15} className="animate-spin" />}
             {busy ? t('quickEntry.reading') : t('quickEntry.submit')}

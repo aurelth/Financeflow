@@ -28,27 +28,27 @@ export default function BarChartCard({ data }: BarChartCardProps) {
 
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 5, right: 10, left: 10, bottom: 5 }} barGap={4}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fill: '#52525b', fontSize: 11 }}
-            axisLine={{ stroke: '#222222' }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
+            axisLine={{ stroke: 'var(--ff-border)' }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
-            tick={{ fill: '#52525b', fontSize: 11 }}
+            tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             width={60}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#111111',
-              border: '1px solid #222222',
+              backgroundColor: 'var(--ff-bg-card)',
+              border: '1px solid var(--ff-border)',
               borderRadius: '12px',
               fontSize: '12px',
-              color: '#a1a1aa',
+              color: 'var(--ff-text-secondary)',
             }}
             formatter={(value, name) => [
               formatCurrency(Number(value)),
@@ -57,10 +57,10 @@ export default function BarChartCard({ data }: BarChartCardProps) {
           />
           <Legend
             formatter={(value) => value === 'income' ? 'Receita' : 'Despesa'}
-            wrapperStyle={{ fontSize: 12, color: '#52525b' }}
+            wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }}
           />
-          <Bar dataKey="income"   fill="#10b981" radius={[4, 4, 0, 0]} maxBarSize={32} />
-          <Bar dataKey="expenses" fill="#f43f5e" radius={[4, 4, 0, 0]} maxBarSize={32} />
+          <Bar dataKey="income"   fill="var(--ff-income)" radius={[4, 4, 0, 0]} maxBarSize={32} />
+          <Bar dataKey="expenses" fill="var(--ff-expense)" radius={[4, 4, 0, 0]} maxBarSize={32} />
         </BarChart>
       </ResponsiveContainer>
     </div>

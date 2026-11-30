@@ -30,21 +30,21 @@ export interface TransactionSelection {
 const statusConfig: Record<TransactionStatus, { label: string; bg: string; color: string; border: string }> = {
   [TransactionStatus.Paid]: {
     label:  'Pago',
-    bg:     'rgba(16,185,129,0.1)',
+    bg:     'color-mix(in srgb, var(--ff-income) 10%, transparent)',
     color:  'var(--ff-income)',
-    border: 'rgba(16,185,129,0.2)',
+    border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
   },
   [TransactionStatus.Pending]: {
     label:  'Pendente',
-    bg:     'rgba(245,158,11,0.1)',
+    bg:     'color-mix(in srgb, var(--ff-pending) 10%, transparent)',
     color:  'var(--ff-pending)',
-    border: 'rgba(245,158,11,0.2)',
+    border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
   },
   [TransactionStatus.Scheduled]: {
     label:  'Agendado',
-    bg:     'rgba(99,102,241,0.1)',
+    bg:     'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
     color:  'var(--ff-scheduled)',
-    border: 'rgba(99,102,241,0.2)',
+    border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
   },
 }
 
@@ -70,7 +70,7 @@ function formatAmount(amount: number, type: TransactionType) {
 // Cor do valor por tipo
 function getAmountColor(type: TransactionType): string {
   if (type === TransactionType.Income)   return 'var(--ff-income)'
-  if (type === TransactionType.Transfer) return '#818cf8'
+  if (type === TransactionType.Transfer) return 'var(--ff-transfer)'
   return 'var(--ff-expense)'
 }
 
@@ -108,7 +108,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
         >
           <input
             type="checkbox"
-            className="size-5 cursor-pointer accent-[var(--ff-emerald)]"
+            className="size-5 cursor-pointer accent-[var(--ff-brand)]"
             checked={allSelected}
             ref={el => { if (el) el.indeterminate = someSelected }}
             onChange={selection.onToggleAll}
@@ -123,7 +123,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
               <th className="w-10 px-3 py-3">
                 <input
                   type="checkbox"
-                  className="size-4 cursor-pointer accent-[var(--ff-emerald)]"
+                  className="size-4 cursor-pointer accent-[var(--ff-brand)]"
                   aria-label="Selecionar todas as transações da página"
                   checked={allSelected}
                   ref={el => { if (el) el.indeterminate = someSelected }}
@@ -148,7 +148,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
             const status = resolveStatus(tx.status)
             const s      = statusConfig[status] ?? statusConfig[TransactionStatus.Paid]
             const isSelected = selection?.selectedIds.has(tx.id) ?? false
-            const rowBackground = isSelected ? 'rgba(16,185,129,0.07)' : 'var(--ff-bg-card)'
+            const rowBackground = isSelected ? 'color-mix(in srgb, var(--ff-income) 7%, transparent)' : 'var(--ff-bg-card)'
 
             return (
               <tr
@@ -165,7 +165,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                   <td className="w-10 px-3 py-3 max-md:col-start-1 max-md:row-span-3 max-md:row-start-1 max-md:self-start max-md:p-0 max-md:pt-0.5">
                     <input
                       type="checkbox"
-                      className="size-4 cursor-pointer accent-[var(--ff-emerald)] max-md:size-5"
+                      className="size-4 cursor-pointer accent-[var(--ff-brand)] max-md:size-5"
                       aria-label={`Selecionar ${tx.description || 'transação'}`}
                       checked={isSelected}
                       onChange={() => selection.onToggle(tx.id)}
@@ -198,9 +198,9 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         title={t('installments.badgeTitle', { number: tx.installmentNumber, count: tx.installmentCount })}
                         className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-md flex-shrink-0 disabled:cursor-default"
                         style={{
-                          background: 'rgba(99,102,241,0.1)',
-                          color:      '#818cf8',
-                          border:     '1px solid rgba(99,102,241,0.25)',
+                          background: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
+                          color:      'var(--ff-transfer)',
+                          border:     '1px solid color-mix(in srgb, var(--ff-scheduled) 25%, transparent)',
                         }}
                       >
                         <CreditCard size={10} />
@@ -211,9 +211,9 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                       <span
                         className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-md flex-shrink-0"
                         style={{
-                          background: 'var(--ff-emerald-subtle)',
-                          color:      'var(--ff-emerald)',
-                          border:     '1px solid rgba(16,185,129,0.2)',
+                          background: 'var(--ff-brand-soft)',
+                          color:      'var(--ff-brand)',
+                          border:     '1px solid color-mix(in srgb, var(--ff-brand) 20%, transparent)',
                         }}
                       >
                         <RefreshCw size={10} />
@@ -225,9 +225,9 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                       <span
                         className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-md flex-shrink-0"
                         style={{
-                          background: 'rgba(99,102,241,0.1)',
-                          color:      '#818cf8',
-                          border:     '1px solid rgba(99,102,241,0.2)',
+                          background: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',
+                          color:      'var(--ff-transfer)',
+                          border:     '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
                         }}
                       >
                         <ArrowLeftRight size={10} />
@@ -276,9 +276,9 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                     {type === TransactionType.Transfer ? (
                       <span
                         className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
-                        style={{ background: 'rgba(99,102,241,0.1)' }}
+                        style={{ background: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)' }}
                       >
-                        <ArrowLeftRight size={12} style={{ color: '#818cf8' }} />
+                        <ArrowLeftRight size={12} style={{ color: 'var(--ff-transfer)' }} />
                       </span>
                     ) : (
                       <span
@@ -317,7 +317,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                   {type === TransactionType.Transfer ? (                    
                     <span
                       className="text-xs px-2 py-0.5 rounded-full font-medium"
-                      style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.2)' }}
+                      style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }}
                     >
                       Transferência
                     </span>
@@ -347,7 +347,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         className="p-1.5 max-md:p-2.5 rounded-lg transition-all duration-200"
                         style={{ color: 'var(--ff-text-muted)' }}
                         onMouseEnter={e => {
-                          e.currentTarget.style.color      = '#818cf8'
+                          e.currentTarget.style.color      = 'var(--ff-transfer)'
                           e.currentTarget.style.background = 'var(--ff-bg-elevated)'
                         }}
                         onMouseLeave={e => {

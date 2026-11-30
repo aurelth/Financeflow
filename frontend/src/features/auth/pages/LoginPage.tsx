@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router-dom'
-import { Eye, EyeOff, Loader2, TrendingUp } from 'lucide-react'
+import { Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLogin } from '../api/useAuth'
@@ -15,10 +15,10 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', background: 'rgba(26,26,26,0.8)',
-  border: '1px solid var(--ff-border)', borderRadius: '12px',
+  width: '100%', background: 'var(--ff-bg-card)',
+  border: '1px solid var(--ff-border-strong)', borderRadius: '12px',
   padding: '11px 16px', color: 'var(--ff-text-primary)',
-  fontSize: '14px', outline: 'none', transition: 'border-color 0.15s', height: '44px',
+  fontSize: '14px', outline: 'none', transition: 'border-color 0.15s', height: '48px',
 }
 
 export default function LoginPage() {
@@ -31,21 +31,12 @@ export default function LoginPage() {
   })
 
   return (
-    <div
-      className="rounded-2xl p-6 sm:p-8 shadow-2xl"
-      style={{ background: 'rgba(17,17,17,0.9)', border: '1px solid var(--ff-border)', backdropFilter: 'blur(20px)' }}
-    >
-      <div className="text-center mb-8">
-        <div
-          className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4"
-          style={{ background: 'var(--ff-emerald-subtle)', border: '1px solid rgba(16,185,129,0.3)' }}
-        >
-          <TrendingUp style={{ color: 'var(--ff-emerald)' }} size={26} />
-        </div>
-        <h1 className="text-2xl font-bold" style={{ color: 'var(--ff-text-primary)' }}>
+    <div className="w-full">
+      <div className="mb-8">
+        <h1 className="text-3xl font-semibold" style={{ color: 'var(--ff-text-primary)', letterSpacing: '-0.025em' }}>
           {t('login.title')}
         </h1>
-        <p className="text-sm mt-1" style={{ color: 'var(--ff-text-muted)' }}>
+        <p className="mt-2" style={{ color: 'var(--ff-text-muted)' }}>
           {t('login.subtitle')}
         </p>
       </div>
@@ -62,8 +53,8 @@ export default function LoginPage() {
             autoComplete="email"
             {...register('email')}
             style={inputStyle}
-            onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
-            onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
+            onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
+            onBlur={e => (e.target.style.borderColor = 'var(--ff-border-strong)')}
           />
           {errors.email && <p className="text-xs" style={{ color: 'var(--ff-expense)' }}>{errors.email.message}</p>}
         </div>
@@ -75,8 +66,8 @@ export default function LoginPage() {
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs transition-colors"
-              style={{ color: 'var(--ff-emerald)' }}
+              className="text-[13px] font-semibold transition-colors"
+              style={{ color: 'var(--ff-brand-ink)' }}
             >
               {t('login.forgotPassword')}
             </Link>
@@ -89,8 +80,8 @@ export default function LoginPage() {
               autoComplete="current-password"
               {...register('password')}
               style={{ ...inputStyle, paddingRight: '44px' }}
-              onFocus={e => (e.target.style.borderColor = 'var(--ff-emerald)')}
-              onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
+              onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
+              onBlur={e => (e.target.style.borderColor = 'var(--ff-border-strong)')}
             />
             <button
               type="button"
@@ -109,10 +100,10 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full h-11 rounded-xl font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-          style={{ background: 'var(--ff-emerald)', color: 'var(--ff-emerald-subtle)' }}
-          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald-hover)' }}
-          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-emerald)' }}
+          className="w-full h-12 rounded-xl font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+          onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
+          onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
             ? <><Loader2 size={16} className="animate-spin" />{t('common:actions.loading')}</>
@@ -121,9 +112,9 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="text-center text-sm mt-6" style={{ color: 'var(--ff-text-muted)' }}>
+      <p className="text-center text-sm mt-8 pt-6" style={{ color: 'var(--ff-text-secondary)', borderTop: '1px solid var(--ff-border-strong)' }}>
         {t('login.noAccount')}{' '}
-        <Link to="/register" className="font-medium transition-colors" style={{ color: 'var(--ff-emerald)' }}>
+        <Link to="/register" className="font-semibold transition-colors" style={{ color: 'var(--ff-brand-ink)' }}>
           {t('login.register')}
         </Link>
       </p>

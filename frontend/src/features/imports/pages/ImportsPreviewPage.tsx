@@ -173,15 +173,15 @@ export default function ImportsPreviewPage() {
             }
             className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: "var(--ff-emerald)",
-              color: "var(--ff-emerald-subtle)",
+              background: "var(--ff-brand)",
+              color: "var(--ff-on-brand)",
             }}
             onMouseEnter={(e) => {
               if (canConfirm)
-                e.currentTarget.style.background = "var(--ff-emerald-hover)";
+                e.currentTarget.style.background = "var(--ff-brand-hover)";
             }}
             onMouseLeave={(e) =>
-              (e.currentTarget.style.background = "var(--ff-emerald)")
+              (e.currentTarget.style.background = "var(--ff-brand)")
             }
           >
             {isPending ? (
@@ -211,7 +211,7 @@ export default function ImportsPreviewPage() {
               className="w-9 h-9 rounded-xl flex items-center justify-center"
               style={{ background: "var(--ff-bg-elevated)" }}
             >
-              <FileText size={16} style={{ color: "var(--ff-emerald)" }} />
+              <FileText size={16} style={{ color: "var(--ff-brand)" }} />
             </div>
             <div>
               <p
@@ -249,7 +249,7 @@ export default function ImportsPreviewPage() {
           {!isProcessing && duplicateCount > 0 && (
             <div
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
-              style={{ background: "rgba(251,191,36,0.12)", color: "#fbbf24" }}
+              style={{ background: "color-mix(in srgb, var(--ff-pending) 12%, transparent)", color: "var(--ff-pending)" }}
             >
               {duplicateCount} duplicada{duplicateCount > 1 ? "s" : ""} detetada
               {duplicateCount > 1 ? "s" : ""}
@@ -264,7 +264,7 @@ export default function ImportsPreviewPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-emerald)" }}
+            style={{ color: "var(--ff-brand)" }}
           />
         </div>
       )}
@@ -278,7 +278,7 @@ export default function ImportsPreviewPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-emerald)" }}
+            style={{ color: "var(--ff-brand)" }}
           />
           <p className="text-sm" style={{ color: "var(--ff-text-muted)" }}>
             Processando o arquivo e verificando duplicatas...
@@ -291,7 +291,7 @@ export default function ImportsPreviewPage() {
         <p
           role="alert"
           className="text-sm text-center py-10"
-          style={{ color: "#f87171" }}
+          style={{ color: "var(--ff-expense)" }}
         >
           Não foi possível processar este arquivo. Envie-o novamente.
         </p>

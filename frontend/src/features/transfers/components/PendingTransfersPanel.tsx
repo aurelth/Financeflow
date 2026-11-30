@@ -24,11 +24,11 @@ export default function PendingTransfersPanel() {
     <section
       aria-label="Transferências sem par"
       className="rounded-xl overflow-hidden"
-      style={{ border: '1px solid rgba(99,102,241,0.25)' }}
+      style={{ border: '1px solid color-mix(in srgb, var(--ff-scheduled) 25%, transparent)' }}
     >
       <div
         className="flex items-center gap-2 px-4 py-3 text-sm"
-        style={{ background: 'rgba(99,102,241,0.08)', color: '#818cf8' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-transfer) 8%, transparent)', color: 'var(--ff-transfer)' }}
       >
         <ArrowLeftRight size={15} />
         <span className="font-medium">
@@ -73,7 +73,7 @@ export default function PendingTransfersPanel() {
                   disabled={link.isPending}
                   aria-label={`Vincular ${transaction.description || 'transferência'}`}
                   className="flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium disabled:opacity-50"
-                  style={{ background: 'rgba(99,102,241,0.12)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.3)' }}
+                  style={{ background: 'color-mix(in srgb, var(--ff-transfer) 12%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 30%, transparent)' }}
                 >
                   {link.isPending && <Loader2 size={12} className="animate-spin" />}
                   Vincular

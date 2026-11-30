@@ -95,19 +95,19 @@ export default function AttachmentViewer({
           onClick={handleToggleDropdown}
           className="p-1 transition-colors"
           style={{ color: 'var(--ff-text-muted)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
           title="Ver comprovante"
         >
           {triggerIcon === 'paperclip'
             ? <Paperclip size={12} />
-            : <FileText size={16} style={{ color: 'var(--ff-emerald)' }} />
+            : <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
           }
         </button>
 
         {dropdownOpen && (
           <div
-            className={`absolute z-50 left-1/2 -translate-x-1/2 w-36 rounded-xl shadow-xl overflow-hidden ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'}`}
+            className={`absolute z-50 left-1/2 -translate-x-1/2 w-36 rounded-xl shadow-[var(--ff-shadow-pop)] overflow-hidden ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'}`}
             style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
           >
             <button
@@ -117,7 +117,7 @@ export default function AttachmentViewer({
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-card)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              <Eye size={14} style={{ color: 'var(--ff-emerald)', flexShrink: 0 }} />
+              <Eye size={14} style={{ color: 'var(--ff-brand)', flexShrink: 0 }} />
               Visualizar
             </button>
             <div style={{ borderTop: '1px solid var(--ff-border)' }} />
@@ -137,9 +137,9 @@ export default function AttachmentViewer({
 
       {/* Modal de preview */}
       {previewOpen && (
-        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
           <div
-            className="w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] rounded-2xl"
+            className="w-full max-w-3xl shadow-[var(--ff-shadow-pop)] overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] rounded-2xl"
             style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
           >
             <div
@@ -147,7 +147,7 @@ export default function AttachmentViewer({
               style={{ borderBottom: '1px solid var(--ff-border)' }}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <FileText size={16} style={{ color: 'var(--ff-emerald)', flexShrink: 0 }} />
+                <FileText size={16} style={{ color: 'var(--ff-brand)', flexShrink: 0 }} />
                 <span className="text-sm truncate" style={{ color: 'var(--ff-text-secondary)' }}>
                   {fileName}
                 </span>
@@ -219,7 +219,7 @@ export default function AttachmentViewer({
             <div className="flex-1 overflow-auto" style={{ background: 'var(--ff-bg-base)' }}>
               {loading && (
                 <div className="flex items-center justify-center h-64">
-                  <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+                  <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
                 </div>
               )}
               {!loading && objectUrl && isImageContent && (
@@ -242,9 +242,9 @@ export default function AttachmentViewer({
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-2 text-sm transition-colors"
-                    style={{ color: 'var(--ff-emerald)' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald-hover)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                    style={{ color: 'var(--ff-brand)' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                   >
                     <Download size={14} />
                     Baixar arquivo

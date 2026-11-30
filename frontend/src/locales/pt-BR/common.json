@@ -46,5 +46,12 @@
     "collapseMenu": "Recolher menu",
     "expandMenu": "Expandir menu",
     "closeMenu": "Fechar menu"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "toggle": "Alterar tema"
   }
 }

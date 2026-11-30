@@ -8,19 +8,19 @@ import type { ScoreDetail } from '../types/healthscore.types'
 
 // Cores por classificação
 function getScoreColor(score: number): string {
-  if (score >= 80) return '#10b981' // verde — Excelente
-  if (score >= 60) return '#6366f1' // índigo — Bom
-  if (score >= 40) return '#f59e0b' // amarelo — Regular
-  if (score >= 20) return '#f97316' // laranja — Atenção
-  return '#f43f5e'                  // vermelho — Crítico
+  if (score >= 80) return 'var(--ff-income)' // verde — Excelente
+  if (score >= 60) return 'var(--ff-brand)' // índigo — Bom
+  if (score >= 40) return 'var(--ff-pending)' // amarelo — Regular
+  if (score >= 20) return 'var(--ff-chart-8)' // laranja — Atenção
+  return 'var(--ff-expense)'                  // vermelho — Crítico
 }
 
 function getScoreBg(score: number): string {
-  if (score >= 80) return 'rgba(16,185,129,0.1)'
-  if (score >= 60) return 'rgba(99,102,241,0.1)'
-  if (score >= 40) return 'rgba(245,158,11,0.1)'
-  if (score >= 20) return 'rgba(249,115,22,0.1)'
-  return 'rgba(244,63,94,0.1)'
+  if (score >= 80) return 'color-mix(in srgb, var(--ff-income) 10%, transparent)'
+  if (score >= 60) return 'color-mix(in srgb, var(--ff-brand) 6%, transparent)'
+  if (score >= 40) return 'color-mix(in srgb, var(--ff-pending) 10%, transparent)'
+  if (score >= 20) return 'color-mix(in srgb, var(--ff-pending) 10%, transparent)'
+  return 'color-mix(in srgb, var(--ff-expense) 10%, transparent)'
 }
 
 // Gauge semicircular em SVG
@@ -151,7 +151,7 @@ export default function HealthScorePage() {
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
-          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-emerald)' }} />
+          <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
         </div>
       )}
 
@@ -201,7 +201,7 @@ export default function HealthScorePage() {
               </h2>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={history} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-border)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ff-chart-grid)" vertical={false} />
                   <XAxis
                     dataKey="monthLabel"
                     tick={{ fontSize: 12, fill: 'var(--ff-text-muted)' }}
@@ -227,9 +227,9 @@ export default function HealthScorePage() {
                   <Line
                     type="monotone"
                     dataKey="score"
-                    stroke="var(--ff-emerald)"
+                    stroke="var(--ff-brand)"
                     strokeWidth={2}
-                    dot={{ fill: 'var(--ff-emerald)', strokeWidth: 0, r: 4 }}
+                    dot={{ fill: 'var(--ff-brand)', strokeWidth: 0, r: 4 }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>

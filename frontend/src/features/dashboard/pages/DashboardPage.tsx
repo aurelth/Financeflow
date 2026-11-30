@@ -42,6 +42,7 @@ interface SummaryCardProps {
   icon: React.ReactNode;
   iconBg: string;
   subtitle?: string;
+  hero?: boolean;
 }
 
 function SummaryCard({
@@ -50,31 +51,41 @@ function SummaryCard({
   icon,
   iconBg,
   subtitle,
+  hero,
 }: SummaryCardProps) {
+  const muted = hero ? "var(--ff-on-hero)" : "var(--ff-text-muted)";
   return (
     <div
       className="rounded-2xl p-5 flex items-center gap-4"
-      style={{
-        background: "var(--ff-bg-card)",
-        border: "1px solid var(--ff-border)",
-      }}
+      style={
+        hero
+          ? { background: "var(--ff-hero)", color: "var(--ff-on-hero)" }
+          : {
+              background: "var(--ff-bg-card)",
+              border: "1px solid var(--ff-border)",
+            }
+      }
     >
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-        style={{ background: iconBg }}
+        style={{
+          background: hero
+            ? "color-mix(in srgb, var(--ff-on-hero) 18%, transparent)"
+            : iconBg,
+        }}
       >
         {icon}
       </div>
       <div>
         <p
           className="text-xs uppercase tracking-wide mb-0.5"
-          style={{ color: "var(--ff-text-muted)" }}
+          style={{ color: muted, opacity: hero ? 0.9 : 1 }}
         >
           {title}
         </p>
         <p
           className="text-lg font-semibold"
-          style={{ color: "var(--ff-text-primary)" }}
+          style={{ color: hero ? "var(--ff-on-hero)" : "var(--ff-text-primary)" }}
         >
           {value.toLocaleString("pt-BR", {
             style: "currency",
@@ -84,7 +95,7 @@ function SummaryCard({
         {subtitle && (
           <p
             className="text-xs mt-0.5"
-            style={{ color: "var(--ff-text-muted)" }}
+            style={{ color: muted, opacity: hero ? 0.9 : 1 }}
           >
             {subtitle}
           </p>
@@ -204,19 +215,10 @@ export default function DashboardPage() {
       {/* Diferença entre o saldo do extrato e o calculado — some quando tudo está conciliado */}
       <ReconciliationAlert />
 
-      {/* Filtro por conta — oculto quando só existe uma */}
-      <div className="max-w-xs">
-        <AccountSelect
-          value={accountId}
-          onChange={setAccountId}
-          emptyOption="all"
-          hideWhenSingle
-        />
-      </div>
-
-      {/* Seletor de mês/ano */}
+      {/* Seletor de mês/ano + filtro por conta (oculto quando só existe uma) */}
+      <div className="flex flex-wrap items-center gap-3">
       <div
-        className="flex items-center justify-between rounded-2xl px-5 py-3"
+        className="flex items-center justify-between gap-2 rounded-2xl px-3 py-0.5 w-full sm:w-72"
         style={{
           background: "var(--ff-bg-card)",
           border: "1px solid var(--ff-border)",
@@ -260,13 +262,24 @@ export default function DashboardPage() {
         </button>
       </div>
 
+      {/* Filtro por conta — oculto quando só existe uma */}
+      <div className="w-full sm:w-64">
+        <AccountSelect
+          value={accountId}
+          onChange={setAccountId}
+          emptyOption="all"
+          hideWhenSingle
+        />
+      </div>
+      </div>
+
       {/* Loading */}
       {isLoading && (
         <div className="flex items-center justify-center py-20">
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-emerald)" }}
+            style={{ color: "var(--ff-brand)" }}
           />
         </div>
       )}
@@ -276,12 +289,19 @@ export default function DashboardPage() {
           {/* Cards de sumário */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <SummaryCard
+              hero
+              title="Saldo"
+              value={summary?.balance ?? 0}
+              icon={<Wallet size={20} style={{ color: "var(--ff-on-hero)" }} />}
+              iconBg="transparent"
+            />
+            <SummaryCard
               title="Receitas"
               value={summary?.totalIncome ?? 0}
               icon={
                 <TrendingUp size={20} style={{ color: "var(--ff-income)" }} />
               }
-              iconBg="rgba(16, 185, 129, 0.1)"
+              iconBg="color-mix(in srgb, var(--ff-income) 10%, transparent)"
             />
             <SummaryCard
               title="Despesas"
@@ -292,15 +312,7 @@ export default function DashboardPage() {
                   style={{ color: "var(--ff-expense)" }}
                 />
               }
-              iconBg="rgba(244, 63, 94, 0.1)"
-            />
-            <SummaryCard
-              title="Saldo"
-              value={summary?.balance ?? 0}
-              icon={
-                <Wallet size={20} style={{ color: "var(--ff-scheduled)" }} />
-              }
-              iconBg="rgba(99, 102, 241, 0.1)"
+              iconBg="color-mix(in srgb, var(--ff-expense) 10%, transparent)"
             />
             <SummaryCard
               title="Saldo Projetado"
@@ -311,7 +323,7 @@ export default function DashboardPage() {
                   style={{ color: "var(--ff-pending)" }}
                 />
               }
-              iconBg="rgba(245, 158, 11, 0.1)"
+              iconBg="color-mix(in srgb, var(--ff-pending) 10%, transparent)"
               subtitle="Inclui transações agendadas"
             />
           </div>

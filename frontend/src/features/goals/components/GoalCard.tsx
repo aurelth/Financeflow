@@ -11,18 +11,18 @@ interface GoalCardProps {
 
 function getStatusStyle(status: GoalProgressResultDto['status']): { color: string; bg: string; label: string } {
   switch (status) {
-    case 'OnTrack':   return { color: 'var(--ff-income)',    bg: 'rgba(16,185,129,0.1)',  label: 'Em dia'     }
-    case 'Behind':    return { color: 'var(--ff-pending)',   bg: 'rgba(245,158,11,0.1)',  label: 'Atrasada'   }
-    case 'Completed': return { color: 'var(--ff-emerald)',   bg: 'rgba(16,185,129,0.15)', label: 'Concluída'  }
-    case 'Overdue':   return { color: 'var(--ff-expense)',   bg: 'rgba(244,63,94,0.1)',   label: 'Vencida'    }
+    case 'OnTrack':   return { color: 'var(--ff-income)',    bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  label: 'Em dia'     }
+    case 'Behind':    return { color: 'var(--ff-pending)',   bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  label: 'Atrasada'   }
+    case 'Completed': return { color: 'var(--ff-income)',   bg: 'color-mix(in srgb, var(--ff-income) 15%, transparent)', label: 'Concluída'  }
+    case 'Overdue':   return { color: 'var(--ff-expense)',   bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)',   label: 'Vencida'    }
   }
 }
 
 function getProgressColor(percentage: number): string {
-  if (percentage >= 80) return '#10b981'
-  if (percentage >= 50) return '#6366f1'
-  if (percentage >= 25) return '#f59e0b'
-  return '#f43f5e'
+  if (percentage >= 80) return 'var(--ff-income)'
+  if (percentage >= 50) return 'var(--ff-brand)'
+  if (percentage >= 25) return 'var(--ff-pending)'
+  return 'var(--ff-expense)'
 }
 
 function fmt(v: number) {
@@ -33,7 +33,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
   const [showContributions, setShowContributions] = useState(false)
 
   const statusStyle   = getStatusStyle(goal.status)
-  const progressColor = goal.isCompleted ? '#10b981' : getProgressColor(goal.progressPercentage)
+  const progressColor = goal.isCompleted ? 'var(--ff-income)' : getProgressColor(goal.progressPercentage)
   const percentage    = goal.progressPercentage
   const radius        = 54
   const circumference = 2 * Math.PI * radius
@@ -189,7 +189,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                 onClick={() => setShowContributions(true)}
                 className="flex items-center gap-1 text-xs transition-colors"
                 style={{ color: 'var(--ff-text-muted)' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-emerald)')}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
               >
                 <History size={12} />
@@ -207,7 +207,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
             )}
 
             {goal.isCompleted && (
-              <span className="text-xs" style={{ color: 'var(--ff-emerald)' }}>🎉 Meta concluída!</span>
+              <span className="text-xs" style={{ color: 'var(--ff-income)' }}>🎉 Meta concluída!</span>
             )}
           </div>
         </div>

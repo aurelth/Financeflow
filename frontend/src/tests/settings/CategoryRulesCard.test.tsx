@@ -26,7 +26,7 @@ function makeRule(n: number, overrides: Partial<CategoryRule> = {}): CategoryRul
     categoryId:    'cat-1',
     categoryName:  'Compras',
     categoryIcon:  '🛒',
-    categoryColor: '#f59e0b',
+    categoryColor: 'var(--ff-pending)',
     hitCount:      n,
     lastUsedAt:    '2026-02-10T00:00:00Z',
     ...overrides,
