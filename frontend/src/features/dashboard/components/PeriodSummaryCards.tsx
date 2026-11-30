@@ -10,8 +10,8 @@ const PERIOD_STYLES = [
   {
     bg:     'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)',
     border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
-    dot:    'var(--ff-brand)',
-    text:   'var(--ff-brand)',
+    dot:    'var(--ff-scheduled)',
+    text:   'var(--ff-scheduled)',
   },
   {
     bg:     'color-mix(in srgb, var(--ff-income) 8%, transparent)',

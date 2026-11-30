@@ -105,7 +105,7 @@ export default function CategorySelect({
               onClick={() => handleSelect("")}
               className="w-full flex items-center gap-2 px-3 py-2 text-sm transition-colors"
               style={{
-                color: !value ? "var(--ff-brand)" : "var(--ff-text-muted)",
+                color: !value ? "var(--ff-brand-ink)" : "var(--ff-text-muted)",
                 background: !value ? "var(--ff-brand-soft)" : "transparent",
               }}
               onMouseEnter={(e) => {
@@ -140,7 +140,7 @@ export default function CategorySelect({
                 style={{
                   color:
                     value === c.id
-                      ? "var(--ff-brand)"
+                      ? "var(--ff-brand-ink)"
                       : "var(--ff-text-secondary)",
                   background:
                     value === c.id ? "var(--ff-brand-soft)" : "transparent",

@@ -89,7 +89,7 @@ export default function AssistantPage() {
               className="w-16 h-16 rounded-2xl flex items-center justify-center"
               style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
             >
-              <Sparkles size={28} style={{ color: 'var(--ff-brand)' }} />
+              <Sparkles size={28} style={{ color: 'var(--ff-brand-ink)' }} />
             </div>
             <div className="text-center">
               <p className="text-base font-semibold mb-1" style={{ color: 'var(--ff-text-primary)' }}>
@@ -111,7 +111,7 @@ export default function AssistantPage() {
                     border:     '1px solid var(--ff-border)',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.color      = 'var(--ff-brand)'
+                    e.currentTarget.style.color      = 'var(--ff-brand-ink)'
                     e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-brand) 8%, transparent)'
                     e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--ff-income) 30%, transparent)'
                   }}
@@ -140,7 +140,7 @@ export default function AssistantPage() {
                 className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
                 style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
               >
-                <Bot size={16} style={{ color: 'var(--ff-brand)' }} />
+                <Bot size={16} style={{ color: 'var(--ff-brand-ink)' }} />
               </div>
             )}
 
@@ -174,7 +174,7 @@ export default function AssistantPage() {
               className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
               style={{ background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)' }}
             >
-              <Bot size={16} style={{ color: 'var(--ff-brand)' }} />
+              <Bot size={16} style={{ color: 'var(--ff-brand-ink)' }} />
             </div>
             <div
               className="rounded-2xl px-4 py-3 flex items-center gap-1.5"
@@ -184,7 +184,7 @@ export default function AssistantPage() {
                 borderBottomLeftRadius: '4px',
               }}
             >
-              <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+              <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
               <span className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
                 A analisar os seus dados...
               </span>

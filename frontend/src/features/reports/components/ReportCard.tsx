@@ -83,7 +83,7 @@ export default function ReportCard({ report }: ReportCardProps) {
           className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
           style={{ background: 'var(--ff-brand-soft)', border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)' }}
         >
-          <span className="text-xs font-bold" style={{ color: 'var(--ff-brand)' }}>CSV</span>
+          <span className="text-xs font-bold" style={{ color: 'var(--ff-brand-ink)' }}>CSV</span>
         </div>
         <div>
           <p className="font-medium text-sm" style={{ color: 'var(--ff-text-primary)' }}>

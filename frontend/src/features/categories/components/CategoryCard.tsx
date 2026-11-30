@@ -64,7 +64,7 @@ export default function CategoryCard({
                 className="p-1.5 max-md:p-2 rounded-lg transition-all duration-200"
                 style={{ color: 'var(--ff-text-muted)' }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.color = 'var(--ff-brand)'
+                  e.currentTarget.style.color = 'var(--ff-brand-ink)'
                   e.currentTarget.style.background = 'var(--ff-bg-elevated)'
                 }}
                 onMouseLeave={e => {

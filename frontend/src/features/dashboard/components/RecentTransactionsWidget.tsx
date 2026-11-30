@@ -72,9 +72,9 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
         <button
           onClick={() => navigate('/transactions')}
           className="flex items-center gap-1 text-xs transition-colors"
-          style={{ color: 'var(--ff-brand)' }}
+          style={{ color: 'var(--ff-brand-ink)' }}
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
         >
           Ver todas
           <ArrowRight size={12} />

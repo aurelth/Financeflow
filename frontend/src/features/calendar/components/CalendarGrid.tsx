@@ -95,7 +95,7 @@ export default function CalendarGrid({ year, month, days, today, selectedKey, on
               >
                 <span
                   className="text-xs font-medium"
-                  style={{ color: isToday ? 'var(--ff-brand)' : 'var(--ff-text-secondary)' }}
+                  style={{ color: isToday ? 'var(--ff-brand-ink)' : 'var(--ff-text-secondary)' }}
                 >
                   {cell.day}
                 </span>

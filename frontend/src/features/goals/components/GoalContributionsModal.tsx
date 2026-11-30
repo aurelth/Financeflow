@@ -81,7 +81,7 @@ export default function GoalContributionsModal({
             </p>
             <p
               className="text-sm font-semibold"
-              style={{ color: "var(--ff-brand)" }}
+              style={{ color: "var(--ff-brand-ink)" }}
             >
               {fmt(goal.accumulatedAmount)}
             </p>
@@ -117,7 +117,7 @@ export default function GoalContributionsModal({
               <Loader2
                 size={20}
                 className="animate-spin"
-                style={{ color: "var(--ff-brand)" }}
+                style={{ color: "var(--ff-brand-ink)" }}
               />
             </div>
           )}
@@ -128,7 +128,7 @@ export default function GoalContributionsModal({
                 className="w-12 h-12 rounded-xl flex items-center justify-center"
                 style={{ background: "color-mix(in srgb, var(--ff-income) 10%, transparent)" }}
               >
-                <Receipt size={20} style={{ color: "var(--ff-brand)" }} />
+                <Receipt size={20} style={{ color: "var(--ff-brand-ink)" }} />
               </div>
               <p
                 className="text-sm text-center"
@@ -192,7 +192,7 @@ export default function GoalContributionsModal({
                     </div>
                     <p
                       className="text-sm font-semibold"
-                      style={{ color: "var(--ff-brand)" }}
+                      style={{ color: "var(--ff-brand-ink)" }}
                     >
                       {fmt(tx.amount)}
                     </p>

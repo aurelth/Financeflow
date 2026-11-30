@@ -279,7 +279,7 @@ export default function DashboardPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-brand)" }}
+            style={{ color: "var(--ff-brand-ink)" }}
           />
         </div>
       )}

@@ -95,13 +95,13 @@ export default function AttachmentViewer({
           onClick={handleToggleDropdown}
           className="p-1 transition-colors"
           style={{ color: 'var(--ff-text-muted)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
           title="Ver comprovante"
         >
           {triggerIcon === 'paperclip'
             ? <Paperclip size={12} />
-            : <FileText size={16} style={{ color: 'var(--ff-brand)' }} />
+            : <FileText size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           }
         </button>
 
@@ -117,7 +117,7 @@ export default function AttachmentViewer({
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-card)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              <Eye size={14} style={{ color: 'var(--ff-brand)', flexShrink: 0 }} />
+              <Eye size={14} style={{ color: 'var(--ff-brand-ink)', flexShrink: 0 }} />
               Visualizar
             </button>
             <div style={{ borderTop: '1px solid var(--ff-border)' }} />
@@ -147,7 +147,7 @@ export default function AttachmentViewer({
               style={{ borderBottom: '1px solid var(--ff-border)' }}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <FileText size={16} style={{ color: 'var(--ff-brand)', flexShrink: 0 }} />
+                <FileText size={16} style={{ color: 'var(--ff-brand-ink)', flexShrink: 0 }} />
                 <span className="text-sm truncate" style={{ color: 'var(--ff-text-secondary)' }}>
                   {fileName}
                 </span>
@@ -219,7 +219,7 @@ export default function AttachmentViewer({
             <div className="flex-1 overflow-auto" style={{ background: 'var(--ff-bg-base)' }}>
               {loading && (
                 <div className="flex items-center justify-center h-64">
-                  <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+                  <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
                 </div>
               )}
               {!loading && objectUrl && isImageContent && (
@@ -242,9 +242,9 @@ export default function AttachmentViewer({
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-2 text-sm transition-colors"
-                    style={{ color: 'var(--ff-brand)' }}
+                    style={{ color: 'var(--ff-brand-ink)' }}
                     onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                   >
                     <Download size={14} />
                     Baixar arquivo

@@ -10,7 +10,7 @@ import {
 import type { AdminUser } from '../types/admin.types'
 
 const badgeStyle = (isActive: boolean, role: string) => {
-  if (role === 'Admin') return { background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
+  if (role === 'Admin') return { background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
   if (!isActive)        return { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)',   color: 'var(--ff-expense)',  border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)'  }
   return                       { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)',  color: 'var(--ff-transfer)',             border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }
 }
@@ -103,7 +103,7 @@ export default function AdminUsersPage() {
                 className="px-3 py-2 rounded-xl text-xs font-medium transition-colors"
                 style={{
                   background: active ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
-                  color:      active ? 'var(--ff-brand)'         : 'var(--ff-text-muted)',
+                  color:      active ? 'var(--ff-brand-ink)'         : 'var(--ff-text-muted)',
                   border:     active ? '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' : '1px solid var(--ff-border)',
                 }}
               >
@@ -121,7 +121,7 @@ export default function AdminUsersPage() {
       >
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand)' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
           </div>
         ) : (
           <>
@@ -185,7 +185,7 @@ export default function AdminUsersPage() {
                               className="p-1.5 rounded-lg transition-colors"
                               title="Reativar"
                               style={{ color: 'var(--ff-text-muted)' }}
-                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                             >
                               <UserCheck size={15} />
@@ -198,7 +198,7 @@ export default function AdminUsersPage() {
                               className="p-1.5 rounded-lg transition-colors"
                               title="Promover a Admin"
                               style={{ color: 'var(--ff-text-muted)' }}
-                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand)')}
+                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                             >
                               <ShieldCheck size={15} />

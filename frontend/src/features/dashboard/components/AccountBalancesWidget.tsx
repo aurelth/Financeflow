@@ -37,7 +37,7 @@ export default function AccountBalancesWidget() {
         <Link
           to="/accounts"
           className="text-xs font-medium"
-          style={{ color: 'var(--ff-brand)' }}
+          style={{ color: 'var(--ff-brand-ink)' }}
         >
           {t('dashboardWidget.viewAll')}
         </Link>

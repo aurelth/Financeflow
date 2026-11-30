@@ -192,7 +192,7 @@ export default function ProfilePage() {
         <Loader2
           size={24}
           className="animate-spin"
-          style={{ color: "var(--ff-brand)" }}
+          style={{ color: "var(--ff-brand-ink)" }}
         />
       </div>
     );
@@ -224,7 +224,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Camera size={16} style={{ color: "var(--ff-brand)" }} />
+          <Camera size={16} style={{ color: "var(--ff-brand-ink)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -326,7 +326,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <User size={16} style={{ color: "var(--ff-brand)" }} />
+          <User size={16} style={{ color: "var(--ff-brand-ink)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -365,7 +365,7 @@ export default function ProfilePage() {
           <a
             href="mailto:contato@financeflowapp.io"
             className="transition-opacity hover:opacity-75"
-            style={{ color: "var(--ff-brand)" }}
+            style={{ color: "var(--ff-brand-ink)" }}
           >
             contato@financeflowapp.io
           </a>
@@ -381,7 +381,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Settings size={16} style={{ color: "var(--ff-brand)" }} />
+          <Settings size={16} style={{ color: "var(--ff-brand-ink)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
@@ -494,7 +494,7 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-2 mb-5">
-          <Lock size={16} style={{ color: "var(--ff-brand)" }} />
+          <Lock size={16} style={{ color: "var(--ff-brand-ink)" }} />
           <h2
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}

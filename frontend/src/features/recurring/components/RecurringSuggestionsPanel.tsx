@@ -55,7 +55,7 @@ export default function RecurringSuggestionsPanel() {
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         className="w-full flex items-center gap-2 px-4 py-3 text-sm text-left"
-        style={{ background: 'color-mix(in srgb, var(--ff-brand) 8%, transparent)', color: 'var(--ff-brand)' }}
+        style={{ background: 'color-mix(in srgb, var(--ff-brand) 8%, transparent)', color: 'var(--ff-brand-ink)' }}
       >
         <CalendarClock size={15} />
         <span className="font-medium" data-testid="recurring-summary">
@@ -115,7 +115,7 @@ export default function RecurringSuggestionsPanel() {
                     disabled={busy || confirm.isPending || dismiss.isPending}
                     aria-label={`${t('recurring.confirm')} ${item.description}`}
                     className="flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium disabled:opacity-50"
-                    style={{ background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
+                    style={{ background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }}
                   >
                     {busy && confirm.isPending && <Loader2 size={12} className="animate-spin" />}
                     {t('recurring.confirm')}

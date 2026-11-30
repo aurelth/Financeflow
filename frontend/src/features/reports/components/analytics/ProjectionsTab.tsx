@@ -193,7 +193,7 @@ export default function ProjectionsTab({ data }: Props) {
               <ReferenceLine
                 yAxisId="bars"
                 x={chartData[projectionStartIndex]?.name}
-                stroke="var(--ff-brand)"
+                stroke="var(--ff-brand-ink)"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
                 label={{ value: 'Projecção →', fill: 'var(--ff-transfer)', fontSize: 10, position: 'top' }}
@@ -213,7 +213,7 @@ export default function ProjectionsTab({ data }: Props) {
               yAxisId="line"
               type="monotone"
               dataKey="Saldo"
-              stroke="var(--ff-brand)"
+              stroke="var(--ff-brand-ink)"
               strokeWidth={2}
               strokeDasharray="0"
               dot={(props: { cx?: number; cy?: number; payload?: { isProjected?: boolean } }) => {
@@ -225,8 +225,8 @@ export default function ProjectionsTab({ data }: Props) {
                     cx={cx}
                     cy={cy}
                     r={projected ? 5 : 4}
-                    fill={projected ? 'var(--ff-transfer)' : 'var(--ff-brand)'}
-                    stroke={projected ? 'var(--ff-brand)' : 'none'}
+                    fill={projected ? 'var(--ff-transfer)' : 'var(--ff-brand-ink)'}
+                    stroke={projected ? 'var(--ff-brand-ink)' : 'none'}
                     strokeWidth={projected ? 1.5 : 0}
                     strokeDasharray={projected ? '3 2' : '0'}
                   />

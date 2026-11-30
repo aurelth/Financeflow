@@ -58,7 +58,7 @@ export default function GoalsPage() {
           <Loader2
             size={24}
             className="animate-spin"
-            style={{ color: "var(--ff-brand)" }}
+            style={{ color: "var(--ff-brand-ink)" }}
           />
         </div>
       )}
@@ -87,7 +87,7 @@ export default function GoalsPage() {
                 className="w-16 h-16 rounded-2xl flex items-center justify-center"
                 style={{ background: "color-mix(in srgb, var(--ff-income) 10%, transparent)" }}
               >
-                <Target size={28} style={{ color: "var(--ff-brand)" }} />
+                <Target size={28} style={{ color: "var(--ff-brand-ink)" }} />
               </div>
               <div className="text-center">
                 <p
