@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { X, ArrowLeftRight } from 'lucide-react'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
+import Select from '@/components/ui/Select'
+import DatePicker from '@/components/ui/DatePicker'
 import { useCreateTransfer } from '../api/useTransfers'
 
 interface TransferFormDialogProps {
@@ -84,31 +86,23 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <div>
               <label htmlFor="transfer-from" style={labelStyle}>De</label>
-              <select
+              <Select
                 id="transfer-from"
                 value={fromAccountId}
-                onChange={e => setFromAccountId(e.target.value)}
-                style={inputStyle}
-              >
-                <option value="">Selecione</option>
-                {accounts.map(a => (
-                  <option key={a.id} value={a.id}>{a.name}</option>
-                ))}
-              </select>
+                onChange={setFromAccountId}
+                placeholder="Selecione"
+                options={accounts.map(a => ({ value: a.id, label: a.name }))}
+              />
             </div>
             <div>
               <label htmlFor="transfer-to" style={labelStyle}>Para</label>
-              <select
+              <Select
                 id="transfer-to"
                 value={toAccountId}
-                onChange={e => setToAccountId(e.target.value)}
-                style={inputStyle}
-              >
-                <option value="">Selecione</option>
-                {accounts.map(a => (
-                  <option key={a.id} value={a.id}>{a.name}</option>
-                ))}
-              </select>
+                onChange={setToAccountId}
+                placeholder="Selecione"
+                options={accounts.map(a => ({ value: a.id, label: a.name }))}
+              />
             </div>
           </div>
 
@@ -132,12 +126,10 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
             </div>
             <div>
               <label htmlFor="transfer-date" style={labelStyle}>Data</label>
-              <input
+              <DatePicker
                 id="transfer-date"
-                type="date"
                 value={date}
-                onChange={e => setDate(e.target.value)}
-                style={{ ...inputStyle, height: '44px' }}
+                onChange={setDate}
               />
             </div>
           </div>

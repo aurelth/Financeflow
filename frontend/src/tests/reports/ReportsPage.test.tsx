@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ReportsPage from '@/features/reports/pages/ReportsPage'
+import { chooseOption } from '../selectOption'
 
 // ── Mocks de dados ────────────────────────────────────────────────────────────
 
@@ -269,7 +270,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
 
             await waitFor(() => {
                 expect(lastParams(mockUseCashFlow).accountId).toBe('acc-2')
@@ -280,7 +281,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'select.label' }), 'acc-1')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-1')
             await user.click(screen.getByText('Por Categoria'))
             await user.click(screen.getByText('Por Tag'))
 
@@ -294,7 +295,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
 
             await waitFor(() => {
                 const annual = mockUseAnnualSummary.mock.calls[mockUseAnnualSummary.mock.calls.length - 1]
@@ -308,8 +309,8 @@ describe('ReportsPage', () => {
             const user = userEvent.setup()
             const select = screen.getByRole('combobox', { name: 'select.label' })
 
-            await user.selectOptions(select, 'acc-2')
-            await user.selectOptions(select, '')
+            await chooseOption(user, select, 'acc-2')
+            await chooseOption(user, select, '')
 
             await waitFor(() => {
                 expect(lastParams(mockUseCashFlow).accountId).toBeUndefined()

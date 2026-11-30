@@ -4,24 +4,15 @@ import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { resolveType } from '@/lib/enumUtils'
 import { useBatchUpdateTransactions } from '../api/useTransactions'
-import { TransactionStatus, type Transaction } from '../types/transaction.types'
+import type { Transaction, TransactionStatus } from '../types/transaction.types'
+import Select from '@/components/ui/Select'
+import { getStatusOptions } from './statusOptions'
 
 interface BatchEditDialogProps {
   transactions: Transaction[]
   onClose:      () => void
   // Chamado depois que o lote foi aplicado (a página limpa a seleção)
   onDone:       () => void
-}
-
-const fieldStyle: React.CSSProperties = {
-  width:        '100%',
-  background:   'var(--ff-bg-elevated)',
-  border:       '1px solid var(--ff-border)',
-  borderRadius: '12px',
-  padding:      '10px 16px',
-  color:        'var(--ff-text-primary)',
-  fontSize:     '14px',
-  outline:      'none',
 }
 
 const labelStyle: React.CSSProperties = {
@@ -33,12 +24,6 @@ const labelStyle: React.CSSProperties = {
   color:         'var(--ff-text-muted)',
   marginBottom:  '6px',
 }
-
-const STATUS_OPTIONS: { value: TransactionStatus; label: string }[] = [
-  { value: TransactionStatus.Paid,      label: 'Pago' },
-  { value: TransactionStatus.Pending,   label: 'Pendente' },
-  { value: TransactionStatus.Scheduled, label: 'Agendado' },
-]
 
 // Edita vários lançamentos de uma vez: só os campos escolhidos são alterados
 export default function BatchEditDialog({ transactions, onClose, onDone }: BatchEditDialogProps) {
@@ -101,28 +86,21 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
         <div className="space-y-4">
           <div>
             <label htmlFor="batch-category" style={labelStyle}>Categoria</label>
-            <select
+            <Select
               id="batch-category"
               value={categoryId}
-              onChange={e => setCategoryId(e.target.value)}
+              onChange={setCategoryId}
               disabled={onlyTransfers}
-              style={fieldStyle}
-            >
-              <option value="">Não alterar</option>
-              {mixedTypes ? (
-                <>
-                  <optgroup label="Receitas">
-                    {incomeCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </optgroup>
-                  <optgroup label="Despesas">
-                    {expenseCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </optgroup>
-                </>
-              ) : (
-                (hasIncome ? incomeCategories : expenseCategories)
-                  .map(c => <option key={c.id} value={c.id}>{c.name}</option>)
-              )}
-            </select>
+              options={[
+                { value: '', label: 'Não alterar' },
+                ...(mixedTypes
+                  ? [
+                      ...incomeCategories.map(c => ({ value: c.id, label: c.name, group: 'Receitas' })),
+                      ...expenseCategories.map(c => ({ value: c.id, label: c.name, group: 'Despesas' })),
+                    ]
+                  : (hasIncome ? incomeCategories : expenseCategories).map(c => ({ value: c.id, label: c.name }))),
+              ]}
+            />
             {mixedTypes && (
               <p className="mt-1 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
                 A seleção mistura receitas e despesas: os lançamentos de outro tipo ficam de fora.
@@ -133,30 +111,24 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
           {canPickAccount && (
             <div>
               <label htmlFor="batch-account" style={labelStyle}>Conta</label>
-              <select
+              <Select
                 id="batch-account"
                 value={accountId}
-                onChange={e => setAccountId(e.target.value)}
-                style={fieldStyle}
-              >
-                <option value="">Não alterar</option>
-                {openAccounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
-              </select>
+                onChange={setAccountId}
+                options={[{ value: '', label: 'Não alterar' }, ...openAccounts.map(a => ({ value: a.id, label: a.name }))]}
+              />
             </div>
           )}
 
           <div>
             <label htmlFor="batch-status" style={labelStyle}>Status</label>
-            <select
+            <Select
               id="batch-status"
               value={status}
-              onChange={e => setStatus(e.target.value)}
+              onChange={setStatus}
               disabled={onlyTransfers}
-              style={fieldStyle}
-            >
-              <option value="">Não alterar</option>
-              {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-            </select>
+              options={[{ value: '', label: 'Não alterar' }, ...getStatusOptions()]}
+            />
           </div>
 
           {hasTransfer && (

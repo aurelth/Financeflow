@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ComparisonPage from '@/features/dashboard/pages/ComparisonPage'
+import { chooseOption } from '../selectOption'
 
 const mockPeriodComparison = {
   periods: [
@@ -126,7 +127,7 @@ describe('ComparisonPage', () => {
       renderPage()
       const user = userEvent.setup()
 
-      await user.selectOptions(screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+      await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
 
       await waitFor(() => {
         expect(lastQuery().accountId).toBe('acc-2')

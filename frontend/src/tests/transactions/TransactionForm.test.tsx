@@ -8,6 +8,7 @@ import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType, type Transaction } from '@/features/transactions/types/transaction.types'
 import type { Account } from '@/features/accounts/types/account.types'
 import { makeAccount, nubank } from '../accounts/fixtures'
+import { chooseOption } from '../selectOption'
 
 const mockMutate = vi.fn()
 
@@ -393,7 +394,7 @@ describe('TransactionForm', () => {
       mockAccounts = [makeAccount(), nubank]
       renderForm()
 
-      expect(screen.getByLabelText('Conta')).toHaveValue('acc-1')
+      expect(screen.getByLabelText('Conta')).toHaveAttribute('data-value', 'acc-1')
     })
 
     it('deve enviar a conta escolhida ao criar', async () => {
@@ -401,7 +402,7 @@ describe('TransactionForm', () => {
       renderForm()
       const user = userEvent.setup()
 
-      await user.selectOptions(screen.getByLabelText('Conta'), 'acc-2')
+      await chooseOption(user, screen.getByLabelText('Conta'), 'acc-2')
       await user.type(screen.getByPlaceholderText('0,00'), '50')
       await user.click(screen.getByText('Selecionar categoria'))
       await user.click(screen.getByText('Moradia'))
@@ -417,7 +418,7 @@ describe('TransactionForm', () => {
       mockAccounts = [makeAccount(), nubank]
       renderForm({ ...mockTransaction, accountId: 'acc-2', accountName: 'Nubank' })
 
-      expect(screen.getByLabelText('Conta')).toHaveValue('acc-2')
+      expect(screen.getByLabelText('Conta')).toHaveAttribute('data-value', 'acc-2')
     })
   })
 })

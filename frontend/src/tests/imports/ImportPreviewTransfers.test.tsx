@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ImportsPreviewPage from '@/features/imports/pages/ImportsPreviewPage'
 import type { BankImportPreviewDto } from '@/features/imports/types/imports.types'
+import { chooseOption } from '../selectOption'
 
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom')
@@ -188,7 +189,7 @@ describe('Preview da importação — transferências entre contas', () => {
     const user = userEvent.setup()
 
     // A sugestão não aceita é uma receita comum e precisa de categoria
-    await user.selectOptions(
+    await chooseOption(user, 
       screen.getByRole('combobox', { name: 'Categoria de PAGAMENTO JOAO' }),
       'cat-2',
     )
@@ -207,7 +208,7 @@ describe('Preview da importação — transferências entre contas', () => {
     const user = userEvent.setup()
 
     // A sugestão ignorada precisa de categoria para poder ser confirmada
-    await user.selectOptions(
+    await chooseOption(user, 
       screen.getByRole('combobox', { name: 'Categoria de PAGAMENTO JOAO' }),
       'cat-2',
     )

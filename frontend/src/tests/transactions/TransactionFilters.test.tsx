@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import TransactionFilters from '@/features/transactions/components/TransactionFilters'
 import type { Account } from '@/features/accounts/types/account.types'
 import { makeAccount, nubank } from '../accounts/fixtures'
+import { chooseOption } from '../selectOption'
 
 let mockAccounts: Account[] = []
 vi.mock('@/features/accounts/api/useAccounts', () => ({
@@ -27,7 +28,7 @@ describe('TransactionFilters — filtro por conta', () => {
     const onChange = vi.fn()
     renderFilters({ page: 1, search: 'mercado' }, onChange)
 
-    await userEvent.setup().selectOptions(screen.getByLabelText('select.label'), 'acc-2')
+    await chooseOption(userEvent.setup(), screen.getByLabelText('select.label'), 'acc-2')
 
     expect(onChange).toHaveBeenCalledWith({ page: 1, search: 'mercado', accountId: 'acc-2' })
   })
@@ -37,7 +38,7 @@ describe('TransactionFilters — filtro por conta', () => {
     const onChange = vi.fn()
     renderFilters({ accountId: 'acc-2' }, onChange)
 
-    await userEvent.setup().selectOptions(screen.getByLabelText('select.label'), '')
+    await chooseOption(userEvent.setup(), screen.getByLabelText('select.label'), '')
 
     expect(onChange).toHaveBeenCalledWith({ accountId: undefined })
   })

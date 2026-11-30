@@ -192,10 +192,7 @@ describe('TransactionsPage', () => {
   const lastDay  = new Date(year, month + 1, 0).toISOString().split('T')[0]
 
   // Verifica que os inputs de data têm os valores do mês atual
-  const dateInputs = screen.getAllByDisplayValue(firstDay)
-  expect(dateInputs.length).toBeGreaterThan(0)
-
-  const dateInputsEnd = screen.getAllByDisplayValue(lastDay)
-  expect(dateInputsEnd.length).toBeGreaterThan(0)
+  expect(document.querySelectorAll(`[data-value="${firstDay}"]`).length).toBeGreaterThan(0)
+  expect(document.querySelectorAll(`[data-value="${lastDay}"]`).length).toBeGreaterThan(0)
  })
 })

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import Select from '@/components/ui/Select'
 import { useAccounts } from '../api/useAccounts'
 
 interface AccountSelectProps {
@@ -15,22 +16,11 @@ interface AccountSelectProps {
   style?:     React.CSSProperties
   id?:        string
   disabled?:  boolean
-}
-
-const baseStyle: React.CSSProperties = {
-  width:        '100%',
-  background:   'var(--ff-bg-elevated)',
-  border:       '1px solid var(--ff-border)',
-  color:        'var(--ff-text-primary)',
-  borderRadius: '8px',
-  padding:      '8px 12px',
-  fontSize:     '13px',
-  outline:      'none',
-  transition:   'border-color 0.15s',
+  size?:      'md' | 'sm'
 }
 
 export default function AccountSelect({
-  value, onChange, emptyOption, currentAccountId, hideWhenSingle = false, style, id, disabled,
+  value, onChange, emptyOption, currentAccountId, hideWhenSingle = false, style, id, disabled, size = 'md',
 }: AccountSelectProps) {
   const { t } = useTranslation('accounts')
   const { data: accounts = [] } = useAccounts(!!currentAccountId)
@@ -39,29 +29,31 @@ export default function AccountSelect({
 
   if (hideWhenSingle && visible.length <= 1) return null
 
+  const options = [
+    ...(emptyOption
+      ? [{
+          value: '',
+          label: emptyOption === 'all'
+            ? t('select.allAccounts')
+            : emptyOption === 'default' ? t('import.default') : t('import.auto'),
+        }]
+      : []),
+    ...visible.map(a => ({
+      value: a.id,
+      label: `${a.name}${a.isArchived ? ` (${t('card.archived')})` : ''}`,
+    })),
+  ]
+
   return (
-    <select
+    <Select
       id={id}
       disabled={disabled}
       aria-label={t('select.label')}
       value={value}
-      onChange={e => onChange(e.target.value)}
-      style={{ ...baseStyle, ...style }}
-      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-      onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
-    >
-      {emptyOption && (
-        <option value="">
-          {emptyOption === 'all'
-            ? t('select.allAccounts')
-            : emptyOption === 'default' ? t('import.default') : t('import.auto')}
-        </option>
-      )}
-      {visible.map(a => (
-        <option key={a.id} value={a.id}>
-          {a.name}{a.isArchived ? ` (${t('card.archived')})` : ''}
-        </option>
-      ))}
-    </select>
+      onChange={onChange}
+      options={options}
+      size={size}
+      style={style}
+    />
   )
 }

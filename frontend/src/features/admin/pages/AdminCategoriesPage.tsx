@@ -8,6 +8,7 @@ import {
 } from '../api/useAdmin'
 import type { AdminCategory, CreateDefaultCategoryRequest, UpdateDefaultCategoryRequest } from '../types/admin.types'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
+import Select from '@/components/ui/Select'
 
 const ICONS = [
   'utensils', 'car', 'heart-pulse', 'house', 'graduation-cap',
@@ -285,16 +286,14 @@ export default function AdminCategoriesPage() {
                 {formMode === 'create' && (
                   <div>
                     <label style={labelStyle}>Tipo</label>
-                    <select
+                    <Select
                       value={form.type}
-                      onChange={e => setForm(f => ({ ...f, type: e.target.value as 'Expense' | 'Income' }))}
-                      style={inputStyle}
-                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-                      onBlur={e  => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
-                    >
-                      <option value="Expense" style={{ background: 'var(--ff-bg-card)' }}>Despesa</option>
-                      <option value="Income"  style={{ background: 'var(--ff-bg-card)' }}>Receita</option>
-                    </select>
+                      onChange={v => setForm(f => ({ ...f, type: v as 'Expense' | 'Income' }))}
+                      options={[
+                        { value: 'Expense', label: 'Despesa' },
+                        { value: 'Income',  label: 'Receita' },
+                      ]}
+                    />
                   </div>
                 )}
               </div>

@@ -1,4 +1,5 @@
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
+import Select from "@/components/ui/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Eye, EyeOff, Loader2, Lock, Settings, User, Camera, Trash2, X } from 'lucide-react'
@@ -398,23 +399,18 @@ export default function ProfilePage() {
               <label htmlFor="currency" style={labelStyle}>
                 {t("profile.currency")}
               </label>
-              <select
-                id="currency"
-                {...prefForm.register("currency")}
-                style={inputStyle}
-                onFocus={onFocusEmerald}
-                onBlur={onBlurBorder}
-              >
-                {CURRENCIES.map((c) => (
-                  <option
-                    key={c.value}
-                    value={c.value}
-                    style={{ background: "var(--ff-bg-card)" }}
-                  >
-                    {c.label}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                name="currency"
+                control={prefForm.control}
+                render={({ field }) => (
+                  <Select
+                    id="currency"
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    options={CURRENCIES.map((o) => ({ value: o.value, label: o.label }))}
+                  />
+                )}
+              />
               {prefErrors.currency && (
                 <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
                   {prefErrors.currency?.message}
@@ -426,23 +422,18 @@ export default function ProfilePage() {
               <label htmlFor="timezone" style={labelStyle}>
                 {t("profile.timezone")}
               </label>
-              <select
-                id="timezone"
-                {...prefForm.register("timezone")}
-                style={inputStyle}
-                onFocus={onFocusEmerald}
-                onBlur={onBlurBorder}
-              >
-                {TIMEZONES.map((tz) => (
-                  <option
-                    key={tz.value}
-                    value={tz.value}
-                    style={{ background: "var(--ff-bg-card)" }}
-                  >
-                    {tz.label}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                name="timezone"
+                control={prefForm.control}
+                render={({ field }) => (
+                  <Select
+                    id="timezone"
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    options={TIMEZONES.map((o) => ({ value: o.value, label: o.label }))}
+                  />
+                )}
+              />
               {prefErrors.timezone && (
                 <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
                   {prefErrors.timezone?.message}
@@ -454,23 +445,18 @@ export default function ProfilePage() {
               <label htmlFor="language" style={labelStyle}>
                 {t("profile.language")}
               </label>
-              <select
-                id="language"
-                {...prefForm.register("language")}
-                style={inputStyle}
-                onFocus={onFocusEmerald}
-                onBlur={onBlurBorder}
-              >
-                {LANGUAGES.map((l) => (
-                  <option
-                    key={l.value}
-                    value={l.value}
-                    style={{ background: "var(--ff-bg-card)" }}
-                  >
-                    {l.label}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                name="language"
+                control={prefForm.control}
+                render={({ field }) => (
+                  <Select
+                    id="language"
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    options={LANGUAGES.map((o) => ({ value: o.value, label: o.label }))}
+                  />
+                )}
+              />
               {prefErrors.language && (
                 <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
                   {prefErrors.language?.message}
