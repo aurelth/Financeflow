@@ -53,5 +53,14 @@
     "dark": "Sombre",
     "system": "Système",
     "toggle": "Changer de thème"
+  },
+  "datePicker": {
+    "label": "Choisir une date",
+    "today": "Aujourd’hui",
+    "clear": "Effacer",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "prevYear": "Année précédente",
+    "nextYear": "Année suivante"
   }
 }

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import UnlinkTransferDialog from '@/features/transfers/components/UnlinkTransferDialog'
+import { chooseOption } from '../selectOption'
 
 const mockUnlink = vi.fn()
 
@@ -28,15 +29,20 @@ describe('UnlinkTransferDialog', () => {
     expect(screen.getByText('Pix · Conta A ↔ Conta B')).toBeInTheDocument()
   })
 
-  it('deve oferecer só categorias de despesa para a saída e de receita para a entrada', () => {
+  it('deve oferecer só categorias de despesa para a saída e de receita para a entrada', async () => {
     render(<UnlinkTransferDialog linkId="link-1" onClose={vi.fn()} />)
+    const user = userEvent.setup()
 
-    const out = screen.getByLabelText(/Categoria da saída/)
-    const inn = screen.getByLabelText(/Categoria da entrada/)
+    await user.click(screen.getByLabelText(/Categoria da saída/))
+    const out = screen.getByRole('listbox')
 
     expect(out).toHaveTextContent('Mercado')
     expect(out).not.toHaveTextContent('Salário')
     expect(out).not.toHaveTextContent('Transferência')
+
+    await user.keyboard('{Escape}')
+    await user.click(screen.getByLabelText(/Categoria da entrada/))
+    const inn = screen.getByRole('listbox')
     expect(inn).toHaveTextContent('Salário')
     expect(inn).not.toHaveTextContent('Mercado')
   })
@@ -48,10 +54,10 @@ describe('UnlinkTransferDialog', () => {
 
     expect(revert).toBeDisabled()
 
-    await user.selectOptions(screen.getByLabelText(/Categoria da saída/), 'exp-1')
+    await chooseOption(user, screen.getByLabelText(/Categoria da saída/), 'exp-1')
     expect(revert).toBeDisabled()
 
-    await user.selectOptions(screen.getByLabelText(/Categoria da entrada/), 'inc-1')
+    await chooseOption(user, screen.getByLabelText(/Categoria da entrada/), 'inc-1')
     expect(revert).toBeEnabled()
   })
 
@@ -59,8 +65,8 @@ describe('UnlinkTransferDialog', () => {
     render(<UnlinkTransferDialog linkId="link-1" onClose={vi.fn()} />)
     const user = userEvent.setup()
 
-    await user.selectOptions(screen.getByLabelText(/Categoria da saída/), 'exp-1')
-    await user.selectOptions(screen.getByLabelText(/Categoria da entrada/), 'inc-1')
+    await chooseOption(user, screen.getByLabelText(/Categoria da saída/), 'exp-1')
+    await chooseOption(user, screen.getByLabelText(/Categoria da entrada/), 'inc-1')
     await user.click(screen.getByRole('button', { name: 'Desfazer vínculo' }))
 
     expect(mockUnlink).toHaveBeenCalledWith(

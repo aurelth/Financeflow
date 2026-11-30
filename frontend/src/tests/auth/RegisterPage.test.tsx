@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import RegisterPage from '@/features/auth/pages/RegisterPage'
+import { chooseOption } from '../selectOption'
 
 const mockMutate = vi.fn()
 
@@ -90,7 +91,7 @@ describe('RegisterPage', () => {
     // Usa getAllByLabelText e selecciona pelo id
     await user.type(screen.getByLabelText(/nome completo/i), 'Aurel Teste')
     await user.type(screen.getByLabelText(/cpf/i), '52998224725')
-    await user.selectOptions(screen.getByLabelText(/gênero/i), 'Male')
+    await chooseOption(user, screen.getByLabelText(/gênero/i), 'Male')
     await user.type(screen.getByLabelText(/email/i), 'aurel@teste.com')
     await user.type(document.getElementById('password') as HTMLElement, 'Senha@123')
     await user.type(document.getElementById('confirmPassword') as HTMLElement, 'Diferente@123')
@@ -108,7 +109,7 @@ describe('RegisterPage', () => {
     // Usa getElementById para campos de senha
     await user.type(screen.getByLabelText(/nome completo/i), 'Aurel Teste')
     await user.type(screen.getByLabelText(/cpf/i), '52998224725')
-    await user.selectOptions(screen.getByLabelText(/gênero/i), 'Male')
+    await chooseOption(user, screen.getByLabelText(/gênero/i), 'Male')
     await user.type(screen.getByLabelText(/email/i), 'aurel@teste.com')
     await user.type(document.getElementById('password') as HTMLElement, 'Senha@123')
     await user.type(document.getElementById('confirmPassword') as HTMLElement, 'Senha@123')

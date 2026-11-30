@@ -17,6 +17,9 @@ import {
   MAX_INSTALLMENTS, MIN_INSTALLMENTS, formatBRL, isTotalEnoughFor, isValidInstallmentCount, splitInstallments,
 } from '../lib/installments'
 import CategorySelect from './CategorySelect'
+import Select from '@/components/ui/Select'
+import DatePicker from '@/components/ui/DatePicker'
+import { getStatusOptions } from './statusOptions'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import {
@@ -435,31 +438,23 @@ export default function TransactionForm({
             </div>
 
             {/* Data e Status */}
-            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
               <div>
-                <label style={labelStyle}>Data</label>
-                <input
-                  type="date"
+                <label htmlFor="transaction-date" style={labelStyle}>Data</label>
+                <DatePicker
+                  id="transaction-date"
                   value={form.date}
-                  onChange={e => setForm(f => ({ ...f, date: e.target.value }))}
-                  style={{ ...inputStyle, height: '44px' }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
-                  onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
+                  onChange={date => setForm(f => ({ ...f, date }))}
                 />
               </div>
               <div>
-                <label style={labelStyle}>Status</label>
-                <select
-                  value={form.status}
-                  onChange={e => setForm(f => ({ ...f, status: Number(e.target.value) as TransactionStatus }))}
-                  style={{ ...inputStyle, height: '44px' }}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-                  onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
-                >
-                  <option value={TransactionStatus.Paid}>Pago</option>
-                  <option value={TransactionStatus.Pending}>Pendente</option>
-                  <option value={TransactionStatus.Scheduled}>Agendado</option>
-                </select>
+                <label htmlFor="transaction-status" style={labelStyle}>Status</label>
+                <Select
+                  id="transaction-status"
+                  value={String(form.status)}
+                  onChange={v => setForm(f => ({ ...f, status: Number(v) as TransactionStatus }))}
+                  options={getStatusOptions()}
+                />
               </div>
             </div>
 
@@ -473,7 +468,6 @@ export default function TransactionForm({
                   currentAccountId={transaction?.accountId}
                   onChange={accountId => setForm(f => ({ ...f, accountId }))}
                   disabled={isLinkedTransfer}
-                  style={{ ...inputStyle, fontSize: '14px' }}
                 />
               </div>
             )}
@@ -499,16 +493,14 @@ export default function TransactionForm({
               && !selectedCategory?.isGoalCategory && (
               <div>
                 <label style={labelStyle}>Subcategoria</label>
-                <select
+                <Select
                   value={form.subcategoryId ?? ''}
-                  onChange={e => setForm(f => ({ ...f, subcategoryId: e.target.value || null }))}
-                  style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-                  onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
-                >
-                  <option value="">Nenhuma</option>
-                  {subcategories.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
+                  onChange={v => setForm(f => ({ ...f, subcategoryId: v || null }))}
+                  options={[
+                    { value: '', label: 'Nenhuma' },
+                    ...subcategories.map(sc => ({ value: sc.id, label: sc.name })),
+                  ]}
+                />
               </div>
             )}
 
@@ -532,18 +524,16 @@ export default function TransactionForm({
                   </span>
                 </label>
                 {form.isRecurring && (
-                  <select
-                    value={form.recurrenceType}
-                    onChange={e => setForm(f => ({ ...f, recurrenceType: Number(e.target.value) as RecurrenceType }))}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-                    onBlur={e => (e.currentTarget.style.borderColor  = 'var(--ff-border)')}
-                  >
-                    <option value={RecurrenceType.Daily}>Diária</option>
-                    <option value={RecurrenceType.Weekly}>Semanal</option>
-                    <option value={RecurrenceType.Monthly}>Mensal</option>
-                    <option value={RecurrenceType.Yearly}>Anual</option>
-                  </select>
+                  <Select
+                    value={String(form.recurrenceType)}
+                    onChange={v => setForm(f => ({ ...f, recurrenceType: Number(v) as RecurrenceType }))}
+                    options={[
+                      { value: String(RecurrenceType.Daily),   label: 'Diária' },
+                      { value: String(RecurrenceType.Weekly),  label: 'Semanal' },
+                      { value: String(RecurrenceType.Monthly), label: 'Mensal' },
+                      { value: String(RecurrenceType.Yearly),  label: 'Anual' },
+                    ]}
+                  />
                 )}
               </div>
             )}

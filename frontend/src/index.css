@@ -61,6 +61,8 @@
     --ff-expense-hover: #a8303e;
     --ff-on-expense:    #ffffff;
     --ff-pending:   #9a5c06;
+    --ff-status-paid:    #1b7050;
+    --ff-status-pending: #a84f08;
     --ff-scheduled: #25679c;
     --ff-transfer:  #7a4fb5;
 
@@ -127,6 +129,8 @@
     --ff-expense-hover: #f7b0ba;
     --ff-on-expense:    #3a0f18;
     --ff-pending:   #f0b05a;
+    --ff-status-paid:    #7fd7ae;
+    --ff-status-pending: #f7a35c;
     --ff-scheduled: #8cc4ee;
     --ff-transfer:  #c0a0f0;
 

@@ -1,10 +1,11 @@
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Check, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Select from "@/components/ui/Select";
 import { useRegister } from "../api/useAuth";
 
 const isValidCpf = (cpf: string): boolean => {
@@ -71,8 +72,6 @@ const inputStyle: React.CSSProperties = {
   transition: "border-color 0.15s",
   height: "48px",
 };
-
-const selectStyle: React.CSSProperties = { ...inputStyle, cursor: "pointer" };
 
 // Componente de requisito individual
 function PasswordRequirement({ met, label }: { met: boolean; label: string }) {
@@ -213,27 +212,27 @@ export default function RegisterPage() {
             >
               {t("register.gender")}
             </label>
-            <select
-              id="gender"
-              {...register("gender")}
-              style={selectStyle}
-              onFocus={(e) =>
-                (e.currentTarget.style.borderColor = "var(--ff-brand)")
-              }
-              onBlur={(e) =>
-                (e.currentTarget.style.borderColor = "var(--ff-border-strong)")
-              }
-            >
-              <option value="" style={{ background: "var(--ff-bg-card)" }}>
-                Selecione
-              </option>
-              <option value="Male" style={{ background: "var(--ff-bg-card)" }}>
-                {t("register.genderMale")}
-              </option>
-              <option value="Female" style={{ background: "var(--ff-bg-card)" }}>
-                {t("register.genderFemale")}
-              </option>
-            </select>
+            <Controller
+              name="gender"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  id="gender"
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  placeholder="Selecione"
+                  options={[
+                    { value: "Male", label: t("register.genderMale") },
+                    { value: "Female", label: t("register.genderFemale") },
+                  ]}
+                  style={{
+                    background: "var(--ff-bg-card)",
+                    borderColor: "var(--ff-border-strong)",
+                    height: "48px",
+                  }}
+                />
+              )}
+            />
             {errors.gender && (
               <p className="text-xs" style={{ color: "var(--ff-expense)" }}>
                 {errors.gender.message}

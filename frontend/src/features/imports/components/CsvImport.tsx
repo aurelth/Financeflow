@@ -3,6 +3,7 @@ import { FileText, Loader2, Upload, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
+import Select from '@/components/ui/Select'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { useLocale } from '@/hooks/useLocale'
 import { getApiErrorMessage } from '@/lib/apiError'
@@ -17,17 +18,6 @@ const DELIMITERS: { value: string; key: string }[] = [
   { value: '\t', key: 'tab' },
   { value: '|',  key: 'pipe' },
 ]
-
-const fieldStyle: React.CSSProperties = {
-  width:        '100%',
-  background:   'var(--ff-bg-elevated)',
-  border:       '1px solid var(--ff-border)',
-  color:        'var(--ff-text-primary)',
-  borderRadius: '8px',
-  padding:      '8px 12px',
-  fontSize:     '13px',
-  outline:      'none',
-}
 
 const cardStyle: React.CSSProperties = {
   background: 'var(--ff-bg-card)',
@@ -258,15 +248,15 @@ export default function CsvImport({ onImported, initialFile }: Props) {
   // ── 3. Mapeamento + resultado ───────────────────────────────────────────────
   const split = mapping.amountColumn === null
   const columnSelect = (id: string, value: number | null, onChange: (v: number | null) => void, optional = false) => (
-    <select
+    <Select
       id={id}
-      value={value ?? ''}
-      onChange={e => onChange(e.target.value === '' ? null : Number(e.target.value))}
-      style={fieldStyle}
-    >
-      {optional && <option value="">{t('csv.mapping.none')}</option>}
-      {columnOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-    </select>
+      value={value === null ? '' : String(value)}
+      onChange={v => onChange(v === '' ? null : Number(v))}
+      options={[
+        ...(optional ? [{ value: '', label: t('csv.mapping.none') }] : []),
+        ...columnOptions.map(o => ({ value: String(o.value), label: o.label })),
+      ]}
+    />
   )
 
   const canImport = data.validRows > 0 && !pending && !isFetching && !isUploading
@@ -281,14 +271,12 @@ export default function CsvImport({ onImported, initialFile }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <Field id="csv-delimiter" label={t('csv.mapping.delimiter')}>
-            <select
+            <Select
               id="csv-delimiter"
               value={mapping.delimiter}
-              onChange={e => update({ delimiter: e.target.value })}
-              style={fieldStyle}
-            >
-              {DELIMITERS.map(d => <option key={d.key} value={d.value}>{t(`csv.delimiters.${d.key}`)}</option>)}
-            </select>
+              onChange={v => update({ delimiter: v })}
+              options={DELIMITERS.map(d => ({ value: d.value, label: t(`csv.delimiters.${d.key}`) }))}
+            />
           </Field>
 
           <Field id="csv-date-column" label={t('csv.mapping.dateColumn')}>
@@ -296,14 +284,12 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           </Field>
 
           <Field id="csv-date-format" label={t('csv.mapping.dateFormat')}>
-            <select
+            <Select
               id="csv-date-format"
               value={mapping.dateFormat}
-              onChange={e => update({ dateFormat: e.target.value })}
-              style={fieldStyle}
-            >
-              {CSV_DATE_FORMATS.map(f => <option key={f} value={f}>{f}</option>)}
-            </select>
+              onChange={v => update({ dateFormat: v })}
+              options={CSV_DATE_FORMATS.map(f => ({ value: f, label: f }))}
+            />
           </Field>
 
           <Field id="csv-description-column" label={t('csv.mapping.descriptionColumn')}>
@@ -311,32 +297,32 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           </Field>
 
           <Field id="csv-amount-mode" label={t('csv.mapping.amountMode')}>
-            <select
+            <Select
               id="csv-amount-mode"
               value={split ? 'split' : 'single'}
-              onChange={e => {
-                if (e.target.value === 'single')
+              onChange={v => {
+                if (v === 'single')
                   update({ amountColumn: mapping.debitColumn ?? mapping.creditColumn ?? 0, debitColumn: null, creditColumn: null })
                 else
                   update({ amountColumn: null, debitColumn: mapping.amountColumn, creditColumn: null, invertSign: false })
               }}
-              style={fieldStyle}
-            >
-              <option value="single">{t('csv.mapping.single')}</option>
-              <option value="split">{t('csv.mapping.split')}</option>
-            </select>
+              options={[
+                { value: 'single', label: t('csv.mapping.single') },
+                { value: 'split',  label: t('csv.mapping.split') },
+              ]}
+            />
           </Field>
 
           <Field id="csv-decimal" label={t('csv.mapping.decimal')}>
-            <select
+            <Select
               id="csv-decimal"
               value={mapping.decimalSeparator}
-              onChange={e => update({ decimalSeparator: e.target.value as ',' | '.' })}
-              style={fieldStyle}
-            >
-              <option value=",">{t('csv.mapping.decimalComma')}</option>
-              <option value=".">{t('csv.mapping.decimalDot')}</option>
-            </select>
+              onChange={v => update({ decimalSeparator: v as ',' | '.' })}
+              options={[
+                { value: ',', label: t('csv.mapping.decimalComma') },
+                { value: '.', label: t('csv.mapping.decimalDot') },
+              ]}
+            />
           </Field>
 
           {!split && (

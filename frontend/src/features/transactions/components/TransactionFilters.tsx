@@ -3,6 +3,9 @@ import { TransactionType } from '../../categories/types/category.types'
 import { TransactionStatus, type GetTransactionsQuery } from '../types/transaction.types'
 import type { Category } from '../../categories/types/category.types'
 import CategorySelect from './CategorySelect'
+import Select from '@/components/ui/Select'
+import DatePicker from '@/components/ui/DatePicker'
+import { getStatusOptions } from './statusOptions'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 
 interface TransactionFiltersProps {
@@ -17,9 +20,10 @@ const inputStyle: React.CSSProperties = {
   background:  'var(--ff-bg-elevated)',
   border:      '1px solid var(--ff-border)',
   color:       'var(--ff-text-primary)',
-  borderRadius: '8px',
-  padding:     '8px 12px',
-  fontSize:    '13px',
+  borderRadius: '12px',
+  height:      '40px',
+  padding:     '0 12px',
+  fontSize:    '14px',
   width:       '100%',
   minWidth:    0,
   outline:     'none',
@@ -53,34 +57,31 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
         </div>
 
         {/* Tipo */}
-        <select
-          className="col-span-2 sm:col-span-1"
-          value={filters.type ?? ''}
-          onChange={e => onChange({ ...filters, type: e.target.value ? Number(e.target.value) as TransactionType : undefined })}
-          style={inputStyle}
-          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-          onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
-        >
-          <option value="">Todos os tipos</option>
-          <option value={TransactionType.Income}>Receita</option>
-          <option value={TransactionType.Expense}>Despesa</option>
-          <option value={TransactionType.Transfer}>Transferência</option>
-        </select>
+        <div className="col-span-2 sm:col-span-1 min-w-0">
+          <Select
+            size="sm"
+            aria-label="Tipo"
+            value={filters.type ? String(filters.type) : ''}
+            onChange={v => onChange({ ...filters, type: v ? Number(v) as TransactionType : undefined })}
+            options={[
+              { value: '', label: 'Todos os tipos' },
+              { value: String(TransactionType.Income),   label: 'Receita' },
+              { value: String(TransactionType.Expense),  label: 'Despesa' },
+              { value: String(TransactionType.Transfer), label: 'Transferência' },
+            ]}
+          />
+        </div>
 
         {/* Status */}
-        <select
-          className="col-span-2 sm:col-span-1"
-          value={filters.status ?? ''}
-          onChange={e => onChange({ ...filters, status: e.target.value ? Number(e.target.value) as TransactionStatus : undefined })}
-          style={inputStyle}
-          onFocus={e => (e.currentTarget.style.borderColor = 'var(--ff-brand)')}
-          onBlur={e => (e.currentTarget.style.borderColor = 'var(--ff-border)')}
-        >
-          <option value="">Todos os status</option>
-          <option value={TransactionStatus.Paid}>Pago</option>
-          <option value={TransactionStatus.Pending}>Pendente</option>
-          <option value={TransactionStatus.Scheduled}>Agendado</option>
-        </select>
+        <div className="col-span-2 sm:col-span-1 min-w-0">
+          <Select
+            size="sm"
+            aria-label="Status"
+            value={filters.status ? String(filters.status) : ''}
+            onChange={v => onChange({ ...filters, status: v ? Number(v) as TransactionStatus : undefined })}
+            options={[{ value: '', label: 'Todos os status' }, ...getStatusOptions()]}
+          />
+        </div>
 
         {/* Categoria */}
         <div className="col-span-2 lg:col-span-1 min-w-0">
@@ -100,29 +101,36 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
             onChange={accountId => onChange({ ...filters, accountId: accountId || undefined })}
             emptyOption="all"
             hideWhenSingle
-            style={inputStyle}
+            size="sm"
           />
         </div>
 
         {/* Data início */}
-        <input
-          type="date"
-          value={filters.dateFrom ?? ''}
-          onChange={e => onChange({ ...filters, dateFrom: e.target.value || undefined })}
-          style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
-          onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
-        />
+        <div className="min-w-0">
+          <DatePicker
+            size="sm"
+            clearable
+            aria-label="Data inicial"
+            placeholder="Data inicial"
+            value={filters.dateFrom ?? ''}
+            max={filters.dateTo}
+            onChange={v => onChange({ ...filters, dateFrom: v || undefined })}
+          />
+        </div>
 
         {/* Data fim */}
-        <input
-          type="date"
-          value={filters.dateTo ?? ''}
-          onChange={e => onChange({ ...filters, dateTo: e.target.value || undefined })}
-          style={inputStyle}
-          onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
-          onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
-        />
+        <div className="min-w-0">
+          <DatePicker
+            size="sm"
+            clearable
+            align="end"
+            aria-label="Data final"
+            placeholder="Data final"
+            value={filters.dateTo ?? ''}
+            min={filters.dateFrom}
+            onChange={v => onChange({ ...filters, dateTo: v || undefined })}
+          />
+        </div>
 
         {/* Valor mínimo */}
         <input

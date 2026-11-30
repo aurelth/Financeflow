@@ -25,6 +25,7 @@ import {
   type Category,
 } from "@/features/categories/types/category.types";
 import { isLikelyTransfer } from "@/lib/transferUtils";
+import Select from "@/components/ui/Select";
 
 export interface ImportPreviewSummary {
   /** Linhas novas selecionadas */
@@ -452,37 +453,27 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             </span>
           ) : (
           <div className="min-w-0">
-            <select
+            <Select
+              size="xs"
               value={t.suggestedCategoryId ?? ""}
               disabled={t.isDuplicate && !t.isSelected}
               aria-label={`Categoria de ${t.description}`}
-              aria-invalid={hasError || undefined}
-              onChange={(e) => changeCategory(t.id, e.target.value)}
-              className="text-xs rounded-lg px-2 py-1.5 outline-none w-full"
-              style={{
-                background: "var(--ff-bg-elevated)",
-                color: t.suggestedCategoryId
-                  ? "var(--ff-text-primary)"
-                  : "var(--ff-text-muted)",
-                border: hasError
-                  ? "1px solid var(--ff-expense)"
-                  : "1px solid var(--ff-border)",
-              }}
-            >
-              <option value="">Sem categoria</option>
-              {filteredCategories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-              {filteredCategories.length === 0 && (
-                <option value="" disabled>
-                  {rowType === "Expense"
-                    ? "Crie categorias de despesa"
-                    : "Crie categorias de receita"}
-                </option>
-              )}
-            </select>
+              onChange={(v) => changeCategory(t.id, v)}
+              style={hasError ? { borderColor: "var(--ff-expense)" } : undefined}
+              options={[
+                { value: "", label: "Sem categoria" },
+                ...filteredCategories.map((c) => ({ value: c.id, label: c.name })),
+                ...(filteredCategories.length === 0
+                  ? [{
+                      value: "__empty",
+                      disabled: true,
+                      label: rowType === "Expense"
+                        ? "Crie categorias de despesa"
+                        : "Crie categorias de receita",
+                    }]
+                  : []),
+              ]}
+            />
             {t.suggestionSource === "Rule" && t.suggestedCategoryId && (
               <p
                 data-testid="learned-suggestion"

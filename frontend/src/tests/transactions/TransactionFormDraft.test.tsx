@@ -59,7 +59,7 @@ describe('TransactionForm com rascunho da IA', () => {
     expect(screen.getByTestId('ai-draft-banner')).toHaveTextContent('quickEntry.draftBanner')
     expect(screen.getByDisplayValue('Almoço iFood')).toBeInTheDocument()
     expect(screen.getByDisplayValue('45.9')).toBeInTheDocument()
-    expect(screen.getByDisplayValue('2026-11-23')).toBeInTheDocument()
+    expect(document.querySelector('[data-value="2026-11-23"]')).toBeInTheDocument()
   })
 
   it('mantém a categoria sugerida (não é zerada pelo efeito de troca de tipo)', async () => {
