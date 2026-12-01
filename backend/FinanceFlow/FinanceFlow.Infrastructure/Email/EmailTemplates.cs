@@ -1,120 +1,53 @@
 using System.Net;
 using System.Text;
-using FinanceFlow.Application.Common.Interfaces;
 using FinanceFlow.Application.DTOs.WeeklySummary;
 using FinanceFlow.Application.Services;
 using FinanceFlow.Domain.Entities;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using SendGrid;
-using SendGrid.Helpers.Mail;
-using System.Net.Mail;
 
 namespace FinanceFlow.Infrastructure.Email;
 
-public class SendGridEmailService(
-    IConfiguration configuration,
-    ILogger<SendGridEmailService> logger
-) : IEmailService
+/// <summary>
+/// Textos e HTML dos e-mails do FinanceFlow. Ficam separados do provedor de envio: trocar de provedor
+/// não mexe no conteúdo. Todo valor vindo do usuário passa por HtmlEncode antes de entrar no HTML.
+/// </summary>
+internal static class EmailTemplates
 {
-    public async Task SendPasswordResetEmailAsync(
-        string toEmail,
-        string toName,
-        string resetLink,
-        CancellationToken cancellationToken = default)
-    {
-        var apiKey = configuration["SendGrid:ApiKey"]
-            ?? throw new InvalidOperationException("SendGrid:ApiKey não configurado.");
-        var fromEmail = configuration["SendGrid:FromEmail"]
-            ?? throw new InvalidOperationException("SendGrid:FromEmail não configurado.");
-        var fromName = configuration["SendGrid:FromName"] ?? "FinanceFlow";
+    // Cores do e-mail: verde da marca (#00bfa5 nos botões, #00705f em títulos e links).
+    // E-mail não acompanha a troca de paleta do frontend.
+    private const string BrandInk = "#00705f";
+    private const string BrandFill = "#00bfa5";
+    private const string OnBrand = "#032b26";
 
-        var client = new SendGridClient(apiKey);
-        var from = new EmailAddress(fromEmail, fromName);
-        var to = new EmailAddress(toEmail, toName);
-        var subject = "Redefinição de senha — FinanceFlow";
+    public const string PasswordResetSubject = "Redefinição de senha — FinanceFlow";
 
-        var htmlContent = $"""
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                <h2 style="color: #00705f;">Redefinição de senha</h2>
-                <p>Olá, <strong>{toName}</strong>!</p>
-                <p>Recebemos uma solicitação para redefinir a senha da sua conta no FinanceFlow.</p>
-                <p>Clique no botão abaixo para criar uma nova senha. O link expira em <strong>1 hora</strong>.</p>
-                <div style="text-align: center; margin: 32px 0;">
-                    <a href="{resetLink}"
-                       style="background-color: #00bfa5; color: #032b26; padding: 14px 28px;
-                              text-decoration: none; border-radius: 8px; font-weight: bold;">
-                        Redefinir senha
-                    </a>
-                </div>
-                <p style="color: #64748b; font-size: 14px;">
-                    Se você não solicitou a redefinição, ignore este email. Sua senha permanece a mesma.
-                </p>
-                <p style="color: #64748b; font-size: 14px;">
-                    Por segurança, nunca compartilhe este link com ninguém.
-                </p>
+    private static string E(string value) => WebUtility.HtmlEncode(value);
+
+    public static string PasswordResetPlain(string toName, string resetLink) =>
+        $"Olá {toName}, acesse o link para redefinir sua senha: {resetLink}";
+
+    public static string PasswordResetHtml(string toName, string resetLink) => $"""
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: {BrandInk};">Redefinição de senha</h2>
+            <p>Olá, <strong>{E(toName)}</strong>!</p>
+            <p>Recebemos uma solicitação para redefinir a senha da sua conta no FinanceFlow.</p>
+            <p>Clique no botão abaixo para criar uma nova senha. O link expira em <strong>1 hora</strong>.</p>
+            <div style="text-align: center; margin: 32px 0;">
+                <a href="{E(resetLink)}"
+                   style="background-color: {BrandFill}; color: {OnBrand}; padding: 14px 28px;
+                          text-decoration: none; border-radius: 8px; font-weight: bold;">
+                    Redefinir senha
+                </a>
             </div>
-            """;
+            <p style="color: #64748b; font-size: 14px;">
+                Se você não solicitou a redefinição, ignore este email. Sua senha permanece a mesma.
+            </p>
+            <p style="color: #64748b; font-size: 14px;">
+                Por segurança, nunca compartilhe este link com ninguém.
+            </p>
+        </div>
+        """;
 
-        var plainContent = $"Olá {toName}, acesse o link para redefinir sua senha: {resetLink}";
-
-        var message = MailHelper.CreateSingleEmail(
-            from, to, subject, plainContent, htmlContent);
-
-        var response = await client.SendEmailAsync(message, cancellationToken);
-
-        if (!response.IsSuccessStatusCode)
-        {
-            logger.LogError(
-                "Erro ao enviar email de redefinição para {Email}: {StatusCode}",
-                toEmail, response.StatusCode);
-        }
-        else
-        {
-            logger.LogInformation(
-                "Email de redefinição enviado para {Email}", toEmail);
-        }
-    }
-
-    public async Task SendWeeklySummaryEmailAsync(
-        string toEmail,
-        string toName,
-        WeeklySummaryDto summary,
-        string dashboardUrl,
-        string settingsUrl,
-        CancellationToken cancellationToken = default)
-    {
-        var apiKey = configuration["SendGrid:ApiKey"]
-            ?? throw new InvalidOperationException("SendGrid:ApiKey não configurado.");
-        var fromEmail = configuration["SendGrid:FromEmail"]
-            ?? throw new InvalidOperationException("SendGrid:FromEmail não configurado.");
-        var fromName = configuration["SendGrid:FromName"] ?? "FinanceFlow";
-
-        var client = new SendGridClient(apiKey);
-        var message = MailHelper.CreateSingleEmail(
-            new EmailAddress(fromEmail, fromName),
-            new EmailAddress(toEmail, toName),
-            WeeklySummaryText.Subject(summary),
-            BuildWeeklySummaryPlainText(toName, summary, dashboardUrl, settingsUrl),
-            BuildWeeklySummaryHtml(toName, summary, dashboardUrl, settingsUrl));
-
-        var response = await client.SendEmailAsync(message, cancellationToken);
-
-        if (!response.IsSuccessStatusCode)
-        {
-            logger.LogError(
-                "Erro ao enviar resumo semanal para {Email}: {StatusCode}",
-                toEmail, response.StatusCode);
-
-            // Ao contrário do e-mail de senha, aqui a falha sobe: o Worker só marca o resumo como enviado se der certo
-            throw new InvalidOperationException(
-                $"O SendGrid recusou o envio do resumo semanal ({(int)response.StatusCode}).");
-        }
-
-        logger.LogInformation("Resumo semanal enviado para {Email}", toEmail);
-    }
-
-    private static string BuildWeeklySummaryPlainText(
+    public static string WeeklySummaryPlain(
         string toName, WeeklySummaryDto s, string dashboardUrl, string settingsUrl)
     {
         var text = new StringBuilder();
@@ -147,10 +80,9 @@ public class SendGridEmailService(
         return text.ToString();
     }
 
-    private static string BuildWeeklySummaryHtml(
+    public static string WeeklySummaryHtml(
         string toName, WeeklySummaryDto s, string dashboardUrl, string settingsUrl)
     {
-        static string E(string value) => WebUtility.HtmlEncode(value);
         string M(decimal value) => E(WeeklySummaryText.Money(value, s.Currency));
 
         string Delta(decimal current, decimal previous)
@@ -166,7 +98,7 @@ public class SendGridEmailService(
 
         html.Append($$"""
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color:#0f172a;">
-              <h2 style="color:#00705f;margin-bottom:4px;">Seu resumo da semana</h2>
+              <h2 style="color:{{BrandInk}};margin-bottom:4px;">Seu resumo da semana</h2>
               <p style="color:#64748b;margin-top:0;">{{E(WeeklySummaryText.Period(s))}}</p>
               <p>Olá, <strong>{{E(toName)}}</strong>! Veja como foi a sua semana e o que vem pela frente.</p>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:16px 0;">
@@ -230,13 +162,13 @@ public class SendGridEmailService(
         html.Append($$"""
               <div style="text-align:center;margin:32px 0;">
                 <a href="{{E(dashboardUrl)}}"
-                   style="background-color:#00bfa5;color:#032b26;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">
+                   style="background-color:{{BrandFill}};color:{{OnBrand}};padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">
                   Abrir o FinanceFlow
                 </a>
               </div>
               <p style="color:#64748b;font-size:12px;">
                 Você recebe este resumo toda segunda-feira. Para deixar de recebê-lo ou escolher outros avisos,
-                <a href="{{E(settingsUrl)}}" style="color:#00705f;">ajuste suas notificações</a>.
+                <a href="{{E(settingsUrl)}}" style="color:{{BrandInk}};">ajuste suas notificações</a>.
               </p>
             </div>
             """);

@@ -66,8 +66,13 @@ public static class DependencyInjection
         // Serviços de Storage
         services.AddScoped<IAttachmentService, LocalAttachmentService>();
 
-        // Email (SendGrid)
-        services.AddScoped<IEmailService, SendGridEmailService>();
+        // Email (Brevo, pela API HTTP)
+        services.AddHttpClient<IEmailService, BrevoEmailService>(client =>
+        {
+            client.BaseAddress = new Uri(BrevoEmailService.BaseAddress);
+            client.Timeout = TimeSpan.FromSeconds(30);
+            client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
+        });
 
         // Messaging
         services.AddSingleton<IEventPublisher, KafkaEventPublisher>();

@@ -50,7 +50,7 @@ FinanceFlow é uma aplicação web de gestão financeira pessoal construída com
 - **SignalR** — notificações e progresso de relatórios em tempo real
 - **Quartz.NET** — jobs agendados (verificação de vencimentos)
 - **JWT** — autenticação e autorização
-- **SendGrid** — envio de e-mails (reset de senha)
+- **Brevo** — envio de e-mails (reset de senha e resumo semanal)
 - **Anthropic API** — integração com Claude para o assistente IA
 
 ### Frontend
@@ -116,8 +116,8 @@ Cria o ficheiro `backend/FinanceFlow.API/appsettings.Development.json`:
   "Anthropic": {
     "ApiKey": "your-anthropic-api-key"
   },
-  "SendGrid": {
-    "ApiKey": "your-sendgrid-api-key",
+  "Brevo": {
+    "ApiKey": "your-brevo-api-key",
     "FromEmail": "noreply@yourdomain.com",
     "FromName": "FinanceFlow"
   },
