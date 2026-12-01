@@ -26,6 +26,13 @@ import {
 } from "@/features/categories/types/category.types";
 import { isLikelyTransfer } from "@/lib/transferUtils";
 import Select from "@/components/ui/Select";
+import ImportPeriodBar from "./ImportPeriodBar";
+import {
+  dateBounds,
+  isInPeriod,
+  listMonths,
+  type ImportPeriod,
+} from "../lib/importPeriod";
 
 export interface ImportPreviewSummary {
   /** Linhas novas selecionadas */
@@ -139,9 +146,19 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
     );
     const [selectAll, setSelectAll] = useState(true);
     const [showDuplicates, setShowDuplicates] = useState(false);
+    const [showOutside, setShowOutside] = useState(false);
+    const [period, setPeriod] = useState<ImportPeriod>({ mode: "all" });
 
-    const newRows = rows.filter((t) => !t.isDuplicate);
-    const duplicateRows = rows.filter((t) => t.isDuplicate);
+    // Fatura ou extrato que mistura vários meses: a barra de período só aparece nesse caso
+    const months = listMonths(initialTransactions.map((t) => t.date));
+    const bounds = dateBounds(initialTransactions.map((t) => t.date));
+
+    // Linhas fora do período ficam desmarcadas e à parte; o resto segue o fluxo de sempre
+    const periodRows = rows.filter((t) => isInPeriod(t.date, period));
+    const outsideRows = rows.filter((t) => !isInPeriod(t.date, period));
+
+    const newRows = periodRows.filter((t) => !t.isDuplicate);
+    const duplicateRows = periodRows.filter((t) => t.isDuplicate);
 
     // Novas linhas separadas por situação: transferências pareadas, pares a decidir e o restante
     const linkedRows = newRows.filter((t) => t.linked && t.transferMatch);
@@ -190,9 +207,28 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
 
     function toggleAll(checked: boolean) {
       setSelectAll(checked);
-      // Duplicadas nunca entram no "selecionar todas": exigem decisão explícita
+      // Duplicadas nunca entram no "selecionar todas": exigem decisão explícita.
+      // Linhas fora do período também ficam de fora
       setRows(
-        rows.map((t) => (t.isDuplicate ? t : { ...t, isSelected: checked })),
+        rows.map((t) =>
+          t.isDuplicate || !isInPeriod(t.date, period)
+            ? t
+            : { ...t, isSelected: checked },
+        ),
+      );
+    }
+
+    // Trocar o período é uma seleção em massa: dentro marca as novas, fora desmarca tudo.
+    // Duplicadas dentro do período mantêm a decisão do usuário
+    function changePeriod(next: ImportPeriod) {
+      setPeriod(next);
+      setSelectAll(true);
+      setRows(
+        rows.map((t) => {
+          if (!isInPeriod(t.date, next))
+            return t.isSelected ? { ...t, isSelected: false } : t;
+          return t.isDuplicate || t.isSelected ? t : { ...t, isSelected: true };
+        }),
       );
     }
 
@@ -499,6 +535,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
 
     return (
       <div className="space-y-3">
+        {/* Período: só quando o arquivo cobre mais de um mês */}
+        {months.length > 1 && bounds && (
+          <ImportPeriodBar
+            months={months}
+            bounds={bounds}
+            total={rows.length}
+            period={period}
+            onChange={changePeriod}
+          />
+        )}
+
         {/* Resumo */}
         <div className="flex items-center justify-between px-1">
           <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
@@ -514,6 +561,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               ` (+ ${importAnywayCount} duplicada${importAnywayCount > 1 ? "s" : ""} para importar mesmo assim)`}
             {linkedCount > 0 &&
               ` · ${linkedCount} transferência${linkedCount > 1 ? "s" : ""} pareada${linkedCount > 1 ? "s" : ""}`}
+            {outsideRows.length > 0 &&
+              ` · ${outsideRows.length} fora do período`}
           </p>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -625,7 +674,9 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 className="px-4 py-6 text-sm text-center"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                Todas as linhas deste arquivo já existem nesta conta.
+                {outsideRows.length > 0
+                  ? "Nenhuma transação nova no período escolhido."
+                  : "Todas as linhas deste arquivo já existem nesta conta."}
               </p>
             )}
           </div>
@@ -679,6 +730,67 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 >
                   {duplicateRows.map(renderRow)}
                 </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Fora do período: não entram na importação; para incluí-las, amplie o período */}
+        {outsideRows.length > 0 && (
+          <div
+            data-testid="import-outside-period"
+            className="rounded-xl overflow-hidden"
+            style={{ border: "1px solid var(--ff-border)" }}
+          >
+            <button
+              type="button"
+              onClick={() => setShowOutside((v) => !v)}
+              aria-expanded={showOutside}
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left"
+              style={{ background: "var(--ff-bg-elevated)" }}
+            >
+              <span className="flex items-center gap-2 text-sm">
+                {showOutside ? (
+                  <ChevronDown size={15} style={{ color: "var(--ff-text-muted)" }} />
+                ) : (
+                  <ChevronRight size={15} style={{ color: "var(--ff-text-muted)" }} />
+                )}
+                <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
+                  {outsideRows.length} fora do período (não serão importadas)
+                </span>
+              </span>
+              <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
+                {showOutside ? "Ocultar" : "Revisar"}
+              </span>
+            </button>
+
+            {showOutside && (
+              <div className="divide-y" style={{ borderColor: "var(--ff-border)" }}>
+                {outsideRows.map((t) => (
+                  <div
+                    key={t.id}
+                    data-testid={`import-row-outside-${t.id}`}
+                    className="flex items-center gap-3 px-4 py-2.5"
+                    style={{ background: "var(--ff-bg-card)" }}
+                  >
+                    <span
+                      className="min-w-0 flex-1 truncate text-sm"
+                      style={{ color: "var(--ff-text-secondary)" }}
+                      title={t.description}
+                    >
+                      {t.description}
+                    </span>
+                    <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
+                      {formatDate(t.date)}
+                    </span>
+                    <span
+                      className="text-xs font-medium"
+                      style={{ color: getAmountColor(typeOf(t)) }}
+                    >
+                      {formatAmount(t.amount, typeOf(t))}
+                    </span>
+                  </div>
+                ))}
               </div>
             )}
           </div>
