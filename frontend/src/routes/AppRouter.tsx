@@ -27,6 +27,7 @@ import AssistantPage from '@/features/assistant/pages/AssistantPage'
 import HealthScorePage from '@/features/healthscore/pages/HealthScorePage'
 import GoalsPage from '@/features/goals/pages/GoalsPage'
 import AccountsPage from '@/features/accounts/pages/AccountsPage'
+import TwoFactorSetupPage from '@/features/twofactor/pages/TwoFactorSetupPage'
 
 export default function AppRouter() {
   return (
@@ -45,6 +46,11 @@ export default function AppRouter() {
 
         {/* Rotas privadas */}
         <Route element={<PrivateRoute />}>
+          {/* Configuração obrigatória do 2FA (Admin sem 2FA): fora do layout do app */}
+          <Route element={<AuthLayout />}>
+            <Route path="/two-factor-setup" element={<TwoFactorSetupPage />} />
+          </Route>
+
           <Route element={<AppLayout />}>
             <Route path="/dashboard"            element={<DashboardPage />} />
             <Route path="/transactions"         element={<TransactionsPage />} />

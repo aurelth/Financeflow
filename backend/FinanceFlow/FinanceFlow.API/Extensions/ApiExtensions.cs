@@ -1,6 +1,7 @@
 using FinanceFlow.API.Hubs;
 using FinanceFlow.API.Services;
 using FinanceFlow.Application.Common.Interfaces;
+using FinanceFlow.Infrastructure.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -74,8 +75,13 @@ public static class ApiExtensions
         // Policy de Admin
         services.AddAuthorization(options =>
         {
+            // Admin + (quando a regra está ligada e o recurso configurado) sessão iniciada com 2FA (claim "mfa").
+            // Um Admin sem 2FA ainda faz login, mas recebe 403 aqui até configurar o 2FA.
             options.AddPolicy("RequireAdmin", policy =>
-                policy.RequireClaim("role", "Admin"));
+                policy.RequireAssertion(context =>
+                    context.User.HasClaim("role", "Admin")
+                    && (!TwoFactorPolicy.IsEnforcedForAdmins(configuration)
+                        || context.User.HasClaim("mfa", "true"))));
 
             // Endpoints internos do Worker: só o JWT de serviço (role "service"), nunca um usuário comum
             options.AddPolicy("RequireService", policy =>

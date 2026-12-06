@@ -6,7 +6,7 @@ namespace FinanceFlow.Application.Common.Mappings;
 /// <summary>Mapeamento User → UserProfileDto. Nunca expõe o hash da senha.</summary>
 public static class UserMappings
 {
-    public static UserProfileDto ToProfileDto(this User user) => new(
+    public static UserProfileDto ToProfileDto(this User user, bool twoFactorSetupRequired = false) => new(
         Id:        user.Id,
         Name:      user.Name,
         Email:     user.Email,
@@ -17,5 +17,7 @@ public static class UserMappings
         Language:  user.Language,
         CreatedAt: user.CreatedAt,
         Role:      user.Role.ToString(),
-        AvatarUrl: user.AvatarPath);
+        AvatarUrl: user.AvatarPath,
+        TwoFactorEnabled: user.TwoFactorEnabled,
+        TwoFactorSetupRequired: twoFactorSetupRequired);
 }

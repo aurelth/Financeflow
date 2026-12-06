@@ -30,7 +30,8 @@ public class GetUsersQueryHandler(
             Timezone: u.Timezone,
             IsActive: u.DeletedAt == null,
             CreatedAt: u.CreatedAt,
-            DeletedAt: u.DeletedAt
+            DeletedAt: u.DeletedAt,
+            TwoFactorEnabled: u.TwoFactorEnabled
         ));
 
         var totalPages = (int)Math.Ceiling((double)total / request.PageSize);

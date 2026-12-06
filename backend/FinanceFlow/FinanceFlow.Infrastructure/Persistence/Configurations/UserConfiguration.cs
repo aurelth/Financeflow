@@ -58,5 +58,13 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.AvatarPath)
        .HasMaxLength(500)
        .IsRequired(false);
+
+        builder.Property(u => u.TwoFactorEnabled)
+               .IsRequired()
+               .HasDefaultValue(false);
+
+        builder.Property(u => u.TwoFactorSecretEncrypted)
+               .HasMaxLength(500)
+               .IsRequired(false);
     }
 }

@@ -23,6 +23,7 @@ public class FinanceFlowDbContext(DbContextOptions<FinanceFlowDbContext> options
     public DbSet<CategoryRule> CategoryRules => Set<CategoryRule>();
     public DbSet<AiUsage> AiUsages => Set<AiUsage>();
     public DbSet<DismissedRecurrence> DismissedRecurrences => Set<DismissedRecurrence>();
+    public DbSet<TwoFactorRecoveryCode> TwoFactorRecoveryCodes => Set<TwoFactorRecoveryCode>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -49,6 +50,7 @@ public class FinanceFlowDbContext(DbContextOptions<FinanceFlowDbContext> options
         modelBuilder.Entity<CategoryRule>().HasQueryFilter(r => r.DeletedAt == null);
         modelBuilder.Entity<AiUsage>().HasQueryFilter(u => u.DeletedAt == null);
         modelBuilder.Entity<DismissedRecurrence>().HasQueryFilter(d => d.DeletedAt == null);
+        modelBuilder.Entity<TwoFactorRecoveryCode>().HasQueryFilter(c => c.DeletedAt == null);
     }
 
     public override Task<int> SaveChangesAsync(

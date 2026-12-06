@@ -10,6 +10,9 @@ export interface UserProfile {
   createdAt: string
   role:      'User' | 'Admin'
   avatarUrl: string | null
+  // Opcionais: a API sempre envia; ficam opcionais para não quebrar quem monta um perfil à mão
+  twoFactorEnabled?:       boolean
+  twoFactorSetupRequired?: boolean
 }
 
 export interface AuthResponse {
@@ -19,6 +22,17 @@ export interface AuthResponse {
   expiresIn: number
   user: UserProfile
 }
+
+// Login de quem tem 2FA ativo: a API não devolve tokens, só um desafio a concluir com o código
+export interface TwoFactorChallengeResponse {
+  twoFactorRequired: true
+  challengeToken:    string
+}
+
+export type LoginResponse = AuthResponse | TwoFactorChallengeResponse
+
+export const isTwoFactorChallenge = (data: LoginResponse): data is TwoFactorChallengeResponse =>
+  'twoFactorRequired' in data
 
 export interface RegisterRequest {
   name:      string

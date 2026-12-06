@@ -10,6 +10,7 @@ export interface AdminUser {
   isActive:  boolean
   createdAt: string
   deletedAt: string | null
+  twoFactorEnabled?: boolean
 }
 
 export interface AdminUserList {

@@ -21,7 +21,7 @@ public class JwtTokenService(IConfiguration configuration) : ITokenService
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        var claims = new[]
+        var claims = new List<Claim>
         {
             new Claim(JwtRegisteredClaimNames.Sub,   user.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
@@ -32,6 +32,10 @@ public class JwtTokenService(IConfiguration configuration) : ITokenService
                 ClaimValueTypes.Integer64),
             new Claim("role", user.Role.ToString()),
         };
+
+        // Sessão iniciada com o 2º fator: a policy RequireAdmin exige esta claim
+        if (user.TwoFactorEnabled)
+            claims.Add(new Claim("mfa", "true"));
 
         var token = new JwtSecurityToken(
             issuer: issuer,

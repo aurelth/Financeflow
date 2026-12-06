@@ -20,6 +20,7 @@ import ptBRTransfers     from '@/locales/pt-BR/transfers.json'
 import ptBRGoals         from '@/locales/pt-BR/goals.json'
 import ptBRNotifications from '@/locales/pt-BR/notifications.json'
 import ptBRAssistant     from '@/locales/pt-BR/assistant.json'
+import ptBRTwofactor     from '@/locales/pt-BR/twofactor.json'
 
 import enUSCommon       from '@/locales/en-US/common.json'
 import enUSAuth         from '@/locales/en-US/auth.json'
@@ -39,6 +40,7 @@ import enUSTransfers     from '@/locales/en-US/transfers.json'
 import enUSGoals         from '@/locales/en-US/goals.json'
 import enUSNotifications from '@/locales/en-US/notifications.json'
 import enUSAssistant     from '@/locales/en-US/assistant.json'
+import enUSTwofactor     from '@/locales/en-US/twofactor.json'
 
 import esESCommon       from '@/locales/es-ES/common.json'
 import esESAuth         from '@/locales/es-ES/auth.json'
@@ -58,6 +60,7 @@ import esESTransfers     from '@/locales/es-ES/transfers.json'
 import esESGoals         from '@/locales/es-ES/goals.json'
 import esESNotifications from '@/locales/es-ES/notifications.json'
 import esESAssistant     from '@/locales/es-ES/assistant.json'
+import esESTwofactor     from '@/locales/es-ES/twofactor.json'
 
 import frFRCommon       from '@/locales/fr-FR/common.json'
 import frFRAuth         from '@/locales/fr-FR/auth.json'
@@ -77,6 +80,7 @@ import frFRTransfers     from '@/locales/fr-FR/transfers.json'
 import frFRGoals         from '@/locales/fr-FR/goals.json'
 import frFRNotifications from '@/locales/fr-FR/notifications.json'
 import frFRAssistant     from '@/locales/fr-FR/assistant.json'
+import frFRTwofactor     from '@/locales/fr-FR/twofactor.json'
 
 export const SUPPORTED_LANGUAGES = ['pt-BR', 'en-US', 'es-ES', 'fr-FR'] as const
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number]
@@ -111,6 +115,7 @@ i18n
         transfers:    ptBRTransfers,
         goals:        ptBRGoals,
         assistant:    ptBRAssistant,
+        twofactor:    ptBRTwofactor,
         notifications:ptBRNotifications,
       },
       'en-US': {
@@ -131,6 +136,7 @@ i18n
         transfers:    enUSTransfers,
         goals:        enUSGoals,
         assistant:    enUSAssistant,
+        twofactor:    enUSTwofactor,
         notifications:enUSNotifications,
       },
       'es-ES': {
@@ -151,6 +157,7 @@ i18n
         transfers:    esESTransfers,
         goals:        esESGoals,
         assistant:    esESAssistant,
+        twofactor:    esESTwofactor,
         notifications:esESNotifications,
       },
       'fr-FR': {
@@ -171,6 +178,7 @@ i18n
         transfers:    frFRTransfers,
         goals:        frFRGoals,
         assistant:    frFRAssistant,
+        twofactor:    frFRTwofactor,
         notifications:frFRNotifications,
       },
     },
@@ -184,7 +192,7 @@ i18n
     defaultNS: 'common',
     ns: [
       'common', 'auth', 'dashboard', 'transactions', 'calendar', 'categories',
-      'budgets', 'reports', 'imports', 'settings', 'admin', 'onboarding', 'accounts', 'healthscore', 'transfers', 'goals', 'notifications', 'assistant',
+      'budgets', 'reports', 'imports', 'settings', 'admin', 'onboarding', 'accounts', 'healthscore', 'transfers', 'goals', 'notifications', 'assistant', 'twofactor',
     ],
     interpolation: {
       escapeValue: false,

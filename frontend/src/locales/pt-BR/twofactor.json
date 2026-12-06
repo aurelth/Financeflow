@@ -1,0 +1,89 @@
+{
+  "challenge": {
+    "title": "Verificação em duas etapas",
+    "subtitle": "Digite o código de 6 dígitos do seu aplicativo autenticador.",
+    "subtitleRecovery": "Digite um dos seus códigos de recuperação.",
+    "codeLabel": "Código de verificação",
+    "codeLabelRecovery": "Código de recuperação",
+    "codePlaceholder": "000000",
+    "recoveryPlaceholder": "XXXXX-XXXXX",
+    "submit": "Verificar",
+    "useRecovery": "Usar um código de recuperação",
+    "useApp": "Usar o aplicativo autenticador",
+    "back": "Voltar ao login",
+    "codeRequired": "Informe o código."
+  },
+  "card": {
+    "title": "Autenticação em dois fatores",
+    "description": "Adicione uma camada extra de segurança: além da senha, o login pede um código gerado no seu aplicativo autenticador.",
+    "statusActive": "Ativa",
+    "statusInactive": "Desativada",
+    "unavailable": "A autenticação em dois fatores não está disponível neste ambiente.",
+    "enable": "Ativar 2FA",
+    "disable": "Desativar 2FA",
+    "regenerate": "Gerar novos códigos",
+    "requiredNote": "Obrigatória para administradores: não pode ser desativada.",
+    "codesRemaining_one": "{{count}} código de recuperação restante",
+    "codesRemaining_other": "{{count}} códigos de recuperação restantes",
+    "codesLow": "Poucos códigos restantes. Gere novos códigos para não perder o acesso.",
+    "loadError": "Não foi possível carregar a situação do 2FA."
+  },
+  "setup": {
+    "intro": "Você vai precisar de um aplicativo autenticador, como Google Authenticator, Microsoft Authenticator ou Authy.",
+    "start": "Começar",
+    "scanTitle": "1. Escaneie o QR code",
+    "scanHelp": "Abra o aplicativo autenticador e escaneie o código abaixo.",
+    "qrAlt": "QR code para configurar o 2FA",
+    "manualTitle": "Ou digite a chave manualmente",
+    "copySecret": "Copiar chave",
+    "secretCopied": "Chave copiada.",
+    "codeTitle": "2. Digite o código gerado",
+    "codeHelp": "Informe o código de 6 dígitos que o aplicativo está mostrando agora.",
+    "activate": "Ativar",
+    "cancel": "Cancelar",
+    "enabledToast": "Autenticação em dois fatores ativada."
+  },
+  "recovery": {
+    "title": "Guarde seus códigos de recuperação",
+    "description": "Cada código funciona uma única vez e substitui o aplicativo caso você perca o celular. Eles não serão exibidos novamente.",
+    "copy": "Copiar",
+    "copied": "Códigos copiados.",
+    "copyError": "Não foi possível copiar. Selecione os códigos manualmente.",
+    "download": "Baixar .txt",
+    "fileHeader": "Códigos de recuperação do FinanceFlow",
+    "fileNote": "Cada código só pode ser usado uma vez. Guarde este arquivo em um lugar seguro.",
+    "confirm": "Salvei meus códigos em um lugar seguro",
+    "done": "Concluir"
+  },
+  "confirm": {
+    "passwordLabel": "Senha atual",
+    "codeLabel": "Código do aplicativo ou de recuperação",
+    "passwordRequired": "Informe sua senha.",
+    "disableTitle": "Desativar autenticação em dois fatores",
+    "disableDescription": "Confirme sua senha e informe um código para desativar. Sua conta voltará a usar apenas a senha.",
+    "disableSubmit": "Desativar",
+    "disabledToast": "Autenticação em dois fatores desativada.",
+    "regenerateTitle": "Gerar novos códigos de recuperação",
+    "regenerateDescription": "Os códigos atuais deixarão de funcionar. Confirme sua senha e informe um código.",
+    "regenerateSubmit": "Gerar códigos",
+    "regeneratedToast": "Novos códigos de recuperação gerados."
+  },
+  "forced": {
+    "title": "Ative a verificação em duas etapas",
+    "subtitle": "Contas de administrador precisam de 2FA. Configure agora para continuar usando a plataforma.",
+    "logout": "Sair"
+  },
+  "errors": {
+    "code_invalid": "Código inválido. Confira o aplicativo e tente novamente.",
+    "code_locked": "Muitas tentativas incorretas. Aguarde alguns minutos e tente novamente.",
+    "challenge_expired": "A verificação expirou. Volte e faça login novamente.",
+    "password_invalid": "Senha incorreta.",
+    "twofactor_unavailable": "A autenticação em dois fatores não está disponível neste ambiente.",
+    "twofactor_already_enabled": "A autenticação em dois fatores já está ativa.",
+    "twofactor_not_enabled": "A autenticação em dois fatores não está ativa.",
+    "twofactor_setup_required": "Inicie a configuração antes de confirmar o código.",
+    "twofactor_required_for_admin": "A autenticação em dois fatores é obrigatória para administradores.",
+    "userid_self_reset": "Você não pode redefinir o seu próprio 2FA.",
+    "generic": "Não foi possível concluir a operação. Tente novamente."
+  }
+}

@@ -11,5 +11,7 @@ public record UserProfileDto(
     string Language,
     DateTime CreatedAt,
     string Role,
-    string? AvatarUrl
+    string? AvatarUrl,
+    bool TwoFactorEnabled = false,
+    bool TwoFactorSetupRequired = false
 );

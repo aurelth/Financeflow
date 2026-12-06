@@ -49,6 +49,15 @@ vi.mock('@/features/auth/api/useAuth', () => ({
   }),
 }))
 
+// O cartão de 2FA tem testes próprios: aqui só precisa existir sem chamar a API
+vi.mock('@/features/twofactor/api/useTwoFactor', () => ({
+  useTwoFactorStatus: () => ({ data: undefined, isLoading: false, isError: false }),
+  useDisableTwoFactor: () => ({ mutate: vi.fn(), isPending: false }),
+  useRegenerateRecoveryCodes: () => ({ mutate: vi.fn(), isPending: false }),
+  useSetupTwoFactor: () => ({ mutate: vi.fn(), isPending: false }),
+  useEnableTwoFactor: () => ({ mutate: vi.fn(), isPending: false }),
+}))
+
 const renderPage = () => {
   const qc = new QueryClient()
   return render(

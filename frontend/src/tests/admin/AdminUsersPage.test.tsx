@@ -69,6 +69,7 @@ vi.mock('@/features/admin/api/useAdmin', () => ({
     useReactivateUser: () => ({ mutate: mockReactivate, isPending: false }),
     usePromoteUser: () => ({ mutate: mockPromote, isPending: false }),
     useDemoteUser: () => ({ mutate: mockDemote, isPending: false }),
+    useResetUserTwoFactor: () => ({ mutate: vi.fn(), isPending: false }),
 }))
 
 const renderPage = () => {

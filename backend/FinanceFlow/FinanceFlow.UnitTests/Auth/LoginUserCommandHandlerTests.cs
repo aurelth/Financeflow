@@ -13,13 +13,16 @@ public class LoginUserCommandHandlerTests
     private readonly Mock<IPasswordService> _passwordService = new();
     private readonly Mock<ITokenService> _tokenService = new();
     private readonly Mock<IRefreshTokenService> _refreshTokenService = new();
-
+    private readonly Mock<ITwoFactorChallengeService> _challengeService = new();
+    private readonly Mock<ITwoFactorPolicy> _twoFactorPolicy = new();
 
     private LoginUserCommandHandler CreateHandler() =>
         new(_userRepository.Object,
             _passwordService.Object,
             _tokenService.Object,
-            _refreshTokenService.Object);
+            _refreshTokenService.Object,
+            _challengeService.Object,
+            _twoFactorPolicy.Object);
 
     [Fact]
     public async Task Handle_DeveRetornarTokens_QuandoCredenciaisSaoValidas()
@@ -46,11 +49,13 @@ public class LoginUserCommandHandlerTests
 
         // Assert
         result.Should().NotBeNull();
-        result.AccessToken.Should().Be("access_token");
-        result.RefreshToken.Should().Be("refresh_token");
-        result.TokenType.Should().Be("Bearer");
-        result.ExpiresIn.Should().Be(900);
-        result.User.Email.Should().Be(user.Email);
+        result.ChallengeToken.Should().BeNull();
+        result.Auth.Should().NotBeNull();
+        result.Auth!.AccessToken.Should().Be("access_token");
+        result.Auth.RefreshToken.Should().Be("refresh_token");
+        result.Auth.TokenType.Should().Be("Bearer");
+        result.Auth.ExpiresIn.Should().Be(900);
+        result.Auth.User.Email.Should().Be(user.Email);
         _refreshTokenService.Verify(r =>
             r.SaveAsync(user.Id, "refresh_token", default), Times.Once);
     }

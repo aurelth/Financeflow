@@ -9,7 +9,8 @@ namespace FinanceFlow.Application.UseCases.Auth.Commands.RefreshToken;
 public class RefreshTokenCommandHandler(
     IUserRepository userRepository,
     ITokenService tokenService,
-    IRefreshTokenService refreshTokenService)
+    IRefreshTokenService refreshTokenService,
+    ITwoFactorPolicy twoFactorPolicy)
     : IRequestHandler<RefreshTokenCommand, AuthResponseDto>
 {
     public async Task<AuthResponseDto> Handle(
@@ -48,7 +49,7 @@ public class RefreshTokenCommandHandler(
             RefreshToken: newRefreshToken,
             TokenType: "Bearer",
             ExpiresIn: 15 * 60,
-            User: user.ToProfileDto()
+            User: user.ToProfileDto(twoFactorPolicy.IsSetupRequired(user))
         );
     }
 }

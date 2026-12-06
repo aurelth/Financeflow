@@ -1,3 +1,4 @@
+using FinanceFlow.Application.Common;
 using FinanceFlow.Application.Common.Exceptions;
 using FinanceFlow.Application.DTOs;
 using FinanceFlow.Domain.Interfaces;
@@ -10,10 +11,12 @@ public class LoginUserCommandHandler(
     IUserRepository userRepository,
     IPasswordService passwordService,
     ITokenService tokenService,
-    IRefreshTokenService refreshTokenService)
-    : IRequestHandler<LoginUserCommand, AuthResponseDto>
+    IRefreshTokenService refreshTokenService,
+    ITwoFactorChallengeService challengeService,
+    ITwoFactorPolicy twoFactorPolicy)
+    : IRequestHandler<LoginUserCommand, LoginResultDto>
 {
-    public async Task<AuthResponseDto> Handle(
+    public async Task<LoginResultDto> Handle(
         LoginUserCommand request,
         CancellationToken cancellationToken)
     {
@@ -37,6 +40,16 @@ public class LoginUserCommandHandler(
         if (!passwordService.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedException("Email ou senha incorreto.");
 
+        // 2FA ativo: a senha só abre o 1º passo; os tokens saem após o código
+        if (user.TwoFactorEnabled)
+        {
+            if (!twoFactorPolicy.IsConfigured)
+                throw TwoFactorErrors.Unavailable();
+
+            var challengeToken = await challengeService.CreateAsync(user.Id, cancellationToken);
+            return new LoginResultDto(Auth: null, ChallengeToken: challengeToken);
+        }
+
         // Gera tokens
         var accessToken = tokenService.GenerateAccessToken(user);
         var refreshToken = tokenService.GenerateRefreshToken();
@@ -44,12 +57,14 @@ public class LoginUserCommandHandler(
         // Salva Refresh Token no Redis
         await refreshTokenService.SaveAsync(user.Id, refreshToken, cancellationToken);
 
-        return new AuthResponseDto(
+        var auth = new AuthResponseDto(
             AccessToken: accessToken,
             RefreshToken: refreshToken,
             TokenType: "Bearer",
             ExpiresIn: 15 * 60,
-            User: user.ToProfileDto()
+            User: user.ToProfileDto(twoFactorPolicy.IsSetupRequired(user))
         );
+
+        return new LoginResultDto(Auth: auth, ChallengeToken: null);
     }
 }

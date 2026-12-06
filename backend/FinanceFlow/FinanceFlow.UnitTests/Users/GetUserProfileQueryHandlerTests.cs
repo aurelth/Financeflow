@@ -10,10 +10,10 @@ namespace FinanceFlow.UnitTests.Users;
 public class GetUserProfileQueryHandlerTests
 {
     private readonly Mock<IUserRepository> _userRepository = new();
-
+    private readonly Mock<ITwoFactorPolicy> _twoFactorPolicy = new();
 
     private GetUserProfileQueryHandler CreateHandler() =>
-        new(_userRepository.Object);
+        new(_userRepository.Object, _twoFactorPolicy.Object);
 
     [Fact]
     public async Task Handle_DeveRetornarPerfil_QuandoUtilizadorExiste()
