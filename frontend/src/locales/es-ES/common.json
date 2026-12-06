@@ -85,5 +85,11 @@
   "pagination": {
     "previous": "Anterior",
     "next": "Siguiente"
+  },
+  "pwa": {
+    "updateAvailable": "Nueva versión disponible",
+    "update": "Actualizar",
+    "offline": "Estás sin conexión. Los datos se actualizarán cuando vuelva la conexión.",
+    "online": "Conexión restablecida"
   }
 }
