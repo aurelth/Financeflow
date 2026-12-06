@@ -1,4 +1,14 @@
-import type { DriveStep } from 'driver.js'
+import type { Config, DriveStep } from 'driver.js'
+
+// Textos dos botões e do progresso do driver.js (senão ficam no inglês padrão da biblioteca)
+export function getTourTexts(t: (key: string) => string): Pick<Config, 'nextBtnText' | 'prevBtnText' | 'doneBtnText' | 'progressText'> {
+  return {
+    nextBtnText:  t('onboarding:actions.next'),
+    prevBtnText:  t('onboarding:actions.prev'),
+    doneBtnText:  t('onboarding:actions.done'),
+    progressText: t('onboarding:actions.progress'),
+  }
+}
 
 // Passos do tour com IDs dos elementos alvo na sidebar e dashboard
 export function getTourSteps(t: (key: string) => string): DriveStep[] {

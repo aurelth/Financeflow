@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import type { Notification } from '../types/notification.types'
 
@@ -25,7 +26,7 @@ export const useMarkAsRead = () => {
       qc.invalidateQueries({ queryKey: ['notifications'] })
     },
     onError: () => {
-      toast.error('Erro ao marcar notificação como lida.')
+      toast.error(i18n.t('notifications:toast.markError'))
     },
   })
 }
@@ -40,7 +41,7 @@ export const useMarkAllAsRead = () => {
       qc.invalidateQueries({ queryKey: ['notifications'] })
     },
     onError: () => {
-      toast.error('Erro ao marcar todas as notificações como lidas.')
+      toast.error(i18n.t('notifications:toast.markAllError'))
     },
   })
 }

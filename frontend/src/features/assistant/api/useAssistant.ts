@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import api from '@/lib/axios'
 
 export interface ChatMessage {
@@ -11,6 +12,7 @@ interface SendMessageResponse {
 }
 
 export function useAssistant() {
+  const { t } = useTranslation('assistant')
   const [messages, setMessages]   = useState<ChatMessage[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError]         = useState<string | null>(null)
@@ -33,11 +35,11 @@ export function useAssistant() {
       }
       setMessages(prev => [...prev, assistantMessage])
     } catch {
-      setError('Não foi possível obter uma resposta. Tente novamente.')
+      setError(t('error.send'))
     } finally {
       setIsLoading(false)
     }
-  }, [isLoading])
+  }, [isLoading, t])
 
   const clearMessages = useCallback(() => {
     setMessages([])

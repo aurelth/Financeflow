@@ -1,7 +1,10 @@
 {
   "page": {
     "title": "Importar extrato",
-    "subtitle": "Importe extratos bancários em OFX ou CSV"
+    "subtitle": "Importe extratos bancários em OFX ou CSV",
+    "refresh": "Atualizar",
+    "newFile": "Novo arquivo",
+    "formatLabel": "Formato do arquivo"
   },
   "upload": {
     "drag": "Arraste o arquivo OFX aqui",
@@ -9,7 +12,9 @@
     "browse": "selecione um arquivo",
     "onlyOFX": "Apenas arquivos .ofx são suportados.",
     "send": "Enviar",
-    "selected": "arquivo selecionado"
+    "selected": "arquivo selecionado",
+    "clickToSelect": "ou clique para selecionar",
+    "sending": "Enviando..."
   },
   "history": {
     "title": "Histórico de importações",
@@ -27,9 +32,9 @@
   },
   "actions": {
     "preview": "Ver preview",
-    "delete": "Eliminar importação",
+    "delete": "Excluir importação",
     "confirm": "Confirmar",
-    "deleteConfirm": "Tem certeza que deseja eliminar esta importação?"
+    "deleteConfirm": "Tem certeza que deseja excluir esta importação?"
   },
   "preview": {
     "title": "Preview da importação",
@@ -41,7 +46,97 @@
     "value": "Valor",
     "duplicate": "Duplicado",
     "noCategory": "Sem categoria",
-    "learnedSuggestion": "Aprendida das suas importações"
+    "learnedSuggestion": "Aprendida das suas importações",
+    "confirmBlocked": "Escolha a categoria das linhas selecionadas ou desmarque-as",
+    "importing": "Importando...",
+    "recordsFound_one": "{{count}} transação encontrada",
+    "recordsFound_other": "{{count}} transações encontradas",
+    "targetAccount": "Conta de destino",
+    "duplicatesDetected_one": "{{count}} duplicada detectada",
+    "duplicatesDetected_other": "{{count}} duplicadas detectadas",
+    "processing": "Processando o arquivo e verificando duplicatas...",
+    "failed": "Não foi possível processar este arquivo. Envie-o novamente.",
+    "emptyFile": "Nenhuma transação encontrada neste arquivo",
+    "toast": {
+      "selectOne": "Selecione ao menos uma transação para importar.",
+      "chooseCategories": "Escolha a categoria de todas as linhas selecionadas.",
+      "imported_one": "{{count}} transação importada com sucesso!",
+      "imported_other": "{{count}} transações importadas com sucesso!",
+      "fixRows": "Algumas linhas precisam de ajuste. Corrija as linhas destacadas.",
+      "confirmError": "Erro ao confirmar importação. Tente novamente.",
+      "accountChanged": "Conta alterada. Duplicatas verificadas novamente.",
+      "accountChangeError": "Não foi possível trocar a conta."
+    },
+    "of": "de",
+    "summary": {
+      "importAnyway_one": "(+ {{count}} duplicada para importar mesmo assim)",
+      "importAnyway_other": "(+ {{count}} duplicadas para importar mesmo assim)",
+      "linked_one": "{{count}} transferência pareada",
+      "linked_other": "{{count}} transferências pareadas",
+      "outside": "{{count}} fora do período"
+    },
+    "missing": {
+      "message_one": "{{count}} lançamento sem categoria. Escolha a categoria ou desmarque a linha para poder confirmar a importação.",
+      "message_other": "{{count}} lançamentos sem categoria. Escolha a categoria ou desmarque a linha para poder confirmar a importação.",
+      "deselect": "Desmarcar sem categoria"
+    },
+    "transferNotice": {
+      "before": "Transações identificadas como transferências entre contas mostram o ícone",
+      "after": "— clique para marcá-las como transferência e evitar dupla contagem."
+    },
+    "sections": {
+      "linked": "Transferências entre contas ({{count}}) — as duas pontas serão vinculadas",
+      "suggested": "Possíveis transferências ({{count}}) — decida se vincula",
+      "new": "Novas transações ({{count}})"
+    },
+    "empty": {
+      "noNewInPeriod": "Nenhuma transação nova no período escolhido.",
+      "allExist": "Todas as linhas deste arquivo já existem nesta conta."
+    },
+    "duplicates": {
+      "title_one": "{{count}} possível duplicada (não será importada)",
+      "title_other": "{{count}} possíveis duplicadas (não serão importadas)",
+      "hint": "Estes lançamentos já parecem existir nesta conta. Marque os que quiser importar mesmo assim."
+    },
+    "outside": {
+      "title_one": "{{count}} fora do período (não será importada)",
+      "title_other": "{{count}} fora do período (não serão importadas)"
+    },
+    "review": "Revisar",
+    "hide": "Ocultar",
+    "row": {
+      "importAnyway": "Importar mesmo assim: {{description}}",
+      "select": "Selecionar {{description}}",
+      "possibleDuplicate": "possível duplicata",
+      "duplicate": "duplicada",
+      "transfer": "Transferência",
+      "markOriginal": "Marcar como original",
+      "markTransfer": "Marcar como transferência",
+      "exists": "Já existe: {{date}} · {{description}} · {{amount}}",
+      "noDescription": "Sem descrição",
+      "categoryOf": "Categoria de {{description}}",
+      "createExpense": "Crie categorias de despesa",
+      "createIncome": "Crie categorias de receita",
+      "invalidCategory": "A categoria desta linha é inválida. Escolha outra.",
+      "chooseCategory": "Escolha uma categoria ou desmarque esta linha."
+    },
+    "reason": {
+      "SameFitId": "Já importada nesta conta (mesmo identificador do banco)",
+      "SameContent": "Já importada nesta conta (mesma data, valor e descrição)",
+      "PossibleManual": "Parece um lançamento que você digitou manualmente"
+    },
+    "pair": {
+      "linked": "Par: {{account}} · {{date}} · {{description}}",
+      "suggested": "Possível transferência com {{account}} · {{date}} · {{description}}",
+      "otherAccount": "outra conta",
+      "willConvert": "(será convertido em transferência)",
+      "auto": "· pareada automaticamente",
+      "suggestion": "· sugestão",
+      "unlink": "Desfazer vínculo",
+      "link": "Vincular",
+      "unlinkAria": "Desfazer vínculo: {{description}}",
+      "linkAria": "Vincular: {{description}}"
+    }
   },
   "csv": {
     "drag": "Arraste o arquivo CSV aqui",
@@ -128,5 +223,23 @@
     "tooBig": "O texto passa de 5 MB.",
     "continue": "Continuar",
     "clipboardDenied": "Não foi possível ler a área de transferência. Cole direto na caixa."
+  },
+  "toast": {
+    "uploaded": "Arquivo enviado! Processando...",
+    "uploadError": "Erro ao enviar o arquivo. Verifique se é um OFX válido.",
+    "deleted": "Importação excluída com sucesso.",
+    "deleteError": "Erro ao excluir a importação."
+  },
+  "period": {
+    "group": "Período da importação",
+    "introBefore": "Este arquivo traz lançamentos de",
+    "months_one": "{{count}} mês",
+    "months_other": "{{count}} meses",
+    "introAfter": "Escolha o período que você quer importar.",
+    "all": "Todos",
+    "orRange": "Ou um intervalo",
+    "to": "até",
+    "start": "Início do período",
+    "end": "Fim do período"
   }
 }

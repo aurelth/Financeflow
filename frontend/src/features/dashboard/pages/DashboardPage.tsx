@@ -27,8 +27,9 @@ import RecentTransactionsWidget from "../components/RecentTransactionsWidget";
 import TopBudgetsWidget from "../components/TopBudgetsWidget";
 import PdfExportButton from "@/features/reports/components/PdfExportButton";
 import { useOnboarding } from "@/hooks/useOnboarding";
+import { useLocale } from "@/hooks/useLocale";
 import { createDriver } from "@/lib/driver";
-import { getTourSteps } from "@/features/onboarding/steps/tourSteps";
+import { getTourSteps, getTourTexts } from "@/features/onboarding/steps/tourSteps";
 import OnboardingChecklist from "@/features/onboarding/components/OnboardingChecklist";
 
 function getCurrentPeriod() {
@@ -53,6 +54,7 @@ function SummaryCard({
   subtitle,
   hero,
 }: SummaryCardProps) {
+  const { formatCurrency } = useLocale();
   const muted = hero ? "var(--ff-on-hero)" : "var(--ff-text-muted)";
   return (
     <div
@@ -87,10 +89,7 @@ function SummaryCard({
           className="text-lg font-semibold"
           style={{ color: hero ? "var(--ff-on-hero)" : "var(--ff-text-primary)" }}
         >
-          {value.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL",
-          })}
+          {formatCurrency(value)}
         </p>
         {subtitle && (
           <p
@@ -106,20 +105,16 @@ function SummaryCard({
 }
 
 export default function DashboardPage() {
-  const { t } = useTranslation("onboarding");
+  const { t } = useTranslation("dashboard");
+  const { t: tOnboarding } = useTranslation("onboarding");
+  const { formatMonthYear } = useLocale();
   const [period, setPeriod] = useState(getCurrentPeriod);
   // Filtro opcional por conta ('' = todas). O orçamento continua global.
   const [accountId, setAccountId] = useState("");
   const dashboardQuery = { ...period, accountId: accountId || undefined };
   const { markAsSeen } = useOnboarding();
 
-  const monthLabel = new Date(period.year, period.month - 1).toLocaleString(
-    "pt-BR",
-    {
-      month: "long",
-      year: "numeric",
-    },
-  );
+  const monthLabel = formatMonthYear(period.month, period.year);
 
   const dateFrom = new Date(period.year, period.month - 1, 1)
     .toISOString()
@@ -154,10 +149,11 @@ export default function DashboardPage() {
     if (!shouldStart) return;
 
     const timeout = setTimeout(() => {
-      const steps = getTourSteps(t);
+      const steps = getTourSteps(tOnboarding);
 
       const driverObj = createDriver({
         steps,
+        ...getTourTexts(tOnboarding),
         onDestroyStarted: () => {
           markAsSeen();
           driverObj.destroy();
@@ -167,7 +163,7 @@ export default function DashboardPage() {
     }, 800);
 
     return () => clearTimeout(timeout);
-  }, [isLoading, markAsSeen, t]);
+  }, [isLoading, markAsSeen, tOnboarding]);
 
   const recentTx = transactionsData?.items ?? [];
 
@@ -194,13 +190,13 @@ export default function DashboardPage() {
             className="text-xl font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
           >
-            Dashboard
+            {t("page.title")}
           </h1>
           <p
             className="text-sm mt-0.5"
             style={{ color: "var(--ff-text-muted)" }}
           >
-            Visão geral das suas finanças
+            {t("page.subtitle")}
           </p>
         </div>
         <PdfExportButton
@@ -290,13 +286,13 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <SummaryCard
               hero
-              title="Saldo"
+              title={t("summary.balance")}
               value={summary?.balance ?? 0}
               icon={<Wallet size={20} style={{ color: "var(--ff-on-hero)" }} />}
               iconBg="transparent"
             />
             <SummaryCard
-              title="Receitas"
+              title={t("summary.income")}
               value={summary?.totalIncome ?? 0}
               icon={
                 <TrendingUp size={20} style={{ color: "var(--ff-income)" }} />
@@ -304,7 +300,7 @@ export default function DashboardPage() {
               iconBg="color-mix(in srgb, var(--ff-income) 10%, transparent)"
             />
             <SummaryCard
-              title="Despesas"
+              title={t("summary.expenses")}
               value={summary?.totalExpenses ?? 0}
               icon={
                 <TrendingDown
@@ -315,7 +311,7 @@ export default function DashboardPage() {
               iconBg="color-mix(in srgb, var(--ff-expense) 10%, transparent)"
             />
             <SummaryCard
-              title="Saldo Projetado"
+              title={t("summary.projectedBalance")}
               value={summary?.projectedBalance ?? 0}
               icon={
                 <CalendarClock
@@ -324,7 +320,7 @@ export default function DashboardPage() {
                 />
               }
               iconBg="color-mix(in srgb, var(--ff-pending) 10%, transparent)"
-              subtitle="Inclui transações agendadas"
+              subtitle={t("summary.projectedSubtitle")}
             />
           </div>
 

@@ -1,14 +1,17 @@
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import type { TFunction } from 'i18next'
 import { Loader2 } from 'lucide-react'
 import type { Subcategory } from '../types/category.types'
 
-const schema = z.object({
-  name: z.string().min(2, 'Mínimo 2 caracteres').max(100, 'Máximo 100 caracteres'),
+const makeSchema = (t: TFunction) => z.object({
+  name: z.string().min(2, t('validation.min')).max(100, t('validation.max')),
 })
 
-type FormData = z.infer<typeof schema>
+type FormData = z.infer<ReturnType<typeof makeSchema>>
 
 interface SubcategoryFormProps {
   subcategory?: Subcategory
@@ -30,7 +33,9 @@ const inputStyle: React.CSSProperties = {
 }
 
 export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCancel }: SubcategoryFormProps) {
+  const { t } = useTranslation('categories')
   const isEditing = !!subcategory
+  const schema = useMemo(() => makeSchema(t), [t])
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -44,11 +49,11 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           className="block text-sm"
           style={{ color: 'var(--ff-text-secondary)' }}
         >
-          Nome
+          {t('fields.name')}
         </label>
         <input
           {...register('name')}
-          placeholder="Ex: Restaurante"
+          placeholder={t('form.subNamePlaceholder')}
           style={inputStyle}
           onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
@@ -67,7 +72,7 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
-          Cancelar
+          {t('common:actions.cancel')}
         </button>
         <button
           type="submit"
@@ -78,8 +83,8 @@ export default function SubcategoryForm({ subcategory, isPending, onSubmit, onCa
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
-            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Salvando...</span>
-            : isEditing ? 'Salvar alterações' : 'Adicionar'
+            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />{t('common:actions.saving')}</span>
+            : isEditing ? t('form.saveChanges') : t('common:actions.add')
           }
         </button>
       </div>

@@ -1,7 +1,10 @@
 {
   "page": {
     "title": "Importar extracto",
-    "subtitle": "Importa extractos bancarios en OFX o CSV"
+    "subtitle": "Importa extractos bancarios en OFX o CSV",
+    "refresh": "Actualizar",
+    "newFile": "Nuevo archivo",
+    "formatLabel": "Formato del archivo"
   },
   "upload": {
     "drag": "Arrastra el archivo OFX aquí",
@@ -9,7 +12,9 @@
     "browse": "selecciona un archivo",
     "onlyOFX": "Solo se admiten archivos .ofx.",
     "send": "Enviar",
-    "selected": "Archivo seleccionado"
+    "selected": "Archivo seleccionado",
+    "clickToSelect": "o haz clic para seleccionar",
+    "sending": "Enviando..."
   },
   "history": {
     "title": "Historial de importaciones",
@@ -41,7 +46,97 @@
     "value": "Valor",
     "duplicate": "Duplicado",
     "noCategory": "Sin categoría",
-    "learnedSuggestion": "Aprendida de tus importaciones"
+    "learnedSuggestion": "Aprendida de tus importaciones",
+    "confirmBlocked": "Elige la categoría de las filas seleccionadas o desmárcalas",
+    "importing": "Importando...",
+    "recordsFound_one": "{{count}} transacción encontrada",
+    "recordsFound_other": "{{count}} transacciones encontradas",
+    "targetAccount": "Cuenta de destino",
+    "duplicatesDetected_one": "{{count}} duplicada detectada",
+    "duplicatesDetected_other": "{{count}} duplicadas detectadas",
+    "processing": "Procesando el archivo y comprobando duplicados...",
+    "failed": "No se pudo procesar este archivo. Envíalo de nuevo.",
+    "emptyFile": "No se encontró ninguna transacción en este archivo",
+    "toast": {
+      "selectOne": "Selecciona al menos una transacción para importar.",
+      "chooseCategories": "Elige la categoría de todas las filas seleccionadas.",
+      "imported_one": "¡{{count}} transacción importada con éxito!",
+      "imported_other": "¡{{count}} transacciones importadas con éxito!",
+      "fixRows": "Algunas filas necesitan ajustes. Corrige las filas resaltadas.",
+      "confirmError": "Error al confirmar la importación. Inténtalo de nuevo.",
+      "accountChanged": "Cuenta cambiada. Duplicados comprobados de nuevo.",
+      "accountChangeError": "No se pudo cambiar la cuenta."
+    },
+    "of": "de",
+    "summary": {
+      "importAnyway_one": "(+ {{count}} duplicada para importar de todos modos)",
+      "importAnyway_other": "(+ {{count}} duplicadas para importar de todos modos)",
+      "linked_one": "{{count}} transferencia emparejada",
+      "linked_other": "{{count}} transferencias emparejadas",
+      "outside": "{{count}} fuera del período"
+    },
+    "missing": {
+      "message_one": "{{count}} movimiento sin categoría. Elige la categoría o desmarca la fila para poder confirmar la importación.",
+      "message_other": "{{count}} movimientos sin categoría. Elige la categoría o desmarca la fila para poder confirmar la importación.",
+      "deselect": "Desmarcar sin categoría"
+    },
+    "transferNotice": {
+      "before": "Las transacciones identificadas como transferencias entre cuentas muestran el icono",
+      "after": "— haz clic para marcarlas como transferencia y evitar el doble conteo."
+    },
+    "sections": {
+      "linked": "Transferencias entre cuentas ({{count}}) — los dos extremos se vincularán",
+      "suggested": "Posibles transferencias ({{count}}) — decide si se vinculan",
+      "new": "Nuevas transacciones ({{count}})"
+    },
+    "empty": {
+      "noNewInPeriod": "No hay transacciones nuevas en el período elegido.",
+      "allExist": "Todas las filas de este archivo ya existen en esta cuenta."
+    },
+    "duplicates": {
+      "title_one": "{{count}} posible duplicada (no se importará)",
+      "title_other": "{{count}} posibles duplicadas (no se importarán)",
+      "hint": "Estos movimientos ya parecen existir en esta cuenta. Marca los que quieras importar de todos modos."
+    },
+    "outside": {
+      "title_one": "{{count}} fuera del período (no se importará)",
+      "title_other": "{{count}} fuera del período (no se importarán)"
+    },
+    "review": "Revisar",
+    "hide": "Ocultar",
+    "row": {
+      "importAnyway": "Importar de todos modos: {{description}}",
+      "select": "Seleccionar {{description}}",
+      "possibleDuplicate": "posible duplicado",
+      "duplicate": "duplicada",
+      "transfer": "Transferencia",
+      "markOriginal": "Marcar como original",
+      "markTransfer": "Marcar como transferencia",
+      "exists": "Ya existe: {{date}} · {{description}} · {{amount}}",
+      "noDescription": "Sin descripción",
+      "categoryOf": "Categoría de {{description}}",
+      "createExpense": "Crea categorías de gasto",
+      "createIncome": "Crea categorías de ingreso",
+      "invalidCategory": "La categoría de esta fila no es válida. Elige otra.",
+      "chooseCategory": "Elige una categoría o desmarca esta fila."
+    },
+    "reason": {
+      "SameFitId": "Ya importada en esta cuenta (mismo identificador del banco)",
+      "SameContent": "Ya importada en esta cuenta (misma fecha, importe y descripción)",
+      "PossibleManual": "Parece un movimiento que escribiste manualmente"
+    },
+    "pair": {
+      "linked": "Par: {{account}} · {{date}} · {{description}}",
+      "suggested": "Posible transferencia con {{account}} · {{date}} · {{description}}",
+      "otherAccount": "otra cuenta",
+      "willConvert": "(se convertirá en transferencia)",
+      "auto": "· emparejada automáticamente",
+      "suggestion": "· sugerencia",
+      "unlink": "Deshacer vínculo",
+      "link": "Vincular",
+      "unlinkAria": "Deshacer vínculo: {{description}}",
+      "linkAria": "Vincular: {{description}}"
+    }
   },
   "csv": {
     "drag": "Arrastra el archivo CSV aquí",
@@ -128,5 +223,23 @@
     "tooBig": "El texto supera los 5 MB.",
     "continue": "Continuar",
     "clipboardDenied": "No se pudo leer el portapapeles. Pega directamente en el cuadro."
+  },
+  "toast": {
+    "uploaded": "¡Archivo enviado! Procesando...",
+    "uploadError": "Error al enviar el archivo. Comprueba que sea un OFX válido.",
+    "deleted": "Importación eliminada con éxito.",
+    "deleteError": "Error al eliminar la importación."
+  },
+  "period": {
+    "group": "Período de la importación",
+    "introBefore": "Este archivo trae movimientos de",
+    "months_one": "{{count}} mes",
+    "months_other": "{{count}} meses",
+    "introAfter": "Elige el período que quieres importar.",
+    "all": "Todos",
+    "orRange": "O un intervalo",
+    "to": "hasta",
+    "start": "Inicio del período",
+    "end": "Fin del período"
   }
 }

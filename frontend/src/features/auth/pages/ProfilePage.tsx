@@ -3,8 +3,9 @@ import Select from "@/components/ui/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Eye, EyeOff, Loader2, Lock, Settings, User, Camera, Trash2, X } from 'lucide-react'
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { useUserProfile, useUpdateProfile, useChangePassword, useUploadAvatar, useDeleteAvatar } from '../api/useAuth'
 
 const preferencesSchema = z.object({
@@ -13,43 +14,41 @@ const preferencesSchema = z.object({
   language: z.string().min(1),
 });
 
-const passwordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Senha atual é obrigatória"),
-    newPassword: z
-      .string()
-      .min(8, "Mínimo 8 caracteres")
-      .regex(/[A-Z]/, "Deve ter pelo menos uma maiúscula")
-      .regex(/[0-9]/, "Deve ter pelo menos um número")
-      .regex(/[^a-zA-Z0-9]/, "Deve ter pelo menos um símbolo"),
-    confirmPassword: z.string(),
-  })
-  .refine((d) => d.newPassword === d.confirmPassword, {
-    message: "As senhas não coincidem",
-    path: ["confirmPassword"],
-  });
+// As mensagens de validação seguem o idioma ativo: o schema é montado com o `t` do componente
+const buildPasswordSchema = (t: TFunction) =>
+  z
+    .object({
+      currentPassword: z.string().min(1, t("validation.currentPasswordRequired")),
+      newPassword: z
+        .string()
+        .min(8, t("validation.passwordMin"))
+        .regex(/[A-Z]/, t("validation.passwordUpper"))
+        .regex(/[0-9]/, t("validation.passwordNumber"))
+        .regex(/[^a-zA-Z0-9]/, t("validation.passwordSymbol")),
+      confirmPassword: z.string(),
+    })
+    .refine((d) => d.newPassword === d.confirmPassword, {
+      message: t("validation.passwordsMismatch"),
+      path: ["confirmPassword"],
+    });
 
 type PreferencesForm = z.infer<typeof preferencesSchema>;
-type PasswordForm = z.infer<typeof passwordSchema>;
+type PasswordForm = z.infer<ReturnType<typeof buildPasswordSchema>>;
 
-const CURRENCIES = [
-  { value: "BRL", label: "Real Brasileiro (BRL)" },
-  { value: "USD", label: "Dólar Americano (USD)" },
-  { value: "EUR", label: "Euro (EUR)" },
-  { value: "GBP", label: "Libra Esterlina (GBP)" },
-];
+// Valores salvos no perfil; o texto de cada opção vem de `profile.currencies.*` e `profile.timezones.*`
+const CURRENCIES = ["BRL", "USD", "EUR", "GBP"];
 
 const TIMEZONES = [
-  { value: "America/Sao_Paulo", label: "Brasília (GMT-3)" },
-  { value: "America/Manaus", label: "Manaus (GMT-4)" },
-  { value: "America/Belem", label: "Belém (GMT-3)" },
-  { value: "America/Fortaleza", label: "Fortaleza (GMT-3)" },
-  { value: "America/Recife", label: "Recife (GMT-3)" },
-  { value: "America/New_York", label: "Nova York (GMT-5)" },
-  { value: "America/Chicago", label: "Chicago (GMT-6)" },
-  { value: "America/Los_Angeles", label: "Los Angeles (GMT-8)" },
-  { value: "Europe/London", label: "Londres (GMT+0)" },
-  { value: "Europe/Paris", label: "Paris (GMT+1)" },
+  "America/Sao_Paulo",
+  "America/Manaus",
+  "America/Belem",
+  "America/Fortaleza",
+  "America/Recife",
+  "America/New_York",
+  "America/Chicago",
+  "America/Los_Angeles",
+  "Europe/London",
+  "Europe/Paris",
 ];
 
 const LANGUAGES = [
@@ -130,6 +129,7 @@ export default function ProfilePage() {
   const prefForm = useForm<PreferencesForm>({
     resolver: zodResolver(preferencesSchema),
   });
+  const passwordSchema = useMemo(() => buildPasswordSchema(t), [t]);
   const passForm = useForm<PasswordForm>({
     resolver: zodResolver(passwordSchema),
   });
@@ -229,7 +229,7 @@ export default function ProfilePage() {
             className="font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
           >
-            Foto de perfil
+            {t("profile.avatar.title")}
           </h2>
         </div>
 
@@ -245,12 +245,12 @@ export default function ProfilePage() {
                 cursor: currentAvatar ? "pointer" : "default",
               }}
               onClick={() => currentAvatar && setShowZoom(true)}
-              title={currentAvatar ? "Clique para ampliar" : undefined}
+              title={currentAvatar ? t("profile.avatar.zoomHint") : undefined}
             >
               {currentAvatar ? (
                 <img
                   src={currentAvatar}
-                  alt="Avatar"
+                  alt={t("profile.avatar.alt")}
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -278,7 +278,7 @@ export default function ProfilePage() {
               onMouseLeave={onHoverLeaveBtnEmerald}
             >
               <Camera size={14} />
-              {isUploading ? "Enviando..." : "Alterar foto"}
+              {isUploading ? t("profile.avatar.uploading") : t("profile.avatar.change")}
             </button>
 
             {(currentAvatar || profile?.avatarUrl) && (
@@ -298,12 +298,12 @@ export default function ProfilePage() {
                 }
               >
                 <Trash2 size={14} />
-                {isDeleting ? "Removendo..." : "Remover foto"}
+                {isDeleting ? t("profile.avatar.removing") : t("profile.avatar.remove")}
               </button>
             )}
 
             <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-              JPEG, PNG ou WebP. Máximo 5MB. Redimensionado para 256×256px.
+              {t("profile.avatar.hint")}
             </p>
           </div>
         </div>
@@ -407,7 +407,7 @@ export default function ProfilePage() {
                     id="currency"
                     value={field.value ?? ""}
                     onChange={field.onChange}
-                    options={CURRENCIES.map((o) => ({ value: o.value, label: o.label }))}
+                    options={CURRENCIES.map((c) => ({ value: c, label: t(`profile.currencies.${c}`) }))}
                   />
                 )}
               />
@@ -430,7 +430,7 @@ export default function ProfilePage() {
                     id="timezone"
                     value={field.value ?? ""}
                     onChange={field.onChange}
-                    options={TIMEZONES.map((o) => ({ value: o.value, label: o.label }))}
+                    options={TIMEZONES.map((tz) => ({ value: tz, label: t(`profile.timezones.${tz.replace("/", "_")}`) }))}
                   />
                 )}
               />
@@ -639,7 +639,7 @@ export default function ProfilePage() {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <img
               src={currentAvatar}
-              alt="Avatar"
+              alt={t("profile.avatar.alt")}
               className="rounded-2xl shadow-[var(--ff-shadow-pop)]"
               style={{
                 maxWidth: "80vw",

@@ -17,7 +17,12 @@
     "loading": "Loading...",
     "yes": "Yes",
     "no": "No",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "remove": "Remove",
+    "removing": "Removing...",
+    "saving": "Saving...",
+    "apply": "Apply",
+    "applying": "Applying..."
   },
   "messages": {
     "success": "Operation completed successfully.",
@@ -62,5 +67,23 @@
     "nextMonth": "Next month",
     "prevYear": "Previous year",
     "nextYear": "Next year"
+  },
+  "app": {
+    "subtitle": "Personal Finance"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred in this section. You can try again or go back to the Dashboard.",
+    "details": "Error details (dev)",
+    "retry": "Try again",
+    "goDashboard": "Go to Dashboard"
+  },
+  "command": {
+    "title": "Command palette",
+    "description": "Search for a command to run..."
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next"
   }
 }

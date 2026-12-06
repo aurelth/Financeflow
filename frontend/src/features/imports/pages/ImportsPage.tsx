@@ -8,19 +8,21 @@ import type { BankImportDto, BankImportStatus } from '../types/imports.types'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 type ImportMode = 'ofx' | 'csv' | 'paste'
 
 function StatusBadge({ status }: { status: BankImportStatus }) {
+  const { t } = useTranslation('imports')
   const map: Record<string, { label: string; color: string; bg: string; icon: React.ReactNode }> = {
-    'Pending':    { label: 'Pendente',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
-    'Processing': { label: 'A processar', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
-    'Completed':  { label: 'Concluído',   color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
-    'Failed':     { label: 'Erro',        color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
-    '1':          { label: 'Pendente',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
-    '2':          { label: 'A processar', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
-    '3':          { label: 'Concluído',   color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
-    '4':          { label: 'Erro',        color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
+    'Pending':    { label: 'status.pending',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
+    'Processing': { label: 'status.processing', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
+    'Completed':  { label: 'status.completed',  color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
+    'Failed':     { label: 'status.failed',     color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
+    '1':          { label: 'status.pending',    color: 'var(--ff-pending)', bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  icon: <Clock size={12} /> },
+    '2':          { label: 'status.processing', color: 'var(--ff-scheduled)', bg: 'color-mix(in srgb, var(--ff-scheduled) 10%, transparent)',  icon: <Loader2 size={12} className="animate-spin" /> },
+    '3':          { label: 'status.completed',  color: 'var(--ff-income)', bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  icon: <CheckCircle size={12} /> },
+    '4':          { label: 'status.failed',     color: 'var(--ff-expense)', bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', icon: <XCircle size={12} /> },
   }
 
   const entry = map[String(status)]
@@ -32,7 +34,7 @@ function StatusBadge({ status }: { status: BankImportStatus }) {
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
       style={{ color, background: bg }}
     >
-      {icon}{label}
+      {icon}{t(label)}
     </span>
   )
 }
@@ -45,9 +47,9 @@ interface ImportHistoryRowProps {
 }
 
 function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHistoryRowProps) {
-  const date = new Date(`${item.createdAt}Z`).toLocaleDateString('pt-BR', {
-    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
-  })
+  const { t } = useTranslation('imports')
+  const { formatDateTime } = useLocale()
+  const date = formatDateTime(new Date(`${item.createdAt}Z`))
 
   const statusStr  = String(item.status)
   const isCompleted = statusStr === 'Completed' || statusStr === '3'
@@ -70,7 +72,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
             {item.fileName}
           </p>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            {date} · {item.totalRecords} transações{item.accountName ? ` · ${item.accountName}` : ''}
+            {date} · {item.totalRecords} {t('history.transactions')}{item.accountName ? ` · ${item.accountName}` : ''}
           </p>
         </div>
       </div>
@@ -79,9 +81,9 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
         {isCompleted && (
           <div className="w-full sm:w-auto sm:text-right">
             <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-              <span style={{ color: 'var(--ff-income)' }}>{item.imported} importadas</span>
-              {item.duplicates > 0 && <> · {item.duplicates} duplicadas</>}
-              {item.errors > 0 && <> · {item.errors} erros</>}
+              <span style={{ color: 'var(--ff-income)' }}>{item.imported} {t('history.imported')}</span>
+              {item.duplicates > 0 && <> · {item.duplicates} {t('history.duplicates')}</>}
+              {item.errors > 0 && <> · {item.errors} {t('history.errors')}</>}
             </p>
           </div>
         )}
@@ -96,7 +98,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-text-primary)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-secondary)')}
           >
-            Ver preview
+            {t('actions.preview')}
           </button>
         )}
 
@@ -104,7 +106,7 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
         <button
           onClick={() => onDelete(item.id)}
           disabled={isDeleting}
-          title="Excluir importação"
+          title={t('actions.delete')}
           className="p-2 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ color: 'var(--ff-text-muted)' }}
           onMouseEnter={e => {
@@ -161,12 +163,12 @@ export default function ImportsPage() {
     upload({ file, accountId }, {
       onSuccess: (result) => {
         setUploading(false)
-        toast.success('Arquivo enviado! Processando...')
+        toast.success(tImports('toast.uploaded'))
         openPreview(result)
       },
       onError: () => {
         setUploading(false)
-        toast.error('Erro ao enviar o arquivo. Verifique se é um OFX válido.')
+        toast.error(tImports('toast.uploadError'))
       },
     })
   }
@@ -177,11 +179,11 @@ export default function ImportsPage() {
     deleteImport(id, {
       onSuccess: () => {
         setDeletingId(null)
-        toast.success('Importação excluída com sucesso.')
+        toast.success(tImports('toast.deleted'))
       },
       onError: () => {
         setDeletingId(null)
-        toast.error('Erro ao excluir a importação.')
+        toast.error(tImports('toast.deleteError'))
       },
     })
   }
@@ -195,10 +197,10 @@ export default function ImportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Importar extrato
+            {tImports('page.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Importe extratos bancários em OFX ou CSV
+            {tImports('page.subtitle')}
           </p>
         </div>
         <button
@@ -215,7 +217,7 @@ export default function ImportsPage() {
           }}
         >
           <RefreshCw size={15} />
-          Atualizar
+          {tImports('page.refresh')}
         </button>
       </div>
 
@@ -228,14 +230,14 @@ export default function ImportsPage() {
           <div className="flex items-center gap-2">
             <Upload size={16} style={{ color: 'var(--ff-brand-ink)' }} />
             <h2 className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-              Novo arquivo
+              {tImports('page.newFile')}
             </h2>
           </div>
 
           {/* Formato do arquivo */}
           <div
             role="tablist"
-            aria-label="Formato do arquivo"
+            aria-label={tImports('page.formatLabel')}
             className="inline-flex p-0.5 rounded-xl"
             style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
           >
@@ -280,7 +282,7 @@ export default function ImportsPage() {
       {/* Histórico */}
       <div>
         <h2 className="text-sm font-semibold mb-3" style={{ color: 'var(--ff-text-primary)' }}>
-          Histórico de importações
+          {tImports('history.title')}
         </h2>
 
         {isLoading && (
@@ -298,7 +300,7 @@ export default function ImportsPage() {
               <FileText size={24} style={{ color: 'var(--ff-text-muted)' }} />
             </div>
             <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-              Nenhuma importação encontrada
+              {tImports('history.empty')}
             </p>
           </div>
         )}

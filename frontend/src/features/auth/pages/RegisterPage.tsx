@@ -3,8 +3,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Check, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import Select from "@/components/ui/Select";
 import { useRegister } from "../api/useAuth";
 
@@ -33,32 +34,31 @@ const maskCpf = (value: string): string => {
   return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
 };
 
-const schema = z
-  .object({
-    name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-    cpf: z
-      .string()
-      .regex(
-        /^\d{3}\.\d{3}\.\d{3}-\d{2}$/,
-        "CPF deve estar no formato 000.000.000-00",
-      )
-      .refine(isValidCpf, "CPF inválido"),
-    gender: z.enum(["Male", "Female"]),
-    email: z.string().email("Email inválido"),
-    password: z
-      .string()
-      .min(8, "Mínimo 8 caracteres")
-      .regex(/[A-Z]/, "Deve ter pelo menos uma maiúscula")
-      .regex(/[0-9]/, "Deve ter pelo menos um número")
-      .regex(/[^a-zA-Z0-9]/, "Deve ter pelo menos um símbolo"),
-    confirmPassword: z.string(),
-  })
-  .refine((d) => d.password === d.confirmPassword, {
-    message: "As senhas não coincidem",
-    path: ["confirmPassword"],
-  });
+// As mensagens de validação seguem o idioma ativo: o schema é montado com o `t` do componente
+const buildSchema = (t: TFunction) =>
+  z
+    .object({
+      name: z.string().min(2, t("validation.nameMin")).max(100),
+      cpf: z
+        .string()
+        .regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, t("validation.cpfFormat"))
+        .refine(isValidCpf, t("validation.cpfInvalid")),
+      gender: z.enum(["Male", "Female"]),
+      email: z.string().email(t("validation.emailInvalid")),
+      password: z
+        .string()
+        .min(8, t("validation.passwordMin"))
+        .regex(/[A-Z]/, t("validation.passwordUpper"))
+        .regex(/[0-9]/, t("validation.passwordNumber"))
+        .regex(/[^a-zA-Z0-9]/, t("validation.passwordSymbol")),
+      confirmPassword: z.string(),
+    })
+    .refine((d) => d.password === d.confirmPassword, {
+      message: t("validation.passwordsMismatch"),
+      path: ["confirmPassword"],
+    });
 
-type FormData = z.infer<typeof schema>;
+type FormData = z.infer<ReturnType<typeof buildSchema>>;
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
@@ -103,6 +103,7 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const { mutate: register_, isPending } = useRegister();
+  const schema = useMemo(() => buildSchema(t), [t]);
 
   const {
     register,
@@ -118,10 +119,10 @@ export default function RegisterPage() {
   const cpfValue      = useWatch({ control, name: "cpf" }) ?? "";
 
   const requirements = [
-    { met: passwordValue.length >= 8, label: "Mínimo 8 caracteres" },
-    { met: /[A-Z]/.test(passwordValue), label: "Uma letra maiúscula" },
-    { met: /[0-9]/.test(passwordValue), label: "Um número" },
-    { met: /[^a-zA-Z0-9]/.test(passwordValue), label: "Um símbolo (!@#$...)" },
+    { met: passwordValue.length >= 8, label: t("register.requirements.min") },
+    { met: /[A-Z]/.test(passwordValue), label: t("register.requirements.upper") },
+    { met: /[0-9]/.test(passwordValue), label: t("register.requirements.number") },
+    { met: /[^a-zA-Z0-9]/.test(passwordValue), label: t("register.requirements.symbol") },
   ];
 
   const onSubmit = ({ name, cpf, gender, email, password }: FormData) =>
@@ -160,7 +161,7 @@ export default function RegisterPage() {
           </label>
           <input
             id="name"
-            placeholder="Seu nome completo"
+            placeholder={t("register.namePlaceholder")}
             {...register("name")}
             style={inputStyle}
             onFocus={(e) => (e.target.style.borderColor = "var(--ff-brand)")}
@@ -220,7 +221,7 @@ export default function RegisterPage() {
                   id="gender"
                   value={field.value ?? ""}
                   onChange={field.onChange}
-                  placeholder="Selecione"
+                  placeholder={t("register.genderPlaceholder")}
                   options={[
                     { value: "Male", label: t("register.genderMale") },
                     { value: "Female", label: t("register.genderFemale") },
@@ -252,7 +253,7 @@ export default function RegisterPage() {
           <input
             id="email"
             type="email"
-            placeholder="seu@email.com"
+            placeholder={t("emailPlaceholder")}
             {...register("email")}
             style={inputStyle}
             onFocus={(e) => (e.target.style.borderColor = "var(--ff-brand)")}
@@ -317,7 +318,7 @@ export default function RegisterPage() {
                 fontWeight: 500,
               }}
             >
-              Requisitos da senha:
+              {t("register.passwordRequirements")}
             </p>
             <div className="grid grid-cols-2 gap-1">
               {requirements.map((r) => (
@@ -343,7 +344,7 @@ export default function RegisterPage() {
             className="block text-sm"
             style={{ color: "var(--ff-text-secondary)" }}
           >
-            Confirmar senha
+            {t("register.confirmPassword")}
           </label>
           <div className="relative">
             <input

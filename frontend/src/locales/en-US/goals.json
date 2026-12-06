@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "Financial Goals",
+    "subtitle": "Set goals and record contributions through your transactions"
+  },
+  "actions": {
+    "add": "New goal",
+    "edit": "Edit goal",
+    "delete": "Remove goal"
+  },
+  "empty": {
+    "title": "No goals set",
+    "description": "Create your first financial goal and start tracking progress automatically.",
+    "action": "Create first goal"
+  },
+  "sections": {
+    "active_one": "In progress — {{count}} goal",
+    "active_other": "In progress — {{count}} goals",
+    "completed_one": "Completed — {{count}} goal",
+    "completed_other": "Completed — {{count}} goals"
+  },
+  "summary": {
+    "total": "Total accumulated",
+    "totalHint": "Across all goals",
+    "committed": "Committed to goals",
+    "committedHint": "Sum of contributions",
+    "difference": "Difference",
+    "onTrack": "Goal met this month 🎯",
+    "surplus": "Beyond the plan",
+    "deficit": "Shortfall this month"
+  },
+  "card": {
+    "deadline": "Deadline: {{date}}",
+    "completedLabel": "complete",
+    "accumulated": "Accumulated",
+    "thisMonth": "This month",
+    "planned": "Planned: {{value}}",
+    "received": "Received: {{value}}",
+    "contributions": "Contributions",
+    "monthsLeft_one": "~{{count}} month left",
+    "monthsLeft_other": "~{{count}} months left",
+    "goalCompleted": "🎉 Goal completed!"
+  },
+  "status": {
+    "OnTrack": "On track",
+    "Behind": "Behind",
+    "Completed": "Completed",
+    "Overdue": "Overdue"
+  },
+  "form": {
+    "emoji": "Emoji",
+    "name": "Goal name",
+    "namePlaceholder": "E.g. Trip to Europe",
+    "targetAmount": "Target amount ({{currency}})",
+    "monthlyContribution": "Monthly contribution ({{currency}})",
+    "deadline": "Deadline",
+    "selectDate": "Select date",
+    "create": "Create goal",
+    "saveChanges": "Save changes"
+  },
+  "validation": {
+    "nameMin": "Minimum 2 characters",
+    "nameMax": "Maximum 100 characters",
+    "amountRequired": "Amount is required",
+    "positive": "Must be greater than zero",
+    "deadlineRequired": "Deadline is required",
+    "emojiRequired": "Select an emoji",
+    "contributionTooHigh": "The monthly contribution cannot exceed the target amount",
+    "deadlineFuture": "The deadline must be a future date"
+  },
+  "delete": {
+    "message": "Are you sure you want to remove the goal {{name}}? All accumulated progress will be lost."
+  },
+  "contributions": {
+    "title": "Contribution history",
+    "target": "Goal",
+    "progress": "Progress",
+    "empty": "No contributions recorded yet.",
+    "emptyHint": "Create a transaction with the category",
+    "fallback": "Contribution"
+  },
+  "toast": {
+    "created": "Goal created successfully!",
+    "updated": "Goal updated successfully!",
+    "removed": "Goal removed successfully!",
+    "createError": "Error creating goal. Please try again.",
+    "updateError": "Error updating goal. Please try again.",
+    "removeError": "Error removing goal. Please try again."
+  }
+}

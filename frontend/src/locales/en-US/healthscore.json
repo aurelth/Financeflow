@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "Financial Health",
+    "subtitle": "Assessment of your finances based on this month's data"
+  },
+  "gauge": {
+    "outOf": "out of 100"
+  },
+  "explanation": "Score calculated from this month's balance, budget control, income, expense diversification and scheduled transactions.",
+  "details": {
+    "title": "Details by criterion",
+    "points": "{{points}}/{{max}} pts"
+  },
+  "history": {
+    "title": "Last 6 months",
+    "score": "Score",
+    "points": "{{value}} pts"
+  }
+}

@@ -1,10 +1,12 @@
 import { FileText, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useReports } from '../api/useReports'
 import ReportCard from '../components/ReportCard'
 import ExportButton from '../components/ExportButton'
 import PdfExportButton from '../components/PdfExportButton'
 
 export default function ExportsPage() {
+  const { t } = useTranslation('reports')
   const { data: reports = [], isLoading } = useReports()
   const isEmpty = !isLoading && reports.length === 0
 
@@ -15,10 +17,10 @@ export default function ExportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Exportações
+            {t('exports.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Exporte seus dados financeiros em CSV ou PDF
+            {t('exports.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -53,7 +55,7 @@ export default function ExportsPage() {
             <FileText size={24} style={{ color: 'var(--ff-text-muted)' }} />
           </div>
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhum relatório gerado ainda
+            {t('exports.empty')}
           </p>
           <div className="flex items-center gap-2">
             <PdfExportButton />

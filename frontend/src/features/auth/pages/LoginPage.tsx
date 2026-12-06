@@ -3,16 +3,17 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff, Loader2 } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { useLogin } from '../api/useAuth'
 
-// Schema com mensagens i18n resolvidas fora do componente
-const schema = z.object({
-  email:    z.string().email('Email inválido'),
-  password: z.string().min(1, 'Senha obrigatória'),
+// As mensagens de validação seguem o idioma ativo: o schema é montado com o `t` do componente
+const buildSchema = (t: TFunction) => z.object({
+  email:    z.string().email(t('validation.emailInvalid')),
+  password: z.string().min(1, t('validation.passwordRequired')),
 })
-type FormData = z.infer<typeof schema>
+type FormData = z.infer<ReturnType<typeof buildSchema>>
 
 const inputStyle: React.CSSProperties = {
   width: '100%', background: 'var(--ff-bg-card)',
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const { t }                           = useTranslation('auth')
   const [showPassword, setShowPassword] = useState(false)
   const { mutate: login, isPending }    = useLogin()
+  const schema                          = useMemo(() => buildSchema(t), [t])
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -49,7 +51,7 @@ export default function LoginPage() {
           <input
             id="email"
             type="email"
-            placeholder="seu@email.com"
+            placeholder={t('emailPlaceholder')}
             autoComplete="email"
             {...register('email')}
             style={inputStyle}

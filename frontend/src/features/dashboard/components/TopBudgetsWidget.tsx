@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
 import type { BudgetSummary } from '@/features/budgets/types/budget.types'
 
@@ -21,6 +23,8 @@ function getPercentageColor(percentage: number): string {
 }
 
 export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency } = useLocale()
   const navigate = useNavigate()
   const top3     = [...summaries].sort((a, b) => b.percentage - a.percentage).slice(0, 3)
 
@@ -32,10 +36,10 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Top Orçamentos
+            {t('widgets.topBudgets')}
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            3 categorias com maior uso
+            {t('widgets.topBudgetsSubtitle')}
           </p>
         </div>
         <button
@@ -45,7 +49,7 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
         >
-          Ver todos
+          {t('widgets.viewAllBudgets')}
           <ArrowRight size={12} />
         </button>
       </div>
@@ -53,7 +57,7 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
       {top3.length === 0 ? (
         <div className="flex items-center justify-center py-8">
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhum orçamento no período
+            {t('widgets.noBudgetsPeriod')}
           </p>
         </div>
       ) : (
@@ -99,10 +103,10 @@ export default function TopBudgetsWidget({ summaries }: TopBudgetsWidgetProps) {
 
               <div className="flex justify-between text-xs" style={{ color: 'var(--ff-text-muted)' }}>
                 <span>
-                  {summary.spentAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                  {formatCurrency(summary.spentAmount)}
                 </span>
                 <span>
-                  {summary.limitAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                  {formatCurrency(summary.limitAmount)}
                 </span>
               </div>
             </div>

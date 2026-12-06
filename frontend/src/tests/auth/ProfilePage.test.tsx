@@ -10,36 +10,7 @@ const mockChangePassword = vi.fn()
 const mockUploadAvatar   = vi.fn()
 const mockDeleteAvatar   = vi.fn()
 
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string) => {
-      const keys: Record<string, string> = {
-        'profile.title':           'Perfil',
-        'profile.subtitle':        'Gerencie suas informações e preferências',
-        'profile.identity':        'Dados pessoais',
-        'profile.preferences':     'Preferências',
-        'profile.security':        'Alterar senha',
-        'profile.name':            'Nome completo',
-        'profile.email':           'Email',
-        'profile.cpf':             'CPF',
-        'profile.gender':          'Gênero',
-        'profile.currency':        'Moeda',
-        'profile.timezone':        'Fuso horário',
-        'profile.language':        'Idioma',
-        'profile.currentPassword': 'Senha atual',
-        'profile.newPassword':     'Nova senha',
-        'profile.confirmPassword': 'Confirmar senha',
-        'profile.savePreferences': 'Salvar preferências',
-        'profile.changePassword':  'Alterar senha',
-        'register.genderMale':     'Masculino',
-        'register.genderFemale':   'Feminino',
-        'common:actions.loading':  'Carregando...',
-      }
-      return keys[key] ?? key
-    },
-    i18n: { changeLanguage: vi.fn() },
-  }),
-}))
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 
 const mockProfile = {
   id:        '123',

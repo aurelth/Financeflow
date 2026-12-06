@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ErrorBoundary from '@/components/ErrorBoundary'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 // Componente que lança erro para testes
 function BrokenComponent(): never {
   throw new Error('Erro de teste')
@@ -37,10 +39,10 @@ describe('ErrorBoundary', () => {
         <BrokenComponent />
       </ErrorBoundary>
     )
-    expect(screen.getByText('Algo correu mal')).toBeInTheDocument()
+    expect(screen.getByText('Algo deu errado')).toBeInTheDocument()
   })
 
-  it('deve exibir botões de acção no fallback', () => {
+  it('deve exibir botões de ação no fallback', () => {
     render(
       <ErrorBoundary>
         <BrokenComponent />
@@ -74,7 +76,7 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>
     )
 
-    expect(screen.getByText('Algo correu mal')).toBeInTheDocument()
+    expect(screen.getByText('Algo deu errado')).toBeInTheDocument()
 
     shouldThrow = false
     await user.click(screen.getByRole('button', { name: /tentar novamente/i }))

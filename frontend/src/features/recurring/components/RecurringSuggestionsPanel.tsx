@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CalendarClock, ChevronDown, ChevronUp, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { toast } from 'sonner'
 import { resolveRecurrence, resolveType } from '@/lib/enumUtils'
 import { TransactionType } from '@/features/categories/types/category.types'
@@ -12,22 +13,17 @@ import {
 } from '../api/useRecurring'
 import type { RecurringSuggestion } from '../types/recurring.types'
 
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-
 const CADENCE_KEY: Partial<Record<RecurrenceType, string>> = {
   [RecurrenceType.Weekly]:  'recurring.cadence.weekly',
   [RecurrenceType.Monthly]: 'recurring.cadence.monthly',
   [RecurrenceType.Yearly]:  'recurring.cadence.yearly',
 }
 
-function formatDate(date: string) {
-  return new Date(date).toLocaleDateString('pt-BR')
-}
-
 // Assinaturas e contas recorrentes que o histórico revela e que ainda não são uma série.
 // Some quando não há nada a sugerir; começa recolhido para não empurrar a lista de transações.
 export default function RecurringSuggestionsPanel() {
   const { t } = useTranslation('transactions')
+  const { formatCurrency, formatDate } = useLocale()
   const { data, isLoading } = useRecurringSuggestions()
   const confirm = useConfirmRecurring()
   const dismiss = useDismissRecurring()
@@ -63,7 +59,7 @@ export default function RecurringSuggestionsPanel() {
         </span>
         {data && data.monthlyExpenseTotal > 0 && (
           <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            {t('recurring.monthlyTotal', { amount: brl.format(data.monthlyExpenseTotal) })}
+            {t('recurring.monthlyTotal', { amount: formatCurrency(data.monthlyExpenseTotal) })}
           </span>
         )}
         <span className="ml-auto">{open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</span>
@@ -99,7 +95,7 @@ export default function RecurringSuggestionsPanel() {
                     className="text-sm font-semibold"
                     style={{ color: isIncome ? 'var(--ff-income)' : 'var(--ff-expense)' }}
                   >
-                    {item.amountVaries ? '~' : ''}{brl.format(item.amount)}
+                    {item.amountVaries ? '~' : ''}{formatCurrency(item.amount)}
                   </p>
                   <button
                     onClick={() => dismiss.mutate({ type: item.type, key: item.key })}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { isLikelyTransfer } from '@/lib/transferUtils'
 import { X, Paperclip, FileText, Image, RefreshCw, ArrowLeftRight, Sparkles, CreditCard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import type { QuickEntryDraft } from '@/features/quick-entry/types/quickEntry.types'
 import AttachmentViewer from './AttachmentViewer'
 import { useCategories, useGoalCategories } from '../../categories/api/useCategories'
@@ -14,7 +15,7 @@ import {
 import { TransactionType } from '../../categories/types/category.types'
 import { resolveType } from '@/lib/enumUtils'
 import {
-  MAX_INSTALLMENTS, MIN_INSTALLMENTS, formatBRL, isTotalEnoughFor, isValidInstallmentCount, splitInstallments,
+  MAX_INSTALLMENTS, MIN_INSTALLMENTS, isTotalEnoughFor, isValidInstallmentCount, splitInstallments,
 } from '../lib/installments'
 import CategorySelect from './CategorySelect'
 import Select from '@/components/ui/Select'
@@ -80,6 +81,7 @@ export default function TransactionForm({
   transaction, onClose, draft, draftAttachment, draftProgress, onDiscardDrafts,
 }: TransactionFormProps) {
   const { t } = useTranslation('transactions')
+  const { formatCurrency } = useLocale()
   const isEditing = !!transaction
 
   const [form, setForm] = useState<CreateTransactionRequest>(
@@ -256,7 +258,7 @@ export default function TransactionForm({
             style={{ borderBottom: '1px solid var(--ff-border)' }}
           >
             <h2 className="font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-              {isEditing ? 'Editar transação' : 'Nova transação'}
+              {isEditing ? t('actions.edit') : t('actions.add')}
             </h2>
             <button
               onClick={onClose}
@@ -318,31 +320,31 @@ export default function TransactionForm({
 
             {/* Tipo */}
             <div className="grid grid-cols-3 gap-2">
-              {[TransactionType.Expense, TransactionType.Income, TransactionType.Transfer].map(t => (
+              {[TransactionType.Expense, TransactionType.Income, TransactionType.Transfer].map(kind => (
                 <button
-                  key={t}
+                  key={kind}
                   onClick={() => setForm(f => ({
                     ...f,
-                    type: t,
+                    type: kind,
                     // Transferência precisa de sentido; os outros tipos não têm
-                    transferDirection: t === TransactionType.Transfer ? (f.transferDirection ?? 'Out') : null,
+                    transferDirection: kind === TransactionType.Transfer ? (f.transferDirection ?? 'Out') : null,
                   }))}
                   disabled={isLinkedTransfer || isInstallment}
                   className="py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={form.type === t
-                    ? t === TransactionType.Income
+                  style={form.type === kind
+                    ? kind === TransactionType.Income
                       ? { background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-income) 40%, transparent)', color: 'var(--ff-income)' }
-                      : t === TransactionType.Expense
+                      : kind === TransactionType.Expense
                         ? { background: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 40%, transparent)', color: 'var(--ff-expense)' }
                         : { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 40%, transparent)', color: 'var(--ff-transfer)' }
                     : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-muted)' }
                   }
                 >
-                  {t === TransactionType.Income
-                    ? '↑ Receita'
-                    : t === TransactionType.Expense
-                      ? '↓ Despesa'
-                      : '↔ Transfer.'
+                  {kind === TransactionType.Income
+                    ? t('form.type.income')
+                    : kind === TransactionType.Expense
+                      ? t('form.type.expense')
+                      : t('form.type.transfer')
                   }
                 </button>
               ))}
@@ -356,7 +358,7 @@ export default function TransactionForm({
               >
                 <ArrowLeftRight size={14} className="flex-shrink-0 mt-0.5" />
                 <span>
-                  Transferências entre contas não contam como receita nem despesa — são movimentações internas.
+                  {t('form.transferNotice')}
                 </span>
               </div>
             )}
@@ -364,9 +366,9 @@ export default function TransactionForm({
             {/* Sentido da transferência nesta conta */}
             {isTransferForm && (
               <div>
-                <label style={labelStyle}>Nesta conta, o dinheiro…</label>
-                <div className="grid grid-cols-2 gap-2" role="group" aria-label="Sentido da transferência">
-                  {([['Out', '↗ Saiu'], ['In', '↙ Entrou']] as const).map(([dir, label]) => (
+                <label style={labelStyle}>{t('form.directionLabel')}</label>
+                <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('form.directionGroup')}>
+                  {([['Out', t('form.directionOut')], ['In', t('form.directionIn')]] as const).map(([dir, label]) => (
                     <button
                       key={dir}
                       type="button"
@@ -384,12 +386,11 @@ export default function TransactionForm({
                 </div>
                 {isLinkedTransfer ? (
                   <p className="text-xs mt-1.5" style={{ color: 'var(--ff-text-muted)' }}>
-                    Vinculada a {transaction?.counterpartAccountName ?? 'outra conta'}. Para mudar tipo, valor, conta ou
-                    sentido, desfaça o vínculo na lista de transações.
+                    {t('form.linkedHint', { account: transaction?.counterpartAccountName ?? t('form.otherAccount') })}
                   </p>
                 ) : (
                   <p className="text-xs mt-1.5" style={{ color: 'var(--ff-text-muted)' }}>
-                    Para criar as duas pontas de uma vez, use “Transferir entre contas”.
+                    {t('form.createHint')}
                   </p>
                 )}
               </div>
@@ -397,7 +398,7 @@ export default function TransactionForm({
 
             {/* Valor */}
             <div>
-              <label style={labelStyle}>{installmentsOn ? t('installments.totalAmount') : 'Valor'}</label>
+              <label style={labelStyle}>{installmentsOn ? t('installments.totalAmount') : t('fields.amount')}</label>
               <input
                 type="number" min="0" step="0.01"
                 disabled={isLinkedTransfer}
@@ -412,12 +413,12 @@ export default function TransactionForm({
 
             {/* Descrição */}
             <div>
-              <label style={labelStyle}>Descrição</label>
+              <label style={labelStyle}>{t('fields.description')}</label>
               <input
                 type="text"
                 value={form.description}
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                placeholder="Ex: Almoço, Salário, Transferência..."
+                placeholder={t('form.descriptionPlaceholder')}
                 style={inputStyle}
                 onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                 onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
@@ -432,7 +433,7 @@ export default function TransactionForm({
                   onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-transfer)')}
                 >
                   <ArrowLeftRight size={12} />
-                  Esta parece uma transferência — clique para marcar
+                  {t('form.looksLikeTransfer')}
                 </button>
               )}
             </div>
@@ -440,7 +441,7 @@ export default function TransactionForm({
             {/* Data e Status */}
             <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="transaction-date" style={labelStyle}>Data</label>
+                <label htmlFor="transaction-date" style={labelStyle}>{t('fields.date')}</label>
                 <DatePicker
                   id="transaction-date"
                   value={form.date}
@@ -448,12 +449,12 @@ export default function TransactionForm({
                 />
               </div>
               <div>
-                <label htmlFor="transaction-status" style={labelStyle}>Status</label>
+                <label htmlFor="transaction-status" style={labelStyle}>{t('fields.status')}</label>
                 <Select
                   id="transaction-status"
                   value={String(form.status)}
                   onChange={v => setForm(f => ({ ...f, status: Number(v) as TransactionStatus }))}
-                  options={getStatusOptions()}
+                  options={getStatusOptions(t)}
                 />
               </div>
             </div>
@@ -461,7 +462,7 @@ export default function TransactionForm({
             {/* Conta — só aparece quando o utilizador tem mais de uma conta */}
             {showAccountSelect && (
               <div>
-                <label htmlFor="transaction-account" style={labelStyle}>Conta</label>
+                <label htmlFor="transaction-account" style={labelStyle}>{t('fields.account')}</label>
                 <AccountSelect
                   id="transaction-account"
                   value={selectedAccountId}
@@ -474,7 +475,7 @@ export default function TransactionForm({
 
             {/* Categoria */}
             <div>
-              <label style={labelStyle}>Categoria</label>
+              <label style={labelStyle}>{t('fields.category')}</label>
               <CategorySelect
                 categories={filteredCategories}
                 value={form.categoryId}
@@ -482,7 +483,7 @@ export default function TransactionForm({
               />
               {selectedCategory?.isGoalCategory && (
                 <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--ff-brand-ink)' }}>
-                  🎯 Esta despesa será contabilizada no progresso da meta
+                  {t('form.goalNotice')}
                 </p>
               )}
             </div>
@@ -492,12 +493,12 @@ export default function TransactionForm({
               && form.type !== TransactionType.Transfer
               && !selectedCategory?.isGoalCategory && (
               <div>
-                <label style={labelStyle}>Subcategoria</label>
+                <label style={labelStyle}>{t('fields.subcategory')}</label>
                 <Select
                   value={form.subcategoryId ?? ''}
                   onChange={v => setForm(f => ({ ...f, subcategoryId: v || null }))}
                   options={[
-                    { value: '', label: 'Nenhuma' },
+                    { value: '', label: t('form.noSubcategory') },
                     ...subcategories.map(sc => ({ value: sc.id, label: sc.name })),
                   ]}
                 />
@@ -520,7 +521,7 @@ export default function TransactionForm({
                     style={{ accentColor: 'var(--ff-brand)', width: 16, height: 16 }}
                   />
                   <span className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-                    Transação recorrente
+                    {t('form.recurringToggle')}
                   </span>
                 </label>
                 {form.isRecurring && (
@@ -528,10 +529,10 @@ export default function TransactionForm({
                     value={String(form.recurrenceType)}
                     onChange={v => setForm(f => ({ ...f, recurrenceType: Number(v) as RecurrenceType }))}
                     options={[
-                      { value: String(RecurrenceType.Daily),   label: 'Diária' },
-                      { value: String(RecurrenceType.Weekly),  label: 'Semanal' },
-                      { value: String(RecurrenceType.Monthly), label: 'Mensal' },
-                      { value: String(RecurrenceType.Yearly),  label: 'Anual' },
+                      { value: String(RecurrenceType.Daily),   label: t('recurrence.daily') },
+                      { value: String(RecurrenceType.Weekly),  label: t('recurrence.weekly') },
+                      { value: String(RecurrenceType.Monthly), label: t('recurrence.monthly') },
+                      { value: String(RecurrenceType.Yearly),  label: t('recurrence.yearly') },
                     ]}
                   />
                 )}
@@ -589,11 +590,11 @@ export default function TransactionForm({
                         style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }}
                       >
                         {installmentParts[0] === installmentParts[installmentParts.length - 1]
-                          ? t('installments.previewEqual', { count: installmentCount, amount: formatBRL(installmentParts[0]) })
+                          ? t('installments.previewEqual', { count: installmentCount, amount: formatCurrency(installmentParts[0]) })
                           : t('installments.previewUneven', {
                               count: installmentCount,
-                              first: formatBRL(installmentParts[0]),
-                              rest:  formatBRL(installmentParts[installmentParts.length - 1]),
+                              first: formatCurrency(installmentParts[0]),
+                              rest:  formatCurrency(installmentParts[installmentParts.length - 1]),
                             })}
                         <p className="mt-1" style={{ color: 'var(--ff-text-muted)' }}>{t('installments.hint')}</p>
                       </div>
@@ -605,7 +606,7 @@ export default function TransactionForm({
 
             {/* Comprovante */}
             <div>
-              <label style={labelStyle}>Comprovante</label>
+              <label style={labelStyle}>{t('form.receipt')}</label>
               {attachment ? (
                 <div
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5"
@@ -644,7 +645,7 @@ export default function TransactionForm({
                   >
                     <AttachmentViewer
                       transactionId={transaction!.id}
-                      fileName={currentAttachmentName ?? currentAttachmentPath.split('/').pop() ?? 'comprovante'}
+                      fileName={currentAttachmentName ?? currentAttachmentPath.split('/').pop() ?? t('form.receiptDefaultName')}
                       triggerIcon="file"
                     />
                   </div>
@@ -659,7 +660,7 @@ export default function TransactionForm({
                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                     >
-                      Substituir
+                      {t('form.replace')}
                     </button>
                     <span style={{ color: 'var(--ff-border)' }}>|</span>
                     <button
@@ -670,7 +671,7 @@ export default function TransactionForm({
                       className="text-xs disabled:opacity-50 transition-colors"
                       style={{ color: 'var(--ff-expense)' }}
                     >
-                      {removeAttachment.isPending ? 'Removendo...' : 'Remover'}
+                      {removeAttachment.isPending ? t('common:actions.removing') : t('common:actions.remove')}
                     </button>
                   </div>
                 </div>
@@ -689,7 +690,7 @@ export default function TransactionForm({
                   }}
                 >
                   <Paperclip size={14} />
-                  Adicionar comprovante
+                  {t('form.addReceipt')}
                 </button>
               )}
               <input
@@ -703,14 +704,14 @@ export default function TransactionForm({
 
             {/* Tags */}
             <div>
-              <label style={labelStyle}>Tags</label>
+              <label style={labelStyle}>{t('fields.tags')}</label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={tagInput}
                   onChange={e => setTagInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addTag())}
-                  placeholder="Adicionar tag..."
+                  placeholder={t('form.tagPlaceholder')}
                   style={inputStyle}
                   onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e => (e.target.style.borderColor  = 'var(--ff-border)')}
@@ -766,7 +767,7 @@ export default function TransactionForm({
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              Cancelar
+              {t('common:actions.cancel')}
             </button>
             <button
               onClick={isEditing ? handleSubmit : handleCreate}
@@ -776,7 +777,7 @@ export default function TransactionForm({
               onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
               onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
             >
-              {isPending ? 'Salvando...' : isEditing ? 'Atualizar' : 'Criar'}
+              {isPending ? t('common:actions.saving') : isEditing ? t('common:actions.update') : t('common:actions.create')}
             </button>
           </div>
         </div>
@@ -797,12 +798,12 @@ export default function TransactionForm({
             </div>
 
             <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
-              {isInstallment ? t('installments.propagateTitle') : 'Editar transação recorrente'}
+              {isInstallment ? t('installments.propagateTitle') : t('form.propagate.recurringTitle')}
             </h2>
             <p className="text-sm mb-6" style={{ color: 'var(--ff-text-muted)' }}>
               {isInstallment
                 ? t('installments.propagateBody')
-                : 'Esta transação faz parte de um grupo recorrente. Como deseja aplicar as alterações?'}
+                : t('form.propagate.recurringBody')}
             </p>
 
             <div className="flex flex-col gap-2">
@@ -814,11 +815,11 @@ export default function TransactionForm({
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
-                <p className="font-semibold">{isInstallment ? t('installments.propagateOnly') : 'Apenas esta'}</p>
+                <p className="font-semibold">{isInstallment ? t('installments.propagateOnly') : t('form.propagate.only')}</p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
                   {isInstallment
                     ? t('installments.propagateOnlyDesc')
-                    : 'Altera somente esta ocorrência. As futuras permanecem inalteradas.'}
+                    : t('form.propagate.onlyDesc')}
                 </p>
               </button>
               <button
@@ -834,12 +835,12 @@ export default function TransactionForm({
                 onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-income) 5%, transparent)')}
               >
                 <p className="font-semibold" style={{ color: 'var(--ff-income)' }}>
-                  {isInstallment ? t('installments.propagateFuture') : 'Esta e todas as futuras'}
+                  {isInstallment ? t('installments.propagateFuture') : t('form.propagate.future')}
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
                   {isInstallment
                     ? t('installments.propagateFutureDesc')
-                    : 'Aplica as alterações a todas as ocorrências futuras do grupo.'}
+                    : t('form.propagate.futureDesc')}
                 </p>
               </button>
               <button
@@ -849,7 +850,7 @@ export default function TransactionForm({
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
             </div>
           </div>

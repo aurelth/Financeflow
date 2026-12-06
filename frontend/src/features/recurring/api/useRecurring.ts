@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
+import i18n from '@/lib/i18n'
 import type {
   ConfirmRecurringResult,
   RecurringSuggestionRef,
@@ -31,7 +32,7 @@ export const useConfirmRecurring = () => {
       qc.invalidateQueries({ queryKey: ['dashboard'] })
       qc.invalidateQueries({ queryKey: ['budgets'] })
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao confirmar a recorrência. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:recurring.confirmError'))),
   })
 }
 
@@ -42,7 +43,7 @@ export const useDismissRecurring = () => {
     mutationFn: (ref: RecurringSuggestionRef) =>
       api.post('/api/recurring/suggestions/dismiss', ref),
     onSuccess: () => { qc.invalidateQueries({ queryKey: RECURRING_SUGGESTIONS_KEY }) },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao ignorar a sugestão. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:recurring.dismissError'))),
   })
 }
 
@@ -53,6 +54,6 @@ export const useResetDismissedRecurring = () => {
     mutationFn: () =>
       api.delete<{ restored: number }>('/api/recurring/suggestions/dismissed').then(r => r.data),
     onSuccess: () => { qc.invalidateQueries({ queryKey: RECURRING_SUGGESTIONS_KEY }) },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao restaurar as sugestões. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:recurring.restoreError'))),
   })
 }

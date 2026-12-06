@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import CategoryForm from '@/features/categories/components/CategoryForm'
 import { TransactionType, type Category } from '@/features/categories/types/category.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockCategory: Category = {
   id:            '1',
   name:          'Alimentação',

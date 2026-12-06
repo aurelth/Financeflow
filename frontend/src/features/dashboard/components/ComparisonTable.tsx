@@ -1,16 +1,13 @@
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
 import type { CategoryComparison, PeriodData } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface ComparisonTableProps {
   categories: CategoryComparison[]
   periods:    PeriodData[]
 }
-
-const MONTHS = [
-  'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
-]
 
 function VariationCell({ value }: { value: number | null | undefined }) {
   if (value === null || value === undefined)
@@ -33,6 +30,8 @@ function VariationCell({ value }: { value: number | null | undefined }) {
 }
 
 export default function ComparisonTable({ categories, periods }: ComparisonTableProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatMonthShort } = useLocale()
   if (categories.length === 0) {
     return (
       <div
@@ -41,19 +40,19 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
       >
         <div className="mb-4">
           <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Detalhamento por Categoria
+            {t('comparison.detailTable')}
           </h3>
         </div>
         <div className="flex items-center justify-center py-8">
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhuma despesa nos períodos selecionados
+            {t('comparison.noExpenses')}
           </p>
         </div>
       </div>
     )
   }
 
-  const periodLabels = periods.map(p => `${MONTHS[p.month - 1]}/${p.year}`)
+  const periodLabels = periods.map(p => `${formatMonthShort(p.month)}/${p.year}`)
 
   return (
     <div
@@ -62,10 +61,10 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
     >
       <div className="px-5 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
         <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-          Detalhamento por Categoria
+          {t('comparison.detailTable')}
         </h3>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Delta absoluto e percentual entre períodos
+          {t('comparison.detailSubtitle')}
         </p>
       </div>
 
@@ -74,7 +73,7 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
           <thead>
             <tr style={{ borderBottom: '1px solid var(--ff-border)' }}>
               <th className="text-left px-5 py-3 font-medium" style={{ color: 'var(--ff-text-muted)' }}>
-                Categoria
+                {t('comparison.table.category')}
               </th>
               {periodLabels.map((label, i) => (
                 <th key={i} className="text-right px-4 py-3 font-medium" style={{ color: 'var(--ff-text-muted)' }}>
@@ -83,7 +82,7 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
               ))}
               {periods.length > 1 && (
                 <th className="text-right px-4 py-3 font-medium" style={{ color: 'var(--ff-text-muted)' }}>
-                  Variação
+                  {t('comparison.table.variation')}
                 </th>
               )}
             </tr>
@@ -118,7 +117,7 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
                     <td key={i} className="px-4 py-3 text-right">
                       <div className="flex flex-col items-end gap-0.5">
                         <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-                          {value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                          {formatCurrency(value)}
                         </span>
                         {i > 0 && <VariationCell value={cat.variations[i]} />}
                       </div>
@@ -132,7 +131,7 @@ export default function ComparisonTable({ categories, periods }: ComparisonTable
                         style={{ color: delta > 0 ? 'var(--ff-expense)' : delta < 0 ? 'var(--ff-income)' : 'var(--ff-text-muted)' }}
                       >
                         {delta > 0 ? '+' : ''}
-                        {delta.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        {formatCurrency(delta)}
                       </span>
                     </td>
                   )}

@@ -4,6 +4,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { useTranslation } from 'react-i18next'
 import CategoryForm from './CategoryForm'
 import SubcategoryForm from './SubcategoryForm'
 import DeleteCategoryDialog from './DeleteCategoryDialog'
@@ -28,16 +29,18 @@ interface CategoryModalProps {
   onClose: () => void
 }
 
-const TITLES: Record<NonNullable<ModalState>['type'], string> = {
-  'create-category':    'Nova categoria',
-  'edit-category':      'Editar categoria',
-  'delete-category':    'Remover categoria',
-  'create-subcategory': 'Nova subcategoria',
-  'edit-subcategory':   'Editar subcategoria',
-  'delete-subcategory': 'Remover subcategoria',
+// Chave de tradução (namespace categories) do título de cada modal
+const TITLE_KEYS: Record<NonNullable<ModalState>['type'], string> = {
+  'create-category':    'actions.add',
+  'edit-category':      'actions.edit',
+  'delete-category':    'actions.delete',
+  'create-subcategory': 'actions.addSubcategory',
+  'edit-subcategory':   'actions.editSubcategory',
+  'delete-subcategory': 'actions.deleteSubcategory',
 }
 
 export default function CategoryModal({ state, onClose }: CategoryModalProps) {
+  const { t } = useTranslation('categories')
   const createCategory    = useCreateCategory()
   const updateCategory    = useUpdateCategory(state?.type === 'edit-category' ? state.category.id : '')
   const deleteCategory    = useDeleteCategory()
@@ -75,7 +78,7 @@ export default function CategoryModal({ state, onClose }: CategoryModalProps) {
       >
         <DialogHeader>
           <DialogTitle style={{ color: 'var(--ff-text-primary)' }}>
-            {state ? TITLES[state.type] : ''}
+            {state ? t(TITLE_KEYS[state.type]) : ''}
           </DialogTitle>
         </DialogHeader>
         {renderContent()}

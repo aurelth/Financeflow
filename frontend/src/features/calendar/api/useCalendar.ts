@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
+import i18n from '@/lib/i18n'
 import type { Transaction } from '../../transactions/types/transaction.types'
 import type { CalendarMonth } from '../types/calendar.types'
 
@@ -30,6 +31,6 @@ export const usePayTransaction = () => {
       qc.invalidateQueries({ queryKey: ['accounts'] })
       qc.invalidateQueries({ queryKey: ['budgets'] })
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao dar baixa. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('calendar:toast.payError'))),
   })
 }

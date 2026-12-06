@@ -3,15 +3,16 @@ import {
   Tooltip, ResponsiveContainer,
 } from 'recharts'
 import type { ExpensesByCategory } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface PieChartCardProps {
   data: ExpensesByCategory[]
 }
 
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
 export default function PieChartCard({ data }: PieChartCardProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency } = useLocale()
   const total = data.reduce((sum, d) => sum + d.total, 0)
   if (data.length === 0) {
     return (
@@ -21,15 +22,15 @@ export default function PieChartCard({ data }: PieChartCardProps) {
       >
         <div className="mb-4">
           <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Despesas por Categoria
+            {t('charts.expensesByCategory')}
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Distribuição das despesas do mês
+            {t('charts.expensesByCategorySubtitle')}
           </p>
         </div>
         <div className="flex items-center justify-center h-[220px]">
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhuma despesa no período
+            {t('charts.noExpenses')}
           </p>
         </div>
       </div>
@@ -43,10 +44,10 @@ export default function PieChartCard({ data }: PieChartCardProps) {
     >
       <div className="mb-4">
         <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-          Despesas por Categoria
+          {t('charts.expensesByCategory')}
         </h3>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Distribuição das despesas do mês
+          {t('charts.expensesByCategorySubtitle')}
         </p>
       </div>
 
@@ -59,7 +60,7 @@ export default function PieChartCard({ data }: PieChartCardProps) {
           className="text-[13px] font-semibold text-center whitespace-pre-line"
           style={{ color: 'var(--ff-text-primary)' }}
         >
-          {`Total\n${formatCurrency(total)}`}
+          {`${t('charts.total')}\n${formatCurrency(total)}`}
         </span>
       </div>
       <ResponsiveContainer width="100%" height={220}>

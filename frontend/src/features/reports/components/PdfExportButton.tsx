@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FileText, X, Loader2 } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { useDashboardSummary } from '@/features/dashboard/api/useDashboard'
@@ -12,6 +13,7 @@ interface PdfExportButtonProps {
 }
 
 export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExportButtonProps) {
+  const { t } = useTranslation('reports')
   const now       = new Date()
   const [showModal,  setShowModal]  = useState(false)
   const [month,      setMonth]      = useState(defaultMonth ?? now.getMonth() + 1)
@@ -64,7 +66,7 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
         }}
       >
         <FileText size={16} />
-        Exportar PDF
+        {t('exports.pdf')}
       </button>
 
       {showModal && (
@@ -78,7 +80,7 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
               style={{ borderBottom: '1px solid var(--ff-border)' }}
             >
               <h2 className="font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-                Exportar PDF
+                {t('exports.pdf')}
               </h2>
               <button
                 onClick={() => setShowModal(false)}
@@ -103,7 +105,7 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
                   className="text-xs font-medium uppercase tracking-wide mb-2 block"
                   style={{ color: 'var(--ff-text-muted)' }}
                 >
-                  Período
+                  {t('exports.period')}
                 </label>
                 <MonthYearPicker
                   month={month}
@@ -114,7 +116,7 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
                 />
               </div>
               <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                O PDF será gerado diretamente no seu navegador com todas as transações do período selecionado.
+                {t('exports.pdfHint')}
               </p>
             </div>
 
@@ -129,7 +131,7 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
               <button
                 onClick={handleGenerate}
@@ -140,8 +142,8 @@ export default function PdfExportButton({ defaultMonth, defaultYear }: PdfExport
                 onMouseLeave={e => { if (!generating) e.currentTarget.style.background = 'var(--ff-brand)' }}
               >
                 {generating
-                  ? <><Loader2 size={14} className="animate-spin" />Gerando...</>
-                  : 'Gerar PDF'
+                  ? <><Loader2 size={14} className="animate-spin" />{t('exports.generating')}</>
+                  : t('exports.generate')
                 }
               </button>
             </div>

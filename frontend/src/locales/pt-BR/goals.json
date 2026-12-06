@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "Metas Financeiras",
+    "subtitle": "Defina objetivos e registre contribuições por meio das suas transações"
+  },
+  "actions": {
+    "add": "Nova meta",
+    "edit": "Editar meta",
+    "delete": "Remover meta"
+  },
+  "empty": {
+    "title": "Nenhuma meta definida",
+    "description": "Crie sua primeira meta financeira e comece a acompanhar o progresso automaticamente.",
+    "action": "Criar primeira meta"
+  },
+  "sections": {
+    "active_one": "Em andamento — {{count}} meta",
+    "active_other": "Em andamento — {{count}} metas",
+    "completed_one": "Concluídas — {{count}} meta",
+    "completed_other": "Concluídas — {{count}} metas"
+  },
+  "summary": {
+    "total": "Total acumulado",
+    "totalHint": "Em todas as metas",
+    "committed": "Comprometido com metas",
+    "committedHint": "Soma das contribuições",
+    "difference": "Diferença",
+    "onTrack": "Meta cumprida este mês 🎯",
+    "surplus": "Além do planejado",
+    "deficit": "Déficit este mês"
+  },
+  "card": {
+    "deadline": "Prazo: {{date}}",
+    "completedLabel": "concluído",
+    "accumulated": "Acumulado",
+    "thisMonth": "Este mês",
+    "planned": "Planejado: {{value}}",
+    "received": "Recebido: {{value}}",
+    "contributions": "Contribuições",
+    "monthsLeft_one": "~{{count}} mês restante",
+    "monthsLeft_other": "~{{count}} meses restantes",
+    "goalCompleted": "🎉 Meta concluída!"
+  },
+  "status": {
+    "OnTrack": "Em dia",
+    "Behind": "Atrasada",
+    "Completed": "Concluída",
+    "Overdue": "Vencida"
+  },
+  "form": {
+    "emoji": "Emoji",
+    "name": "Nome da meta",
+    "namePlaceholder": "Ex: Viagem para a Europa",
+    "targetAmount": "Valor alvo ({{currency}})",
+    "monthlyContribution": "Contribuição mensal ({{currency}})",
+    "deadline": "Prazo",
+    "selectDate": "Selecionar data",
+    "create": "Criar meta",
+    "saveChanges": "Salvar alterações"
+  },
+  "validation": {
+    "nameMin": "Mínimo 2 caracteres",
+    "nameMax": "Máximo 100 caracteres",
+    "amountRequired": "Valor obrigatório",
+    "positive": "Deve ser maior que zero",
+    "deadlineRequired": "Prazo obrigatório",
+    "emojiRequired": "Selecione um emoji",
+    "contributionTooHigh": "A contribuição mensal não pode ser maior que o valor alvo",
+    "deadlineFuture": "O prazo deve ser uma data futura"
+  },
+  "delete": {
+    "message": "Tem certeza que deseja remover a meta {{name}}? Todo o progresso acumulado será perdido."
+  },
+  "contributions": {
+    "title": "Histórico de contribuições",
+    "target": "Meta",
+    "progress": "Progresso",
+    "empty": "Nenhuma contribuição registrada ainda.",
+    "emptyHint": "Crie uma transação com a categoria",
+    "fallback": "Contribuição"
+  },
+  "toast": {
+    "created": "Meta criada com sucesso!",
+    "updated": "Meta atualizada com sucesso!",
+    "removed": "Meta removida com sucesso!",
+    "createError": "Erro ao criar meta. Tente novamente.",
+    "updateError": "Erro ao atualizar meta. Tente novamente.",
+    "removeError": "Erro ao remover meta. Tente novamente."
+  }
+}

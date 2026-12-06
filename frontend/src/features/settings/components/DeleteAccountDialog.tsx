@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Trash2, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useDeleteAccount } from '../api/useSettings'
 
 interface DeleteAccountDialogProps {
@@ -19,6 +20,7 @@ const inputStyle: React.CSSProperties = {
 }
 
 export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProps) {
+  const { t } = useTranslation('settings')
   const [password,     setPassword]     = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const deleteAccount = useDeleteAccount()
@@ -47,10 +49,10 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
           </div>
           <div>
             <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-              Excluir conta
+              {t('deleteAccount.title')}
             </h2>
             <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-              Esta ação é permanente e não pode ser desfeita
+              {t('deleteAccount.subtitle')}
             </p>
           </div>
         </div>
@@ -58,8 +60,7 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
         {/* Body */}
         <div className="px-6 py-5 space-y-4">
           <p className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-            Todos os seus dados serão removidos permanentemente, incluindo transações,
-            categorias, orçamentos e relatórios.
+            {t('deleteAccount.description')}
           </p>
 
           <div className="space-y-1.5">
@@ -68,7 +69,7 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
               className="block text-sm"
               style={{ color: 'var(--ff-text-secondary)' }}
             >
-              Confirme a sua senha para continuar
+              {t('deleteAccount.passwordLabel')}
             </label>
             <div className="relative">
               <input
@@ -108,7 +109,7 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             onClick={handleConfirm}
@@ -119,8 +120,8 @@ export default function DeleteAccountDialog({ onClose }: DeleteAccountDialogProp
             onMouseLeave={e => { if (!deleteAccount.isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
           >
             {deleteAccount.isPending
-              ? <><Loader2 size={14} className="animate-spin" />Excluindo...</>
-              : 'Excluir conta'
+              ? <><Loader2 size={14} className="animate-spin" />{t('deleteAccount.deleting')}</>
+              : t('deleteAccount.title')
             }
           </button>
         </div>

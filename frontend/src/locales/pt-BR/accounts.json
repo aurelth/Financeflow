@@ -62,7 +62,7 @@
     "chooseAccount": "Escolher conta"
   },
   "import": {
-    "question": "Qual conta é este extrato?",
+    "question": "A qual conta pertence este extrato?",
     "hint": "Se o arquivo já foi reconhecido antes, a conta certa é usada automaticamente.",
     "auto": "Reconhecer automaticamente",
     "default": "Conta principal",
@@ -75,7 +75,11 @@
     "created": "Conta criada com sucesso!",
     "updated": "Conta atualizada com sucesso!",
     "archived": "Conta arquivada.",
-    "restored": "Conta reativada."
+    "restored": "Conta reativada.",
+    "createError": "Erro ao criar conta.",
+    "updateError": "Erro ao atualizar conta.",
+    "archiveError": "Erro ao arquivar conta.",
+    "restoreError": "Erro ao reativar conta."
   },
   "reconciliation": {
     "title": "Conciliação com o extrato",

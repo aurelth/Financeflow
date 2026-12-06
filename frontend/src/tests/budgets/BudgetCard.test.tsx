@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import BudgetCard from '@/features/budgets/components/BudgetCard'
 import type { BudgetSummary } from '@/features/budgets/types/budget.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockSummary50: BudgetSummary = {
   id:            'budget-1',
   categoryId:    'cat-1',
@@ -53,7 +55,7 @@ describe('BudgetCard', () => {
 
   it('deve exibir a percentagem correta', () => {
     renderCard(mockSummary50)
-    expect(screen.getByText('50.0% utilizado')).toBeInTheDocument()
+    expect(screen.getByText('50,0% utilizado')).toBeInTheDocument()
   })
 
   it('deve exibir os valores de gasto, limite e restante', () => {

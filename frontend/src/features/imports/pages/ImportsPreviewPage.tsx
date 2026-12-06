@@ -17,6 +17,7 @@ import ImportPreviewTable, {
   type ImportPreviewSummary,
 } from "../components/ImportPreviewTable";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 const EMPTY_GUID = "00000000-0000-0000-0000-000000000000";
 
@@ -26,6 +27,7 @@ interface ApiErrorBody {
 }
 
 export default function ImportsPreviewPage() {
+  const { t } = useTranslation("imports");
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -63,13 +65,13 @@ export default function ImportsPreviewPage() {
     const transactions = tableRef.current?.getTransactions() ?? [];
 
     if (transactions.length === 0) {
-      toast.error("Selecione ao menos uma transação para importar.");
+      toast.error(t("preview.toast.selectOne"));
       return;
     }
 
     // Segunda barreira: a tabela já bloqueia o botão, mas o back-end também recusa
     if (transactions.some((t) => t.categoryId === EMPTY_GUID && t.type !== "Transfer")) {
-      toast.error("Escolha a categoria de todas as linhas selecionadas.");
+      toast.error(t("preview.toast.chooseCategories"));
       return;
     }
 
@@ -80,7 +82,7 @@ export default function ImportsPreviewPage() {
       {
         onSuccess: () => {
           toast.success(
-            `${transactions.length} transações importadas com sucesso!`,
+            t("preview.toast.imported", { count: transactions.length }),
           );
           navigate("/imports");
         },
@@ -92,15 +94,11 @@ export default function ImportsPreviewPage() {
           // A API devolve os ids das linhas recusadas: destaca-as na tabela
           if (body?.errors && Object.keys(body.errors).length > 0) {
             setErrorIds(Object.keys(body.errors));
-            toast.error(
-              "Algumas linhas precisam de ajuste. Corrija as linhas destacadas.",
-            );
+            toast.error(t("preview.toast.fixRows"));
             return;
           }
 
-          toast.error(
-            body?.message ?? "Erro ao confirmar importação. Tente novamente.",
-          );
+          toast.error(body?.message ?? t("preview.toast.confirmError"));
         },
       },
     );
@@ -111,13 +109,13 @@ export default function ImportsPreviewPage() {
     changeAccount(accountId, {
       onSuccess: () => {
         setErrorIds([]);
-        toast.success("Conta alterada. Duplicatas verificadas novamente.");
+        toast.success(t("preview.toast.accountChanged"));
       },
       onError: (error) => {
         const body = axios.isAxiosError<ApiErrorBody>(error)
           ? error.response?.data
           : undefined;
-        toast.error(body?.message ?? "Não foi possível trocar a conta.");
+        toast.error(body?.message ?? t("preview.toast.accountChangeError"));
       },
     });
   }
@@ -132,7 +130,7 @@ export default function ImportsPreviewPage() {
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={() => navigate("/imports")}
-            aria-label="Voltar"
+            aria-label={t("common:actions.back")}
             className="p-2 rounded-xl transition-colors"
             style={{ color: "var(--ff-text-muted)" }}
             onMouseEnter={(e) => {
@@ -151,7 +149,7 @@ export default function ImportsPreviewPage() {
               className="text-xl font-semibold"
               style={{ color: "var(--ff-text-primary)" }}
             >
-              Preview da importação
+              {t("preview.title")}
             </h1>
             <p
               className="text-sm mt-0.5 break-all"
@@ -168,7 +166,7 @@ export default function ImportsPreviewPage() {
             disabled={!canConfirm}
             title={
               summary.missingCategory > 0
-                ? "Escolha a categoria das linhas selecionadas ou desmarque-as"
+                ? t("preview.confirmBlocked")
                 : undefined
             }
             className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
@@ -186,11 +184,11 @@ export default function ImportsPreviewPage() {
           >
             {isPending ? (
               <>
-                <Loader2 size={15} className="animate-spin" /> A importar...
+                <Loader2 size={15} className="animate-spin" /> {t("preview.importing")}
               </>
             ) : (
               <>
-                <CheckCircle size={15} /> Confirmar
+                <CheckCircle size={15} /> {t("actions.confirm")}
               </>
             )}
           </button>
@@ -221,7 +219,7 @@ export default function ImportsPreviewPage() {
                 {preview.fileName}
               </p>
               <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-                {preview.totalRecords} transações encontradas
+                {t("preview.recordsFound", { count: preview.totalRecords })}
               </p>
             </div>
           </div>
@@ -230,7 +228,7 @@ export default function ImportsPreviewPage() {
           {preview.accountId && (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-                Conta de destino
+                {t("preview.targetAccount")}
               </span>
               <div className="min-w-[180px] flex-1 sm:flex-none">
                 <AccountSelect
@@ -251,8 +249,7 @@ export default function ImportsPreviewPage() {
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
               style={{ background: "color-mix(in srgb, var(--ff-pending) 12%, transparent)", color: "var(--ff-pending)" }}
             >
-              {duplicateCount} duplicada{duplicateCount > 1 ? "s" : ""} detetada
-              {duplicateCount > 1 ? "s" : ""}
+              {t("preview.duplicatesDetected", { count: duplicateCount })}
             </div>
           )}
         </div>
@@ -281,7 +278,7 @@ export default function ImportsPreviewPage() {
             style={{ color: "var(--ff-brand-ink)" }}
           />
           <p className="text-sm" style={{ color: "var(--ff-text-muted)" }}>
-            Processando o arquivo e verificando duplicatas...
+            {t("preview.processing")}
           </p>
         </div>
       )}
@@ -293,7 +290,7 @@ export default function ImportsPreviewPage() {
           className="text-sm text-center py-10"
           style={{ color: "var(--ff-expense)" }}
         >
-          Não foi possível processar este arquivo. Envie-o novamente.
+          {t("preview.failed")}
         </p>
       )}
 
@@ -322,7 +319,7 @@ export default function ImportsPreviewPage() {
               <FileText size={24} style={{ color: "var(--ff-text-muted)" }} />
             </div>
             <p className="text-sm" style={{ color: "var(--ff-text-muted)" }}>
-              Nenhuma transação encontrada neste arquivo
+              {t("preview.emptyFile")}
             </p>
           </div>
         )}

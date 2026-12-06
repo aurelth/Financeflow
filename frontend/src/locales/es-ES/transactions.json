@@ -1,13 +1,79 @@
 {
-  "page": { "title": "Transacciones", "subtitle": "Gestiona tus ingresos y gastos" },
-  "fields": { "description": "Descripción", "amount": "Importe", "date": "Fecha", "type": "Tipo", "status": "Estado", "category": "Categoría", "subcategory": "Subcategoría", "tags": "Etiquetas", "attachment": "Adjunto", "recurring": "Recurrente" },
-  "types": { "income": "Ingreso", "expense": "Gasto" },
-  "status": { "paid": "Pagado", "scheduled": "Programado", "pending": "Pendiente" },
-  "recurrence": { "none": "Sin recurrencia", "monthly": "Mensual" },
-  "actions": { "add": "Nueva transacción", "edit": "Editar transacción", "delete": "Eliminar transacción", "deleteConfirm": "¿Estás seguro de que deseas eliminar esta transacción?", "deleteFuture": "Eliminar esta y futuras", "editFuture": "Actualizar esta y futuras" },
-  "filters": { "all": "Todos", "income": "Ingresos", "expenses": "Gastos", "search": "Buscar transacciones..." },
+  "page": {
+    "title": "Transacciones",
+    "subtitle": "Registra y haz seguimiento de tus ingresos y gastos",
+    "transferBetweenAccounts": "Transferir entre cuentas",
+    "emptyTitle": "No se encontraron transacciones",
+    "emptyDescription": "Aún no tienes transacciones en el período seleccionado. Crea tu primer ingreso o gasto.",
+    "emptyAction": "Crear primera transacción"
+  },
+  "fields": {
+    "description": "Descripción",
+    "amount": "Importe",
+    "date": "Fecha",
+    "type": "Tipo",
+    "status": "Estado",
+    "category": "Categoría",
+    "subcategory": "Subcategoría",
+    "tags": "Etiquetas",
+    "attachment": "Adjunto",
+    "recurring": "Recurrente",
+    "account": "Cuenta"
+  },
+  "types": {
+    "income": "Ingreso",
+    "expense": "Gasto"
+  },
+  "status": {
+    "paid": "Pagado",
+    "scheduled": "Programado",
+    "pending": "Pendiente"
+  },
+  "recurrence": {
+    "none": "Sin recurrencia",
+    "monthly": "Mensual",
+    "daily": "Diaria",
+    "weekly": "Semanal",
+    "yearly": "Anual"
+  },
+  "actions": {
+    "add": "Nueva transacción",
+    "edit": "Editar transacción",
+    "delete": "Eliminar transacción",
+    "deleteConfirm": "¿Estás seguro de que deseas eliminar esta transacción?",
+    "deleteFuture": "Eliminar esta y futuras",
+    "editFuture": "Actualizar esta y futuras"
+  },
+  "filters": {
+    "all": "Todos",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "search": "Buscar transacciones...",
+    "searchPlaceholder": "Buscar...",
+    "type": "Tipo",
+    "allTypes": "Todos los tipos",
+    "allStatuses": "Todos los estados",
+    "allCategories": "Todas las categorías",
+    "dateFrom": "Fecha inicial",
+    "dateTo": "Fecha final",
+    "minAmount": "Valor mínimo",
+    "maxAmount": "Valor máximo",
+    "clear": "Limpiar filtros"
+  },
   "empty": "No se encontraron transacciones",
-  "attachment": { "view": "Ver", "download": "Descargar", "remove": "Eliminar" },
+  "attachment": {
+    "view": "Ver",
+    "download": "Descargar",
+    "remove": "Eliminar",
+    "viewReceipt": "Ver comprobante",
+    "zoomOut": "Reducir zoom",
+    "zoomIn": "Aumentar zoom",
+    "closePreview": "Cerrar vista previa",
+    "previewUnavailable": "Vista previa no disponible para este tipo de archivo.",
+    "downloadFile": "Descargar archivo",
+    "sending": "Enviando...",
+    "add": "Añadir adjunto"
+  },
   "quickEntry": {
     "button": "Registrar con IA",
     "title": "Registrar con IA",
@@ -81,6 +147,120 @@
     "varies": "importe variable",
     "confirm": "Confirmar",
     "dismiss": "Ignorar",
-    "confirmed": "Recurrencia confirmada: {{count}} movimiento(s) programado(s)."
+    "confirmed": "Recurrencia confirmada: {{count}} movimiento(s) programado(s).",
+    "confirmError": "Error al confirmar la recurrencia. Inténtalo de nuevo.",
+    "dismissError": "Error al ignorar la sugerencia. Inténtalo de nuevo.",
+    "restoreError": "Error al restaurar las sugerencias. Inténtalo de nuevo."
+  },
+  "form": {
+    "type": {
+      "income": "↑ Ingreso",
+      "expense": "↓ Gasto",
+      "transfer": "↔ Transf."
+    },
+    "transferNotice": "Las transferencias entre cuentas no cuentan como ingreso ni gasto: son movimientos internos.",
+    "directionLabel": "En esta cuenta, el dinero…",
+    "directionGroup": "Sentido de la transferencia",
+    "directionOut": "↗ Salió",
+    "directionIn": "↙ Entró",
+    "linkedHint": "Vinculada a {{account}}. Para cambiar el tipo, el valor, la cuenta o el sentido, deshaz el vínculo en la lista de transacciones.",
+    "otherAccount": "otra cuenta",
+    "createHint": "Para crear ambos lados a la vez, usa “Transferir entre cuentas”.",
+    "descriptionPlaceholder": "Ej.: Almuerzo, Salario, Transferencia...",
+    "looksLikeTransfer": "Parece una transferencia — haz clic para marcarla",
+    "goalNotice": "🎯 Este gasto se contabilizará en el progreso de la meta",
+    "noSubcategory": "Ninguna",
+    "recurringToggle": "Transacción recurrente",
+    "receipt": "Comprobante",
+    "receiptDefaultName": "comprobante",
+    "addReceipt": "Añadir comprobante",
+    "replace": "Reemplazar",
+    "tagPlaceholder": "Añadir etiqueta...",
+    "propagate": {
+      "recurringTitle": "Editar transacción recurrente",
+      "recurringBody": "Esta transacción forma parte de un grupo recurrente. ¿Cómo quieres aplicar los cambios?",
+      "only": "Solo esta",
+      "onlyDesc": "Cambia solo esta ocurrencia. Las futuras permanecen sin cambios.",
+      "future": "Esta y todas las futuras",
+      "futureDesc": "Aplica los cambios a todas las ocurrencias futuras del grupo."
+    }
+  },
+  "delete": {
+    "recurringTitle": "Eliminar transacción recurrente",
+    "recurringBody": "forma parte de un grupo recurrente. ¿Qué quieres eliminar?",
+    "onlyDesc": "Elimina solo esta ocurrencia. Las futuras permanecen.",
+    "futureDesc": "Elimina esta ocurrencia y todas las siguientes del grupo.",
+    "fallbackName": "Esta transacción",
+    "fallbackNameLower": "esta transacción",
+    "title": "Eliminar transacción",
+    "confirmPrefix": "¿Seguro que quieres eliminar",
+    "confirmSuffix": "? Esta acción no se puede deshacer."
+  },
+  "batch": {
+    "bar": {
+      "label": "Acciones en lote",
+      "selected_one": "{{count}} seleccionada",
+      "selected_other": "{{count}} seleccionadas",
+      "clear": "Borrar selección"
+    },
+    "delete": {
+      "title_one": "Eliminar {{count}} transacción",
+      "title_other": "Eliminar {{count}} transacciones",
+      "warning": "Esta acción no se puede deshacer.",
+      "keepSeries": "Solo se eliminan las seleccionadas: las demás ocurrencias de recurrencias y cuotas permanecen.",
+      "unlinkNote": "El vínculo de las transferencias seleccionadas se deshace; el otro extremo queda sin par."
+    },
+    "edit": {
+      "title_one": "Editar {{count}} transacción",
+      "title_other": "Editar {{count}} transacciones",
+      "hint": "Rellena solo lo que quieras cambiar. Los campos en blanco se quedan como están.",
+      "keep": "No cambiar",
+      "mixedTypes": "La selección mezcla ingresos y gastos: los movimientos de otro tipo quedan fuera.",
+      "onlyTransfers": "Las transferencias no cambian de categoría ni de estado en lote. Solo la cuenta puede cambiar, y solo en las que no tienen par.",
+      "someTransfers": "Las transferencias quedan fuera de categoría y estado, y solo cambian de cuenta si no tienen par."
+    },
+    "result": {
+      "update_one": "{{count}} transacción actualizada.",
+      "update_other": "{{count}} transacciones actualizadas.",
+      "delete_one": "{{count}} transacción eliminada.",
+      "delete_other": "{{count}} transacciones eliminadas.",
+      "skipped_one": "{{count}} transacción quedó fuera:",
+      "skipped_other": "{{count}} transacciones quedaron fuera:"
+    }
+  },
+  "table": {
+    "empty": "No se encontraron transacciones.",
+    "selectAll": "Seleccionar todas de la página",
+    "selectAllAria": "Seleccionar todas las transacciones de la página",
+    "selectRow": "Seleccionar {{name}}",
+    "rowFallback": "transacción",
+    "actions": "Acciones",
+    "transfer": "Transferencia",
+    "directionTo": "a {{account}}",
+    "directionFrom": "de {{account}}",
+    "unpaired": "sin par",
+    "unlink": "Deshacer vínculo de la transferencia",
+    "unlinkAria": "Deshacer vínculo: {{name}}",
+    "transferFallback": "transferencia"
+  },
+  "categorySelect": {
+    "placeholder": "Seleccionar categoría",
+    "search": "Buscar...",
+    "empty": "No se encontraron categorías."
+  },
+  "toast": {
+    "created": "¡Transacción creada con éxito!",
+    "createError": "Error al crear la transacción. Inténtalo de nuevo.",
+    "updated": "¡Transacción actualizada con éxito!",
+    "updateError": "Error al actualizar la transacción. Inténtalo de nuevo.",
+    "removed": "¡Transacción eliminada con éxito!",
+    "removeError": "Error al eliminar la transacción. Inténtalo de nuevo.",
+    "batchUpdateError": "Error al actualizar las transacciones. Inténtalo de nuevo.",
+    "batchDeleteError": "Error al eliminar las transacciones. Inténtalo de nuevo.",
+    "cancelPurchaseError": "Error al cancelar la compra en cuotas. Inténtalo de nuevo.",
+    "attachmentSent": "¡Adjunto enviado con éxito!",
+    "attachmentError": "Error al enviar el adjunto. Inténtalo de nuevo.",
+    "receiptRemoved": "¡Comprobante eliminado con éxito!",
+    "receiptRemoveError": "Error al eliminar el comprobante. Inténtalo de nuevo."
   }
 }

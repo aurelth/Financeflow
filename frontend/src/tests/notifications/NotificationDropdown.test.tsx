@@ -6,6 +6,8 @@ import NotificationDropdown from '@/features/notifications/components/Notificati
 import { useNotificationStore } from '@/store/notificationStore'
 import type { Notification } from '@/features/notifications/types/notification.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockNotifications: Notification[] = [
   {
     id:          'notif-1',

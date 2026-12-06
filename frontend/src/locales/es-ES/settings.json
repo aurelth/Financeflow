@@ -1,10 +1,68 @@
 {
-  "page": { "title": "Configuración", "subtitle": "Personaliza tu experiencia" },
-  "sections": { "language": "Idioma", "currency": "Moneda", "timezone": "Zona horaria", "notifications": "Notificaciones", "appearance": "Apariencia" },
-  "language": { "label": "Idioma del sistema", "subtitle": "Elige el idioma para textos y formato", "ptBR": "Português (Brasil)", "enUS": "English (US)", "esES": "Español", "frFR": "Français" },
-  "notifications": { "email": "Notificaciones por email", "push": "Notificaciones push", "dueDates": "Alertas de vencimiento" },
-  "appearance": { "subtitle": "Elige cómo se ve FinanceFlow para ti. «Sistema» sigue la configuración de tu dispositivo." },
-  "actions": { "save": "Guardar configuración", "saved": "Configuración guardada" },
+  "page": {
+    "title": "Configuración",
+    "subtitle": "Personaliza tu experiencia"
+  },
+  "sections": {
+    "language": "Idioma",
+    "currency": "Moneda",
+    "timezone": "Zona horaria",
+    "notifications": "Notificaciones",
+    "appearance": "Apariencia"
+  },
+  "language": {
+    "label": "Idioma del sistema",
+    "subtitle": "Elige el idioma para textos y formato",
+    "ptBR": "Português (Brasil)",
+    "enUS": "English (US)",
+    "esES": "Español",
+    "frFR": "Français"
+  },
+  "notifications": {
+    "email": "Notificaciones por email",
+    "push": "Notificaciones push",
+    "dueDates": "Alertas de vencimiento",
+    "subtitle": "Elige qué alertas quieres recibir",
+    "budgetWarning": {
+      "label": "Aviso de presupuesto (80 %)",
+      "description": "Recibe una alerta cuando llegues al 80 % del límite de un presupuesto"
+    },
+    "budgetCritical": {
+      "label": "Límite de presupuesto alcanzado (100 %)",
+      "description": "Recibe una alerta cuando superes el límite de un presupuesto"
+    },
+    "dueTomorrow": {
+      "label": "Transacción vence mañana",
+      "description": "Recibe una alerta cuando un gasto venza al día siguiente"
+    },
+    "dueIn3Days": {
+      "label": "Transacción vence en 3 días",
+      "description": "Recibe una alerta cuando un gasto venza en 3 días"
+    },
+    "dueToday": {
+      "label": "Transacción vence hoy",
+      "description": "Recibe un recordatorio el día en que venza un gasto"
+    },
+    "overdue": {
+      "label": "Transacción vencida",
+      "description": "Recibe un aviso cuando un gasto venza sin haberse pagado"
+    },
+    "weeklySummary": {
+      "label": "Resumen semanal en la app",
+      "description": "Cada lunes, una notificación con el balance de la semana pasada y lo que vence en los próximos días"
+    },
+    "weeklySummaryEmail": {
+      "label": "Resumen semanal por correo",
+      "description": "Recibe el mismo resumen en tu bandeja de entrada todos los lunes por la mañana"
+    }
+  },
+  "appearance": {
+    "subtitle": "Elige cómo se ve FinanceFlow para ti. «Sistema» sigue la configuración de tu dispositivo."
+  },
+  "actions": {
+    "save": "Guardar configuración",
+    "saved": "Configuración guardada"
+  },
   "categoryRules": {
     "title": "Reglas de categorización",
     "subtitle": "FinanceFlow aprende de las categorías que confirmas al importar y sugiere la misma la próxima vez. Olvida una regla si es incorrecta.",
@@ -20,5 +78,36 @@
       "Income": "Ingreso",
       "Expense": "Gasto"
     }
+  },
+  "tutorial": {
+    "title": "Tutorial",
+    "subtitle": "Repasa el recorrido de introducción a FinanceFlow",
+    "start": "Ver tutorial"
+  },
+  "session": {
+    "title": "Sesión",
+    "subtitle": "Cierra todas las sesiones activas en otros dispositivos",
+    "logoutAll": "Cerrar todas las sesiones"
+  },
+  "danger": {
+    "title": "Zona de peligro",
+    "subtitle": "Acciones irreversibles — procede con cuidado",
+    "deleteAccount": "Eliminar cuenta"
+  },
+  "deleteAccount": {
+    "title": "Eliminar cuenta",
+    "subtitle": "Esta acción es permanente y no se puede deshacer",
+    "description": "Todos tus datos se eliminarán de forma permanente, incluidas transacciones, categorías, presupuestos e informes.",
+    "passwordLabel": "Confirma tu contraseña para continuar",
+    "deleting": "Eliminando..."
+  },
+  "toast": {
+    "prefsUpdated": "Preferencias de notificación actualizadas.",
+    "prefsError": "Error al actualizar las preferencias.",
+    "loggedOutAll": "Se cerraron todas las sesiones.",
+    "logoutAllError": "Error al cerrar las sesiones.",
+    "accountDeleted": "Cuenta eliminada con éxito.",
+    "accountDeleteError": "Error al eliminar la cuenta. Inténtalo de nuevo.",
+    "ruleForgetError": "Error al olvidar la regla."
   }
 }

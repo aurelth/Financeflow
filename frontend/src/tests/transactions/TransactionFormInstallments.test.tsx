@@ -13,14 +13,7 @@ const mockCreate = vi.fn()
 const mockUpdate = vi.fn()
 
 // t que também devolve as opções de interpolação, para conferir os valores da prévia
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, opts?: Record<string, unknown>) => (opts ? `${key} ${JSON.stringify(opts)}` : key),
-    i18n: { changeLanguage: vi.fn(), language: 'pt-BR' },
-  }),
-  Trans: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  initReactI18next: { type: '3rdParty', init: vi.fn() },
-}))
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 
 vi.mock('@/features/accounts/api/useAccounts', () => ({
   useAccounts: () => ({ data: [makeAccount()] }),
@@ -69,8 +62,8 @@ function renderForm(props: Partial<React.ComponentProps<typeof TransactionForm>>
   )
 }
 
-const toggle = () => screen.getByRole('checkbox', { name: /installments\.toggle/ })
-const countInput = () => screen.getByLabelText(/installments\.count/) as HTMLInputElement
+const toggle = () => screen.getByRole('checkbox', { name: /parcelar compra/i })
+const countInput = () => screen.getByLabelText(/número de parcelas/i) as HTMLInputElement
 const setCount = (value: string) => fireEvent.change(countInput(), { target: { value } })
 
 describe('TransactionForm — compra parcelada (criação)', () => {
@@ -80,7 +73,7 @@ describe('TransactionForm — compra parcelada (criação)', () => {
     renderForm()
 
     expect(toggle()).not.toBeChecked()
-    expect(screen.queryByLabelText(/installments\.count/)).not.toBeInTheDocument()
+    expect(screen.queryByLabelText(/número de parcelas/i)).not.toBeInTheDocument()
     expect(screen.queryByTestId('installment-preview')).not.toBeInTheDocument()
   })
 
@@ -89,9 +82,7 @@ describe('TransactionForm — compra parcelada (criação)', () => {
     await userEvent.setup().click(toggle())
 
     const preview = screen.getByTestId('installment-preview')
-    expect(preview).toHaveTextContent('installments.previewEqual')
-    expect(preview).toHaveTextContent('"count":12')
-    expect(preview).toHaveTextContent(/R\$\s100,00/)
+    expect(preview).toHaveTextContent(/12× de R\$\s100,00/)
   })
 
   it('mostra a prévia desigual quando sobram centavos (R$ 100 em 7 parcelas)', async () => {
@@ -100,18 +91,16 @@ describe('TransactionForm — compra parcelada (criação)', () => {
     setCount('7')
 
     const preview = screen.getByTestId('installment-preview')
-    expect(preview).toHaveTextContent('installments.previewUneven')
-    expect(preview).toHaveTextContent(/R\$\s14,29/)
-    expect(preview).toHaveTextContent(/R\$\s14,28/)
+    expect(preview).toHaveTextContent(/7× — a primeira de R\$\s14,29 e as demais de R\$\s14,28/)
   })
 
   it('rotula o campo de valor como total enquanto parcela', async () => {
     renderForm()
-    expect(screen.queryByText('installments.totalAmount')).not.toBeInTheDocument()
+    expect(screen.queryByText('Valor total')).not.toBeInTheDocument()
 
     await userEvent.setup().click(toggle())
 
-    expect(screen.getByText('installments.totalAmount')).toBeInTheDocument()
+    expect(screen.getByText('Valor total')).toBeInTheDocument()
   })
 
   it('envia installmentCount junto com os dados ao criar', async () => {
@@ -140,7 +129,7 @@ describe('TransactionForm — compra parcelada (criação)', () => {
     await user.click(toggle())
     setCount(value)
 
-    expect(screen.getByText('installments.invalidCount')).toBeInTheDocument()
+    expect(screen.getByText('Informe de 2 a 60 parcelas.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Criar' })).toBeDisabled()
     expect(screen.queryByTestId('installment-preview')).not.toBeInTheDocument()
 
@@ -152,7 +141,7 @@ describe('TransactionForm — compra parcelada (criação)', () => {
     renderForm({ draft: { ...draft, amount: 0.1 } })
     await userEvent.setup().click(toggle())
 
-    expect(screen.getByText('installments.tooSmall')).toBeInTheDocument()
+    expect(screen.getByText('O valor total é pequeno demais para esse número de parcelas.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Criar' })).toBeDisabled()
   })
 
@@ -174,7 +163,7 @@ describe('TransactionForm — compra parcelada (criação)', () => {
 
     await user.click(screen.getByRole('checkbox', { name: /transação recorrente/i }))
 
-    expect(screen.queryByRole('checkbox', { name: /installments\.toggle/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('checkbox', { name: /parcelar compra/i })).not.toBeInTheDocument()
   })
 })
 
@@ -185,10 +174,8 @@ describe('TransactionForm — editar parcela', () => {
     renderForm({ draft: undefined, transaction: installmentTx })
 
     const banner = screen.getByTestId('installment-edit-banner')
-    expect(banner).toHaveTextContent('installments.editBanner')
-    expect(banner).toHaveTextContent('"number":2')
-    expect(banner).toHaveTextContent('"count":12')
-    expect(screen.queryByRole('checkbox', { name: /installments\.toggle/ })).not.toBeInTheDocument()
+    expect(banner).toHaveTextContent('Parcela 2 de 12 de uma compra parcelada.')
+    expect(screen.queryByRole('checkbox', { name: /parcelar compra/i })).not.toBeInTheDocument()
   })
 
   it('não permite trocar o tipo da parcela', () => {
@@ -206,16 +193,16 @@ describe('TransactionForm — editar parcela', () => {
     await user.type(amount, '150')
     await user.click(screen.getByRole('button', { name: /atualizar/i }))
 
-    expect(screen.getByText('installments.propagateTitle')).toBeInTheDocument()
-    expect(screen.getByText('installments.propagateOnly')).toBeInTheDocument()
-    expect(screen.getByText('installments.propagateFuture')).toBeInTheDocument()
+    expect(screen.getByText('Editar parcela')).toBeInTheDocument()
+    expect(screen.getByText('Apenas esta')).toBeInTheDocument()
+    expect(screen.getByText('Esta e as seguintes')).toBeInTheDocument()
     expect(screen.queryByText('Editar transação recorrente')).not.toBeInTheDocument()
     expect(mockUpdate).not.toHaveBeenCalled()
   })
 
   it.each([
-    ['installments.propagateFuture', true],
-    ['installments.propagateOnly',   false],
+    ['Esta e as seguintes', true],
+    ['Apenas esta',   false],
   ])('escolher "%s" envia propagateToFuture=%s', async (label, expected) => {
     renderForm({ draft: undefined, transaction: installmentTx })
     const user = userEvent.setup()

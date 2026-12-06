@@ -1,29 +1,30 @@
 {
   "welcome": {
     "title": "👋 Bem-vindo ao FinanceFlow!",
-    "description": "Vamos fazer um tour rápido pelas principais funcionalidades. Pode saltar a qualquer momento."
+    "description": "Vamos fazer um tour rápido pelas principais funcionalidades. Você pode pular a qualquer momento."
   },
   "dashboard": {
     "title": "📊 Dashboard",
-    "description": "Aqui tens uma visão geral das tuas finanças — receitas, despesas, saldo e gráficos do mês actual."
+    "description": "Aqui você tem uma visão geral das suas finanças — receitas, despesas, saldo e gráficos do mês atual."
   },
   "transactions": {
     "title": "💸 Transações",
-    "description": "Regista todas as tuas receitas e despesas. Podes filtrar, pesquisar e anexar comprovantes."
+    "description": "Registre todas as suas receitas e despesas. Você pode filtrar, pesquisar e anexar comprovantes."
   },
   "categories": {
     "title": "🏷️ Categorias",
-    "description": "Organiza as transações por categoria. Cria categorias personalizadas com ícone e cor."
+    "description": "Organize as transações por categoria. Crie categorias personalizadas com ícone e cor."
   },
   "budgets": {
     "title": "🎯 Orçamentos",
-    "description": "Define limites de gastos por categoria e recebe alertas quando estiveres a aproximar-te do limite."
+    "description": "Defina limites de gastos por categoria e receba alertas quando estiver se aproximando do limite."
   },
   "actions": {
     "next": "Próximo →",
     "prev": "← Anterior",
     "done": "Começar ✓",
-    "skip": "Saltar tour"
+    "skip": "Pular tour",
+    "progress": "{{current}} de {{total}}"
   },
   "checklist": {
     "title": "Primeiros passos",

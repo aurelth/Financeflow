@@ -1,8 +1,8 @@
 {
   "actions": {
-    "save": "Guardar",
+    "save": "Salvar",
     "cancel": "Cancelar",
-    "delete": "Eliminar",
+    "delete": "Excluir",
     "edit": "Editar",
     "create": "Criar",
     "confirm": "Confirmar",
@@ -17,7 +17,12 @@
     "loading": "Carregando...",
     "yes": "Sim",
     "no": "Não",
-    "logout": "Sair"
+    "logout": "Sair",
+    "remove": "Remover",
+    "removing": "Removendo...",
+    "saving": "Salvando...",
+    "apply": "Aplicar",
+    "applying": "Aplicando..."
   },
   "messages": {
     "success": "Operação realizada com sucesso.",
@@ -62,5 +67,23 @@
     "nextMonth": "Próximo mês",
     "prevYear": "Ano anterior",
     "nextYear": "Próximo ano"
+  },
+  "app": {
+    "subtitle": "Gestão Financeira"
+  },
+  "errorBoundary": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado nesta seção. Você pode tentar recarregar ou voltar ao Dashboard.",
+    "details": "Detalhes do erro (dev)",
+    "retry": "Tentar novamente",
+    "goDashboard": "Ir ao Dashboard"
+  },
+  "command": {
+    "title": "Paleta de comandos",
+    "description": "Busque um comando para executar..."
+  },
+  "pagination": {
+    "previous": "Anterior",
+    "next": "Próximo"
   }
 }

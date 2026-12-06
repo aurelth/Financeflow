@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Paperclip, FileText, Image } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useUploadAttachment } from '../api/useTransactions'
 
 interface AttachmentUploadProps {
@@ -16,6 +17,7 @@ function isImage(path: string) {
 }
 
 export default function AttachmentUpload({ transactionId, attachmentPath }: AttachmentUploadProps) {
+  const { t } = useTranslation('transactions')
   const uploadRef = useRef<HTMLInputElement>(null)
   const upload    = useUploadAttachment(transactionId)
 
@@ -79,7 +81,7 @@ export default function AttachmentUpload({ transactionId, attachmentPath }: Atta
           }}
         >
           <Paperclip size={14} />
-          {upload.isPending ? 'Enviando...' : 'Adicionar anexo'}
+          {upload.isPending ? t('attachment.sending') : t('attachment.add')}
         </button>
       )}
 

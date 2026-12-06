@@ -1,27 +1,139 @@
 {
-  "page": { "title": "Reports", "subtitle": "Analyse your finances in detail" },
-  "tabs": { "cashFlow": "Cash Flow", "annual": "Annual Summary", "byCategory": "By Category", "byTag": "By Tag", "projections": "Projections" },
-  "filters": { "from": "From", "to": "To", "groupBy": "Group by", "day": "Day", "month": "Month", "all": "All", "income": "Income", "expenses": "Expenses" },
-  "cashFlow": { "title": "Cash Flow", "subtitle": "Income and expenses by period with cumulative balance", "totalIncome": "Total Income", "totalExpenses": "Total Expenses", "netBalance": "Net Balance" },
-  "annual": { "title": "Annual Summary", "subtitle": "Monthly income and expenses with cumulative balance", "averageMonthly": "Monthly Average" },
-  "byCategory": { "title": "Distribution by Category", "subtitle": "Top 10 categories in the period", "totalExpenses": "Total Expenses", "totalIncome": "Total Income" },
-  "byTag": { "title": "Distribution by Tag", "subtitle": "Top 15 tags in the period", "total": "Total by Tags" },
+  "page": {
+    "title": "Reports",
+    "subtitle": "Analyze your finances in detail"
+  },
+  "tabs": {
+    "cashFlow": "Cash Flow",
+    "annual": "Annual Summary",
+    "byCategory": "By Category",
+    "byTag": "By Tag",
+    "projections": "Projections"
+  },
+  "filters": {
+    "from": "From",
+    "to": "To",
+    "groupBy": "Group by",
+    "day": "Day",
+    "month": "Month",
+    "all": "All",
+    "income": "Income",
+    "expenses": "Expenses"
+  },
+  "cashFlow": {
+    "title": "Cash Flow",
+    "subtitle": "Income and expenses by period with cumulative balance",
+    "totalIncome": "Total Income",
+    "totalExpenses": "Total Expenses",
+    "netBalance": "Net Balance",
+    "subtitleDay": "Income and expenses per day with cumulative balance",
+    "subtitleMonth": "Income and expenses per month with cumulative balance"
+  },
+  "annual": {
+    "title": "Annual Summary",
+    "subtitle": "Monthly income and expenses with cumulative balance",
+    "averageMonthly": "Monthly Average",
+    "titleYear": "Annual Summary {{year}}",
+    "annualBalance": "Annual Balance",
+    "averageHint": "{{income}} inc / {{expenses}} exp"
+  },
+  "byCategory": {
+    "title": "Distribution by Category",
+    "subtitle": "Top 10 categories in the period",
+    "totalExpenses": "Total Expenses",
+    "totalIncome": "Total Income",
+    "empty": "No transactions in the selected period"
+  },
+  "byTag": {
+    "title": "Distribution by Tag",
+    "subtitle": "Top 15 tags in the period",
+    "total": "Total by Tags",
+    "empty": "No tagged transactions in the selected period"
+  },
   "projections": {
-    "title": "History + Projection", "subtitle": "Solid bars = real history · Dashed bars = projection",
-    "monthsAnalysed": "Months analysed", "monthsProjected": "Months projected",
-    "avgIncome": "Avg. historical income", "avgExpenses": "Avg. historical expenses",
-    "note": "Projections are calculated using weighted linear regression combined with seasonal adjustment.",
-    "projected": "proj."
+    "title": "History + Projection",
+    "subtitle": "Solid bars = real history · Dashed bars = projection",
+    "monthsAnalysed": "Months analyzed",
+    "monthsProjected": "Months projected",
+    "avgIncome": "Avg. historical income",
+    "avgExpenses": "Avg. historical expenses",
+    "note": "Projections are calculated using weighted linear regression (recent months weigh more) combined with seasonal adjustment (the same month in previous years). Projected values are estimates — not guarantees.",
+    "projected": "proj.",
+    "marker": "Projection →"
   },
   "exports": {
-    "title": "Exports", "subtitle": "Export your financial data", "request": "Request report",
-    "download": "Download", "delete": "Delete",
-    "status": { "pending": "Pending", "processing": "Processing", "completed": "Completed", "failed": "Failed" },
-    "empty": "No reports found"
+    "title": "Exports",
+    "subtitle": "Export your financial data as CSV or PDF",
+    "request": "Request report",
+    "download": "Download",
+    "delete": "Delete",
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "empty": "No reports generated yet",
+    "csv": "Export CSV",
+    "pdf": "Export PDF",
+    "period": "Period",
+    "csvHint": "The CSV file will be generated in the background. You will get a notification when it is ready to download.",
+    "pdfHint": "The PDF will be generated directly in your browser with all transactions from the selected period.",
+    "submit": "Request",
+    "requesting": "Requesting...",
+    "generate": "Generate PDF",
+    "generating": "Generating...",
+    "cardTitle": "Report — {{period}}",
+    "requestedOn": "Requested on {{date}}",
+    "completedOn": "Completed on {{date}}",
+    "downloadCsv": "Download CSV",
+    "removeTitle": "Remove report",
+    "confirm": "Confirm?",
+    "confirmYes": "Yes",
+    "confirmNo": "No",
+    "downloadError": "Error downloading the report.",
+    "requested": "Report requested! You will be notified when it is ready.",
+    "requestError": "Error requesting the report. Please try again.",
+    "removed": "Report removed successfully.",
+    "removeError": "Error removing the report.",
+    "ready": "Report \"{{fileName}}\" is ready!",
+    "viewReports": "View reports"
   },
   "columns": {
-    "period": "Period", "income": "Income", "expenses": "Expenses", "balance": "Balance",
-    "cumulative": "Cumulative", "month": "Month", "category": "Category", "value": "Value",
-    "percentage": "%", "transactions": "Transactions", "tag": "Tag"
+    "period": "Period",
+    "income": "Income",
+    "expenses": "Expenses",
+    "balance": "Balance",
+    "cumulative": "Cumulative",
+    "month": "Month",
+    "category": "Category",
+    "value": "Value",
+    "percentage": "%",
+    "transactions": "Transactions",
+    "tag": "Tag"
+  },
+  "series": {
+    "income": "Income",
+    "expenses": "Expenses",
+    "cumulative": "Cumulative Balance",
+    "balance": "Balance",
+    "projectedIncome": "Projected Inc.",
+    "projectedExpenses": "Projected Exp."
+  },
+  "transactionsCount_one": "{{count}} transaction",
+  "transactionsCount_other": "{{count}} transactions",
+  "pdf": {
+    "appSubtitle": "Personal Finance Management",
+    "title": "Financial Report",
+    "period": "{{month}} {{year}}",
+    "generatedOn": "Generated on {{date}}",
+    "summary": "Period Summary",
+    "byCategory": "Expenses by Category",
+    "total": "Total",
+    "transactions": "Period Transactions ({{count}})",
+    "date": "Date",
+    "description": "Description",
+    "status": "Status",
+    "footer": "FinanceFlow — Report automatically generated on {{date}}"
   }
 }

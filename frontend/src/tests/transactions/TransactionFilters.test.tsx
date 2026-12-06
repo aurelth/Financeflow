@@ -6,6 +6,8 @@ import type { Account } from '@/features/accounts/types/account.types'
 import { makeAccount, nubank } from '../accounts/fixtures'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 let mockAccounts: Account[] = []
 vi.mock('@/features/accounts/api/useAccounts', () => ({
   useAccounts: () => ({ data: mockAccounts }),
@@ -28,7 +30,7 @@ describe('TransactionFilters — filtro por conta', () => {
     const onChange = vi.fn()
     renderFilters({ page: 1, search: 'mercado' }, onChange)
 
-    await chooseOption(userEvent.setup(), screen.getByLabelText('select.label'), 'acc-2')
+    await chooseOption(userEvent.setup(), screen.getByLabelText('Conta'), 'acc-2')
 
     expect(onChange).toHaveBeenCalledWith({ page: 1, search: 'mercado', accountId: 'acc-2' })
   })
@@ -38,7 +40,7 @@ describe('TransactionFilters — filtro por conta', () => {
     const onChange = vi.fn()
     renderFilters({ accountId: 'acc-2' }, onChange)
 
-    await chooseOption(userEvent.setup(), screen.getByLabelText('select.label'), '')
+    await chooseOption(userEvent.setup(), screen.getByLabelText('Conta'), '')
 
     expect(onChange).toHaveBeenCalledWith({ accountId: undefined })
   })

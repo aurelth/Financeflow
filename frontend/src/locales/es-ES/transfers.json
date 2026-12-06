@@ -1,0 +1,48 @@
+{
+  "pending": {
+    "aria": "Transferencias sin par",
+    "title_one": "{{count}} transferencia sin par",
+    "title_other": "{{count}} transferencias sin par",
+    "missing": "— falta el movimiento en la otra cuenta",
+    "fallbackDescription": "Transferencia",
+    "in": "Entrada",
+    "out": "Salida",
+    "accountFallback": "Cuenta",
+    "probablePair": "Par probable: {{account}} · {{date}}",
+    "otherAccount": "otra cuenta",
+    "willConvert": "(se convierte en transferencia)",
+    "link": "Vincular",
+    "linkAria": "Vincular {{name}}",
+    "linkFallback": "transferencia",
+    "noSuggestion": "Sin sugerencia: importa el extracto de la otra cuenta"
+  },
+  "form": {
+    "title": "Transferir entre cuentas",
+    "from": "De",
+    "to": "Para",
+    "select": "Selecciona",
+    "sameAccount": "La cuenta de origen y la de destino deben ser diferentes.",
+    "amount": "Valor",
+    "date": "Fecha",
+    "description": "Descripción (opcional)",
+    "descriptionPlaceholder": "Ej.: Ahorro del mes",
+    "hint": "El importe sale de una cuenta y entra en la otra. No cuenta como ingreso ni gasto.",
+    "submit": "Transferir"
+  },
+  "unlink": {
+    "title": "Deshacer transferencia",
+    "intro": "Sin el vínculo, cada lado vuelve a ser un movimiento normal y pasa a contar como gasto e ingreso. Elige la categoría de cada uno:",
+    "outCategory": "Categoría de la salida (gasto)",
+    "inCategory": "Categoría de la entrada (ingreso)",
+    "deleteBoth": "Eliminar los dos movimientos",
+    "confirm": "Deshacer vínculo"
+  },
+  "toast": {
+    "created": "¡Transferencia registrada!",
+    "createError": "Error al registrar la transferencia.",
+    "linked": "¡Transferencia vinculada!",
+    "linkError": "No se pudieron vincular los movimientos.",
+    "unlinked": "Vínculo deshecho.",
+    "unlinkError": "No se pudo deshacer el vínculo."
+  }
+}

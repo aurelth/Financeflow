@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, Tag, Loader2 } from 'lucide-react'
 import { useCategories } from '../api/useCategories'
 import CategoryCard from '../components/CategoryCard'
@@ -7,13 +8,15 @@ import { TransactionType } from '../types/category.types'
 
 type Filter = 'all' | 'income' | 'expense'
 
-const FILTERS: { label: string; value: Filter }[] = [
-  { label: 'Todas',    value: 'all'     },
-  { label: 'Receitas', value: 'income'  },
-  { label: 'Despesas', value: 'expense' },
+// labelKey: chave do namespace categories
+const FILTERS: { labelKey: string; value: Filter }[] = [
+  { labelKey: 'filters.all',      value: 'all'     },
+  { labelKey: 'filters.income',   value: 'income'  },
+  { labelKey: 'filters.expenses', value: 'expense' },
 ]
 
 export default function CategoriesPage() {
+  const { t } = useTranslation('categories')
   const [filter, setFilter] = useState<Filter>('all')
   const [modal, setModal]   = useState<ModalState>(null)
 
@@ -34,10 +37,10 @@ export default function CategoriesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Categorias
+            {t('page.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Organize suas receitas e despesas por categoria
+            {t('page.subtitle')}
           </p>
         </div>
         <button
@@ -48,7 +51,7 @@ export default function CategoriesPage() {
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
-          Nova categoria
+          {t('actions.add')}
         </button>
       </div>
 
@@ -76,7 +79,7 @@ export default function CategoriesPage() {
               }
             }}
           >
-            {f.label}
+            {t(f.labelKey)}
           </button>
         ))}
       </div>
@@ -117,8 +120,8 @@ export default function CategoriesPage() {
           </div>
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
             {filter === 'all'
-              ? 'Nenhuma categoria encontrada'
-              : `Nenhuma categoria de ${filter === 'income' ? 'receita' : 'despesa'} encontrada`
+              ? t('empty')
+              : t(filter === 'income' ? 'emptyByType.income' : 'emptyByType.expense')
             }
           </p>
           <button
@@ -129,7 +132,7 @@ export default function CategoriesPage() {
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Plus size={15} />
-            Criar primeira categoria
+            {t('createFirst')}
           </button>
         </div>
       )}

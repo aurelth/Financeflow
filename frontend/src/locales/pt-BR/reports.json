@@ -1,14 +1,14 @@
 {
   "page": {
     "title": "Relatórios",
-    "subtitle": "Analise as suas finanças em detalhe"
+    "subtitle": "Analise suas finanças em detalhe"
   },
   "tabs": {
     "cashFlow": "Fluxo de Caixa",
     "annual": "Resumo Anual",
     "byCategory": "Por Categoria",
     "byTag": "Por Tag",
-    "projections": "Projecções"
+    "projections": "Projeções"
   },
   "filters": {
     "from": "De",
@@ -25,47 +25,79 @@
     "subtitle": "Receitas e despesas por período com saldo acumulado",
     "totalIncome": "Total Receitas",
     "totalExpenses": "Total Despesas",
-    "netBalance": "Saldo Líquido"
+    "netBalance": "Saldo Líquido",
+    "subtitleDay": "Receitas e despesas por dia com saldo acumulado",
+    "subtitleMonth": "Receitas e despesas por mês com saldo acumulado"
   },
   "annual": {
     "title": "Resumo Anual",
     "subtitle": "Receitas e despesas mensais com saldo acumulado",
-    "averageMonthly": "Média Mensal"
+    "averageMonthly": "Média Mensal",
+    "titleYear": "Resumo Anual {{year}}",
+    "annualBalance": "Saldo Anual",
+    "averageHint": "{{income}} rec / {{expenses}} desp"
   },
   "byCategory": {
     "title": "Distribuição por Categoria",
     "subtitle": "Top 10 categorias no período",
     "totalExpenses": "Total Despesas",
-    "totalIncome": "Total Receitas"
+    "totalIncome": "Total Receitas",
+    "empty": "Nenhuma transação no período selecionado"
   },
   "byTag": {
     "title": "Distribuição por Tag",
     "subtitle": "Top 15 tags no período",
-    "total": "Total por Tags"
+    "total": "Total por Tags",
+    "empty": "Nenhuma transação com tags no período selecionado"
   },
   "projections": {
-    "title": "Histórico + Projecção",
-    "subtitle": "Barras sólidas = histórico real · Barras tracejadas = projecção",
+    "title": "Histórico + Projeção",
+    "subtitle": "Barras sólidas = histórico real · Barras tracejadas = projeção",
     "monthsAnalysed": "Meses analisados",
-    "monthsProjected": "Meses projectados",
+    "monthsProjected": "Meses projetados",
     "avgIncome": "Média rec. histórica",
     "avgExpenses": "Média desp. histórica",
-    "note": "As projecções são calculadas com regressão linear ponderada combinada com ajuste sazonal.",
-    "projected": "proj."
+    "note": "As projeções são calculadas com regressão linear ponderada (meses recentes têm mais peso) combinada com ajuste sazonal (mesmo mês em anos anteriores). Os valores projetados são estimativas — não garantias.",
+    "projected": "proj.",
+    "marker": "Projeção →"
   },
   "exports": {
     "title": "Exportações",
-    "subtitle": "Exporte os seus dados financeiros",
+    "subtitle": "Exporte seus dados financeiros em CSV ou PDF",
     "request": "Solicitar relatório",
     "download": "Baixar",
-    "delete": "Eliminar",
+    "delete": "Excluir",
     "status": {
-      "pending": "Pendente",
+      "pending": "Aguardando",
       "processing": "Processando",
       "completed": "Concluído",
       "failed": "Falhou"
     },
-    "empty": "Nenhum relatório encontrado"
+    "empty": "Nenhum relatório gerado ainda",
+    "csv": "Exportar CSV",
+    "pdf": "Exportar PDF",
+    "period": "Período",
+    "csvHint": "O arquivo CSV será gerado em segundo plano. Você receberá uma notificação quando estiver pronto para download.",
+    "pdfHint": "O PDF será gerado diretamente no seu navegador com todas as transações do período selecionado.",
+    "submit": "Solicitar",
+    "requesting": "Solicitando...",
+    "generate": "Gerar PDF",
+    "generating": "Gerando...",
+    "cardTitle": "Relatório — {{period}}",
+    "requestedOn": "Solicitado em {{date}}",
+    "completedOn": "Concluído em {{date}}",
+    "downloadCsv": "Baixar CSV",
+    "removeTitle": "Remover relatório",
+    "confirm": "Confirmar?",
+    "confirmYes": "Sim",
+    "confirmNo": "Não",
+    "downloadError": "Erro ao baixar o relatório.",
+    "requested": "Relatório solicitado! Você será notificado quando estiver pronto.",
+    "requestError": "Erro ao solicitar relatório. Tente novamente.",
+    "removed": "Relatório removido com sucesso.",
+    "removeError": "Erro ao remover o relatório.",
+    "ready": "Relatório \"{{fileName}}\" está pronto!",
+    "viewReports": "Ver relatórios"
   },
   "columns": {
     "period": "Período",
@@ -79,5 +111,29 @@
     "percentage": "%",
     "transactions": "Transações",
     "tag": "Tag"
+  },
+  "series": {
+    "income": "Receitas",
+    "expenses": "Despesas",
+    "cumulative": "Saldo Acumulado",
+    "balance": "Saldo",
+    "projectedIncome": "Rec. Projetada",
+    "projectedExpenses": "Desp. Projetada"
+  },
+  "transactionsCount_one": "{{count}} transação",
+  "transactionsCount_other": "{{count}} transações",
+  "pdf": {
+    "appSubtitle": "Gestão Financeira Pessoal",
+    "title": "Relatório Financeiro",
+    "period": "{{month}} de {{year}}",
+    "generatedOn": "Gerado em {{date}}",
+    "summary": "Resumo do Período",
+    "byCategory": "Despesas por Categoria",
+    "total": "Total",
+    "transactions": "Transações do Período ({{count}})",
+    "date": "Data",
+    "description": "Descrição",
+    "status": "Status",
+    "footer": "FinanceFlow — Relatório gerado automaticamente em {{date}}"
   }
 }

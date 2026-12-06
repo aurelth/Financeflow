@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type { Report, CreateReportRequest } from '../types/report.types'
@@ -20,10 +21,10 @@ export const useRequestReport = () => {
       api.post<Report>('/api/reports/request', data).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['reports'] })
-      toast.success('Relatório solicitado! Você será notificado quando estiver pronto.')
+      toast.success(i18n.t('reports:exports.requested'))
     },
     onError: (err: unknown) =>
-      toast.error(getApiErrorMessage(err, 'Erro ao solicitar relatório. Tente novamente.')),
+      toast.error(getApiErrorMessage(err, i18n.t('reports:exports.requestError'))),
   })
 }
 
@@ -35,10 +36,10 @@ export const useDeleteReport = () => {
       api.delete(`/api/reports/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['reports'] })
-      toast.success('Relatório removido com sucesso.')
+      toast.success(i18n.t('reports:exports.removed'))
     },
     onError: () => {
-      toast.error('Erro ao remover o relatório.')
+      toast.error(i18n.t('reports:exports.removeError'))
     },
   })
 }

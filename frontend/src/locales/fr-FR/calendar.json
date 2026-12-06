@@ -53,5 +53,8 @@
     "overdue": "En retard",
     "recurring": "Récurrent",
     "paidToast": "Réglé : {{description}}"
+  },
+  "toast": {
+    "payError": "Erreur lors du règlement. Réessayez."
   }
 }

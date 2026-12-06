@@ -1,10 +1,68 @@
 {
-  "page": { "title": "Paramètres", "subtitle": "Personnalisez votre expérience" },
-  "sections": { "language": "Langue", "currency": "Devise", "timezone": "Fuseau horaire", "notifications": "Notifications", "appearance": "Apparence" },
-  "language": { "label": "Langue du système", "subtitle": "Choisissez la langue pour les textes et le formatage", "ptBR": "Português (Brasil)", "enUS": "English (US)", "esES": "Español", "frFR": "Français" },
-  "notifications": { "email": "Notifications par email", "push": "Notifications push", "dueDates": "Alertes d'échéance" },
-  "appearance": { "subtitle": "Choisissez l’apparence de FinanceFlow. « Système » suit le réglage de votre appareil." },
-  "actions": { "save": "Enregistrer les paramètres", "saved": "Paramètres enregistrés" },
+  "page": {
+    "title": "Paramètres",
+    "subtitle": "Personnalisez votre expérience"
+  },
+  "sections": {
+    "language": "Langue",
+    "currency": "Devise",
+    "timezone": "Fuseau horaire",
+    "notifications": "Notifications",
+    "appearance": "Apparence"
+  },
+  "language": {
+    "label": "Langue du système",
+    "subtitle": "Choisissez la langue pour les textes et le formatage",
+    "ptBR": "Português (Brasil)",
+    "enUS": "English (US)",
+    "esES": "Español",
+    "frFR": "Français"
+  },
+  "notifications": {
+    "email": "Notifications par email",
+    "push": "Notifications push",
+    "dueDates": "Alertes d'échéance",
+    "subtitle": "Choisissez les alertes que vous souhaitez recevoir",
+    "budgetWarning": {
+      "label": "Avertissement de budget (80 %)",
+      "description": "Recevez une alerte lorsque vous atteignez 80 % du plafond d'un budget"
+    },
+    "budgetCritical": {
+      "label": "Plafond de budget atteint (100 %)",
+      "description": "Recevez une alerte lorsque vous dépassez le plafond d'un budget"
+    },
+    "dueTomorrow": {
+      "label": "Transaction à échéance demain",
+      "description": "Recevez une alerte lorsqu'une dépense arrive à échéance le lendemain"
+    },
+    "dueIn3Days": {
+      "label": "Transaction à échéance dans 3 jours",
+      "description": "Recevez une alerte lorsqu'une dépense arrive à échéance dans 3 jours"
+    },
+    "dueToday": {
+      "label": "Transaction à échéance aujourd'hui",
+      "description": "Recevez un rappel le jour où une dépense arrive à échéance"
+    },
+    "overdue": {
+      "label": "Transaction en retard",
+      "description": "Recevez un avis lorsqu'une dépense arrive à échéance sans avoir été payée"
+    },
+    "weeklySummary": {
+      "label": "Résumé hebdomadaire dans l'application",
+      "description": "Chaque lundi, une notification avec le bilan de la semaine écoulée et les échéances des prochains jours"
+    },
+    "weeklySummaryEmail": {
+      "label": "Résumé hebdomadaire par e-mail",
+      "description": "Recevez le même résumé dans votre boîte de réception chaque lundi matin"
+    }
+  },
+  "appearance": {
+    "subtitle": "Choisissez l’apparence de FinanceFlow. « Système » suit le réglage de votre appareil."
+  },
+  "actions": {
+    "save": "Enregistrer les paramètres",
+    "saved": "Paramètres enregistrés"
+  },
   "categoryRules": {
     "title": "Règles de catégorisation",
     "subtitle": "FinanceFlow apprend des catégories que vous confirmez à l'import et propose la même la fois suivante. Oubliez une règle si elle est erronée.",
@@ -20,5 +78,36 @@
       "Income": "Revenu",
       "Expense": "Dépense"
     }
+  },
+  "tutorial": {
+    "title": "Tutoriel",
+    "subtitle": "Revoyez la visite guidée de FinanceFlow",
+    "start": "Voir le tutoriel"
+  },
+  "session": {
+    "title": "Session",
+    "subtitle": "Déconnectez toutes les sessions actives sur d'autres appareils",
+    "logoutAll": "Déconnecter toutes les sessions"
+  },
+  "danger": {
+    "title": "Zone de danger",
+    "subtitle": "Actions irréversibles — soyez prudent",
+    "deleteAccount": "Supprimer le compte"
+  },
+  "deleteAccount": {
+    "title": "Supprimer le compte",
+    "subtitle": "Cette action est définitive et irréversible",
+    "description": "Toutes vos données seront définitivement supprimées, y compris les transactions, catégories, budgets et rapports.",
+    "passwordLabel": "Confirmez votre mot de passe pour continuer",
+    "deleting": "Suppression..."
+  },
+  "toast": {
+    "prefsUpdated": "Préférences de notification mises à jour.",
+    "prefsError": "Erreur lors de la mise à jour des préférences.",
+    "loggedOutAll": "Toutes les sessions ont été déconnectées.",
+    "logoutAllError": "Erreur lors de la déconnexion des sessions.",
+    "accountDeleted": "Compte supprimé avec succès.",
+    "accountDeleteError": "Erreur lors de la suppression du compte. Veuillez réessayer.",
+    "ruleForgetError": "Erreur lors de l'oubli de la règle."
   }
 }

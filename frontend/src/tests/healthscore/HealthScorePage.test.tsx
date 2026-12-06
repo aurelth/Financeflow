@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import HealthScorePage from '@/features/healthscore/pages/HealthScorePage'
 import type { HealthScoreResult, HealthScoreHistoryItem } from '@/features/healthscore/types/healthscore.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockScore: HealthScoreResult = {
   score:          75,
   classification: 'Bom',

@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import CalendarEntryRow from './CalendarEntryRow'
 import type { CalendarEntry, CalendarOverdue } from '../types/calendar.types'
-
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
 interface OverduePanelProps {
   overdue:   CalendarOverdue
@@ -16,6 +15,7 @@ interface OverduePanelProps {
 // Some quando não há nenhuma.
 export default function OverduePanel({ overdue, onPay, payingId }: OverduePanelProps) {
   const { t } = useTranslation('calendar')
+  const { formatCurrency } = useLocale()
   const [open, setOpen] = useState(false)
 
   if (overdue.count === 0) return null
@@ -39,12 +39,12 @@ export default function OverduePanel({ overdue, onPay, payingId }: OverduePanelP
         </span>
         {overdue.expenseAmount > 0 && (
           <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            {t('overdue.toPay', { amount: brl.format(overdue.expenseAmount) })}
+            {t('overdue.toPay', { amount: formatCurrency(overdue.expenseAmount) })}
           </span>
         )}
         {overdue.incomeAmount > 0 && (
           <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            {t('overdue.toReceive', { amount: brl.format(overdue.incomeAmount) })}
+            {t('overdue.toReceive', { amount: formatCurrency(overdue.incomeAmount) })}
           </span>
         )}
         <span className="ml-auto">{open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</span>

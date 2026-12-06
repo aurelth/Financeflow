@@ -1,0 +1,22 @@
+{
+  "title": "Notifications",
+  "new_one": "{{count}} new",
+  "new_other": "{{count}} new",
+  "markAll": "Mark all",
+  "markAsRead": "Mark as read",
+  "empty": "No notifications",
+  "types": {
+    "BudgetCritical": "Critical",
+    "BudgetWarning": "Warning",
+    "TransactionDueTomorrow": "Due tomorrow",
+    "TransactionDueIn3Days": "Due in 3 days",
+    "TransactionDueToday": "Due today",
+    "TransactionOverdue": "Overdue",
+    "WeeklySummary": "Weekly summary",
+    "default": "Notification"
+  },
+  "toast": {
+    "markError": "Error marking notification as read.",
+    "markAllError": "Error marking all notifications as read."
+  }
+}

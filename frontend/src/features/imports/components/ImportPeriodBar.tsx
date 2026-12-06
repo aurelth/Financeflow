@@ -1,4 +1,5 @@
 import { CalendarRange } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import DatePicker from '@/components/ui/DatePicker'
 import {
   periodRange,
@@ -52,12 +53,13 @@ function Chip({
  * intervalo deixa marcadas só as linhas desse período; as outras saem da importação.
  */
 export default function ImportPeriodBar({ months, bounds, total, period, onChange }: Props) {
+  const { t } = useTranslation('imports')
   const range = periodRange(period, bounds)
 
   return (
     <div
       role="group"
-      aria-label="Período da importação"
+      aria-label={t('period.group')}
       data-testid="import-period-bar"
       className="space-y-3 rounded-xl px-4 py-3"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
@@ -65,15 +67,17 @@ export default function ImportPeriodBar({ months, bounds, total, period, onChang
       <p className="flex items-start gap-2 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
         <CalendarRange size={14} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--ff-brand-ink)' }} />
         <span>
-          Este arquivo traz lançamentos de{' '}
-          <strong style={{ color: 'var(--ff-text-primary)', fontWeight: 500 }}>{months.length} meses</strong>.
-          Escolha o período que você quer importar.
+          {t('period.introBefore')}{' '}
+          <strong style={{ color: 'var(--ff-text-primary)', fontWeight: 500 }}>
+            {t('period.months', { count: months.length })}
+          </strong>
+          . {t('period.introAfter')}
         </span>
       </p>
 
       <div className="flex flex-wrap gap-2">
         <Chip
-          label="Todos"
+          label={t('period.all')}
           count={total}
           active={period.mode === 'all'}
           onClick={() => onChange({ mode: 'all' })}
@@ -90,22 +94,22 @@ export default function ImportPeriodBar({ months, bounds, total, period, onChang
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Ou um intervalo</span>
+        <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('period.orRange')}</span>
         <div className="w-[150px]">
           <DatePicker
             size="sm"
-            aria-label="Início do período"
+            aria-label={t('period.start')}
             value={range.from}
             min={bounds.min}
             max={range.to}
             onChange={from => from && onChange({ mode: 'range', from, to: range.to })}
           />
         </div>
-        <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>até</span>
+        <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('period.to')}</span>
         <div className="w-[150px]">
           <DatePicker
             size="sm"
-            aria-label="Fim do período"
+            aria-label={t('period.end')}
             value={range.to}
             min={range.from}
             max={bounds.max}

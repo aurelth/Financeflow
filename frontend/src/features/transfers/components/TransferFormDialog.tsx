@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { X, ArrowLeftRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import Select from '@/components/ui/Select'
 import DatePicker from '@/components/ui/DatePicker'
@@ -32,6 +33,7 @@ const labelStyle: React.CSSProperties = {
 
 // Cria as duas pontas (saída na origem, entrada no destino) e o vínculo numa só chamada
 export default function TransferFormDialog({ onClose }: TransferFormDialogProps) {
+  const { t } = useTranslation('transfers')
   const { data: accounts = [] } = useAccounts()
   const createTransfer = useCreateTransfer()
 
@@ -65,7 +67,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
     <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
       <div
         role="dialog"
-        aria-label="Transferir entre contas"
+        aria-label={t('form.title')}
         className="w-full max-w-md rounded-2xl shadow-[var(--ff-shadow-pop)]"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
@@ -75,9 +77,9 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
         >
           <h2 className="font-semibold flex items-center gap-2" style={{ color: 'var(--ff-text-primary)' }}>
             <ArrowLeftRight size={16} style={{ color: 'var(--ff-transfer)' }} />
-            Transferir entre contas
+            {t('form.title')}
           </h2>
-          <button onClick={onClose} aria-label="Fechar" style={{ color: 'var(--ff-text-muted)' }}>
+          <button onClick={onClose} aria-label={t('common:actions.close')} style={{ color: 'var(--ff-text-muted)' }}>
             <X size={18} />
           </button>
         </div>
@@ -85,22 +87,22 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
         <div className="px-6 py-5 space-y-4">
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="transfer-from" style={labelStyle}>De</label>
+              <label htmlFor="transfer-from" style={labelStyle}>{t('form.from')}</label>
               <Select
                 id="transfer-from"
                 value={fromAccountId}
                 onChange={setFromAccountId}
-                placeholder="Selecione"
+                placeholder={t('form.select')}
                 options={accounts.map(a => ({ value: a.id, label: a.name }))}
               />
             </div>
             <div>
-              <label htmlFor="transfer-to" style={labelStyle}>Para</label>
+              <label htmlFor="transfer-to" style={labelStyle}>{t('form.to')}</label>
               <Select
                 id="transfer-to"
                 value={toAccountId}
                 onChange={setToAccountId}
-                placeholder="Selecione"
+                placeholder={t('form.select')}
                 options={accounts.map(a => ({ value: a.id, label: a.name }))}
               />
             </div>
@@ -108,13 +110,13 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
 
           {sameAccount && (
             <p role="alert" className="text-xs" style={{ color: 'var(--ff-expense)' }}>
-              A conta de origem e a de destino devem ser diferentes.
+              {t('form.sameAccount')}
             </p>
           )}
 
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="transfer-amount" style={labelStyle}>Valor</label>
+              <label htmlFor="transfer-amount" style={labelStyle}>{t('form.amount')}</label>
               <input
                 id="transfer-amount"
                 type="number" min="0" step="0.01"
@@ -125,7 +127,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
               />
             </div>
             <div>
-              <label htmlFor="transfer-date" style={labelStyle}>Data</label>
+              <label htmlFor="transfer-date" style={labelStyle}>{t('form.date')}</label>
               <DatePicker
                 id="transfer-date"
                 value={date}
@@ -135,19 +137,19 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
           </div>
 
           <div>
-            <label htmlFor="transfer-description" style={labelStyle}>Descrição (opcional)</label>
+            <label htmlFor="transfer-description" style={labelStyle}>{t('form.description')}</label>
             <input
               id="transfer-description"
               type="text"
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Ex: Reserva do mês"
+              placeholder={t('form.descriptionPlaceholder')}
               style={inputStyle}
             />
           </div>
 
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            O valor sai de uma conta e entra na outra. Não conta como receita nem despesa.
+            {t('form.hint')}
           </p>
         </div>
 
@@ -160,7 +162,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
             className="h-9 px-4 rounded-xl text-sm"
             style={{ color: 'var(--ff-text-muted)' }}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             onClick={handleSubmit}
@@ -168,7 +170,7 @@ export default function TransferFormDialog({ onClose }: TransferFormDialogProps)
             className="h-9 px-4 rounded-xl text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
           >
-            {createTransfer.isPending ? 'Salvando...' : 'Transferir'}
+            {createTransfer.isPending ? t('common:actions.saving') : t('form.submit')}
           </button>
         </div>
       </div>

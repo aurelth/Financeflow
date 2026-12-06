@@ -7,6 +7,8 @@ import ImportsPreviewPage from '@/features/imports/pages/ImportsPreviewPage'
 import type { BankImportPreviewDto } from '@/features/imports/types/imports.types'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockNavigate = vi.fn()
 
 vi.mock('react-router-dom', async () => {
@@ -180,7 +182,7 @@ describe('ImportsPreviewPage', () => {
     it('deve exibir aviso de duplicadas detetadas no resumo', async () => {
         renderPage()
         await waitFor(() => {
-            expect(screen.getByText(/1 duplicada detetada/)).toBeInTheDocument()
+            expect(screen.getByText(/1 duplicada detectada/)).toBeInTheDocument()
         })
     })
 
@@ -475,7 +477,7 @@ describe('ImportsPreviewPage', () => {
     describe('conta de destino', () => {
         it('deve exibir a conta atual da importação', () => {
             renderPage()
-            const select = screen.getByRole('combobox', { name: 'select.label' })
+            const select = screen.getByRole('combobox', { name: 'Conta' })
             expect(select).toHaveAttribute('data-value', 'acc-1')
         })
 
@@ -484,7 +486,7 @@ describe('ImportsPreviewPage', () => {
             const user = userEvent.setup()
 
             await chooseOption(user, 
-                screen.getByRole('combobox', { name: 'select.label' }),
+                screen.getByRole('combobox', { name: 'Conta' }),
                 'acc-2'
             )
 

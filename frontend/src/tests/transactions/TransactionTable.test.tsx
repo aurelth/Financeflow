@@ -6,6 +6,8 @@ import TransactionTable from '@/features/transactions/components/TransactionTabl
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType } from '@/features/transactions/types/transaction.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockTransactions = [
   {
     id: 'tx-1',

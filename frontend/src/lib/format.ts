@@ -37,11 +37,13 @@ const THOUSAND_SEPARATORS: Record<SupportedLanguage, string> = {
  * formatCurrency(1500, 'en-US', 'BRL') → 'R$ 1,500.00'
  * formatCurrency(1500, 'pt-BR', 'USD') → '$ 1.500,00'
  * formatCurrency(1500, 'fr-FR', 'EUR') → '1 500,00 €'
+ * formatCurrency(1500, 'pt-BR', 'BRL', 0) → 'R$ 1.500'
  */
 export function formatCurrency(
   value: number,
   language: SupportedLanguage | string,
-  currency: string = 'BRL'
+  currency: string = 'BRL',
+  fractionDigits: number = 2
 ): string {
   const lang = (language as SupportedLanguage) in DECIMAL_SEPARATORS
     ? (language as SupportedLanguage)
@@ -50,13 +52,13 @@ export function formatCurrency(
   const decimalSep  = DECIMAL_SEPARATORS[lang]
   const thousandSep = THOUSAND_SEPARATORS[lang]
 
-  // Formata o número absoluto com 2 casas decimais
+  // Formata o número absoluto com as casas decimais pedidas (2 por padrão)
   const absValue   = Math.abs(value)
-  const [intPart, decPart] = absValue.toFixed(2).split('.')
+  const [intPart, decPart] = absValue.toFixed(fractionDigits).split('.')
 
   // Aplica separador de milhar
   const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousandSep)
-  const formattedNum = `${formattedInt}${decimalSep}${decPart}`
+  const formattedNum = decPart === undefined ? formattedInt : `${formattedInt}${decimalSep}${decPart}`
 
   // Obtém o símbolo da moeda usando o locale nativo da moeda
   const currencyLocale = CURRENCY_LOCALES[currency.toUpperCase()] ?? 'en-US'
@@ -75,8 +77,9 @@ export function formatCurrency(
 
 /**
  * Extrai apenas o símbolo da moeda sem formatação numérica
+ * (também usado nos rótulos de campos: 'Valor (R$)')
  */
-function getCurrencySymbol(currency: string, locale: string): string {
+export function getCurrencySymbol(currency: string, locale: string): string {
   try {
     const formatted = new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -90,6 +93,48 @@ function getCurrencySymbol(currency: string, locale: string): string {
   } catch {
     return currency
   }
+}
+
+/**
+ * Formata um valor monetário em milhares, para eixos de gráficos
+ *
+ * Exemplos:
+ * formatCurrencyCompact(2500, 'pt-BR', 'BRL') → 'R$ 3k'
+ * formatCurrencyCompact(2500, 'fr-FR', 'EUR') → '3k €'
+ */
+export function formatCurrencyCompact(
+  value: number,
+  _language: SupportedLanguage | string,
+  currency: string = 'BRL'
+): string {
+  const currencyLocale = CURRENCY_LOCALES[currency.toUpperCase()] ?? 'en-US'
+  const symbol = getCurrencySymbol(currency, currencyLocale)
+  const num    = `${(value / 1000).toFixed(0)}k`
+
+  return ['EUR', 'CHF'].includes(currency.toUpperCase()) ? `${num} ${symbol}` : `${symbol} ${num}`
+}
+
+/**
+ * Abreviação do mês no idioma, com a inicial maiúscula e sem ponto
+ *
+ * Exemplos:
+ * formatMonthShort(2, 'pt-BR') → 'Fev'
+ * formatMonthShort(2, 'en-US') → 'Feb'
+ * formatMonthShort(2, 'fr-FR') → 'Févr'
+ */
+export function formatMonthShort(
+  month: number,
+  language: SupportedLanguage | string
+): string {
+  const lang = (language as SupportedLanguage) in DECIMAL_SEPARATORS
+    ? (language as SupportedLanguage)
+    : 'en-US'
+
+  const short = new Date(2000, month - 1, 1)
+    .toLocaleString(lang, { month: 'short' })
+    .replace('.', '')
+
+  return short.charAt(0).toUpperCase() + short.slice(1)
 }
 
 /**
@@ -168,6 +213,25 @@ export function formatMonthYear(
     month: 'long',
     year:  'numeric',
   })
+}
+
+/**
+ * Nome do mês por extenso, com a inicial maiúscula
+ *
+ * Exemplos:
+ * formatMonthName(3, 'pt-BR') → 'Março'
+ * formatMonthName(3, 'en-US') → 'March'
+ */
+export function formatMonthName(
+  month: number,
+  language: SupportedLanguage | string
+): string {
+  const lang = (language as SupportedLanguage) in DECIMAL_SEPARATORS
+    ? (language as SupportedLanguage)
+    : 'en-US'
+
+  const name = new Date(2000, month - 1, 1).toLocaleString(lang, { month: 'long' })
+  return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
 /**

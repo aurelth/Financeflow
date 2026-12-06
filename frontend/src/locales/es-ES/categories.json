@@ -1,9 +1,77 @@
 {
-  "page": { "title": "Categorías", "subtitle": "Organiza tus transacciones por categoría" },
-  "fields": { "name": "Nombre", "icon": "Icono", "color": "Color", "type": "Tipo" },
-  "types": { "income": "Ingreso", "expense": "Gasto" },
-  "actions": { "add": "Nueva categoría", "edit": "Editar categoría", "delete": "Eliminar categoría", "deleteConfirm": "¿Estás seguro de que deseas eliminar esta categoría?", "addSubcategory": "Nueva subcategoría", "editSubcategory": "Editar subcategoría", "deleteSubcategory": "Eliminar subcategoría" },
-  "labels": { "default": "Predeterminada", "custom": "Personalizada", "subcategories": "Subcategorías", "noSubcategories": "Sin subcategorías" },
+  "page": {
+    "title": "Categorías",
+    "subtitle": "Organiza tus ingresos y gastos por categoría"
+  },
+  "fields": {
+    "name": "Nombre",
+    "icon": "Icono",
+    "color": "Color",
+    "type": "Tipo"
+  },
+  "types": {
+    "income": "Ingreso",
+    "expense": "Gasto"
+  },
+  "actions": {
+    "add": "Nueva categoría",
+    "edit": "Editar categoría",
+    "delete": "Eliminar categoría",
+    "deleteConfirm": "¿Estás seguro de que deseas eliminar esta categoría?",
+    "addSubcategory": "Nueva subcategoría",
+    "editSubcategory": "Editar subcategoría",
+    "deleteSubcategory": "Eliminar subcategoría"
+  },
+  "labels": {
+    "default": "Predeterminada",
+    "custom": "Personalizada",
+    "subcategories": "Subcategorías",
+    "noSubcategories": "Sin subcategorías"
+  },
   "empty": "No se encontraron categorías",
-  "filters": { "all": "Todas", "income": "Ingresos", "expenses": "Gastos" }
+  "filters": {
+    "all": "Todas",
+    "income": "Ingresos",
+    "expenses": "Gastos"
+  },
+  "form": {
+    "namePlaceholder": "Ej.: Alimentación",
+    "subNamePlaceholder": "Ej.: Restaurante",
+    "create": "Crear categoría",
+    "saveChanges": "Guardar cambios"
+  },
+  "validation": {
+    "min": "Mínimo 2 caracteres",
+    "max": "Máximo 100 caracteres",
+    "iconRequired": "Selecciona un icono",
+    "invalidColor": "Color no válido"
+  },
+  "delete": {
+    "title": "¿Eliminar \"{{name}}\"?",
+    "categoryHint": "Si hay transacciones vinculadas, la categoría se desactivará y se conservará en el historial. De lo contrario, se eliminará de forma permanente.",
+    "subcategoryHint": "Si hay transacciones vinculadas, la subcategoría se desactivará y se conservará en el historial. De lo contrario, se eliminará de forma permanente.",
+    "confirm": "Sí, eliminar"
+  },
+  "card": {
+    "addSubcategory": "Añadir subcategoría"
+  },
+  "emptyByType": {
+    "income": "No se encontraron categorías de ingreso",
+    "expense": "No se encontraron categorías de gasto"
+  },
+  "createFirst": "Crear primera categoría",
+  "toast": {
+    "created": "¡Categoría creada con éxito!",
+    "updated": "¡Categoría actualizada con éxito!",
+    "removed": "¡Categoría eliminada con éxito!",
+    "createError": "Error al crear la categoría. Inténtalo de nuevo.",
+    "updateError": "Error al actualizar la categoría. Inténtalo de nuevo.",
+    "removeError": "Error al eliminar la categoría. Inténtalo de nuevo.",
+    "subCreated": "¡Subcategoría creada con éxito!",
+    "subUpdated": "¡Subcategoría actualizada con éxito!",
+    "subRemoved": "¡Subcategoría eliminada con éxito!",
+    "subCreateError": "Error al crear la subcategoría. Inténtalo de nuevo.",
+    "subUpdateError": "Error al actualizar la subcategoría. Inténtalo de nuevo.",
+    "subRemoveError": "Error al eliminar la subcategoría. Inténtalo de nuevo."
+  }
 }

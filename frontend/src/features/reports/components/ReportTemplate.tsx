@@ -1,4 +1,6 @@
 import { forwardRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import type { Transaction } from '@/features/transactions/types/transaction.types'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus } from '@/features/transactions/types/transaction.types'
@@ -11,23 +13,11 @@ interface ReportTemplateProps {
   transactions: Transaction[]
 }
 
-const MONTHS = [
-  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
-]
-
-const statusLabel: Record<TransactionStatus, string> = {
-  [TransactionStatus.Paid]:      'Pago',
-  [TransactionStatus.Pending]:   'Pendente',
-  [TransactionStatus.Scheduled]: 'Agendado',
-}
-
-function formatCurrency(value: number) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('pt-BR')
+// Chave de tradução (namespace transactions) do status de cada transação
+const STATUS_KEYS: Record<TransactionStatus, string> = {
+  [TransactionStatus.Paid]:      'transactions:status.paid',
+  [TransactionStatus.Pending]:   'transactions:status.pending',
+  [TransactionStatus.Scheduled]: 'transactions:status.scheduled',
 }
 
 function renderIcon(icon: string): string {
@@ -37,15 +27,17 @@ function renderIcon(icon: string): string {
 
 const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
   ({ month, year, summary, transactions }, ref) => {
-    const periodLabel = `${MONTHS[month - 1]} de ${year}`
+    const { t } = useTranslation('reports')
+    const { formatCurrency, formatDate, formatDateTime, formatMonthName, formatNumber } = useLocale()
+    const periodLabel = t('pdf.period', { month: formatMonthName(month), year })
 
     const byCategory = transactions
-      .filter(t => t.type === TransactionType.Expense)
-      .reduce<Record<string, { name: string; icon: string; total: number }>>((acc, t) => {
-        if (!acc[t.categoryId]) {
-          acc[t.categoryId] = { name: t.categoryName, icon: t.categoryIcon, total: 0 }
+      .filter(tx => tx.type === TransactionType.Expense)
+      .reduce<Record<string, { name: string; icon: string; total: number }>>((acc, tx) => {
+        if (!acc[tx.categoryId]) {
+          acc[tx.categoryId] = { name: tx.categoryName, icon: tx.categoryIcon, total: 0 }
         }
-        acc[t.categoryId].total += t.amount
+        acc[tx.categoryId].total += tx.amount
         return acc
       }, {})
 
@@ -72,13 +64,13 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
               <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#6366f1' }}>
                 FinanceFlow
               </div>
-              <div style={{ fontSize: '11px', color: '#64748b' }}>Gestão Financeira Pessoal</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>{t('pdf.appSubtitle')}</div>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '16px', fontWeight: 'bold' }}>Relatório Financeiro</div>
+              <div style={{ fontSize: '16px', fontWeight: 'bold' }}>{t('pdf.title')}</div>
               <div style={{ color: '#64748b' }}>{periodLabel}</div>
               <div style={{ color: '#64748b', fontSize: '10px' }}>
-                Gerado em {new Date().toLocaleDateString('pt-BR')}
+                {t('pdf.generatedOn', { date: formatDate(new Date()) })}
               </div>
             </div>
           </div>
@@ -88,13 +80,13 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
         {summary && (
           <div style={{ marginBottom: '24px' }}>
             <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '12px', color: '#374151' }}>
-              Resumo do Período
+              {t('pdf.summary')}
             </div>
             <div style={{ display: 'flex', gap: '12px' }}>
               {[
-                { label: 'Receitas',  value: summary.totalIncome,   color: '#10b981' },
-                { label: 'Despesas',  value: summary.totalExpenses, color: '#ef4444' },
-                { label: 'Saldo',     value: summary.balance,       color: '#6366f1' },
+                { label: t('columns.income'),   value: summary.totalIncome,   color: '#10b981' },
+                { label: t('columns.expenses'), value: summary.totalExpenses, color: '#ef4444' },
+                { label: t('columns.balance'),  value: summary.balance,       color: '#6366f1' },
               ].map(item => (
                 <div
                   key={item.label}
@@ -122,20 +114,20 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
         {categoryTotals.length > 0 && (
           <div style={{ marginBottom: '24px' }}>
             <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '12px', color: '#374151' }}>
-              Despesas por Categoria
+              {t('pdf.byCategory')}
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ backgroundColor: '#f8fafc' }}>
-                  <th style={{ textAlign: 'left', padding: '8px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontWeight: 'normal' }}>Categoria</th>
-                  <th style={{ textAlign: 'right', padding: '8px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontWeight: 'normal' }}>Total</th>
+                  <th style={{ textAlign: 'left', padding: '8px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontWeight: 'normal' }}>{t('columns.category')}</th>
+                  <th style={{ textAlign: 'right', padding: '8px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontWeight: 'normal' }}>{t('pdf.total')}</th>
                   <th style={{ textAlign: 'right', padding: '8px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontWeight: 'normal' }}>%</th>
                 </tr>
               </thead>
               <tbody>
                 {categoryTotals.map((cat, i) => {
                   const pct = summary
-                    ? ((cat.total / summary.totalExpenses) * 100).toFixed(1)
+                    ? formatNumber((cat.total / summary.totalExpenses) * 100, 1)
                     : '—'
                   return (
                     <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
@@ -157,16 +149,22 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
         {/* Transações */}
         <div>
           <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '12px', color: '#374151' }}>
-            Transações do Período ({transactions.length})
+            {t('pdf.transactions', { count: transactions.length })}
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ backgroundColor: '#f8fafc' }}>
-                {['Data', 'Descrição', 'Categoria', 'Status', 'Valor'].map(h => (
+                {([
+                  ['date',        t('pdf.date')],
+                  ['description', t('pdf.description')],
+                  ['category',    t('columns.category')],
+                  ['status',      t('pdf.status')],
+                  ['value',       t('columns.value')],
+                ] as const).map(([key, label]) => (
                   <th
-                    key={h}
+                    key={key}
                     style={{
-                      textAlign:    h === 'Valor' ? 'right' : 'left',
+                      textAlign:    key === 'value' ? 'right' : 'left',
                       padding:      '8px',
                       borderBottom: '1px solid #e2e8f0',
                       color:        '#64748b',
@@ -174,7 +172,7 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
                       fontSize:     '11px',
                     }}
                   >
-                    {h}
+                    {label}
                   </th>
                 ))}
               </tr>
@@ -187,7 +185,7 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
                   <td style={{ padding: '7px 8px' }}>
                     {renderIcon(tx.categoryIcon)}{tx.categoryName}
                   </td>
-                  <td style={{ padding: '7px 8px' }}>{statusLabel[tx.status]}</td>
+                  <td style={{ padding: '7px 8px' }}>{t(STATUS_KEYS[tx.status])}</td>
                   <td style={{
                     padding:    '7px 8px',
                     textAlign:  'right',
@@ -213,7 +211,7 @@ const ReportTemplate = forwardRef<HTMLDivElement, ReportTemplateProps>(
           color:       '#94a3b8',
           fontSize:    '10px',
         }}>
-          FinanceFlow — Relatório gerado automaticamente em {new Date().toLocaleString('pt-BR')}
+          {t('pdf.footer', { date: formatDateTime(new Date()) })}
         </div>
       </div>
     )

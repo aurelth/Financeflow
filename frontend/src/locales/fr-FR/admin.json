@@ -1,7 +1,125 @@
 {
-  "page": { "title": "Administration", "subtitle": "Gérez les utilisateurs et les catégories système" },
-  "users": { "title": "Utilisateurs", "subtitle": "Gérez les utilisateurs de la plateforme", "name": "Nom", "email": "Email", "role": "Rôle", "status": "Statut", "actions": "Actions", "promote": "Promouvoir en Admin", "demote": "Retirer Admin", "activate": "Activer", "deactivate": "Désactiver", "confirmPromote": "Êtes-vous sûr de vouloir promouvoir cet utilisateur ?", "confirmDeactivate": "Êtes-vous sûr de vouloir désactiver cet utilisateur ?" },
-  "categories": { "title": "Catégories système", "subtitle": "Gérez les catégories par défaut de la plateforme", "add": "Nouvelle catégorie", "edit": "Modifier la catégorie", "delete": "Supprimer la catégorie" },
-  "roles": { "admin": "Administrateur", "user": "Utilisateur" },
-  "stats": { "totalUsers": "Total utilisateurs", "activeUsers": "Utilisateurs actifs", "totalCategories": "Total catégories" }
+  "dashboard": {
+    "title": "Tableau de bord administrateur",
+    "subtitle": "Vue d'ensemble de la plateforme",
+    "metrics": {
+      "totalUsers": "Total des utilisateurs",
+      "activeUsers": "Utilisateurs actifs",
+      "inactiveUsers": "Utilisateurs inactifs",
+      "activeAdmins": "Administrateurs actifs",
+      "defaultCategories": "Catégories par défaut"
+    },
+    "quickActions": "Actions rapides",
+    "manageUsers": "Gérer les utilisateurs",
+    "usersRegistered_one": "{{count}} utilisateur inscrit",
+    "usersRegistered_other": "{{count}} utilisateurs inscrits",
+    "categoriesConfigured_one": "{{count}} catégorie configurée",
+    "categoriesConfigured_other": "{{count}} catégories configurées"
+  },
+  "users": {
+    "title": "Gestion des utilisateurs",
+    "subtitle": "Gérez les utilisateurs de la plateforme",
+    "searchPlaceholder": "Rechercher par nom ou e-mail...",
+    "filters": {
+      "all": "Tous",
+      "active": "Actifs",
+      "inactive": "Inactifs"
+    },
+    "columns": {
+      "name": "Nom",
+      "email": "E-mail",
+      "gender": "Genre",
+      "status": "Statut",
+      "createdAt": "Créé le",
+      "actions": "Actions"
+    },
+    "gender": {
+      "male": "Homme",
+      "female": "Femme"
+    },
+    "status": {
+      "admin": "Admin",
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "found_one": "{{count}} utilisateur trouvé",
+    "found_other": "{{count}} utilisateurs trouvés",
+    "processing": "Traitement...",
+    "action": {
+      "deactivate": {
+        "title": "Désactiver l'utilisateur",
+        "tooltip": "Désactiver",
+        "description": "Voulez-vous désactiver le compte de {{name}} ? L'utilisateur ne pourra plus se connecter."
+      },
+      "reactivate": {
+        "title": "Réactiver l'utilisateur",
+        "tooltip": "Réactiver",
+        "description": "Voulez-vous réactiver le compte de {{name}} ? L'utilisateur pourra se reconnecter."
+      },
+      "promote": {
+        "title": "Promouvoir administrateur",
+        "tooltip": "Promouvoir administrateur",
+        "description": "Voulez-vous promouvoir {{name}} administrateur ? Cette personne aura accès au tableau de bord administrateur."
+      },
+      "demote": {
+        "title": "Rétrograder en utilisateur standard",
+        "tooltip": "Rétrograder en utilisateur standard",
+        "description": "Voulez-vous rétrograder {{name}} en utilisateur standard ? Cette personne perdra l'accès au tableau de bord administrateur."
+      }
+    }
+  },
+  "categories": {
+    "title": "Catégories par défaut",
+    "subtitle": "Gérez les catégories par défaut disponibles pour tous les utilisateurs",
+    "new": "Nouvelle catégorie",
+    "filters": {
+      "all": "Toutes",
+      "expense": "Dépenses",
+      "income": "Revenus"
+    },
+    "columns": {
+      "icon": "Icône",
+      "name": "Nom",
+      "type": "Type",
+      "createdAt": "Créé le",
+      "actions": "Actions"
+    },
+    "type": {
+      "expense": "Dépense",
+      "income": "Revenu"
+    },
+    "form": {
+      "createTitle": "Nouvelle catégorie par défaut",
+      "editTitle": "Modifier la catégorie par défaut",
+      "name": "Nom",
+      "namePlaceholder": "Nom de la catégorie",
+      "color": "Couleur",
+      "type": "Type",
+      "icon": "Icône",
+      "create": "Créer la catégorie",
+      "save": "Enregistrer les modifications"
+    },
+    "delete": {
+      "title": "Supprimer la catégorie par défaut",
+      "description": "Voulez-vous supprimer la catégorie <strong>{{name}}</strong> ? Cette action est irréversible.",
+      "confirm": "Supprimer la catégorie",
+      "deleting": "Suppression..."
+    }
+  },
+  "toast": {
+    "userDeactivated": "Utilisateur désactivé avec succès.",
+    "userDeactivateError": "Erreur lors de la désactivation de l'utilisateur.",
+    "userReactivated": "Utilisateur réactivé avec succès.",
+    "userReactivateError": "Erreur lors de la réactivation de l'utilisateur.",
+    "userPromoted": "Utilisateur promu administrateur.",
+    "userPromoteError": "Erreur lors de la promotion de l'utilisateur.",
+    "userDemoted": "Administrateur rétrogradé en utilisateur standard.",
+    "userDemoteError": "Erreur lors de la rétrogradation de l'administrateur.",
+    "categoryCreated": "Catégorie par défaut créée avec succès.",
+    "categoryCreateError": "Erreur lors de la création de la catégorie par défaut.",
+    "categoryUpdated": "Catégorie par défaut mise à jour avec succès.",
+    "categoryUpdateError": "Erreur lors de la mise à jour de la catégorie par défaut.",
+    "categoryDeleted": "Catégorie par défaut supprimée avec succès.",
+    "categoryDeleteError": "Erreur lors de la suppression de la catégorie par défaut."
+  }
 }

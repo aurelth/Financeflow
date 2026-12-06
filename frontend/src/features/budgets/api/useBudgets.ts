@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type {
@@ -42,9 +43,9 @@ export const useCreateBudget = () => {
       api.post<Budget>('/api/budgets', data).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Orçamento criado com sucesso!')
+      toast.success(i18n.t('budgets:toast.created'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar orçamento. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('budgets:toast.createError'))),
   })
 }
 
@@ -56,9 +57,9 @@ export const useUpdateBudget = (id: string) => {
       api.put<Budget>(`/api/budgets/${id}`, data).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Orçamento atualizado com sucesso!')
+      toast.success(i18n.t('budgets:toast.updated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar orçamento. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('budgets:toast.updateError'))),
   })
 }
 
@@ -70,8 +71,8 @@ export const useDeleteBudget = () => {
       api.delete(`/api/budgets/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Orçamento removido com sucesso!')
+      toast.success(i18n.t('budgets:toast.removed'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover orçamento. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('budgets:toast.removeError'))),
   })
 }

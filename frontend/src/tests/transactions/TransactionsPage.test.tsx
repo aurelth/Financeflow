@@ -7,6 +7,8 @@ import TransactionsPage from '@/features/transactions/pages/TransactionsPage'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType } from '@/features/transactions/types/transaction.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('@/features/transactions/api/useTransactions', () => ({
   useTransactions:      () => ({ data: mockPagedResult, isLoading: false }),
   useCreateTransaction: () => ({ mutate: vi.fn(), isPending: false }),

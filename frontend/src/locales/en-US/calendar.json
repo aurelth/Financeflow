@@ -53,5 +53,8 @@
     "overdue": "Overdue",
     "recurring": "Recurring",
     "paidToast": "Marked as settled: {{description}}"
+  },
+  "toast": {
+    "payError": "Error settling the entry. Please try again."
   }
 }

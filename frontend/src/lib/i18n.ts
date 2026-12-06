@@ -15,6 +15,11 @@ import ptBRAdmin        from '@/locales/pt-BR/admin.json'
 import ptBROnboarding   from '@/locales/pt-BR/onboarding.json'
 import ptBRCalendar     from '@/locales/pt-BR/calendar.json'
 import ptBRAccounts     from '@/locales/pt-BR/accounts.json'
+import ptBRHealthscore   from '@/locales/pt-BR/healthscore.json'
+import ptBRTransfers     from '@/locales/pt-BR/transfers.json'
+import ptBRGoals         from '@/locales/pt-BR/goals.json'
+import ptBRNotifications from '@/locales/pt-BR/notifications.json'
+import ptBRAssistant     from '@/locales/pt-BR/assistant.json'
 
 import enUSCommon       from '@/locales/en-US/common.json'
 import enUSAuth         from '@/locales/en-US/auth.json'
@@ -29,6 +34,11 @@ import enUSAdmin        from '@/locales/en-US/admin.json'
 import enUSOnboarding   from '@/locales/en-US/onboarding.json'
 import enUSCalendar     from '@/locales/en-US/calendar.json'
 import enUSAccounts     from '@/locales/en-US/accounts.json'
+import enUSHealthscore   from '@/locales/en-US/healthscore.json'
+import enUSTransfers     from '@/locales/en-US/transfers.json'
+import enUSGoals         from '@/locales/en-US/goals.json'
+import enUSNotifications from '@/locales/en-US/notifications.json'
+import enUSAssistant     from '@/locales/en-US/assistant.json'
 
 import esESCommon       from '@/locales/es-ES/common.json'
 import esESAuth         from '@/locales/es-ES/auth.json'
@@ -43,6 +53,11 @@ import esESAdmin        from '@/locales/es-ES/admin.json'
 import esESOnboarding   from '@/locales/es-ES/onboarding.json'
 import esESCalendar     from '@/locales/es-ES/calendar.json'
 import esESAccounts     from '@/locales/es-ES/accounts.json'
+import esESHealthscore   from '@/locales/es-ES/healthscore.json'
+import esESTransfers     from '@/locales/es-ES/transfers.json'
+import esESGoals         from '@/locales/es-ES/goals.json'
+import esESNotifications from '@/locales/es-ES/notifications.json'
+import esESAssistant     from '@/locales/es-ES/assistant.json'
 
 import frFRCommon       from '@/locales/fr-FR/common.json'
 import frFRAuth         from '@/locales/fr-FR/auth.json'
@@ -57,6 +72,11 @@ import frFRAdmin        from '@/locales/fr-FR/admin.json'
 import frFROnboarding   from '@/locales/fr-FR/onboarding.json'
 import frFRCalendar     from '@/locales/fr-FR/calendar.json'
 import frFRAccounts     from '@/locales/fr-FR/accounts.json'
+import frFRHealthscore   from '@/locales/fr-FR/healthscore.json'
+import frFRTransfers     from '@/locales/fr-FR/transfers.json'
+import frFRGoals         from '@/locales/fr-FR/goals.json'
+import frFRNotifications from '@/locales/fr-FR/notifications.json'
+import frFRAssistant     from '@/locales/fr-FR/assistant.json'
 
 export const SUPPORTED_LANGUAGES = ['pt-BR', 'en-US', 'es-ES', 'fr-FR'] as const
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number]
@@ -87,6 +107,11 @@ i18n
         onboarding:   ptBROnboarding,
         accounts:     ptBRAccounts,
         calendar:     ptBRCalendar,
+        healthscore:  ptBRHealthscore,
+        transfers:    ptBRTransfers,
+        goals:        ptBRGoals,
+        assistant:    ptBRAssistant,
+        notifications:ptBRNotifications,
       },
       'en-US': {
         common:       enUSCommon,
@@ -102,6 +127,11 @@ i18n
         onboarding:   enUSOnboarding,
         accounts:     enUSAccounts,
         calendar:     enUSCalendar,
+        healthscore:  enUSHealthscore,
+        transfers:    enUSTransfers,
+        goals:        enUSGoals,
+        assistant:    enUSAssistant,
+        notifications:enUSNotifications,
       },
       'es-ES': {
         common:       esESCommon,
@@ -117,6 +147,11 @@ i18n
         onboarding:   esESOnboarding,
         accounts:     esESAccounts,
         calendar:     esESCalendar,
+        healthscore:  esESHealthscore,
+        transfers:    esESTransfers,
+        goals:        esESGoals,
+        assistant:    esESAssistant,
+        notifications:esESNotifications,
       },
       'fr-FR': {
         common:       frFRCommon,
@@ -132,6 +167,11 @@ i18n
         onboarding:   frFROnboarding,
         accounts:     frFRAccounts,
         calendar:     frFRCalendar,
+        healthscore:  frFRHealthscore,
+        transfers:    frFRTransfers,
+        goals:        frFRGoals,
+        assistant:    frFRAssistant,
+        notifications:frFRNotifications,
       },
     },
     detection: {
@@ -144,7 +184,7 @@ i18n
     defaultNS: 'common',
     ns: [
       'common', 'auth', 'dashboard', 'transactions', 'calendar', 'categories',
-      'budgets', 'reports', 'imports', 'settings', 'admin', 'onboarding', 'accounts',
+      'budgets', 'reports', 'imports', 'settings', 'admin', 'onboarding', 'accounts', 'healthscore', 'transfers', 'goals', 'notifications', 'assistant',
     ],
     interpolation: {
       escapeValue: false,

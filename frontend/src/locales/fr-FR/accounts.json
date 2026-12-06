@@ -75,7 +75,11 @@
     "created": "Compte créé avec succès !",
     "updated": "Compte mis à jour avec succès !",
     "archived": "Compte archivé.",
-    "restored": "Compte réactivé."
+    "restored": "Compte réactivé.",
+    "createError": "Erreur lors de la création du compte.",
+    "updateError": "Erreur lors de la mise à jour du compte.",
+    "archiveError": "Erreur lors de l'archivage du compte.",
+    "restoreError": "Erreur lors de la réactivation du compte."
   },
   "reconciliation": {
     "title": "Rapprochement avec le relevé",

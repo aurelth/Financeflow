@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { GitCompare, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { usePeriodComparison } from '../api/useDashboard'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 import PeriodSelector from '../components/PeriodSelector'
@@ -23,6 +24,7 @@ function getCurrentAndPrevious(): Period[] {
 }
 
 export default function ComparisonPage() {
+  const { t } = useTranslation('dashboard')
   const [periods, setPeriods] = useState<Period[]>(getCurrentAndPrevious)
   // '' = todas as contas
   const [accountId, setAccountId] = useState('')
@@ -42,10 +44,10 @@ export default function ComparisonPage() {
       {/* Cabeçalho */}
       <div>
         <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Comparativo Histórico
+          {t('comparison.title')}
         </h1>
         <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Compare até 3 períodos e analise a evolução das suas finanças
+          {t('comparison.subtitle')}
         </p>
       </div>
 
@@ -67,7 +69,7 @@ export default function ComparisonPage() {
         <div className="flex items-center gap-2">
           <GitCompare size={16} style={{ color: 'var(--ff-brand-ink)' }} /> {/* Verde */}
           <span className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            Períodos selecionados
+            {t('comparison.periods')}
           </span>
         </div>
         <PeriodSelector periods={periods} onChange={setPeriods} maxPeriods={3} />
@@ -101,7 +103,7 @@ export default function ComparisonPage() {
             <GitCompare size={24} style={{ color: 'var(--ff-text-muted)' }} />
           </div>
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Selecione pelo menos um período para comparar
+            {t('comparison.noData')}
           </p>
         </div>
       )}
