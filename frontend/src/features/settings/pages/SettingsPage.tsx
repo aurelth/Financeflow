@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bell, LogOut, Trash2, Loader2, TriangleAlert, Globe, PlayCircle, Palette } from 'lucide-react'
 import ThemeOptions from '@/components/theme/ThemeOptions'
+import LanguageFlag from '@/components/ui/LanguageFlag'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import i18n, { SUPPORTED_LANGUAGES, LANGUAGE_LABELS } from '@/lib/i18n'
@@ -168,13 +169,13 @@ export default function SettingsPage() {
           {t('settings:language.subtitle')}
         </p>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="flex flex-wrap gap-2">
           {SUPPORTED_LANGUAGES.map(lang => (
             <button
               key={lang}
               onClick={() => handleLanguageChange(lang)}
               disabled={isSavingLang}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all disabled:opacity-50"
+              className="flex items-center gap-2.5 h-10 px-3.5 rounded-xl text-sm font-medium transition-all disabled:opacity-50"
               style={selectedLanguage === lang
                 ? { background: 'var(--ff-brand-soft)', border: '1px solid var(--ff-brand)', color: 'var(--ff-brand-ink)' }
                 : { background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }
@@ -188,12 +189,10 @@ export default function SettingsPage() {
                   e.currentTarget.style.borderColor = 'var(--ff-border)'
               }}
             >
-              <span className="text-lg">
-                {lang === 'pt-BR' ? '🇧🇷' : lang === 'en-US' ? '🇺🇸' : lang === 'es-ES' ? '🇪🇸' : '🇫🇷'}
-              </span>
+              <LanguageFlag lang={lang} />
               {LANGUAGE_LABELS[lang]}
               {selectedLanguage === lang && (
-                <span className="ml-auto text-xs" style={{ color: 'var(--ff-brand-ink)' }}>✓</span>
+                <span className="ml-1 text-xs" style={{ color: 'var(--ff-brand-ink)' }}>✓</span>
               )}
             </button>
           ))}
