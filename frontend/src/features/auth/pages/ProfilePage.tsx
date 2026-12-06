@@ -266,7 +266,8 @@ export default function ProfilePage() {
           </div>
 
           {/* Ações */}
-          <div className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col items-start gap-2">
+            <div className="flex flex-wrap gap-2">
             <button
               onClick={() => avatarInputRef.current?.click()}
               disabled={isUploading || isDeleting}
@@ -302,6 +303,7 @@ export default function ProfilePage() {
                 {isDeleting ? t("profile.avatar.removing") : t("profile.avatar.remove")}
               </button>
             )}
+            </div>
 
             <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
               {t("profile.avatar.hint")}

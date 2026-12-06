@@ -1,4 +1,4 @@
-import { NavLink, useLocation, useMatch } from 'react-router-dom'
+import { Link, NavLink, useLocation, useMatch } from 'react-router-dom'
 import { useEffect } from 'react'
 import {
   LayoutDashboard, ArrowLeftRight, Tag, PiggyBank,
@@ -12,6 +12,7 @@ import { useTranslation }  from 'react-i18next'
 import { useSidebarStore } from '@/store/sidebarStore'
 import { useSidebarShortcut } from '@/lib/sidebarShortcut'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import UserAvatar from '@/components/ui/UserAvatar'
 
 const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -137,8 +138,6 @@ export default function Sidebar() {
     { to: '/health-score', icon: HeartPulse,      label: t('nav.healthScore')  },
   ]
 
-  const apiUrl = import.meta.env.VITE_API_URL ?? ''
-
   // compact = só ícones. Só o desktop recolhe; a gaveta do celular sempre mostra o menu completo
   const renderContent = (compact: boolean) => {
     return (
@@ -156,7 +155,10 @@ export default function Sidebar() {
             compact ? 'justify-center px-3' : 'justify-between px-6'
           )}
         >
-          <div className={cn('flex items-center min-w-0', compact ? 'gap-0' : 'gap-3')}>
+          <Link
+            to="/dashboard"
+            className={cn('flex items-center min-w-0 rounded-xl', compact ? 'gap-0' : 'gap-3')}
+          >
             <div
               className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
               style={{ background: 'var(--ff-brand)' }}
@@ -172,7 +174,7 @@ export default function Sidebar() {
               <p style={{ color: 'var(--ff-text-primary)', fontWeight: 600, fontSize: 14 }}>FinanceFlow</p>
               <p style={{ color: 'var(--ff-text-muted)', fontSize: 11 }}>{t('app.subtitle')}</p>
             </div>
-          </div>
+          </Link>
 
           {/* Botão fechar em mobile */}
           <button
@@ -221,23 +223,12 @@ export default function Sidebar() {
             label={user?.name ?? t('nav.profile')}
             compact={compact}
             leading={
-              <div
-                className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold flex-shrink-0"
-                style={{
-                  background: user?.avatarUrl ? 'transparent' : 'var(--ff-brand)',
-                  color:      'var(--ff-on-brand)',
-                  border:     '1px solid var(--ff-border)',
-                }}
-              >
-                {user?.avatarUrl
-                  ? <img
-                      src={`${apiUrl}/uploads/avatars/${user.avatarUrl}`}
-                      alt={user.name}
-                      className="w-full h-full object-cover"
-                    />
-                  : user?.name?.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase()
-                }
-              </div>
+              <UserAvatar
+                name={user?.name}
+                avatarUrl={user?.avatarUrl}
+                variant="solid"
+                className="w-7 h-7 text-xs font-bold"
+              />
             }
           />
 
