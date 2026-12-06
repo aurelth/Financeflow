@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Search, ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Search, ShieldCheck, ShieldOff, UserCheck, UserX, KeyRound, Loader2, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   useAdminUsers,
   useDeactivateUser,
   useReactivateUser,
   usePromoteUser,
   useDemoteUser,
+  useResetUserTwoFactor,
 } from '../api/useAdmin'
 import type { AdminUser } from '../types/admin.types'
 import { useLocale } from '@/hooks/useLocale'
+import { useAuthStore } from '@/store/authStore'
 
 const badgeStyle = (isActive: boolean, role: string) => {
   if (role === 'Admin') return { background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
@@ -20,13 +22,14 @@ const badgeStyle = (isActive: boolean, role: string) => {
 const genderKey = (g: string) => g === 'Male' ? 'users.gender.male' : g === 'Female' ? 'users.gender.female' : null
 
 interface ConfirmAction {
-  type:   'deactivate' | 'reactivate' | 'promote' | 'demote'
+  type:   'deactivate' | 'reactivate' | 'promote' | 'demote' | 'resetTwoFactor'
   user:   AdminUser
 }
 
 export default function AdminUsersPage() {
   const { t } = useTranslation('admin')
   const { formatDate } = useLocale()
+  const currentUserId = useAuthStore(s => s.user?.id)
   const [page,     setPage]     = useState(1)
   const [search,   setSearch]   = useState('')
   const [isActive, setIsActive] = useState<boolean | undefined>(undefined)
@@ -38,10 +41,12 @@ export default function AdminUsersPage() {
   const reactivate = useReactivateUser()
   const promote    = usePromoteUser()
   const demote     = useDemoteUser()
+  const resetTwoFactor = useResetUserTwoFactor()
 
   const isPending =
     deactivate.isPending || reactivate.isPending ||
-    promote.isPending    || demote.isPending
+    promote.isPending    || demote.isPending ||
+    resetTwoFactor.isPending
 
   function handleConfirm() {
     if (!confirm) return
@@ -53,6 +58,7 @@ export default function AdminUsersPage() {
     if (type === 'reactivate') reactivate.mutate(user.id, { onSuccess })
     if (type === 'promote')    promote.mutate(user.id,    { onSuccess })
     if (type === 'demote')     demote.mutate(user.id,     { onSuccess })
+    if (type === 'resetTwoFactor') resetTwoFactor.mutate(user.id, { onSuccess })
   }
 
 
@@ -153,6 +159,14 @@ export default function AdminUsersPage() {
                         >
                           {user.role === 'Admin' ? t('users.status.admin') : user.isActive ? t('users.status.active') : t('users.status.inactive')}
                         </span>
+                        {user.twoFactorEnabled && (
+                          <span
+                            className="ml-1.5 px-2 py-0.5 rounded-full text-xs font-medium"
+                            style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
+                          >
+                            {t('users.twoFactorBadge')}
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-3" style={{ color: 'var(--ff-text-muted)' }}>
                         {formatDate(user.createdAt)}
@@ -193,6 +207,20 @@ export default function AdminUsersPage() {
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
                             >
                               <ShieldCheck size={15} />
+                            </button>
+                          )}
+
+                          {user.twoFactorEnabled && user.id !== currentUserId && (
+                            <button
+                              onClick={() => setConfirm({ type: 'resetTwoFactor', user })}
+                              className="p-1.5 rounded-lg transition-colors"
+                              title={t('users.action.resetTwoFactor.tooltip')}
+                              aria-label={t('users.action.resetTwoFactor.tooltip')}
+                              style={{ color: 'var(--ff-text-muted)' }}
+                              onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-expense)')}
+                              onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
+                            >
+                              <KeyRound size={15} />
                             </button>
                           )}
 
@@ -287,9 +315,9 @@ export default function AdminUsersPage() {
                 disabled={isPending}
                 className="flex-1 h-10 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 style={{
-                  background: confirm.type === 'deactivate' || confirm.type === 'demote'
+                  background: confirm.type === 'deactivate' || confirm.type === 'demote' || confirm.type === 'resetTwoFactor'
                     ? 'var(--ff-expense)' : 'var(--ff-brand)',
-                  color: confirm.type === 'deactivate' || confirm.type === 'demote'
+                  color: confirm.type === 'deactivate' || confirm.type === 'demote' || confirm.type === 'resetTwoFactor'
                     ? 'var(--ff-on-expense)' : 'var(--ff-on-brand)',
                 }}
               >

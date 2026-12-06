@@ -7,6 +7,8 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { useLogin } from '../api/useAuth'
+import { isTwoFactorChallenge } from '../types/auth.types'
+import TwoFactorChallengeForm from '@/features/twofactor/components/TwoFactorChallengeForm'
 
 // As mensagens de validação seguem o idioma ativo: o schema é montado com o `t` do componente
 const buildSchema = (t: TFunction) => z.object({
@@ -25,12 +27,18 @@ const inputStyle: React.CSSProperties = {
 export default function LoginPage() {
   const { t }                           = useTranslation('auth')
   const [showPassword, setShowPassword] = useState(false)
+  const [challengeToken, setChallengeToken] = useState<string | null>(null)
   const { mutate: login, isPending }    = useLogin()
   const schema                          = useMemo(() => buildSchema(t), [t])
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   })
+
+  // Conta com 2FA: a senha estava certa, falta o código (2º passo)
+  if (challengeToken) {
+    return <TwoFactorChallengeForm challengeToken={challengeToken} onBack={() => setChallengeToken(null)} />
+  }
 
   return (
     <div className="w-full">
@@ -43,7 +51,9 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(d => login(d))} className="space-y-5">
+      <form onSubmit={handleSubmit(d => login(d, {
+        onSuccess: data => { if (isTwoFactorChallenge(data)) setChallengeToken(data.challengeToken) },
+      }))} className="space-y-5">
         <div className="space-y-1.5">
           <label htmlFor="email" className="block text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
             {t('login.email')}

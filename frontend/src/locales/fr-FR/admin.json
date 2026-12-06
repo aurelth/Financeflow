@@ -65,8 +65,14 @@
         "title": "Rétrograder en utilisateur standard",
         "tooltip": "Rétrograder en utilisateur standard",
         "description": "Voulez-vous rétrograder {{name}} en utilisateur standard ? Cette personne perdra l'accès au tableau de bord administrateur."
+      },
+      "resetTwoFactor": {
+        "tooltip": "Réinitialiser la 2FA",
+        "title": "Réinitialiser la 2FA",
+        "description": "Cela supprime la 2FA de {{name}} et met fin à sa session. À la prochaine connexion, il faudra la reconfigurer (obligatoire pour les administrateurs). À utiliser si la personne perd son téléphone et ses codes de récupération."
       }
-    }
+    },
+    "twoFactorBadge": "2FA"
   },
   "categories": {
     "title": "Catégories par défaut",
@@ -120,6 +126,8 @@
     "categoryUpdated": "Catégorie par défaut mise à jour avec succès.",
     "categoryUpdateError": "Erreur lors de la mise à jour de la catégorie par défaut.",
     "categoryDeleted": "Catégorie par défaut supprimée avec succès.",
-    "categoryDeleteError": "Erreur lors de la suppression de la catégorie par défaut."
+    "categoryDeleteError": "Erreur lors de la suppression de la catégorie par défaut.",
+    "twoFactorReset": "2FA réinitialisée avec succès.",
+    "twoFactorResetError": "Erreur lors de la réinitialisation de la 2FA."
   }
 }

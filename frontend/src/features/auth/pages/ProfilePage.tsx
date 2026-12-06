@@ -7,6 +7,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { useUserProfile, useUpdateProfile, useChangePassword, useUploadAvatar, useDeleteAvatar } from '../api/useAuth'
+import TwoFactorSecurityCard from '@/features/twofactor/components/TwoFactorSecurityCard'
 
 const preferencesSchema = z.object({
   currency: z.string().min(1).max(10),
@@ -629,6 +630,9 @@ export default function ProfilePage() {
           </div>
         </form>
       </div>
+
+      {/* Autenticação em dois fatores */}
+      <TwoFactorSecurityCard />
 
       {/* Modal de zoom do avatar */}
       {showZoom && currentAvatar && (

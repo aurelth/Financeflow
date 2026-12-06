@@ -65,8 +65,14 @@
         "title": "Rebaixar a usuário comum",
         "tooltip": "Rebaixar a usuário comum",
         "description": "Deseja rebaixar {{name}} a usuário comum? Ele perderá acesso ao painel administrativo."
+      },
+      "resetTwoFactor": {
+        "tooltip": "Redefinir 2FA",
+        "title": "Redefinir 2FA",
+        "description": "Isso remove o 2FA de {{name}} e encerra a sessão da pessoa. No próximo acesso será preciso configurar de novo (obrigatório para administradores). Use quando ela perder o celular e os códigos de recuperação."
       }
-    }
+    },
+    "twoFactorBadge": "2FA"
   },
   "categories": {
     "title": "Categorias Padrão",
@@ -120,6 +126,8 @@
     "categoryUpdated": "Categoria padrão atualizada com sucesso.",
     "categoryUpdateError": "Erro ao atualizar categoria padrão.",
     "categoryDeleted": "Categoria padrão excluída com sucesso.",
-    "categoryDeleteError": "Erro ao excluir categoria padrão."
+    "categoryDeleteError": "Erro ao excluir categoria padrão.",
+    "twoFactorReset": "2FA redefinido com sucesso.",
+    "twoFactorResetError": "Erro ao redefinir o 2FA."
   }
 }

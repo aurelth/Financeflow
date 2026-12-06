@@ -5,6 +5,7 @@ using FinanceFlow.Application.UseCases.Admin.Commands.DeleteDefaultCategory;
 using FinanceFlow.Application.UseCases.Admin.Commands.DemoteUser;
 using FinanceFlow.Application.UseCases.Admin.Commands.PromoteUser;
 using FinanceFlow.Application.UseCases.Admin.Commands.ReactivateUser;
+using FinanceFlow.Application.UseCases.Admin.Commands.ResetUserTwoFactor;
 using FinanceFlow.Application.UseCases.Admin.Commands.UpdateDefaultCategory;
 using FinanceFlow.Application.UseCases.Admin.Queries.GetDefaultCategories;
 using FinanceFlow.Application.UseCases.Admin.Queries.GetMetrics;
@@ -79,6 +80,21 @@ public class AdminController(IMediator mediator) : ControllerBase
     {
         await mediator.Send(
             new PromoteUserCommand(id),
+            cancellationToken);
+
+        return NoContent();
+    }
+
+    // POST api/admin/users/{id}/reset-two-factor
+    [HttpPost("users/{id:guid}/reset-two-factor")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<IActionResult> ResetUserTwoFactor(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        await mediator.Send(
+            new ResetUserTwoFactorCommand(id, GetUserId()),
             cancellationToken);
 
         return NoContent();
