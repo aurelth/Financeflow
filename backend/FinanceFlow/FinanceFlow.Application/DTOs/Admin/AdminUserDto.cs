@@ -11,5 +11,6 @@ public record AdminUserDto(
     string Timezone,
     bool IsActive,
     DateTime CreatedAt,
-    DateTime? DeletedAt
+    DateTime? DeletedAt,
+    bool TwoFactorEnabled = false
 );

@@ -5,11 +5,13 @@ import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import { useAuthStore } from '@/store/authStore'
 import i18n from '@/lib/i18n'
+import { useFinishLogin } from './useFinishLogin'
+import { isTwoFactorChallenge } from '../types/auth.types'
 import type {
-  AuthResponse,
   ChangePasswordRequest,
   ForgotPasswordRequest,
   LoginRequest,
+  LoginResponse,
   RegisterRequest,
   ResetPasswordRequest,
   UpdateProfileRequest,
@@ -39,22 +41,16 @@ export const useRegister = () => {
   })
 }
 
-// Login
+// Login: devolve a sessão ou, para quem tem 2FA, um desafio (a tela de login abre o 2º passo)
 export const useLogin = () => {
-  const { setUser } = useAuthStore()
-  const navigate    = useNavigate()
+  const finishLogin = useFinishLogin()
 
   return useMutation({
     mutationFn: (data: LoginRequest) =>
-      api.post<AuthResponse>('/api/auth/login', data).then(r => r.data),
+      api.post<LoginResponse>('/api/auth/login', data).then(r => r.data),
     onSuccess: data => {
-      setUser(data.user, data.accessToken)
-      if (data.user.language) {
-        i18n.changeLanguage(data.user.language)
-        localStorage.setItem('ff_language', data.user.language)
-      }
-      toast.success(i18n.t('auth:toast.welcome', { name: data.user.name, lng: data.user.language }))
-      navigate('/dashboard')
+      if (isTwoFactorChallenge(data)) return
+      finishLogin(data)
     },
     onError: (err: unknown) => {
       toast.error(getApiError(err, i18n.t('auth:toast.loginError')))

@@ -37,6 +37,7 @@ public static class DependencyInjection
 
         // Repositórios
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ITwoFactorRecoveryCodeRepository, TwoFactorRecoveryCodeRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<ISubcategoryRepository, SubcategoryRepository>();
         services.AddScoped<ITransactionRepository, TransactionRepository>();
@@ -62,6 +63,12 @@ public static class DependencyInjection
         services.AddScoped<ITokenService, JwtTokenService>();
         services.AddScoped<IPasswordService, PasswordService>();
         services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+
+        // 2FA (TOTP)
+        services.AddSingleton<ITotpService, TotpService>();
+        services.AddSingleton<ITwoFactorCrypto, TwoFactorCrypto>();
+        services.AddScoped<ITwoFactorChallengeService, TwoFactorChallengeService>();
+        services.AddScoped<ITwoFactorPolicy, TwoFactorPolicy>();
 
         // Serviços de Storage
         services.AddScoped<IAttachmentService, LocalAttachmentService>();

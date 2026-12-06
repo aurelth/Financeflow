@@ -36,6 +36,10 @@ public static class DependencyInjection
         services.AddScoped<IHealthScoreService, HealthScoreService>();
         services.AddScoped<IAvatarService, AvatarService>();
 
+        // Autenticação em dois fatores
+        services.AddScoped<ITwoFactorCodeVerifier, TwoFactorCodeVerifier>();
+        services.AddScoped<IAuthSessionService, AuthSessionService>();
+
         // Importação de extratos
         services.AddScoped<IStatementImportService, StatementImportService>();
         services.AddScoped<IImportDeduplicationService, ImportDeduplicationService>();

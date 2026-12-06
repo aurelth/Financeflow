@@ -1,0 +1,89 @@
+{
+  "challenge": {
+    "title": "Vérification en deux étapes",
+    "subtitle": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "subtitleRecovery": "Saisissez l'un de vos codes de récupération.",
+    "codeLabel": "Code de vérification",
+    "codeLabelRecovery": "Code de récupération",
+    "codePlaceholder": "000000",
+    "recoveryPlaceholder": "XXXXX-XXXXX",
+    "submit": "Vérifier",
+    "useRecovery": "Utiliser un code de récupération",
+    "useApp": "Utiliser l'application d'authentification",
+    "back": "Retour à la connexion",
+    "codeRequired": "Saisissez le code."
+  },
+  "card": {
+    "title": "Authentification à deux facteurs",
+    "description": "Ajoutez une couche de sécurité : en plus du mot de passe, la connexion demande un code généré par votre application d'authentification.",
+    "statusActive": "Activée",
+    "statusInactive": "Désactivée",
+    "unavailable": "L'authentification à deux facteurs n'est pas disponible dans cet environnement.",
+    "enable": "Activer la 2FA",
+    "disable": "Désactiver la 2FA",
+    "regenerate": "Générer de nouveaux codes",
+    "requiredNote": "Obligatoire pour les administrateurs : elle ne peut pas être désactivée.",
+    "codesRemaining_one": "{{count}} code de récupération restant",
+    "codesRemaining_other": "{{count}} codes de récupération restants",
+    "codesLow": "Il reste peu de codes. Générez-en de nouveaux pour ne pas perdre l'accès.",
+    "loadError": "Impossible de charger l'état de la 2FA."
+  },
+  "setup": {
+    "intro": "Il vous faut une application d'authentification, comme Google Authenticator, Microsoft Authenticator ou Authy.",
+    "start": "Commencer",
+    "scanTitle": "1. Scannez le code QR",
+    "scanHelp": "Ouvrez votre application d'authentification et scannez le code ci-dessous.",
+    "qrAlt": "Code QR pour configurer la 2FA",
+    "manualTitle": "Ou saisissez la clé manuellement",
+    "copySecret": "Copier la clé",
+    "secretCopied": "Clé copiée.",
+    "codeTitle": "2. Saisissez le code généré",
+    "codeHelp": "Saisissez le code à 6 chiffres affiché par l'application en ce moment.",
+    "activate": "Activer",
+    "cancel": "Annuler",
+    "enabledToast": "Authentification à deux facteurs activée."
+  },
+  "recovery": {
+    "title": "Conservez vos codes de récupération",
+    "description": "Chaque code ne fonctionne qu'une fois et remplace l'application si vous perdez votre téléphone. Ils ne seront plus affichés.",
+    "copy": "Copier",
+    "copied": "Codes copiés.",
+    "copyError": "Copie impossible. Sélectionnez les codes manuellement.",
+    "download": "Télécharger .txt",
+    "fileHeader": "Codes de récupération FinanceFlow",
+    "fileNote": "Chaque code ne peut être utilisé qu'une fois. Conservez ce fichier en lieu sûr.",
+    "confirm": "J'ai enregistré mes codes en lieu sûr",
+    "done": "Terminer"
+  },
+  "confirm": {
+    "passwordLabel": "Mot de passe actuel",
+    "codeLabel": "Code de l'application ou de récupération",
+    "passwordRequired": "Saisissez votre mot de passe.",
+    "disableTitle": "Désactiver l'authentification à deux facteurs",
+    "disableDescription": "Confirmez votre mot de passe et saisissez un code pour la désactiver. Votre compte n'utilisera plus que le mot de passe.",
+    "disableSubmit": "Désactiver",
+    "disabledToast": "Authentification à deux facteurs désactivée.",
+    "regenerateTitle": "Générer de nouveaux codes de récupération",
+    "regenerateDescription": "Vos codes actuels cesseront de fonctionner. Confirmez votre mot de passe et saisissez un code.",
+    "regenerateSubmit": "Générer les codes",
+    "regeneratedToast": "Nouveaux codes de récupération générés."
+  },
+  "forced": {
+    "title": "Activez la vérification en deux étapes",
+    "subtitle": "Les comptes administrateur exigent la 2FA. Configurez-la maintenant pour continuer à utiliser la plateforme.",
+    "logout": "Se déconnecter"
+  },
+  "errors": {
+    "code_invalid": "Code invalide. Vérifiez l'application et réessayez.",
+    "code_locked": "Trop de tentatives incorrectes. Patientez quelques minutes puis réessayez.",
+    "challenge_expired": "La vérification a expiré. Revenez en arrière et reconnectez-vous.",
+    "password_invalid": "Mot de passe incorrect.",
+    "twofactor_unavailable": "L'authentification à deux facteurs n'est pas disponible dans cet environnement.",
+    "twofactor_already_enabled": "L'authentification à deux facteurs est déjà activée.",
+    "twofactor_not_enabled": "L'authentification à deux facteurs n'est pas activée.",
+    "twofactor_setup_required": "Démarrez la configuration avant de confirmer le code.",
+    "twofactor_required_for_admin": "L'authentification à deux facteurs est obligatoire pour les administrateurs.",
+    "userid_self_reset": "Vous ne pouvez pas réinitialiser votre propre 2FA.",
+    "generic": "Impossible de terminer l'opération. Réessayez."
+  }
+}

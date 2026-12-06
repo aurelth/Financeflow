@@ -65,8 +65,14 @@
         "title": "Demote to regular user",
         "tooltip": "Demote to regular user",
         "description": "Do you want to demote {{name}} to a regular user? They will lose access to the admin panel."
+      },
+      "resetTwoFactor": {
+        "tooltip": "Reset 2FA",
+        "title": "Reset 2FA",
+        "description": "This removes 2FA from {{name}} and ends their session. On the next sign-in they will need to set it up again (required for administrators). Use it when they lose their phone and recovery codes."
       }
-    }
+    },
+    "twoFactorBadge": "2FA"
   },
   "categories": {
     "title": "Default Categories",
@@ -120,6 +126,8 @@
     "categoryUpdated": "Default category updated successfully.",
     "categoryUpdateError": "Error updating default category.",
     "categoryDeleted": "Default category deleted successfully.",
-    "categoryDeleteError": "Error deleting default category."
+    "categoryDeleteError": "Error deleting default category.",
+    "twoFactorReset": "2FA reset successfully.",
+    "twoFactorResetError": "Error resetting 2FA."
   }
 }

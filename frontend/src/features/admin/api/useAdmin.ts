@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
+import { getTwoFactorErrorMessage } from '@/features/twofactor/lib/twoFactorError'
 import type {
   AdminUserList,
   AdminCategory,
@@ -45,6 +46,22 @@ export function useDeactivateUser() {
     },
     onError: (err: unknown) => {
       toast.error(getApiErrorMessage(err, i18n.t('admin:toast.userDeactivateError')))
+    },
+  })
+}
+
+// POST /api/admin/users/{id}/reset-two-factor
+export function useResetUserTwoFactor() {
+  const qc = useQueryClient()
+
+  return useMutation({
+    mutationFn: (id: string) => api.post(`/api/admin/users/${id}/reset-two-factor`),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['admin', 'users'] })
+      toast.success(i18n.t('admin:toast.twoFactorReset'))
+    },
+    onError: (err: unknown) => {
+      toast.error(getTwoFactorErrorMessage(err, i18n.t('admin:toast.twoFactorResetError')))
     },
   })
 }

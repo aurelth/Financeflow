@@ -65,8 +65,14 @@
         "title": "Degradar a usuario normal",
         "tooltip": "Degradar a usuario normal",
         "description": "¿Quieres degradar a {{name}} a usuario normal? Perderá el acceso al panel de administración."
+      },
+      "resetTwoFactor": {
+        "tooltip": "Restablecer 2FA",
+        "title": "Restablecer 2FA",
+        "description": "Esto elimina el 2FA de {{name}} y cierra su sesión. En el próximo acceso deberá configurarlo de nuevo (obligatorio para administradores). Úsalo cuando pierda el móvil y los códigos de recuperación."
       }
-    }
+    },
+    "twoFactorBadge": "2FA"
   },
   "categories": {
     "title": "Categorías predeterminadas",
@@ -120,6 +126,8 @@
     "categoryUpdated": "Categoría predeterminada actualizada con éxito.",
     "categoryUpdateError": "Error al actualizar la categoría predeterminada.",
     "categoryDeleted": "Categoría predeterminada eliminada con éxito.",
-    "categoryDeleteError": "Error al eliminar la categoría predeterminada."
+    "categoryDeleteError": "Error al eliminar la categoría predeterminada.",
+    "twoFactorReset": "2FA restablecido correctamente.",
+    "twoFactorResetError": "Error al restablecer el 2FA."
   }
 }
