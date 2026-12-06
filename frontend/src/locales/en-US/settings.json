@@ -1,13 +1,68 @@
 {
-  "page": { "title": "Settings", "subtitle": "Customise your experience" },
-  "sections": { "language": "Language", "currency": "Currency", "timezone": "Timezone", "notifications": "Notifications", "appearance": "Appearance" },
-  "language": {
-    "label": "System language", "subtitle": "Choose the language for texts and formatting",
-    "ptBR": "Português (Brasil)", "enUS": "English (US)", "esES": "Español", "frFR": "Français"
+  "page": {
+    "title": "Settings",
+    "subtitle": "Customise your experience"
   },
-  "notifications": { "email": "Email notifications", "push": "Push notifications", "dueDates": "Due date alerts" },
-  "appearance": { "subtitle": "Choose how FinanceFlow looks for you. “System” follows your device setting." },
-  "actions": { "save": "Save settings", "saved": "Settings saved" },
+  "sections": {
+    "language": "Language",
+    "currency": "Currency",
+    "timezone": "Timezone",
+    "notifications": "Notifications",
+    "appearance": "Appearance"
+  },
+  "language": {
+    "label": "System language",
+    "subtitle": "Choose the language for texts and formatting",
+    "ptBR": "Português (Brasil)",
+    "enUS": "English (US)",
+    "esES": "Español",
+    "frFR": "Français"
+  },
+  "notifications": {
+    "email": "Email notifications",
+    "push": "Push notifications",
+    "dueDates": "Due date alerts",
+    "subtitle": "Choose which alerts you want to receive",
+    "budgetWarning": {
+      "label": "Budget warning (80%)",
+      "description": "Get an alert when you reach 80% of a budget limit"
+    },
+    "budgetCritical": {
+      "label": "Budget limit reached (100%)",
+      "description": "Get an alert when you exceed a budget limit"
+    },
+    "dueTomorrow": {
+      "label": "Transaction due tomorrow",
+      "description": "Get an alert when an expense is due the next day"
+    },
+    "dueIn3Days": {
+      "label": "Transaction due in 3 days",
+      "description": "Get an alert when an expense is due in 3 days"
+    },
+    "dueToday": {
+      "label": "Transaction due today",
+      "description": "Get a reminder on the day an expense is due"
+    },
+    "overdue": {
+      "label": "Overdue transaction",
+      "description": "Get a notice when an expense falls due without being paid"
+    },
+    "weeklySummary": {
+      "label": "Weekly summary in the app",
+      "description": "Every Monday, a notification with last week's balance and what is due in the next few days"
+    },
+    "weeklySummaryEmail": {
+      "label": "Weekly summary by email",
+      "description": "Get the same summary in your inbox every Monday morning"
+    }
+  },
+  "appearance": {
+    "subtitle": "Choose how FinanceFlow looks for you. “System” follows your device setting."
+  },
+  "actions": {
+    "save": "Save settings",
+    "saved": "Settings saved"
+  },
   "categoryRules": {
     "title": "Categorization rules",
     "subtitle": "FinanceFlow learns from the categories you confirm when importing and suggests the same one next time. Forget a rule if it is wrong.",
@@ -23,5 +78,36 @@
       "Income": "Income",
       "Expense": "Expense"
     }
+  },
+  "tutorial": {
+    "title": "Tutorial",
+    "subtitle": "Review the FinanceFlow introduction tour",
+    "start": "View tutorial"
+  },
+  "session": {
+    "title": "Session",
+    "subtitle": "Sign out of all active sessions on other devices",
+    "logoutAll": "Sign out of all sessions"
+  },
+  "danger": {
+    "title": "Danger zone",
+    "subtitle": "Irreversible actions — proceed with care",
+    "deleteAccount": "Delete account"
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "subtitle": "This action is permanent and cannot be undone",
+    "description": "All your data will be permanently removed, including transactions, categories, budgets and reports.",
+    "passwordLabel": "Confirm your password to continue",
+    "deleting": "Deleting..."
+  },
+  "toast": {
+    "prefsUpdated": "Notification preferences updated.",
+    "prefsError": "Error updating preferences.",
+    "loggedOutAll": "All sessions have been signed out.",
+    "logoutAllError": "Error signing out of sessions.",
+    "accountDeleted": "Account deleted successfully.",
+    "accountDeleteError": "Error deleting the account. Please try again.",
+    "ruleForgetError": "Error forgetting the rule."
   }
 }

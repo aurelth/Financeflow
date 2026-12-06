@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import LoginPage from '@/features/auth/pages/LoginPage'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 // Mock do hook useLogin
 vi.mock('@/features/auth/api/useAuth', () => ({
   useLogin: () => ({
@@ -65,7 +67,7 @@ describe('LoginPage', () => {
 
   it('deve mostrar link para registro', () => {
     renderLoginPage()
-    expect(screen.getByText(/criar conta/i)).toBeInTheDocument()
+    expect(screen.getByText(/cadastre-se/i)).toBeInTheDocument()
   })
 
   it('deve alternar visibilidade da senha', async () => {

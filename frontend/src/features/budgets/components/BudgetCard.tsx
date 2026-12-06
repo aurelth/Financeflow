@@ -1,4 +1,6 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import CategoryIcon from '../../categories/components/CategoryIcon'
 import type { BudgetSummary } from '../types/budget.types'
 
@@ -21,6 +23,8 @@ function getPercentageColor(percentage: number): string {
 }
 
 export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProps) {
+  const { t } = useTranslation('budgets')
+  const { formatCurrency, formatNumber } = useLocale()
   const clampedPct  = Math.min(summary.percentage, 100)
   const remaining   = Math.max(summary.limitAmount - summary.spentAmount, 0)
 
@@ -45,7 +49,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
               {summary.categoryName}
             </p>
             <p className="text-xs font-semibold" style={{ color: getPercentageColor(summary.percentage) }}>
-              {summary.percentage.toFixed(1)}% utilizado
+              {t('card.used', { percentage: formatNumber(summary.percentage, 1) })}
             </p>
           </div>
         </div>
@@ -101,24 +105,24 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
       {/* Valores */}
       <div className="grid grid-cols-3 gap-2">
         <div className="flex flex-col">
-          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>Gasto</span>
+          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>{t('fields.spent')}</span>
           <span className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            {summary.spentAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            {formatCurrency(summary.spentAmount)}
           </span>
         </div>
         <div className="flex flex-col items-center">
-          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>Limite</span>
+          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>{t('fields.limit')}</span>
           <span className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            {summary.limitAmount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            {formatCurrency(summary.limitAmount)}
           </span>
         </div>
         <div className="flex flex-col items-end">
-          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>Restante</span>
+          <span className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>{t('fields.remaining')}</span>
           <span
             className="text-sm font-semibold"
             style={{ color: remaining === 0 ? 'var(--ff-expense)' : 'var(--ff-income)' }}
           >
-            {remaining.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            {formatCurrency(remaining)}
           </span>
         </div>
       </div>
@@ -130,7 +134,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
           style={{ background: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)' }}
         >
           <span className="text-xs font-medium" style={{ color: 'var(--ff-expense)' }}>
-            ⚠️ Limite atingido!
+            {t('card.limitReached')}
           </span>
         </div>
       )}
@@ -140,7 +144,7 @@ export default function BudgetCard({ summary, onEdit, onDelete }: BudgetCardProp
           style={{ background: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--ff-pending) 20%, transparent)' }}
         >
           <span className="text-xs font-medium" style={{ color: 'var(--ff-pending)' }}>
-            🔔 Atenção: 80% do limite atingido
+            {t('card.nearLimit')}
           </span>
         </div>
       )}

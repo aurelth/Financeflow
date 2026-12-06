@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "Santé financière",
+    "subtitle": "Évaluation de vos finances à partir des données du mois en cours"
+  },
+  "gauge": {
+    "outOf": "sur 100"
+  },
+  "explanation": "Score calculé à partir du solde du mois, du suivi des budgets, des revenus, de la diversification des dépenses et des transactions planifiées.",
+  "details": {
+    "title": "Détails par critère",
+    "points": "{{points}}/{{max}} pts"
+  },
+  "history": {
+    "title": "Évolution des 6 derniers mois",
+    "score": "Score",
+    "points": "{{value}} pts"
+  }
+}

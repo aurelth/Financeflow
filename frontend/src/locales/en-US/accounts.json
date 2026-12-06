@@ -75,7 +75,11 @@
     "created": "Account created successfully!",
     "updated": "Account updated successfully!",
     "archived": "Account archived.",
-    "restored": "Account restored."
+    "restored": "Account restored.",
+    "createError": "Error creating account.",
+    "updateError": "Error updating account.",
+    "archiveError": "Error archiving account.",
+    "restoreError": "Error reactivating account."
   },
   "reconciliation": {
     "title": "Statement reconciliation",

@@ -1,13 +1,79 @@
 {
-  "page": { "title": "Transactions", "subtitle": "Gérez vos revenus et dépenses" },
-  "fields": { "description": "Description", "amount": "Montant", "date": "Date", "type": "Type", "status": "Statut", "category": "Catégorie", "subcategory": "Sous-catégorie", "tags": "Étiquettes", "attachment": "Pièce jointe", "recurring": "Récurrent" },
-  "types": { "income": "Revenu", "expense": "Dépense" },
-  "status": { "paid": "Payé", "scheduled": "Planifié", "pending": "En attente" },
-  "recurrence": { "none": "Sans récurrence", "monthly": "Mensuel" },
-  "actions": { "add": "Nouvelle transaction", "edit": "Modifier la transaction", "delete": "Supprimer la transaction", "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette transaction ?", "deleteFuture": "Supprimer celle-ci et les suivantes", "editFuture": "Mettre à jour celle-ci et les suivantes" },
-  "filters": { "all": "Tous", "income": "Revenus", "expenses": "Dépenses", "search": "Rechercher des transactions..." },
+  "page": {
+    "title": "Transactions",
+    "subtitle": "Enregistrez et suivez vos revenus et dépenses",
+    "transferBetweenAccounts": "Virement entre comptes",
+    "emptyTitle": "Aucune transaction trouvée",
+    "emptyDescription": "Vous n'avez pas encore de transactions sur la période sélectionnée. Créez votre première recette ou dépense.",
+    "emptyAction": "Créer la première transaction"
+  },
+  "fields": {
+    "description": "Description",
+    "amount": "Montant",
+    "date": "Date",
+    "type": "Type",
+    "status": "Statut",
+    "category": "Catégorie",
+    "subcategory": "Sous-catégorie",
+    "tags": "Étiquettes",
+    "attachment": "Pièce jointe",
+    "recurring": "Récurrent",
+    "account": "Compte"
+  },
+  "types": {
+    "income": "Revenu",
+    "expense": "Dépense"
+  },
+  "status": {
+    "paid": "Payé",
+    "scheduled": "Planifié",
+    "pending": "En attente"
+  },
+  "recurrence": {
+    "none": "Sans récurrence",
+    "monthly": "Mensuel",
+    "daily": "Quotidienne",
+    "weekly": "Hebdomadaire",
+    "yearly": "Annuelle"
+  },
+  "actions": {
+    "add": "Nouvelle transaction",
+    "edit": "Modifier la transaction",
+    "delete": "Supprimer la transaction",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette transaction ?",
+    "deleteFuture": "Supprimer celle-ci et les suivantes",
+    "editFuture": "Mettre à jour celle-ci et les suivantes"
+  },
+  "filters": {
+    "all": "Tous",
+    "income": "Revenus",
+    "expenses": "Dépenses",
+    "search": "Rechercher des transactions...",
+    "searchPlaceholder": "Rechercher...",
+    "type": "Type",
+    "allTypes": "Tous les types",
+    "allStatuses": "Tous les statuts",
+    "allCategories": "Toutes les catégories",
+    "dateFrom": "Date de début",
+    "dateTo": "Date de fin",
+    "minAmount": "Montant minimum",
+    "maxAmount": "Montant maximum",
+    "clear": "Effacer les filtres"
+  },
   "empty": "Aucune transaction trouvée",
-  "attachment": { "view": "Voir", "download": "Télécharger", "remove": "Supprimer" },
+  "attachment": {
+    "view": "Voir",
+    "download": "Télécharger",
+    "remove": "Supprimer",
+    "viewReceipt": "Voir le justificatif",
+    "zoomOut": "Réduire le zoom",
+    "zoomIn": "Agrandir le zoom",
+    "closePreview": "Fermer l'aperçu",
+    "previewUnavailable": "Aperçu non disponible pour ce type de fichier.",
+    "downloadFile": "Télécharger le fichier",
+    "sending": "Envoi...",
+    "add": "Ajouter une pièce jointe"
+  },
   "quickEntry": {
     "button": "Saisir avec l'IA",
     "title": "Saisir avec l'IA",
@@ -81,6 +147,120 @@
     "varies": "montant variable",
     "confirm": "Confirmer",
     "dismiss": "Ignorer",
-    "confirmed": "Récurrence confirmée : {{count}} opération(s) planifiée(s)."
+    "confirmed": "Récurrence confirmée : {{count}} opération(s) planifiée(s).",
+    "confirmError": "Erreur lors de la confirmation de la récurrence. Réessayez.",
+    "dismissError": "Erreur lors du rejet de la suggestion. Réessayez.",
+    "restoreError": "Erreur lors de la restauration des suggestions. Réessayez."
+  },
+  "form": {
+    "type": {
+      "income": "↑ Revenu",
+      "expense": "↓ Dépense",
+      "transfer": "↔ Virement"
+    },
+    "transferNotice": "Les virements entre comptes ne comptent ni comme revenu ni comme dépense : ce sont des mouvements internes.",
+    "directionLabel": "Sur ce compte, l'argent…",
+    "directionGroup": "Sens du virement",
+    "directionOut": "↗ Est sorti",
+    "directionIn": "↙ Est entré",
+    "linkedHint": "Liée à {{account}}. Pour modifier le type, le montant, le compte ou le sens, supprimez le lien dans la liste des transactions.",
+    "otherAccount": "un autre compte",
+    "createHint": "Pour créer les deux côtés d'un coup, utilisez « Virement entre comptes ».",
+    "descriptionPlaceholder": "Ex. : Déjeuner, Salaire, Virement...",
+    "looksLikeTransfer": "Cela ressemble à un virement — cliquez pour le marquer",
+    "goalNotice": "🎯 Cette dépense sera comptabilisée dans la progression de l'objectif",
+    "noSubcategory": "Aucune",
+    "recurringToggle": "Transaction récurrente",
+    "receipt": "Justificatif",
+    "receiptDefaultName": "justificatif",
+    "addReceipt": "Ajouter un justificatif",
+    "replace": "Remplacer",
+    "tagPlaceholder": "Ajouter un tag...",
+    "propagate": {
+      "recurringTitle": "Modifier la transaction récurrente",
+      "recurringBody": "Cette transaction fait partie d'un groupe récurrent. Comment souhaitez-vous appliquer les modifications ?",
+      "only": "Uniquement celle-ci",
+      "onlyDesc": "Modifie uniquement cette occurrence. Les suivantes restent inchangées.",
+      "future": "Celle-ci et toutes les suivantes",
+      "futureDesc": "Applique les modifications à toutes les occurrences futures du groupe."
+    }
+  },
+  "delete": {
+    "recurringTitle": "Supprimer la transaction récurrente",
+    "recurringBody": "fait partie d'un groupe récurrent. Que souhaitez-vous supprimer ?",
+    "onlyDesc": "Supprime uniquement cette occurrence. Les suivantes sont conservées.",
+    "futureDesc": "Supprime cette occurrence et toutes les suivantes du groupe.",
+    "fallbackName": "Cette transaction",
+    "fallbackNameLower": "cette transaction",
+    "title": "Supprimer la transaction",
+    "confirmPrefix": "Voulez-vous vraiment supprimer",
+    "confirmSuffix": " ? Cette action est irréversible."
+  },
+  "batch": {
+    "bar": {
+      "label": "Actions groupées",
+      "selected_one": "{{count}} sélectionnée",
+      "selected_other": "{{count}} sélectionnées",
+      "clear": "Effacer la sélection"
+    },
+    "delete": {
+      "title_one": "Supprimer {{count}} transaction",
+      "title_other": "Supprimer {{count}} transactions",
+      "warning": "Cette action est irréversible.",
+      "keepSeries": "Seules les transactions sélectionnées sont supprimées : les autres occurrences des récurrences et des échéances restent.",
+      "unlinkNote": "Le lien des virements sélectionnés est supprimé ; l'autre côté reste sans correspondance."
+    },
+    "edit": {
+      "title_one": "Modifier {{count}} transaction",
+      "title_other": "Modifier {{count}} transactions",
+      "hint": "Ne renseignez que ce que vous souhaitez modifier. Les champs vides restent inchangés.",
+      "keep": "Ne pas modifier",
+      "mixedTypes": "La sélection mélange revenus et dépenses : les écritures d'un autre type sont exclues.",
+      "onlyTransfers": "Les virements n'ont ni catégorie ni statut modifiés en lot. Seul le compte peut changer, et uniquement pour ceux sans correspondance.",
+      "someTransfers": "Les virements sont exclus des changements de catégorie et de statut, et ne changent de compte que s'ils n'ont pas de correspondance."
+    },
+    "result": {
+      "update_one": "{{count}} transaction mise à jour.",
+      "update_other": "{{count}} transactions mises à jour.",
+      "delete_one": "{{count}} transaction supprimée.",
+      "delete_other": "{{count}} transactions supprimées.",
+      "skipped_one": "{{count}} transaction a été exclue :",
+      "skipped_other": "{{count}} transactions ont été exclues :"
+    }
+  },
+  "table": {
+    "empty": "Aucune transaction trouvée.",
+    "selectAll": "Tout sélectionner sur la page",
+    "selectAllAria": "Sélectionner toutes les transactions de la page",
+    "selectRow": "Sélectionner {{name}}",
+    "rowFallback": "transaction",
+    "actions": "Actions",
+    "transfer": "Virement",
+    "directionTo": "vers {{account}}",
+    "directionFrom": "depuis {{account}}",
+    "unpaired": "sans correspondance",
+    "unlink": "Supprimer le lien du virement",
+    "unlinkAria": "Supprimer le lien : {{name}}",
+    "transferFallback": "virement"
+  },
+  "categorySelect": {
+    "placeholder": "Sélectionner une catégorie",
+    "search": "Rechercher...",
+    "empty": "Aucune catégorie trouvée."
+  },
+  "toast": {
+    "created": "Transaction créée avec succès !",
+    "createError": "Erreur lors de la création de la transaction. Réessayez.",
+    "updated": "Transaction mise à jour avec succès !",
+    "updateError": "Erreur lors de la mise à jour de la transaction. Réessayez.",
+    "removed": "Transaction supprimée avec succès !",
+    "removeError": "Erreur lors de la suppression de la transaction. Réessayez.",
+    "batchUpdateError": "Erreur lors de la mise à jour des transactions. Réessayez.",
+    "batchDeleteError": "Erreur lors de la suppression des transactions. Réessayez.",
+    "cancelPurchaseError": "Erreur lors de l'annulation de l'achat échelonné. Réessayez.",
+    "attachmentSent": "Pièce jointe envoyée avec succès !",
+    "attachmentError": "Erreur lors de l'envoi de la pièce jointe. Réessayez.",
+    "receiptRemoved": "Justificatif supprimé avec succès !",
+    "receiptRemoveError": "Erreur lors de la suppression du justificatif. Réessayez."
   }
 }

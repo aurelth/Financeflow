@@ -1,4 +1,6 @@
 import { X, Loader2, Receipt } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/hooks/useLocale";
 import { useGoalContributions } from "../api/useGoals";
 import type { GoalProgressResultDto } from "../types/goal.types";
 
@@ -7,14 +9,12 @@ interface GoalContributionsModalProps {
   onClose: () => void;
 }
 
-function fmt(v: number) {
-  return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
-
 export default function GoalContributionsModal({
   goal,
   onClose,
 }: GoalContributionsModalProps) {
+  const { t } = useTranslation("goals");
+  const { language, formatCurrency: fmt } = useLocale();
   const { data, isLoading } = useGoalContributions(goal.linkedCategoryId);
 
   const contributions = data?.items ?? [];
@@ -46,7 +46,7 @@ export default function GoalContributionsModal({
                 className="text-xs mt-0.5"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                Histórico de contribuições
+                {t("contributions.title")}
               </p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function GoalContributionsModal({
         >
           <div>
             <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-              Acumulado
+              {t("card.accumulated")}
             </p>
             <p
               className="text-sm font-semibold"
@@ -88,7 +88,7 @@ export default function GoalContributionsModal({
           </div>
           <div className="text-right">
             <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-              Meta
+              {t("contributions.target")}
             </p>
             <p
               className="text-sm font-semibold"
@@ -99,7 +99,7 @@ export default function GoalContributionsModal({
           </div>
           <div className="text-right">
             <p className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-              Progresso
+              {t("contributions.progress")}
             </p>
             <p
               className="text-sm font-semibold"
@@ -134,9 +134,9 @@ export default function GoalContributionsModal({
                 className="text-sm text-center"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                Nenhuma contribuição registada ainda.
+                {t("contributions.empty")}
                 <br />
-                Cria uma transação com a categoria{" "}
+                {t("contributions.emptyHint")}{" "}
                 <strong>
                   {goal.emoji} Meta: {goal.name}
                 </strong>
@@ -153,7 +153,7 @@ export default function GoalContributionsModal({
                   .split("-")
                   .map(Number);
                 const localDate = new Date(year, month - 1, day);
-                const dateLabel = localDate.toLocaleDateString("pt-BR", {
+                const dateLabel = localDate.toLocaleDateString(language, {
                   day: "2-digit",
                   month: "short",
                   year: "numeric",
@@ -180,7 +180,7 @@ export default function GoalContributionsModal({
                           className="text-sm font-medium"
                           style={{ color: "var(--ff-text-primary)" }}
                         >
-                          {tx.description || "Contribuição"}
+                          {tx.description || t("contributions.fallback")}
                         </p>
                         <p
                           className="text-xs"
@@ -222,7 +222,7 @@ export default function GoalContributionsModal({
               (e.currentTarget.style.background = "transparent")
             }
           >
-            Fechar
+            {t("common:actions.close")}
           </button>
         </div>
       </div>

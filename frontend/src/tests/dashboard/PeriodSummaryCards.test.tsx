@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import PeriodSummaryCards from '@/features/dashboard/components/PeriodSummaryCards'
 import type { PeriodData } from '@/features/dashboard/types/dashboard.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockPeriods: PeriodData[] = [
   { month: 2, year: 2026, totalIncome: 4500, totalExpenses: 2500, balance: 2000 },
   { month: 3, year: 2026, totalIncome: 5000, totalExpenses: 3000, balance: 2000 },

@@ -1,4 +1,8 @@
+import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Loader2 } from 'lucide-react'
@@ -11,21 +15,21 @@ const EMOJIS = [
   '🎁', '🐶', '🌱', '⭐', '🏆', '🎨', '📚', '🛡️',
 ]
 
-const schema = z.object({
-  name:                z.string().min(2, 'Mínimo 2 caracteres').max(100, 'Máximo 100 caracteres'),
-  targetAmount:        z.number({ error: 'Valor obrigatório' }).positive('Deve ser maior que zero'),
-  monthlyContribution: z.number({ error: 'Valor obrigatório' }).positive('Deve ser maior que zero'),
-  deadline:            z.string().min(1, 'Prazo obrigatório'),
-  emoji:               z.string().min(1, 'Selecione um emoji'),
+const makeSchema = (t: TFunction) => z.object({
+  name:                z.string().min(2, t('validation.nameMin')).max(100, t('validation.nameMax')),
+  targetAmount:        z.number({ error: t('validation.amountRequired') }).positive(t('validation.positive')),
+  monthlyContribution: z.number({ error: t('validation.amountRequired') }).positive(t('validation.positive')),
+  deadline:            z.string().min(1, t('validation.deadlineRequired')),
+  emoji:               z.string().min(1, t('validation.emojiRequired')),
 }).refine(d => d.monthlyContribution <= d.targetAmount, {
-  message: 'A contribuição mensal não pode ser maior que o valor alvo',
+  message: t('validation.contributionTooHigh'),
   path:    ['monthlyContribution'],
 }).refine(d => new Date(d.deadline) > new Date(), {
-  message: 'O prazo deve ser uma data futura',
+  message: t('validation.deadlineFuture'),
   path:    ['deadline'],
 })
 
-type FormData = z.infer<typeof schema>
+type FormData = z.infer<ReturnType<typeof makeSchema>>
 
 interface GoalFormProps {
   goal?:      GoalProgressResultDto
@@ -53,7 +57,10 @@ const labelStyle: React.CSSProperties = {
 }
 
 export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFormProps) {
+  const { t } = useTranslation('goals')
+  const { currencySymbol } = useLocale()
   const isEditing = !!goal
+  const schema = useMemo(() => makeSchema(t), [t])
 
   const { register, handleSubmit, control, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -73,7 +80,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
 
       {/* Emoji */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Emoji</label>
+        <label style={labelStyle}>{t('form.emoji')}</label>
         <Controller
           name="emoji"
           control={control}
@@ -103,10 +110,10 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
 
       {/* Nome */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Nome da meta</label>
+        <label style={labelStyle}>{t('form.name')}</label>
         <input
           {...register('name')}
-          placeholder="Ex: Viagem para Europa"
+          placeholder={t('form.namePlaceholder')}
           style={inputStyle}
           onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
@@ -117,7 +124,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
       {/* Valor alvo e contribuição mensal */}
       <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <label style={labelStyle}>Valor alvo (R$)</label>
+          <label style={labelStyle}>{t('form.targetAmount', { currency: currencySymbol })}</label>
           <input
             {...register('targetAmount', { valueAsNumber: true })}
             type="number"
@@ -131,7 +138,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
         </div>
 
         <div className="space-y-1.5">
-          <label style={labelStyle}>Contribuição mensal (R$)</label>
+          <label style={labelStyle}>{t('form.monthlyContribution', { currency: currencySymbol })}</label>
           <input
             {...register('monthlyContribution', { valueAsNumber: true })}
             type="number"
@@ -147,7 +154,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
 
       {/* Prazo */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Prazo</label>
+        <label style={labelStyle}>{t('form.deadline')}</label>
         <Controller
           name="deadline"
           control={control}
@@ -155,7 +162,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
             <DatePicker
               value={field.value ?? ''}
               onChange={field.onChange}
-              placeholder="Selecionar data"
+              placeholder={t('form.selectDate')}
             />
           )}
         />
@@ -172,7 +179,7 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
-          Cancelar
+          {t('common:actions.cancel')}
         </button>
         <button
           type="submit"
@@ -183,8 +190,8 @@ export default function GoalForm({ goal, onSubmit, isPending, onCancel }: GoalFo
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
-            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Salvando...</span>
-            : isEditing ? 'Salvar alterações' : 'Criar meta'
+            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />{t('common:actions.saving')}</span>
+            : isEditing ? t('form.saveChanges') : t('form.create')
           }
         </button>
       </div>

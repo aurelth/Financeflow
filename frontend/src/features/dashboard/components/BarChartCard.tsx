@@ -3,15 +3,19 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts'
 import type { WeeklyComparison } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface BarChartCardProps {
   data: WeeklyComparison[]
 }
 
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
 export default function BarChartCard({ data }: BarChartCardProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatCurrencyCompact } = useLocale()
+
+  const seriesName = (key: unknown) => t(key === 'income' ? 'charts.series.income' : 'charts.series.expense')
+
   return (
     <div
       className="rounded-2xl p-5"
@@ -19,10 +23,10 @@ export default function BarChartCard({ data }: BarChartCardProps) {
     >
       <div className="mb-4">
         <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-          Comparação Semanal
+          {t('charts.weeklyComparison')}
         </h3>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Receitas vs despesas por semana
+          {t('charts.weeklyComparisonSubtitle')}
         </p>
       </div>
 
@@ -36,7 +40,7 @@ export default function BarChartCard({ data }: BarChartCardProps) {
             tickLine={false}
           />
           <YAxis
-            tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
+            tickFormatter={formatCurrencyCompact}
             tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
@@ -52,11 +56,11 @@ export default function BarChartCard({ data }: BarChartCardProps) {
             }}
             formatter={(value, name) => [
               formatCurrency(Number(value)),
-              name === 'income' ? 'Receita' : 'Despesa',
+              seriesName(name),
             ]}
           />
           <Legend
-            formatter={(value) => value === 'income' ? 'Receita' : 'Despesa'}
+            formatter={seriesName}
             wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }}
           />
           <Bar dataKey="income"   fill="var(--ff-income)" radius={[4, 4, 0, 0]} maxBarSize={32} />

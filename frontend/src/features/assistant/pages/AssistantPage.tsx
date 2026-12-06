@@ -1,16 +1,12 @@
 import { useState, useRef, useEffect, KeyboardEvent } from 'react'
 import { Bot, Send, Trash2, Loader2, Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAssistant } from '../api/useAssistant'
 
-const SUGGESTED_QUESTIONS = [
-  'Quanto gastei este mês?',
-  'Estou dentro do meu orçamento?',
-  'Quais são minhas maiores despesas?',
-  'Como estão minhas metas financeiras?',
-  'Como foram minhas finanças no mês passado?',
-]
+const SUGGESTION_KEYS = ['spentThisMonth', 'withinBudget', 'topExpenses', 'goals', 'lastMonth'] as const
 
 export default function AssistantPage() {
+  const { t } = useTranslation('assistant')
   const [input, setInput]         = useState('')
   const messagesEndRef             = useRef<HTMLDivElement>(null)
   const inputRef                   = useRef<HTMLTextAreaElement>(null)
@@ -50,10 +46,10 @@ export default function AssistantPage() {
       <div className="flex items-center justify-between mb-6 flex-shrink-0">
         <div>
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Assistente IA
+            {t('title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Tire dúvidas sobre as suas finanças em linguagem natural
+            {t('subtitle')}
           </p>
         </div>
         {!isEmpty && (
@@ -71,7 +67,7 @@ export default function AssistantPage() {
             }}
           >
             <Trash2 size={15} />
-            Limpar conversa
+            {t('clear')}
           </button>
         )}
       </div>
@@ -93,14 +89,14 @@ export default function AssistantPage() {
             </div>
             <div className="text-center">
               <p className="text-base font-semibold mb-1" style={{ color: 'var(--ff-text-primary)' }}>
-                Olá! Sou o seu assistente financeiro.
+                {t('welcome.title')}
               </p>
               <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-                Posso analisar os seus dados financeiros e responder perguntas em linguagem natural.
+                {t('welcome.subtitle')}
               </p>
             </div>
             <div className="flex flex-wrap gap-2 justify-center max-w-lg">
-              {SUGGESTED_QUESTIONS.map(question => (
+              {SUGGESTION_KEYS.map(key => t(`suggestions.${key}`)).map(question => (
                 <button
                   key={question}
                   onClick={() => handleSuggestion(question)}
@@ -186,7 +182,7 @@ export default function AssistantPage() {
             >
               <Loader2 size={14} className="animate-spin" style={{ color: 'var(--ff-brand-ink)' }} />
               <span className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-                A analisar os seus dados...
+                {t('thinking')}
               </span>
             </div>
           </div>
@@ -216,7 +212,7 @@ export default function AssistantPage() {
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Escreva a sua pergunta... (Enter para enviar)"
+          placeholder={t('placeholder')}
           rows={1}
           disabled={isLoading}
           className="flex-1 resize-none bg-transparent text-sm outline-none leading-relaxed"
@@ -231,6 +227,7 @@ export default function AssistantPage() {
         <button
           onClick={handleSend}
           disabled={!input.trim() || isLoading}
+          aria-label={t('sendButton')}
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
           style={{ background: 'var(--ff-brand)' }}
           onMouseEnter={e => {

@@ -1,4 +1,5 @@
 import { Loader2, TriangleAlert } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Category } from '../types/category.types'
 
 interface DeleteCategoryDialogProps {
@@ -9,6 +10,7 @@ interface DeleteCategoryDialogProps {
 }
 
 export default function DeleteCategoryDialog({ category, isPending, onConfirm, onCancel }: DeleteCategoryDialogProps) {
+  const { t } = useTranslation('categories')
   return (
     <div className="space-y-5">
       <div
@@ -18,12 +20,10 @@ export default function DeleteCategoryDialog({ category, isPending, onConfirm, o
         <TriangleAlert size={18} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--ff-expense)' }} />
         <div className="space-y-1">
           <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            Remover{' '}
-            <span className="font-semibold">"{category.name}"</span>?
+            {t('delete.title', { name: category.name })}
           </p>
           <p className="text-xs leading-relaxed" style={{ color: 'var(--ff-text-muted)' }}>
-            Se houver transações vinculadas, a categoria será desativada e preservada
-            no histórico. Caso contrário, será removida permanentemente.
+            {t('delete.categoryHint')}
           </p>
         </div>
       </div>
@@ -37,7 +37,7 @@ export default function DeleteCategoryDialog({ category, isPending, onConfirm, o
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
-          Cancelar
+          {t('common:actions.cancel')}
         </button>
         <button
           onClick={onConfirm}
@@ -48,8 +48,8 @@ export default function DeleteCategoryDialog({ category, isPending, onConfirm, o
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
         >
           {isPending
-            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Removendo...</span>
-            : 'Sim, remover'
+            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />{t('common:actions.removing')}</span>
+            : t('delete.confirm')
           }
         </button>
       </div>

@@ -30,11 +30,11 @@ export const useRegister = () => {
     mutationFn: (data: RegisterRequest) =>
       api.post<UserProfile>('/api/auth/register', data).then(r => r.data),
     onSuccess: () => {
-      toast.success('Conta criada com sucesso! Faça login para continuar.')
+      toast.success(i18n.t('auth:toast.registered'))
       navigate('/login')
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao criar conta. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.registerError')))
     },
   })
 }
@@ -53,11 +53,11 @@ export const useLogin = () => {
         i18n.changeLanguage(data.user.language)
         localStorage.setItem('ff_language', data.user.language)
       }
-      toast.success(`Bem-vindo, ${data.user.name}!`)
+      toast.success(i18n.t('auth:toast.welcome', { name: data.user.name, lng: data.user.language }))
       navigate('/dashboard')
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Email ou senha incorreto.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.loginError')))
     },
   })
 }
@@ -105,10 +105,10 @@ export const useUpdateProfile = () => {
         localStorage.setItem('ff_language', data.language)
       }
       qc.invalidateQueries({ queryKey: ['user', 'profile'] })
-      toast.success('Perfil atualizado com sucesso!')
+      toast.success(i18n.t('auth:toast.profileUpdated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao atualizar perfil. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.profileError')))
     },
   })
 }
@@ -119,10 +119,10 @@ export const useChangePassword = () =>
     mutationFn: (data: ChangePasswordRequest) =>
       api.patch('/api/users/change-password', data),
     onSuccess: () => {
-      toast.success('Senha alterada com sucesso!')
+      toast.success(i18n.t('auth:toast.passwordChanged'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao alterar senha. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.passwordError')))
     },
   })
 
@@ -132,10 +132,10 @@ export const useForgotPassword = () =>
     mutationFn: (data: ForgotPasswordRequest) =>
       api.post('/api/auth/forgot-password', data),
     onSuccess: () => {
-      toast.success('Se o email existir, receberá um link em breve.')
+      toast.success(i18n.t('auth:toast.forgotSent'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao processar solicitação. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.forgotError')))
     },
   })
 
@@ -147,11 +147,11 @@ export const useResetPassword = () => {
     mutationFn: (data: ResetPasswordRequest) =>
       api.post('/api/auth/reset-password', data),
     onSuccess: () => {
-      toast.success('Senha redefinida com sucesso! Faça login para continuar.')
+      toast.success(i18n.t('auth:toast.resetDone'))
       navigate('/login')
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Token inválido ou expirado.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.resetError')))
     },
   })
 }
@@ -174,10 +174,10 @@ export const useUploadAvatar = () => {
       const profile = await api.get<UserProfile>('/api/users/profile').then(r => r.data)
       updateUser(profile)
       qc.invalidateQueries({ queryKey: ['user', 'profile'] })
-      toast.success('Foto de perfil atualizada!')
+      toast.success(i18n.t('auth:toast.avatarUpdated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao atualizar foto. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.avatarUpdateError')))
     },
   })
 }
@@ -194,10 +194,10 @@ export const useDeleteAvatar = () => {
       const profile = await api.get<UserProfile>('/api/users/profile').then(r => r.data)
       updateUser(profile)
       qc.invalidateQueries({ queryKey: ['user', 'profile'] })
-      toast.success('Foto de perfil removida!')
+      toast.success(i18n.t('auth:toast.avatarRemoved'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiError(err, 'Erro ao remover foto. Tente novamente.'))
+      toast.error(getApiError(err, i18n.t('auth:toast.avatarRemoveError')))
     },
   })
 }

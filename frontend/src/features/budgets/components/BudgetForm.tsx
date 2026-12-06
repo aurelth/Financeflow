@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { useCategories } from '../../categories/api/useCategories'
 import { useCreateBudget, useUpdateBudget } from '../api/useBudgets'
 import { TransactionType } from '../../categories/types/category.types'
@@ -26,6 +28,8 @@ const inputStyle: React.CSSProperties = {
 }
 
 export default function BudgetForm({ budget, month, year, onClose }: BudgetFormProps) {
+  const { t } = useTranslation('budgets')
+  const { currencySymbol, formatMonthYear, formatNumber } = useLocale()
   const isEditing = !!budget
 
   const [categoryId,  setCategoryId]  = useState(budget?.categoryId  ?? '')
@@ -60,7 +64,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
           style={{ borderBottom: '1px solid var(--ff-border)' }}
         >
           <h2 className="font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-            {isEditing ? 'Editar orçamento' : 'Novo orçamento'}
+            {isEditing ? t('actions.edit') : t('actions.add')}
           </h2>
           <button
             onClick={onClose}
@@ -91,10 +95,10 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
               className="text-xs uppercase tracking-wide"
               style={{ color: 'var(--ff-text-muted)' }}
             >
-              Período
+              {t('fields.period')}
             </span>
             <p className="text-sm font-medium mt-0.5" style={{ color: 'var(--ff-text-primary)' }}>
-              {new Date(year, month - 1).toLocaleString('pt-BR', { month: 'long', year: 'numeric' })}
+              {formatMonthYear(month, year)}
             </p>
           </div>
 
@@ -105,7 +109,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
                 className="text-xs font-medium uppercase tracking-wide mb-1.5 block"
                 style={{ color: 'var(--ff-text-muted)' }}
               >
-                Categoria de despesa
+                {t('form.category')}
               </label>
               <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
                 {expenseCategories.map(cat => (
@@ -134,7 +138,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
               className="text-xs font-medium uppercase tracking-wide mb-1.5 block"
               style={{ color: 'var(--ff-text-muted)' }}
             >
-              Limite mensal (R$)
+              {t('form.limit', { currency: currencySymbol })}
             </label>
             <input
               type="number"
@@ -142,7 +146,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
               step="0.01"
               value={limitAmount || ''}
               onChange={e => setLimitAmount(Number(e.target.value))}
-              placeholder="0,00"
+              placeholder={formatNumber(0, 2)}
               style={inputStyle}
               onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
               onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
@@ -162,7 +166,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             onClick={handleSubmit}
@@ -172,7 +176,7 @@ export default function BudgetForm({ budget, month, year, onClose }: BudgetFormP
             onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
             onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
           >
-            {isPending ? 'Salvando...' : isEditing ? 'Atualizar' : 'Criar'}
+            {isPending ? t('common:actions.saving') : isEditing ? t('common:actions.update') : t('common:actions.create')}
           </button>
         </div>
       </div>

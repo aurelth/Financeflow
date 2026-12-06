@@ -1,0 +1,48 @@
+{
+  "pending": {
+    "aria": "Unpaired transfers",
+    "title_one": "{{count}} unpaired transfer",
+    "title_other": "{{count}} unpaired transfers",
+    "missing": "— the entry in the other account is missing",
+    "fallbackDescription": "Transfer",
+    "in": "Inflow",
+    "out": "Outflow",
+    "accountFallback": "Account",
+    "probablePair": "Likely match: {{account}} · {{date}}",
+    "otherAccount": "another account",
+    "willConvert": "(becomes a transfer)",
+    "link": "Link",
+    "linkAria": "Link {{name}}",
+    "linkFallback": "transfer",
+    "noSuggestion": "No suggestion — import the other account's statement"
+  },
+  "form": {
+    "title": "Transfer between accounts",
+    "from": "From",
+    "to": "To",
+    "select": "Select",
+    "sameAccount": "The source and destination accounts must be different.",
+    "amount": "Amount",
+    "date": "Date",
+    "description": "Description (optional)",
+    "descriptionPlaceholder": "E.g. Monthly savings",
+    "hint": "The amount leaves one account and enters the other. It doesn't count as income or expense.",
+    "submit": "Transfer"
+  },
+  "unlink": {
+    "title": "Undo transfer",
+    "intro": "Without the link, each side becomes a regular entry and counts as an expense and an income. Choose the category of each one:",
+    "outCategory": "Outflow category (expense)",
+    "inCategory": "Inflow category (income)",
+    "deleteBoth": "Delete both entries",
+    "confirm": "Unlink"
+  },
+  "toast": {
+    "created": "Transfer recorded!",
+    "createError": "Error recording the transfer.",
+    "linked": "Transfer linked!",
+    "linkError": "Could not link the entries.",
+    "unlinked": "Link removed.",
+    "unlinkError": "Could not remove the link."
+  }
+}

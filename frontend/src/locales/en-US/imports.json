@@ -1,7 +1,10 @@
 {
   "page": {
     "title": "Import statement",
-    "subtitle": "Import bank statements in OFX or CSV format"
+    "subtitle": "Import bank statements in OFX or CSV format",
+    "refresh": "Refresh",
+    "newFile": "New file",
+    "formatLabel": "File format"
   },
   "upload": {
     "drag": "Drag the OFX file here",
@@ -9,7 +12,9 @@
     "browse": "select a file",
     "onlyOFX": "Only .ofx files are supported.",
     "send": "Send",
-    "selected": "Selected file"
+    "selected": "Selected file",
+    "clickToSelect": "or click to select",
+    "sending": "Sending..."
   },
   "history": {
     "title": "Import history",
@@ -41,7 +46,97 @@
     "value": "Value",
     "duplicate": "Duplicate",
     "noCategory": "No category",
-    "learnedSuggestion": "Learned from your imports"
+    "learnedSuggestion": "Learned from your imports",
+    "confirmBlocked": "Choose a category for the selected rows or deselect them",
+    "importing": "Importing...",
+    "recordsFound_one": "{{count}} transaction found",
+    "recordsFound_other": "{{count}} transactions found",
+    "targetAccount": "Destination account",
+    "duplicatesDetected_one": "{{count}} duplicate detected",
+    "duplicatesDetected_other": "{{count}} duplicates detected",
+    "processing": "Processing the file and checking for duplicates...",
+    "failed": "The file could not be processed. Please upload it again.",
+    "emptyFile": "No transactions found in this file",
+    "toast": {
+      "selectOne": "Select at least one transaction to import.",
+      "chooseCategories": "Choose a category for all selected rows.",
+      "imported_one": "{{count}} transaction imported successfully!",
+      "imported_other": "{{count}} transactions imported successfully!",
+      "fixRows": "Some rows need fixing. Correct the highlighted rows.",
+      "confirmError": "Error confirming the import. Please try again.",
+      "accountChanged": "Account changed. Duplicates checked again.",
+      "accountChangeError": "Could not change the account."
+    },
+    "of": "of",
+    "summary": {
+      "importAnyway_one": "(+ {{count}} duplicate to import anyway)",
+      "importAnyway_other": "(+ {{count}} duplicates to import anyway)",
+      "linked_one": "{{count}} paired transfer",
+      "linked_other": "{{count}} paired transfers",
+      "outside": "{{count}} outside the period"
+    },
+    "missing": {
+      "message_one": "{{count}} entry without a category. Choose a category or deselect the row to be able to confirm the import.",
+      "message_other": "{{count}} entries without a category. Choose a category or deselect the row to be able to confirm the import.",
+      "deselect": "Deselect uncategorized"
+    },
+    "transferNotice": {
+      "before": "Transactions identified as transfers between accounts show the",
+      "after": "icon — click it to mark them as a transfer and avoid double counting."
+    },
+    "sections": {
+      "linked": "Transfers between accounts ({{count}}) — both sides will be linked",
+      "suggested": "Possible transfers ({{count}}) — decide whether to link",
+      "new": "New transactions ({{count}})"
+    },
+    "empty": {
+      "noNewInPeriod": "No new transactions in the chosen period.",
+      "allExist": "All rows in this file already exist in this account."
+    },
+    "duplicates": {
+      "title_one": "{{count}} possible duplicate (will not be imported)",
+      "title_other": "{{count}} possible duplicates (will not be imported)",
+      "hint": "These entries already seem to exist in this account. Check the ones you want to import anyway."
+    },
+    "outside": {
+      "title_one": "{{count}} outside the period (will not be imported)",
+      "title_other": "{{count}} outside the period (will not be imported)"
+    },
+    "review": "Review",
+    "hide": "Hide",
+    "row": {
+      "importAnyway": "Import anyway: {{description}}",
+      "select": "Select {{description}}",
+      "possibleDuplicate": "possible duplicate",
+      "duplicate": "duplicate",
+      "transfer": "Transfer",
+      "markOriginal": "Mark as original",
+      "markTransfer": "Mark as transfer",
+      "exists": "Already exists: {{date}} · {{description}} · {{amount}}",
+      "noDescription": "No description",
+      "categoryOf": "Category of {{description}}",
+      "createExpense": "Create expense categories",
+      "createIncome": "Create income categories",
+      "invalidCategory": "This row's category is invalid. Choose another one.",
+      "chooseCategory": "Choose a category or deselect this row."
+    },
+    "reason": {
+      "SameFitId": "Already imported into this account (same bank identifier)",
+      "SameContent": "Already imported into this account (same date, amount and description)",
+      "PossibleManual": "Looks like an entry you typed in manually"
+    },
+    "pair": {
+      "linked": "Pair: {{account}} · {{date}} · {{description}}",
+      "suggested": "Possible transfer with {{account}} · {{date}} · {{description}}",
+      "otherAccount": "another account",
+      "willConvert": "(will be converted into a transfer)",
+      "auto": "· paired automatically",
+      "suggestion": "· suggestion",
+      "unlink": "Undo link",
+      "link": "Link",
+      "unlinkAria": "Undo link: {{description}}",
+      "linkAria": "Link: {{description}}"
+    }
   },
   "csv": {
     "drag": "Drag the CSV file here",
@@ -128,5 +223,23 @@
     "tooBig": "The text is over 5 MB.",
     "continue": "Continue",
     "clipboardDenied": "Couldn't read the clipboard. Paste directly into the box."
+  },
+  "toast": {
+    "uploaded": "File uploaded! Processing...",
+    "uploadError": "Error uploading the file. Check that it is a valid OFX.",
+    "deleted": "Import deleted successfully.",
+    "deleteError": "Error deleting the import."
+  },
+  "period": {
+    "group": "Import period",
+    "introBefore": "This file contains entries from",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "introAfter": "Choose the period you want to import.",
+    "all": "All",
+    "orRange": "Or a range",
+    "to": "to",
+    "start": "Period start",
+    "end": "Period end"
   }
 }

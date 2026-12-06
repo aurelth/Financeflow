@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import SettingsPage from '@/features/settings/pages/SettingsPage'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockUpdatePrefs  = vi.fn()
 const mockLogoutAll    = vi.fn()
 const mockUpdateProfile = vi.fn()

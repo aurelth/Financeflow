@@ -1,4 +1,5 @@
 import { Pencil, Trash2, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface TransactionBatchBarProps {
   count:    number
@@ -9,10 +10,12 @@ interface TransactionBatchBarProps {
 
 // Barra flutuante que aparece enquanto há lançamentos selecionados na tabela
 export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }: TransactionBatchBarProps) {
+  const { t } = useTranslation('transactions')
+
   return (
     <div
       role="toolbar"
-      aria-label="Ações em lote"
+      aria-label={t('batch.bar.label')}
       className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center gap-2 rounded-2xl p-2 pl-4 shadow-[var(--ff-shadow-pop)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
     >
@@ -21,7 +24,7 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
         style={{ color: 'var(--ff-text-primary)' }}
         aria-live="polite"
       >
-        {count} {count === 1 ? 'selecionada' : 'selecionadas'}
+        {t('batch.bar.selected', { count })}
       </span>
 
       <button
@@ -31,7 +34,7 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
         style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
       >
         <Pencil size={14} />
-        Editar
+        {t('common:actions.edit')}
       </button>
 
       <button
@@ -42,14 +45,14 @@ export default function TransactionBatchBar({ count, onEdit, onDelete, onClear }
       >
         <Trash2 size={14} />
         {/* Em telas estreitas só o ícone: o texto continua para leitores de tela */}
-        <span className="max-[420px]:sr-only">Remover</span>
+        <span className="max-[420px]:sr-only">{t('common:actions.remove')}</span>
       </button>
 
       <button
         type="button"
         onClick={onClear}
-        aria-label="Limpar seleção"
-        title="Limpar seleção"
+        aria-label={t('batch.bar.clear')}
+        title={t('batch.bar.clear')}
         className="flex h-10 w-10 items-center justify-center rounded-xl sm:h-9 sm:w-9"
         style={{ color: 'var(--ff-text-muted)' }}
       >

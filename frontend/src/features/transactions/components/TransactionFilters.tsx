@@ -1,4 +1,5 @@
 import { Search, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { TransactionType } from '../../categories/types/category.types'
 import { TransactionStatus, type GetTransactionsQuery } from '../types/transaction.types'
 import type { Category } from '../../categories/types/category.types'
@@ -31,6 +32,7 @@ const inputStyle: React.CSSProperties = {
 }
 
 export default function TransactionFilters({ filters, categories, onChange, onClear }: TransactionFiltersProps) {
+  const { t } = useTranslation('transactions')
   const hasFilters = Object.values(filters).some(v =>
     v !== undefined && v !== '' && v !== 1 && v !== 20
   )
@@ -47,7 +49,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--ff-text-muted)' }} />
           <input
             type="text"
-            placeholder="Pesquisar..."
+            placeholder={t('filters.searchPlaceholder')}
             value={filters.search ?? ''}
             onChange={e => onChange({ ...filters, search: e.target.value || undefined })}
             style={{ ...inputStyle, paddingLeft: '34px' }}
@@ -60,14 +62,14 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
         <div className="col-span-2 sm:col-span-1 min-w-0">
           <Select
             size="sm"
-            aria-label="Tipo"
+            aria-label={t('filters.type')}
             value={filters.type ? String(filters.type) : ''}
             onChange={v => onChange({ ...filters, type: v ? Number(v) as TransactionType : undefined })}
             options={[
-              { value: '', label: 'Todos os tipos' },
-              { value: String(TransactionType.Income),   label: 'Receita' },
-              { value: String(TransactionType.Expense),  label: 'Despesa' },
-              { value: String(TransactionType.Transfer), label: 'Transferência' },
+              { value: '', label: t('filters.allTypes') },
+              { value: String(TransactionType.Income),   label: t('types.income') },
+              { value: String(TransactionType.Expense),  label: t('types.expense') },
+              { value: String(TransactionType.Transfer), label: t('table.transfer') },
             ]}
           />
         </div>
@@ -76,10 +78,10 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
         <div className="col-span-2 sm:col-span-1 min-w-0">
           <Select
             size="sm"
-            aria-label="Status"
+            aria-label={t('fields.status')}
             value={filters.status ? String(filters.status) : ''}
             onChange={v => onChange({ ...filters, status: v ? Number(v) as TransactionStatus : undefined })}
-            options={[{ value: '', label: 'Todos os status' }, ...getStatusOptions()]}
+            options={[{ value: '', label: t('filters.allStatuses') }, ...getStatusOptions(t)]}
           />
         </div>
 
@@ -90,7 +92,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
             value={filters.categoryId ?? ''}
             onChange={categoryId => onChange({ ...filters, categoryId: categoryId || undefined, subcategoryId: undefined })}
             nullable
-            nullLabel="Todas as categorias"
+            nullLabel={t('filters.allCategories')}
           />
         </div>
 
@@ -110,8 +112,8 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
           <DatePicker
             size="sm"
             clearable
-            aria-label="Data inicial"
-            placeholder="Data inicial"
+            aria-label={t('filters.dateFrom')}
+            placeholder={t('filters.dateFrom')}
             value={filters.dateFrom ?? ''}
             max={filters.dateTo}
             onChange={v => onChange({ ...filters, dateFrom: v || undefined })}
@@ -124,8 +126,8 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
             size="sm"
             clearable
             align="end"
-            aria-label="Data final"
-            placeholder="Data final"
+            aria-label={t('filters.dateTo')}
+            placeholder={t('filters.dateTo')}
             value={filters.dateTo ?? ''}
             min={filters.dateFrom}
             onChange={v => onChange({ ...filters, dateTo: v || undefined })}
@@ -135,7 +137,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
         {/* Valor mínimo */}
         <input
           type="number"
-          placeholder="Valor mínimo"
+          placeholder={t('filters.minAmount')}
           value={filters.amountMin ?? ''}
           onChange={e => onChange({ ...filters, amountMin: e.target.value ? Number(e.target.value) : undefined })}
           style={inputStyle}
@@ -146,7 +148,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
         {/* Valor máximo */}
         <input
           type="number"
-          placeholder="Valor máximo"
+          placeholder={t('filters.maxAmount')}
           value={filters.amountMax ?? ''}
           onChange={e => onChange({ ...filters, amountMax: e.target.value ? Number(e.target.value) : undefined })}
           style={inputStyle}
@@ -166,7 +168,7 @@ export default function TransactionFilters({ filters, categories, onChange, onCl
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
           >
             <X size={12} />
-            Limpar filtros
+            {t('filters.clear')}
           </button>
         </div>
       )}

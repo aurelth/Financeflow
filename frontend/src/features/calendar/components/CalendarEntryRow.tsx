@@ -1,11 +1,10 @@
 import { CheckCircle2, CreditCard, Loader2, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { resolveStatus, resolveType } from '@/lib/enumUtils'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus } from '@/features/transactions/types/transaction.types'
 import type { CalendarEntry } from '../types/calendar.types'
-
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
 interface CalendarEntryRowProps {
   entry:      CalendarEntry
@@ -17,6 +16,7 @@ interface CalendarEntryRowProps {
 
 export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = false }: CalendarEntryRowProps) {
   const { t } = useTranslation('calendar')
+  const { formatCurrency, formatDate } = useLocale()
   const isIncome = resolveType(entry.type) === TransactionType.Income
   const isPaid   = resolveStatus(entry.status) === TransactionStatus.Paid
 
@@ -57,7 +57,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
             )}
           </p>
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            {showDate && `${new Date(entry.date.slice(0, 10) + 'T12:00:00').toLocaleDateString('pt-BR')} · `}
+            {showDate && `${formatDate(entry.date.slice(0, 10) + 'T12:00:00')} · `}
             {entry.categoryName}{entry.accountName ? ` · ${entry.accountName}` : ''}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function CalendarEntryRow({ entry, onPay, isPaying, showDate = fa
       <div className="flex items-center gap-3">
         <div className="text-right">
           <p className="text-sm font-semibold" style={{ color: isIncome ? 'var(--ff-income)' : 'var(--ff-expense)' }}>
-            {isIncome ? '+' : '−'}{brl.format(entry.amount)}
+            {isIncome ? '+' : '−'}{formatCurrency(entry.amount)}
           </p>
           <p
             data-testid="calendar-entry-status"

@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import RegisterPage from '@/features/auth/pages/RegisterPage'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 vi.mock('@/features/auth/api/useAuth', () => ({
@@ -43,7 +45,7 @@ describe('RegisterPage', () => {
 
   it('deve exibir link para login', () => {
     renderPage()
-    expect(screen.getByText(/já tem uma conta/i)).toBeInTheDocument()
+    expect(screen.getByText(/já tem conta/i)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /entrar/i })).toBeInTheDocument()
   })
 

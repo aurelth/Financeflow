@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Target, Loader2 } from "lucide-react";
 import { useGoals } from "../api/useGoals";
 import GoalCard from "../components/GoalCard";
@@ -6,6 +7,7 @@ import GoalModal, { type GoalModalState } from "../components/GoalModal";
 import GoalsSummaryBar from "../components/GoalsSummaryBar";
 
 export default function GoalsPage() {
+  const { t } = useTranslation("goals");
   const [modal, setModal] = useState<GoalModalState>(null);
   const { data, isLoading } = useGoals();
 
@@ -24,13 +26,13 @@ export default function GoalsPage() {
             className="text-xl font-semibold"
             style={{ color: "var(--ff-text-primary)" }}
           >
-            Metas Financeiras
+            {t("page.title")}
           </h1>
           <p
             className="text-sm mt-0.5"
             style={{ color: "var(--ff-text-muted)" }}
           >
-            Defina objetivos e regista contribuições através das tuas transações
+            {t("page.subtitle")}
           </p>
         </div>
         <button
@@ -48,7 +50,7 @@ export default function GoalsPage() {
           }
         >
           <Plus size={16} />
-          Nova meta
+          {t("actions.add")}
         </button>
       </div>
 
@@ -94,14 +96,13 @@ export default function GoalsPage() {
                   className="font-semibold mb-1"
                   style={{ color: "var(--ff-text-primary)" }}
                 >
-                  Nenhuma meta definida
+                  {t("empty.title")}
                 </p>
                 <p
                   className="text-sm max-w-sm"
                   style={{ color: "var(--ff-text-muted)" }}
                 >
-                  Cria a tua primeira meta financeira e começa a acompanhar o
-                  progresso automaticamente.
+                  {t("empty.description")}
                 </p>
               </div>
               <button
@@ -119,7 +120,7 @@ export default function GoalsPage() {
                 }
               >
                 <Plus size={15} />
-                Criar primeira meta
+                {t("empty.action")}
               </button>
             </div>
           )}
@@ -131,8 +132,7 @@ export default function GoalsPage() {
                 className="text-xs font-semibold uppercase tracking-wide mb-3"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                Em andamento — {active.length}{" "}
-                {active.length === 1 ? "meta" : "metas"}
+                {t("sections.active", { count: active.length })}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {active.map((goal) => (
@@ -154,8 +154,7 @@ export default function GoalsPage() {
                 className="text-xs font-semibold uppercase tracking-wide mb-3"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                Concluídas — {completed.length}{" "}
-                {completed.length === 1 ? "meta" : "metas"}
+                {t("sections.completed", { count: completed.length })}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {completed.map((goal) => (

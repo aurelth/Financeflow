@@ -170,7 +170,7 @@ export default function Sidebar() {
               )}
             >
               <p style={{ color: 'var(--ff-text-primary)', fontWeight: 600, fontSize: 14 }}>FinanceFlow</p>
-              <p style={{ color: 'var(--ff-text-muted)', fontSize: 11 }}>Gestão Financeira</p>
+              <p style={{ color: 'var(--ff-text-muted)', fontSize: 11 }}>{t('app.subtitle')}</p>
             </div>
           </div>
 

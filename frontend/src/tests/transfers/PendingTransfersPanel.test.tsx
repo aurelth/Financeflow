@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import PendingTransfersPanel from '@/features/transfers/components/PendingTransfersPanel'
 import type { PendingTransfer } from '@/features/transfers/types/transfer.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockLink = vi.fn()
 let mockPending: PendingTransfer[] = []
 let mockLoading = false

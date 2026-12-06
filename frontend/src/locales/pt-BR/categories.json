@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Categorias",
-    "subtitle": "Organize suas transações por categoria"
+    "subtitle": "Organize suas receitas e despesas por categoria"
   },
   "fields": {
     "name": "Nome",
@@ -16,11 +16,11 @@
   "actions": {
     "add": "Nova categoria",
     "edit": "Editar categoria",
-    "delete": "Eliminar categoria",
-    "deleteConfirm": "Tem certeza que deseja eliminar esta categoria?",
+    "delete": "Remover categoria",
+    "deleteConfirm": "Tem certeza que deseja remover esta categoria?",
     "addSubcategory": "Nova subcategoria",
     "editSubcategory": "Editar subcategoria",
-    "deleteSubcategory": "Eliminar subcategoria"
+    "deleteSubcategory": "Remover subcategoria"
   },
   "labels": {
     "default": "Padrão",
@@ -33,5 +33,45 @@
     "all": "Todas",
     "income": "Receitas",
     "expenses": "Despesas"
+  },
+  "form": {
+    "namePlaceholder": "Ex: Alimentação",
+    "subNamePlaceholder": "Ex: Restaurante",
+    "create": "Criar categoria",
+    "saveChanges": "Salvar alterações"
+  },
+  "validation": {
+    "min": "Mínimo 2 caracteres",
+    "max": "Máximo 100 caracteres",
+    "iconRequired": "Selecione um ícone",
+    "invalidColor": "Cor inválida"
+  },
+  "delete": {
+    "title": "Remover \"{{name}}\"?",
+    "categoryHint": "Se houver transações vinculadas, a categoria será desativada e preservada no histórico. Caso contrário, será removida permanentemente.",
+    "subcategoryHint": "Se houver transações vinculadas, a subcategoria será desativada e preservada no histórico. Caso contrário, será removida permanentemente.",
+    "confirm": "Sim, remover"
+  },
+  "card": {
+    "addSubcategory": "Adicionar subcategoria"
+  },
+  "emptyByType": {
+    "income": "Nenhuma categoria de receita encontrada",
+    "expense": "Nenhuma categoria de despesa encontrada"
+  },
+  "createFirst": "Criar primeira categoria",
+  "toast": {
+    "created": "Categoria criada com sucesso!",
+    "updated": "Categoria atualizada com sucesso!",
+    "removed": "Categoria removida com sucesso!",
+    "createError": "Erro ao criar categoria. Tente novamente.",
+    "updateError": "Erro ao atualizar categoria. Tente novamente.",
+    "removeError": "Erro ao remover categoria. Tente novamente.",
+    "subCreated": "Subcategoria criada com sucesso!",
+    "subUpdated": "Subcategoria atualizada com sucesso!",
+    "subRemoved": "Subcategoria removida com sucesso!",
+    "subCreateError": "Erro ao criar subcategoria. Tente novamente.",
+    "subUpdateError": "Erro ao atualizar subcategoria. Tente novamente.",
+    "subRemoveError": "Erro ao remover subcategoria. Tente novamente."
   }
 }

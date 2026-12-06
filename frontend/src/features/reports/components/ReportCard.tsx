@@ -1,6 +1,8 @@
 import { Download, Loader2, AlertCircle, Clock, CheckCircle2, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import api from '@/lib/axios'
 import { ReportStatus } from '../types/report.types'
 import { useDeleteReport } from '../api/useReports'
@@ -10,44 +12,38 @@ interface ReportCardProps {
   report: Report
 }
 
-const MONTHS = [
-  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
-]
-
 // usa tokens da paleta
 const statusConfig = {
   [ReportStatus.Pending]: {
-    label: 'Aguardando',  icon: Clock,
+    labelKey: 'exports.status.pending',    icon: Clock,
     color: 'var(--ff-pending)',
     bg:    'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
   },
   [ReportStatus.Processing]: {
-    label: 'Processando', icon: Loader2,
+    labelKey: 'exports.status.processing', icon: Loader2,
     color: 'var(--ff-scheduled)',
     bg:    'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
   },
   [ReportStatus.Completed]: {
-    label: 'Concluído',   icon: CheckCircle2,
+    labelKey: 'exports.status.completed',  icon: CheckCircle2,
     color: 'var(--ff-income)',
     bg:    'color-mix(in srgb, var(--ff-income) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
   },
   [ReportStatus.Failed]: {
-    label: 'Falhou',      icon: AlertCircle,
+    labelKey: 'exports.status.failed',     icon: AlertCircle,
     color: 'var(--ff-expense)',
     bg:    'color-mix(in srgb, var(--ff-expense) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',
   },
 }
 
-function formatDate(dateStr: string): string {
-  const utcStr = dateStr.endsWith('Z') ? dateStr : `${dateStr}Z`
-  return new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    timeZone: 'America/Sao_Paulo',
-  }).format(new Date(utcStr))
-}
-
 export default function ReportCard({ report }: ReportCardProps) {
+  const { t } = useTranslation('reports')
+  const { formatDate: formatLocaleDate, formatMonthName } = useLocale()
+
+  // A API manda UTC sem sufixo; a data é exibida no fuso do navegador
+  const formatDate = (dateStr: string) =>
+    formatLocaleDate(new Date(dateStr.endsWith('Z') ? dateStr : `${dateStr}Z`))
+
   const config     = statusConfig[report.status]
   const StatusIcon = config.icon
   const isReady    = report.status === ReportStatus.Completed
@@ -66,7 +62,7 @@ export default function ReportCard({ report }: ReportCardProps) {
       document.body.removeChild(link)
       window.URL.revokeObjectURL(url)
     } catch {
-      toast.error('Erro ao baixar o relatório.')
+      toast.error(t('exports.downloadError'))
     }
   }
 
@@ -87,12 +83,12 @@ export default function ReportCard({ report }: ReportCardProps) {
         </div>
         <div>
           <p className="font-medium text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Relatório — {MONTHS[report.month - 1]} {report.year}
+            {t('exports.cardTitle', { period: `${formatMonthName(report.month)} ${report.year}` })}
           </p>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Solicitado em {formatDate(report.createdAt)}
+            {t('exports.requestedOn', { date: formatDate(report.createdAt) })}
             {report.completedAt && (
-              <span> · Concluído em {formatDate(report.completedAt)}</span>
+              <span> · {t('exports.completedOn', { date: formatDate(report.completedAt) })}</span>
             )}
           </p>
         </div>
@@ -108,7 +104,7 @@ export default function ReportCard({ report }: ReportCardProps) {
             size={12}
             className={report.status === ReportStatus.Processing ? 'animate-spin' : ''}
           />
-          {config.label}
+          {t(config.labelKey)}
         </span>
 
         {isReady && report.fileName && (
@@ -120,7 +116,7 @@ export default function ReportCard({ report }: ReportCardProps) {
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Download size={12} />
-            Baixar CSV
+            {t('exports.downloadCsv')}
           </button>
         )}
 
@@ -137,13 +133,13 @@ export default function ReportCard({ report }: ReportCardProps) {
               e.currentTarget.style.color = 'var(--ff-text-muted)'
               e.currentTarget.style.background = 'transparent'
             }}
-            title="Remover relatório"
+            title={t('exports.removeTitle')}
           >
             <Trash2 size={14} />
           </button>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Confirmar?</span>
+            <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('exports.confirm')}</span>
             <button
               onClick={() => deleteReport.mutate(report.id, { onSettled: () => setConfirmDelete(false) })}
               disabled={deleteReport.isPending}
@@ -152,7 +148,7 @@ export default function ReportCard({ report }: ReportCardProps) {
               onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 20%, transparent)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)')}
             >
-              {deleteReport.isPending ? 'Removendo...' : 'Sim'}
+              {deleteReport.isPending ? t('common:actions.removing') : t('exports.confirmYes')}
             </button>
             <button
               onClick={() => setConfirmDelete(false)}
@@ -161,7 +157,7 @@ export default function ReportCard({ report }: ReportCardProps) {
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
             >
-              Não
+              {t('exports.confirmNo')}
             </button>
           </div>
         )}

@@ -1,4 +1,5 @@
 import { Plus, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import MonthYearPicker from '@/components/ui/MonthYearPicker'
 
 interface Period {
@@ -24,6 +25,8 @@ export default function PeriodSelector({
   onChange,
   maxPeriods = 3,
 }: PeriodSelectorProps) {
+  const { t } = useTranslation('dashboard')
+
   function handleChange(index: number, month: number, year: number) {
     const updated  = [...periods]
     updated[index] = { month, year }
@@ -56,6 +59,7 @@ export default function PeriodSelector({
           {periods.length > 1 && (
             <button
               onClick={() => handleRemove(index)}
+              aria-label={t('comparison.removePeriod')}
               className="mt-2.5 p-1 rounded-lg transition-all"
               style={{ color: 'var(--ff-text-muted)' }}
               onMouseEnter={e => {
@@ -91,7 +95,7 @@ export default function PeriodSelector({
           }}
         >
           <Plus size={14} />
-          Adicionar período
+          {t('comparison.addPeriod')}
         </button>
       )}
     </div>

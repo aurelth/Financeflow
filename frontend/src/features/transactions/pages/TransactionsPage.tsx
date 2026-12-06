@@ -131,10 +131,10 @@ export default function TransactionsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 grow basis-[14rem]">
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Transações
+            {t('page.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Registre e acompanhe as suas receitas e despesas
+            {t('page.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -150,7 +150,7 @@ export default function TransactionsPage() {
               style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 30%, transparent)' }}
             >
               <ArrowLeftRight size={15} />
-              Transferir entre contas
+              {t('page.transferBetweenAccounts')}
             </button>
           )}
           <button
@@ -169,7 +169,7 @@ export default function TransactionsPage() {
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
           >
             <Plus size={16} />
-            Nova transação
+            {t('actions.add')}
           </button>
         </div>
       </div>
@@ -221,10 +221,10 @@ export default function TransactionsPage() {
       {isEmpty && (
         <EmptyState
           icon={Receipt}
-          title="Nenhuma transação encontrada"
-          description="Ainda não tens transações no período seleccionado. Cria a tua primeira receita ou despesa."
+          title={t('page.emptyTitle')}
+          description={t('page.emptyDescription')}
           action={{
-            label:   'Criar primeira transação',
+            label:   t('page.emptyAction'),
             onClick: () => setShowForm(true),
           }}
         />
@@ -247,7 +247,7 @@ export default function TransactionsPage() {
               e.currentTarget.style.background  = 'transparent'
             }}
           >
-            Anterior
+            {t('common:pagination.previous')}
           </button>
 
           {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
@@ -290,7 +290,7 @@ export default function TransactionsPage() {
               e.currentTarget.style.background  = 'transparent'
             }}
           >
-            Próximo
+            {t('common:pagination.next')}
           </button>
         </div>
       )}
@@ -321,7 +321,7 @@ export default function TransactionsPage() {
       {unlinkingTx?.transferLinkId && (
         <UnlinkTransferDialog
           linkId={unlinkingTx.transferLinkId}
-          summary={`${unlinkingTx.description || 'Transferência'} · ${unlinkingTx.accountName ?? ''} ↔ ${unlinkingTx.counterpartAccountName ?? ''}`}
+          summary={`${unlinkingTx.description || t('table.transfer')} · ${unlinkingTx.accountName ?? ''} ↔ ${unlinkingTx.counterpartAccountName ?? ''}`}
           onClose={() => setUnlinkingTx(null)}
         />
       )}

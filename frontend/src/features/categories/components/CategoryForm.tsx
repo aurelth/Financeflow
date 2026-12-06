@@ -1,15 +1,18 @@
+import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import type { TFunction } from 'i18next'
 import { Loader2 } from 'lucide-react'
 import ColorPicker from './ColorPicker'
 import IconPicker from './IconPicker'
 import { TransactionType, type Category } from '../types/category.types'
 
-const schema = z.object({
-  name:  z.string().min(2, 'Mínimo 2 caracteres').max(100, 'Máximo 100 caracteres'),
-  icon:  z.string().min(1, 'Selecione um ícone'),
-  color: z.string().regex(/^#([A-Fa-f0-9]{6})$/, 'Cor inválida'),
+const makeSchema = (t: TFunction) => z.object({
+  name:  z.string().min(2, t('validation.min')).max(100, t('validation.max')),
+  icon:  z.string().min(1, t('validation.iconRequired')),
+  color: z.string().regex(/^#([A-Fa-f0-9]{6})$/, t('validation.invalidColor')),
   type:  z.union([z.nativeEnum(TransactionType), z.string()]).transform(val =>
     typeof val === 'string' && isNaN(Number(val))
       ? TransactionType[val as keyof typeof TransactionType]
@@ -18,8 +21,9 @@ const schema = z.object({
 })
 
 // Entrada (o que o formulário guarda) e saída (o que o zod devolve após o transform) são tipos distintos
-type FormInput = z.input<typeof schema>
-type FormData  = z.output<typeof schema>
+type Schema    = ReturnType<typeof makeSchema>
+type FormInput = z.input<Schema>
+type FormData  = z.output<Schema>
 
 interface CategoryFormProps {
   category?:  Category
@@ -48,7 +52,9 @@ const labelStyle: React.CSSProperties = {
 }
 
 export default function CategoryForm({ category, onSubmit, isPending, onCancel }: CategoryFormProps) {
+  const { t } = useTranslation('categories')
   const isEditing = !!category
+  const schema = useMemo(() => makeSchema(t), [t])
 
   const { register, handleSubmit, control, formState: { errors } } = useForm<FormInput, unknown, FormData>({
     resolver: zodResolver(schema),
@@ -67,10 +73,10 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
 
       {/* Nome */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Nome</label>
+        <label style={labelStyle}>{t('fields.name')}</label>
         <input
           {...register('name')}
-          placeholder="Ex: Alimentação"
+          placeholder={t('form.namePlaceholder')}
           style={inputStyle}
           onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
           onBlur={e => (e.target.style.borderColor = 'var(--ff-border)')}
@@ -81,15 +87,15 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
       {/* Tipo — apenas no modo criação */}
       {!isEditing && (
         <div className="space-y-1.5">
-          <label style={labelStyle}>Tipo</label>
+          <label style={labelStyle}>{t('fields.type')}</label>
           <Controller
             name="type"
             control={control}
             render={({ field }) => (
               <div className="flex gap-2">
                 {[
-                  { label: 'Receita', value: TransactionType.Income  },
-                  { label: 'Despesa', value: TransactionType.Expense },
+                  { label: t('types.income'),  value: TransactionType.Income  },
+                  { label: t('types.expense'), value: TransactionType.Expense },
                 ].map(opt => (
                   <button
                     key={opt.value}
@@ -114,7 +120,7 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
 
       {/* Ícone */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Ícone</label>
+        <label style={labelStyle}>{t('fields.icon')}</label>
         <Controller
           name="icon"
           control={control}
@@ -125,7 +131,7 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
 
       {/* Cor */}
       <div className="space-y-1.5">
-        <label style={labelStyle}>Cor</label>
+        <label style={labelStyle}>{t('fields.color')}</label>
         <Controller
           name="color"
           control={control}
@@ -144,7 +150,7 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
-          Cancelar
+          {t('common:actions.cancel')}
         </button>
         <button
           type="submit"
@@ -155,8 +161,8 @@ export default function CategoryForm({ category, onSubmit, isPending, onCancel }
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
           {isPending
-            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Salvando...</span>
-            : isEditing ? 'Salvar alterações' : 'Criar categoria'
+            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />{t('common:actions.saving')}</span>
+            : isEditing ? t('form.saveChanges') : t('form.create')
           }
         </button>
       </div>

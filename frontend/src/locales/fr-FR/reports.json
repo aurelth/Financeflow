@@ -1,12 +1,139 @@
 {
-  "page": { "title": "Rapports", "subtitle": "Analysez vos finances en détail" },
-  "tabs": { "cashFlow": "Flux de trésorerie", "annual": "Bilan annuel", "byCategory": "Par catégorie", "byTag": "Par étiquette", "projections": "Projections" },
-  "filters": { "from": "Du", "to": "Au", "groupBy": "Regrouper par", "day": "Jour", "month": "Mois", "all": "Tous", "income": "Revenus", "expenses": "Dépenses" },
-  "cashFlow": { "title": "Flux de trésorerie", "subtitle": "Revenus et dépenses par période", "totalIncome": "Total revenus", "totalExpenses": "Total dépenses", "netBalance": "Solde net" },
-  "annual": { "title": "Bilan annuel", "subtitle": "Revenus et dépenses mensuels", "averageMonthly": "Moyenne mensuelle" },
-  "byCategory": { "title": "Répartition par catégorie", "subtitle": "Top 10 catégories sur la période", "totalExpenses": "Total dépenses", "totalIncome": "Total revenus" },
-  "byTag": { "title": "Répartition par étiquette", "subtitle": "Top 15 étiquettes sur la période", "total": "Total par étiquettes" },
-  "projections": { "title": "Historique + Projection", "subtitle": "Barres pleines = historique réel · Barres pointillées = projection", "monthsAnalysed": "Mois analysés", "monthsProjected": "Mois projetés", "avgIncome": "Moy. revenus historiques", "avgExpenses": "Moy. dépenses historiques", "note": "Les projections sont calculées avec une régression linéaire pondérée combinée à un ajustement saisonnier.", "projected": "proj." },
-  "exports": { "title": "Exportations", "subtitle": "Exportez vos données financières", "request": "Demander un rapport", "download": "Télécharger", "delete": "Supprimer", "status": { "pending": "En attente", "processing": "En cours", "completed": "Terminé", "failed": "Échoué" }, "empty": "Aucun rapport trouvé" },
-  "columns": { "period": "Période", "income": "Revenus", "expenses": "Dépenses", "balance": "Solde", "cumulative": "Cumulé", "month": "Mois", "category": "Catégorie", "value": "Valeur", "percentage": "%", "transactions": "Transactions", "tag": "Étiquette" }
+  "page": {
+    "title": "Rapports",
+    "subtitle": "Analysez vos finances en détail"
+  },
+  "tabs": {
+    "cashFlow": "Flux de trésorerie",
+    "annual": "Bilan annuel",
+    "byCategory": "Par catégorie",
+    "byTag": "Par étiquette",
+    "projections": "Projections"
+  },
+  "filters": {
+    "from": "Du",
+    "to": "Au",
+    "groupBy": "Regrouper par",
+    "day": "Jour",
+    "month": "Mois",
+    "all": "Tous",
+    "income": "Revenus",
+    "expenses": "Dépenses"
+  },
+  "cashFlow": {
+    "title": "Flux de trésorerie",
+    "subtitle": "Revenus et dépenses par période",
+    "totalIncome": "Total revenus",
+    "totalExpenses": "Total dépenses",
+    "netBalance": "Solde net",
+    "subtitleDay": "Revenus et dépenses par jour avec solde cumulé",
+    "subtitleMonth": "Revenus et dépenses par mois avec solde cumulé"
+  },
+  "annual": {
+    "title": "Bilan annuel",
+    "subtitle": "Revenus et dépenses mensuels",
+    "averageMonthly": "Moyenne mensuelle",
+    "titleYear": "Bilan annuel {{year}}",
+    "annualBalance": "Solde annuel",
+    "averageHint": "{{income}} rev / {{expenses}} dép"
+  },
+  "byCategory": {
+    "title": "Répartition par catégorie",
+    "subtitle": "Top 10 catégories sur la période",
+    "totalExpenses": "Total dépenses",
+    "totalIncome": "Total revenus",
+    "empty": "Aucune transaction sur la période sélectionnée"
+  },
+  "byTag": {
+    "title": "Répartition par étiquette",
+    "subtitle": "Top 15 étiquettes sur la période",
+    "total": "Total par étiquettes",
+    "empty": "Aucune transaction étiquetée sur la période sélectionnée"
+  },
+  "projections": {
+    "title": "Historique + Projection",
+    "subtitle": "Barres pleines = historique réel · Barres pointillées = projection",
+    "monthsAnalysed": "Mois analysés",
+    "monthsProjected": "Mois projetés",
+    "avgIncome": "Moy. revenus historiques",
+    "avgExpenses": "Moy. dépenses historiques",
+    "note": "Les projections sont calculées par régression linéaire pondérée (les mois récents pèsent davantage) combinée à un ajustement saisonnier (le même mois des années précédentes). Les valeurs projetées sont des estimations, pas des garanties.",
+    "projected": "proj.",
+    "marker": "Projection →"
+  },
+  "exports": {
+    "title": "Exportations",
+    "subtitle": "Exportez vos données financières en CSV ou PDF",
+    "request": "Demander un rapport",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "status": {
+      "pending": "En attente",
+      "processing": "En cours",
+      "completed": "Terminé",
+      "failed": "Échoué"
+    },
+    "empty": "Aucun rapport généré pour le moment",
+    "csv": "Exporter en CSV",
+    "pdf": "Exporter en PDF",
+    "period": "Période",
+    "csvHint": "Le fichier CSV sera généré en arrière-plan. Vous recevrez une notification lorsqu'il sera prêt à être téléchargé.",
+    "pdfHint": "Le PDF sera généré directement dans votre navigateur avec toutes les transactions de la période sélectionnée.",
+    "submit": "Demander",
+    "requesting": "Demande en cours...",
+    "generate": "Générer le PDF",
+    "generating": "Génération...",
+    "cardTitle": "Rapport — {{period}}",
+    "requestedOn": "Demandé le {{date}}",
+    "completedOn": "Terminé le {{date}}",
+    "downloadCsv": "Télécharger le CSV",
+    "removeTitle": "Supprimer le rapport",
+    "confirm": "Confirmer ?",
+    "confirmYes": "Oui",
+    "confirmNo": "Non",
+    "downloadError": "Erreur lors du téléchargement du rapport.",
+    "requested": "Rapport demandé ! Vous serez averti lorsqu'il sera prêt.",
+    "requestError": "Erreur lors de la demande du rapport. Veuillez réessayer.",
+    "removed": "Rapport supprimé avec succès.",
+    "removeError": "Erreur lors de la suppression du rapport.",
+    "ready": "Le rapport « {{fileName}} » est prêt !",
+    "viewReports": "Voir les rapports"
+  },
+  "columns": {
+    "period": "Période",
+    "income": "Revenus",
+    "expenses": "Dépenses",
+    "balance": "Solde",
+    "cumulative": "Cumulé",
+    "month": "Mois",
+    "category": "Catégorie",
+    "value": "Valeur",
+    "percentage": "%",
+    "transactions": "Transactions",
+    "tag": "Étiquette"
+  },
+  "series": {
+    "income": "Revenus",
+    "expenses": "Dépenses",
+    "cumulative": "Solde cumulé",
+    "balance": "Solde",
+    "projectedIncome": "Rev. projeté",
+    "projectedExpenses": "Dép. projetée"
+  },
+  "transactionsCount_one": "{{count}} transaction",
+  "transactionsCount_other": "{{count}} transactions",
+  "pdf": {
+    "appSubtitle": "Gestion financière personnelle",
+    "title": "Rapport financier",
+    "period": "{{month}} {{year}}",
+    "generatedOn": "Généré le {{date}}",
+    "summary": "Résumé de la période",
+    "byCategory": "Dépenses par catégorie",
+    "total": "Total",
+    "transactions": "Transactions de la période ({{count}})",
+    "date": "Date",
+    "description": "Description",
+    "status": "Statut",
+    "footer": "FinanceFlow — Rapport généré automatiquement le {{date}}"
+  }
 }

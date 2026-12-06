@@ -22,7 +22,3 @@ export function splitInstallments(total: number, count: number): number[] {
 export function isTotalEnoughFor(total: number, count: number): boolean {
   return Math.round(total * 100) >= count
 }
-
-export function formatBRL(value: number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
-}

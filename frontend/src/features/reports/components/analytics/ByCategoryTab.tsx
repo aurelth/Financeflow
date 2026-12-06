@@ -5,11 +5,10 @@ import {
 import { useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { ReportByCategoryDto, CategoryReportItemDto } from '../../types/analytics.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface Props { data: ReportByCategoryDto }
-
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 const FALLBACK_COLORS = [
   'var(--ff-chart-1)', 'var(--ff-chart-2)', 'var(--ff-chart-3)', 'var(--ff-chart-4)', 'var(--ff-chart-5)',
@@ -17,6 +16,8 @@ const FALLBACK_COLORS = [
 ]
 
 function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: number }) {
+  const { t } = useTranslation('reports')
+  const { formatCurrency, formatNumber } = useLocale()
   const [expanded, setExpanded] = useState(false)
   const color = item.categoryColor || FALLBACK_COLORS[index % FALLBACK_COLORS.length]
   const hasSubcategories = item.subcategories.length > 0
@@ -46,10 +47,10 @@ function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: numb
           {formatCurrency(item.amount)}
         </span>
         <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-          {item.percentage.toFixed(1)}%
+          {formatNumber(item.percentage, 1)}%
         </span>
         <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-          {item.transactionCount} transações
+          {t('transactionsCount', { count: item.transactionCount })}
         </span>
         <span className="flex justify-end" style={{ color: 'var(--ff-text-muted)' }}>
           {hasSubcategories && (expanded
@@ -77,10 +78,10 @@ function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: numb
             {formatCurrency(sub.amount)}
           </span>
           <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-            {sub.percentage.toFixed(1)}%
+            {formatNumber(sub.percentage, 1)}%
           </span>
           <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-            {sub.transactionCount} transações
+            {t('transactionsCount', { count: sub.transactionCount })}
           </span>
           <span />
         </div>
@@ -90,6 +91,8 @@ function CategoryRow({ item, index }: { item: CategoryReportItemDto; index: numb
 }
 
 export default function ByCategoryTab({ data }: Props) {
+  const { t } = useTranslation('reports')
+  const { formatCurrency, formatNumber } = useLocale()
   const isEmpty = data.categories.length === 0
 
   const pieData = data.categories.slice(0, 10).map((c, i) => ({
@@ -109,7 +112,7 @@ export default function ByCategoryTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Total Despesas
+            {t('byCategory.totalExpenses')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-expense)' }}>
             {formatCurrency(data.totalExpenses)}
@@ -120,7 +123,7 @@ export default function ByCategoryTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Total Receitas
+            {t('byCategory.totalIncome')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-income)' }}>
             {formatCurrency(data.totalIncome)}
@@ -134,7 +137,7 @@ export default function ByCategoryTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhuma transação no período seleccionado
+            {t('byCategory.empty')}
           </p>
         </div>
       ) : (
@@ -146,10 +149,10 @@ export default function ByCategoryTab({ data }: Props) {
           >
             <div className="mb-4">
               <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-                Distribuição por Categoria
+                {t('byCategory.title')}
               </h3>
               <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-                Top 10 categorias no período
+                {t('byCategory.subtitle')}
               </p>
             </div>
             <ResponsiveContainer width="100%" height={260}>
@@ -180,7 +183,7 @@ export default function ByCategoryTab({ data }: Props) {
                 />
                 <Legend
                   formatter={(value, entry) =>
-                    `${value} (${(entry?.payload as { percentage?: number } | undefined)?.percentage?.toFixed(1) ?? 0}%)`
+                    `${value} (${formatNumber((entry?.payload as { percentage?: number } | undefined)?.percentage ?? 0, 1)}%)`
                   }
                   wrapperStyle={{ fontSize: 11, color: 'var(--ff-text-muted)' }}
                 />
@@ -201,10 +204,10 @@ export default function ByCategoryTab({ data }: Props) {
                 color: 'var(--ff-text-muted)',
               }}
             >
-              <span>Categoria</span>
-              <span className="text-right">Valor</span>
-              <span className="text-right">%</span>
-              <span className="text-right">Transações</span>
+              <span>{t('columns.category')}</span>
+              <span className="text-right">{t('columns.value')}</span>
+              <span className="text-right">{t('columns.percentage')}</span>
+              <span className="text-right">{t('columns.transactions')}</span>
               <span />
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--ff-border)' }}>

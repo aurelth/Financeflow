@@ -1,7 +1,11 @@
 {
   "page": {
     "title": "Transações",
-    "subtitle": "Gerencie suas receitas e despesas"
+    "subtitle": "Registre e acompanhe suas receitas e despesas",
+    "transferBetweenAccounts": "Transferir entre contas",
+    "emptyTitle": "Nenhuma transação encontrada",
+    "emptyDescription": "Você ainda não tem transações no período selecionado. Crie sua primeira receita ou despesa.",
+    "emptyAction": "Criar primeira transação"
   },
   "fields": {
     "description": "Descrição",
@@ -13,7 +17,8 @@
     "subcategory": "Subcategoria",
     "tags": "Tags",
     "attachment": "Anexo",
-    "recurring": "Recorrente"
+    "recurring": "Recorrente",
+    "account": "Conta"
   },
   "types": {
     "income": "Receita",
@@ -26,27 +31,48 @@
   },
   "recurrence": {
     "none": "Sem recorrência",
-    "monthly": "Mensal"
+    "monthly": "Mensal",
+    "daily": "Diária",
+    "weekly": "Semanal",
+    "yearly": "Anual"
   },
   "actions": {
     "add": "Nova transação",
     "edit": "Editar transação",
-    "delete": "Eliminar transação",
-    "deleteConfirm": "Tem certeza que deseja eliminar esta transação?",
-    "deleteFuture": "Eliminar esta e futuras",
+    "delete": "Excluir transação",
+    "deleteConfirm": "Tem certeza que deseja excluir esta transação?",
+    "deleteFuture": "Excluir esta e futuras",
     "editFuture": "Atualizar esta e futuras"
   },
   "filters": {
     "all": "Todos",
     "income": "Receitas",
     "expenses": "Despesas",
-    "search": "Pesquisar transações..."
+    "search": "Pesquisar transações...",
+    "searchPlaceholder": "Pesquisar...",
+    "type": "Tipo",
+    "allTypes": "Todos os tipos",
+    "allStatuses": "Todos os status",
+    "allCategories": "Todas as categorias",
+    "dateFrom": "Data inicial",
+    "dateTo": "Data final",
+    "minAmount": "Valor mínimo",
+    "maxAmount": "Valor máximo",
+    "clear": "Limpar filtros"
   },
   "empty": "Nenhuma transação encontrada",
   "attachment": {
     "view": "Visualizar",
     "download": "Baixar",
-    "remove": "Remover"
+    "remove": "Remover",
+    "viewReceipt": "Ver comprovante",
+    "zoomOut": "Diminuir zoom",
+    "zoomIn": "Aumentar zoom",
+    "closePreview": "Fechar preview",
+    "previewUnavailable": "Pré-visualização não disponível para este tipo de arquivo.",
+    "downloadFile": "Baixar arquivo",
+    "sending": "Enviando...",
+    "add": "Adicionar anexo"
   },
   "quickEntry": {
     "button": "Lançar com IA",
@@ -121,6 +147,120 @@
     "varies": "valor variável",
     "confirm": "Confirmar",
     "dismiss": "Ignorar",
-    "confirmed": "Recorrência confirmada: {{count}} lançamento(s) agendado(s)."
+    "confirmed": "Recorrência confirmada: {{count}} lançamento(s) agendado(s).",
+    "confirmError": "Erro ao confirmar a recorrência. Tente novamente.",
+    "dismissError": "Erro ao ignorar a sugestão. Tente novamente.",
+    "restoreError": "Erro ao restaurar as sugestões. Tente novamente."
+  },
+  "form": {
+    "type": {
+      "income": "↑ Receita",
+      "expense": "↓ Despesa",
+      "transfer": "↔ Transfer."
+    },
+    "transferNotice": "Transferências entre contas não contam como receita nem despesa — são movimentações internas.",
+    "directionLabel": "Nesta conta, o dinheiro…",
+    "directionGroup": "Sentido da transferência",
+    "directionOut": "↗ Saiu",
+    "directionIn": "↙ Entrou",
+    "linkedHint": "Vinculada a {{account}}. Para mudar tipo, valor, conta ou sentido, desfaça o vínculo na lista de transações.",
+    "otherAccount": "outra conta",
+    "createHint": "Para criar as duas pontas de uma vez, use “Transferir entre contas”.",
+    "descriptionPlaceholder": "Ex: Almoço, Salário, Transferência...",
+    "looksLikeTransfer": "Esta parece uma transferência — clique para marcar",
+    "goalNotice": "🎯 Esta despesa será contabilizada no progresso da meta",
+    "noSubcategory": "Nenhuma",
+    "recurringToggle": "Transação recorrente",
+    "receipt": "Comprovante",
+    "receiptDefaultName": "comprovante",
+    "addReceipt": "Adicionar comprovante",
+    "replace": "Substituir",
+    "tagPlaceholder": "Adicionar tag...",
+    "propagate": {
+      "recurringTitle": "Editar transação recorrente",
+      "recurringBody": "Esta transação faz parte de um grupo recorrente. Como deseja aplicar as alterações?",
+      "only": "Apenas esta",
+      "onlyDesc": "Altera somente esta ocorrência. As futuras permanecem inalteradas.",
+      "future": "Esta e todas as futuras",
+      "futureDesc": "Aplica as alterações a todas as ocorrências futuras do grupo."
+    }
+  },
+  "delete": {
+    "recurringTitle": "Remover transação recorrente",
+    "recurringBody": "faz parte de um grupo recorrente. O que deseja remover?",
+    "onlyDesc": "Remove somente esta ocorrência. As futuras permanecem.",
+    "futureDesc": "Remove esta ocorrência e todas as próximas do grupo.",
+    "fallbackName": "Esta transação",
+    "fallbackNameLower": "esta transação",
+    "title": "Remover transação",
+    "confirmPrefix": "Tem certeza de que deseja remover",
+    "confirmSuffix": "? Esta ação não pode ser desfeita."
+  },
+  "batch": {
+    "bar": {
+      "label": "Ações em lote",
+      "selected_one": "{{count}} selecionada",
+      "selected_other": "{{count}} selecionadas",
+      "clear": "Limpar seleção"
+    },
+    "delete": {
+      "title_one": "Remover {{count}} transação",
+      "title_other": "Remover {{count}} transações",
+      "warning": "Esta ação não pode ser desfeita.",
+      "keepSeries": "Só as selecionadas saem: as demais ocorrências de recorrências e parcelas continuam.",
+      "unlinkNote": "O vínculo das transferências selecionadas é desfeito; a outra ponta fica sem par."
+    },
+    "edit": {
+      "title_one": "Editar {{count}} transação",
+      "title_other": "Editar {{count}} transações",
+      "hint": "Preencha só o que deseja alterar. Os campos em branco continuam como estão.",
+      "keep": "Não alterar",
+      "mixedTypes": "A seleção mistura receitas e despesas: os lançamentos de outro tipo ficam de fora.",
+      "onlyTransfers": "Transferências não têm categoria nem status alterados em lote. Só a conta pode mudar, e apenas nas que não têm par.",
+      "someTransfers": "Transferências ficam de fora de categoria e status, e só trocam de conta se não tiverem par."
+    },
+    "result": {
+      "update_one": "{{count}} transação atualizada.",
+      "update_other": "{{count}} transações atualizadas.",
+      "delete_one": "{{count}} transação removida.",
+      "delete_other": "{{count}} transações removidas.",
+      "skipped_one": "{{count}} transação ficou de fora:",
+      "skipped_other": "{{count}} transações ficaram de fora:"
+    }
+  },
+  "table": {
+    "empty": "Nenhuma transação encontrada.",
+    "selectAll": "Selecionar todos da página",
+    "selectAllAria": "Selecionar todas as transações da página",
+    "selectRow": "Selecionar {{name}}",
+    "rowFallback": "transação",
+    "actions": "Ações",
+    "transfer": "Transferência",
+    "directionTo": "para {{account}}",
+    "directionFrom": "de {{account}}",
+    "unpaired": "sem par",
+    "unlink": "Desfazer vínculo da transferência",
+    "unlinkAria": "Desfazer vínculo: {{name}}",
+    "transferFallback": "transferência"
+  },
+  "categorySelect": {
+    "placeholder": "Selecionar categoria",
+    "search": "Pesquisar...",
+    "empty": "Nenhuma categoria encontrada."
+  },
+  "toast": {
+    "created": "Transação criada com sucesso!",
+    "createError": "Erro ao criar transação. Tente novamente.",
+    "updated": "Transação atualizada com sucesso!",
+    "updateError": "Erro ao atualizar transação. Tente novamente.",
+    "removed": "Transação removida com sucesso!",
+    "removeError": "Erro ao remover transação. Tente novamente.",
+    "batchUpdateError": "Erro ao atualizar as transações. Tente novamente.",
+    "batchDeleteError": "Erro ao remover as transações. Tente novamente.",
+    "cancelPurchaseError": "Erro ao cancelar a compra parcelada. Tente novamente.",
+    "attachmentSent": "Anexo enviado com sucesso!",
+    "attachmentError": "Erro ao enviar anexo. Tente novamente.",
+    "receiptRemoved": "Comprovante removido com sucesso!",
+    "receiptRemoveError": "Erro ao remover comprovante. Tente novamente."
   }
 }

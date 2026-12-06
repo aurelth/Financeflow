@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import AdminDashboardPage from '@/features/admin/pages/AdminDashboardPage'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('@/features/admin/api/useAdmin', () => ({
   useAdminMetrics: () => ({
     data: {

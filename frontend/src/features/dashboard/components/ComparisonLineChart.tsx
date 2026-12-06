@@ -3,38 +3,34 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts'
 import type { PeriodData } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface ComparisonLineChartProps {
   periods: PeriodData[]
 }
 
-const MONTHS = [
-  'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
-]
-
 const PERIOD_COLORS = ['var(--ff-scheduled)', 'var(--ff-income)', 'var(--ff-pending)']
 
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
 export default function ComparisonLineChart({ periods }: ComparisonLineChartProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatCurrencyCompact, formatMonthShort } = useLocale()
   const chartData = [
     {
-      metric: 'Receitas',
-      ...Object.fromEntries(periods.map(p => [`${MONTHS[p.month - 1]}/${p.year}`, p.totalIncome])),
+      metric: t('comparison.metrics.income'),
+      ...Object.fromEntries(periods.map(p => [`${formatMonthShort(p.month)}/${p.year}`, p.totalIncome])),
     },
     {
-      metric: 'Despesas',
-      ...Object.fromEntries(periods.map(p => [`${MONTHS[p.month - 1]}/${p.year}`, p.totalExpenses])),
+      metric: t('comparison.metrics.expenses'),
+      ...Object.fromEntries(periods.map(p => [`${formatMonthShort(p.month)}/${p.year}`, p.totalExpenses])),
     },
     {
-      metric: 'Saldo',
-      ...Object.fromEntries(periods.map(p => [`${MONTHS[p.month - 1]}/${p.year}`, p.balance])),
+      metric: t('comparison.metrics.balance'),
+      ...Object.fromEntries(periods.map(p => [`${formatMonthShort(p.month)}/${p.year}`, p.balance])),
     },
   ]
 
-  const periodLabels = periods.map(p => `${MONTHS[p.month - 1]}/${p.year}`)
+  const periodLabels = periods.map(p => `${formatMonthShort(p.month)}/${p.year}`)
 
   return (
     <div
@@ -43,10 +39,10 @@ export default function ComparisonLineChart({ periods }: ComparisonLineChartProp
     >
       <div className="mb-4">
         <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-          Evolução entre Períodos
+          {t('comparison.evolutionChart')}
         </h3>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Receitas, despesas e saldo por período
+          {t('comparison.evolutionSubtitle')}
         </p>
       </div>
 
@@ -60,7 +56,7 @@ export default function ComparisonLineChart({ periods }: ComparisonLineChartProp
             tickLine={false}
           />
           <YAxis
-            tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
+            tickFormatter={formatCurrencyCompact}
             tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}

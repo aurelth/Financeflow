@@ -25,20 +25,16 @@ export interface PeriodBounds {
   max: string
 }
 
-const MONTH_NAMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-
 /** A API manda a data sem fuso ('2026-10-05T00:00:00'): o dia vem direto da string, sem converter. */
 export function dayOf(date: string): string {
   return date.slice(0, 10)
 }
 
-export function monthLabel(key: string): string {
-  const [year, month] = key.split('-')
-  return `${MONTH_NAMES[Number(month) - 1] ?? month}/${year}`
-}
-
-/** Meses presentes nas datas, em ordem cronológica, com a quantidade de linhas de cada um. */
-export function listMonths(dates: string[]): PeriodMonth[] {
+/**
+ * Meses presentes nas datas, em ordem cronológica, com a quantidade de linhas de cada um.
+ * O rótulo ('Out/2026') é montado por quem chama, no idioma do usuário.
+ */
+export function listMonths(dates: string[], labelOf: (key: string) => string): PeriodMonth[] {
   const counts = new Map<string, number>()
   for (const date of dates) {
     const key = dayOf(date).slice(0, 7)
@@ -47,7 +43,7 @@ export function listMonths(dates: string[]): PeriodMonth[] {
 
   return [...counts.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, count]) => ({ key, label: monthLabel(key), count }))
+    .map(([key, count]) => ({ key, label: labelOf(key), count }))
 }
 
 export function dateBounds(dates: string[]): PeriodBounds | null {

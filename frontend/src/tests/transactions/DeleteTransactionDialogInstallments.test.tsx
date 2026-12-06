@@ -6,6 +6,8 @@ import DeleteTransactionDialog from '@/features/transactions/components/DeleteTr
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType, type Transaction } from '@/features/transactions/types/transaction.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 vi.mock('@/features/transactions/api/useTransactions', () => ({
@@ -35,9 +37,9 @@ describe('DeleteTransactionDialog — parcela', () => {
   it('oferece as opções de parcela, não as de recorrência', () => {
     renderDialog()
 
-    expect(screen.getByText('installments.deleteTitle')).toBeInTheDocument()
-    expect(screen.getByText('installments.deleteOnly')).toBeInTheDocument()
-    expect(screen.getByText('installments.deleteFuture')).toBeInTheDocument()
+    expect(screen.getByText('Remover parcela')).toBeInTheDocument()
+    expect(screen.getByText('Apenas esta parcela')).toBeInTheDocument()
+    expect(screen.getByText('Esta e as seguintes')).toBeInTheDocument()
     expect(screen.queryByText('Remover transação recorrente')).not.toBeInTheDocument()
     expect(screen.queryByText('Esta e todas as futuras')).not.toBeInTheDocument()
   })
@@ -45,7 +47,7 @@ describe('DeleteTransactionDialog — parcela', () => {
   it('"apenas esta parcela" remove só ela (deleteFuture=false)', async () => {
     renderDialog()
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /installments\.deleteOnly/ }))
+    await userEvent.setup().click(screen.getByRole('button', { name: /apenas esta parcela/i }))
 
     expect(mockMutate).toHaveBeenCalledWith({ id: 'tx-p2', deleteFuture: false }, expect.any(Object))
   })
@@ -53,7 +55,7 @@ describe('DeleteTransactionDialog — parcela', () => {
   it('"esta e as seguintes" remove também as seguintes (deleteFuture=true)', async () => {
     renderDialog()
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /installments\.deleteFuture/ }))
+    await userEvent.setup().click(screen.getByRole('button', { name: /esta e as seguintes/i }))
 
     expect(mockMutate).toHaveBeenCalledWith({ id: 'tx-p2', deleteFuture: true }, expect.any(Object))
   })

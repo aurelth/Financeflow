@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ReportsPage from '@/features/reports/pages/ReportsPage'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 // ── Mocks de dados ────────────────────────────────────────────────────────────
 
 const mockCashFlow = {
@@ -122,7 +124,7 @@ describe('ReportsPage', () => {
         expect(screen.getByText('Resumo Anual')).toBeInTheDocument()
         expect(screen.getByText('Por Categoria')).toBeInTheDocument()
         expect(screen.getByText('Por Tag')).toBeInTheDocument()
-        expect(screen.getByText('Projecções')).toBeInTheDocument()
+        expect(screen.getByText('Projeções')).toBeInTheDocument()
     })
 
     it('deve mostrar a tab Fluxo de Caixa por defeito', () => {
@@ -207,11 +209,11 @@ describe('ReportsPage', () => {
         renderPage()
         const user = userEvent.setup()
 
-        await user.click(screen.getByText('Projecções'))
+        await user.click(screen.getByText('Projeções'))
 
         await waitFor(() => {
             expect(screen.getByText('Meses analisados')).toBeInTheDocument()
-            expect(screen.getByText('Meses projectados')).toBeInTheDocument()
+            expect(screen.getByText('Meses projetados')).toBeInTheDocument()
         })
     })
 
@@ -219,7 +221,7 @@ describe('ReportsPage', () => {
         renderPage()
         const user = userEvent.setup()
 
-        await user.click(screen.getByText('Projecções'))
+        await user.click(screen.getByText('Projeções'))
 
         await waitFor(() => {
             expect(screen.getByText(/regressão linear ponderada/i)).toBeInTheDocument()
@@ -249,7 +251,7 @@ describe('ReportsPage', () => {
         renderPage()
         const user = userEvent.setup()
 
-        await user.click(screen.getByText('Projecções'))
+        await user.click(screen.getByText('Projeções'))
 
         await waitFor(() => {
             expect(screen.queryByText('De')).not.toBeInTheDocument()
@@ -270,7 +272,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'Conta' }), 'acc-2')
 
             await waitFor(() => {
                 expect(lastParams(mockUseCashFlow).accountId).toBe('acc-2')
@@ -281,7 +283,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-1')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'Conta' }), 'acc-1')
             await user.click(screen.getByText('Por Categoria'))
             await user.click(screen.getByText('Por Tag'))
 
@@ -295,7 +297,7 @@ describe('ReportsPage', () => {
             renderPage()
             const user = userEvent.setup()
 
-            await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+            await chooseOption(user, screen.getByRole('combobox', { name: 'Conta' }), 'acc-2')
 
             await waitFor(() => {
                 const annual = mockUseAnnualSummary.mock.calls[mockUseAnnualSummary.mock.calls.length - 1]
@@ -307,7 +309,7 @@ describe('ReportsPage', () => {
         it('deve voltar a consultar todas as contas ao limpar o filtro', async () => {
             renderPage()
             const user = userEvent.setup()
-            const select = screen.getByRole('combobox', { name: 'select.label' })
+            const select = screen.getByRole('combobox', { name: 'Conta' })
 
             await chooseOption(user, select, 'acc-2')
             await chooseOption(user, select, '')

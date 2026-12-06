@@ -1,12 +1,139 @@
 {
-  "page": { "title": "Informes", "subtitle": "Analiza tus finanzas en detalle" },
-  "tabs": { "cashFlow": "Flujo de caja", "annual": "Resumen anual", "byCategory": "Por categoría", "byTag": "Por etiqueta", "projections": "Proyecciones" },
-  "filters": { "from": "Desde", "to": "Hasta", "groupBy": "Agrupar por", "day": "Día", "month": "Mes", "all": "Todos", "income": "Ingresos", "expenses": "Gastos" },
-  "cashFlow": { "title": "Flujo de caja", "subtitle": "Ingresos y gastos por período", "totalIncome": "Total ingresos", "totalExpenses": "Total gastos", "netBalance": "Saldo neto" },
-  "annual": { "title": "Resumen anual", "subtitle": "Ingresos y gastos mensuales", "averageMonthly": "Media mensual" },
-  "byCategory": { "title": "Distribución por categoría", "subtitle": "Top 10 categorías en el período", "totalExpenses": "Total gastos", "totalIncome": "Total ingresos" },
-  "byTag": { "title": "Distribución por etiqueta", "subtitle": "Top 15 etiquetas en el período", "total": "Total por etiquetas" },
-  "projections": { "title": "Historial + Proyección", "subtitle": "Barras sólidas = historial real · Barras punteadas = proyección", "monthsAnalysed": "Meses analizados", "monthsProjected": "Meses proyectados", "avgIncome": "Media ingresos histórica", "avgExpenses": "Media gastos histórica", "note": "Las proyecciones se calculan usando regresión lineal ponderada combinada con ajuste estacional.", "projected": "proy." },
-  "exports": { "title": "Exportaciones", "subtitle": "Exporta tus datos financieros", "request": "Solicitar informe", "download": "Descargar", "delete": "Eliminar", "status": { "pending": "Pendiente", "processing": "Procesando", "completed": "Completado", "failed": "Fallido" }, "empty": "No se encontraron informes" },
-  "columns": { "period": "Período", "income": "Ingresos", "expenses": "Gastos", "balance": "Saldo", "cumulative": "Acumulado", "month": "Mes", "category": "Categoría", "value": "Valor", "percentage": "%", "transactions": "Transacciones", "tag": "Etiqueta" }
+  "page": {
+    "title": "Informes",
+    "subtitle": "Analiza tus finanzas en detalle"
+  },
+  "tabs": {
+    "cashFlow": "Flujo de caja",
+    "annual": "Resumen anual",
+    "byCategory": "Por categoría",
+    "byTag": "Por etiqueta",
+    "projections": "Proyecciones"
+  },
+  "filters": {
+    "from": "Desde",
+    "to": "Hasta",
+    "groupBy": "Agrupar por",
+    "day": "Día",
+    "month": "Mes",
+    "all": "Todos",
+    "income": "Ingresos",
+    "expenses": "Gastos"
+  },
+  "cashFlow": {
+    "title": "Flujo de caja",
+    "subtitle": "Ingresos y gastos por período",
+    "totalIncome": "Total ingresos",
+    "totalExpenses": "Total gastos",
+    "netBalance": "Saldo neto",
+    "subtitleDay": "Ingresos y gastos por día con saldo acumulado",
+    "subtitleMonth": "Ingresos y gastos por mes con saldo acumulado"
+  },
+  "annual": {
+    "title": "Resumen anual",
+    "subtitle": "Ingresos y gastos mensuales",
+    "averageMonthly": "Media mensual",
+    "titleYear": "Resumen anual {{year}}",
+    "annualBalance": "Saldo anual",
+    "averageHint": "{{income}} ing / {{expenses}} gas"
+  },
+  "byCategory": {
+    "title": "Distribución por categoría",
+    "subtitle": "Top 10 categorías en el período",
+    "totalExpenses": "Total gastos",
+    "totalIncome": "Total ingresos",
+    "empty": "No hay transacciones en el período seleccionado"
+  },
+  "byTag": {
+    "title": "Distribución por etiqueta",
+    "subtitle": "Top 15 etiquetas en el período",
+    "total": "Total por etiquetas",
+    "empty": "No hay transacciones con etiquetas en el período seleccionado"
+  },
+  "projections": {
+    "title": "Historial + Proyección",
+    "subtitle": "Barras sólidas = historial real · Barras punteadas = proyección",
+    "monthsAnalysed": "Meses analizados",
+    "monthsProjected": "Meses proyectados",
+    "avgIncome": "Media ingresos histórica",
+    "avgExpenses": "Media gastos histórica",
+    "note": "Las proyecciones se calculan con regresión lineal ponderada (los meses recientes pesan más) combinada con ajuste estacional (el mismo mes de años anteriores). Los valores proyectados son estimaciones, no garantías.",
+    "projected": "proy.",
+    "marker": "Proyección →"
+  },
+  "exports": {
+    "title": "Exportaciones",
+    "subtitle": "Exporta tus datos financieros en CSV o PDF",
+    "request": "Solicitar informe",
+    "download": "Descargar",
+    "delete": "Eliminar",
+    "status": {
+      "pending": "Pendiente",
+      "processing": "Procesando",
+      "completed": "Completado",
+      "failed": "Fallido"
+    },
+    "empty": "Todavía no se ha generado ningún informe",
+    "csv": "Exportar CSV",
+    "pdf": "Exportar PDF",
+    "period": "Período",
+    "csvHint": "El archivo CSV se generará en segundo plano. Recibirás una notificación cuando esté listo para descargar.",
+    "pdfHint": "El PDF se generará directamente en tu navegador con todas las transacciones del período seleccionado.",
+    "submit": "Solicitar",
+    "requesting": "Solicitando...",
+    "generate": "Generar PDF",
+    "generating": "Generando...",
+    "cardTitle": "Informe — {{period}}",
+    "requestedOn": "Solicitado el {{date}}",
+    "completedOn": "Completado el {{date}}",
+    "downloadCsv": "Descargar CSV",
+    "removeTitle": "Eliminar informe",
+    "confirm": "¿Confirmar?",
+    "confirmYes": "Sí",
+    "confirmNo": "No",
+    "downloadError": "Error al descargar el informe.",
+    "requested": "¡Informe solicitado! Se te avisará cuando esté listo.",
+    "requestError": "Error al solicitar el informe. Inténtalo de nuevo.",
+    "removed": "Informe eliminado con éxito.",
+    "removeError": "Error al eliminar el informe.",
+    "ready": "¡El informe \"{{fileName}}\" está listo!",
+    "viewReports": "Ver informes"
+  },
+  "columns": {
+    "period": "Período",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "balance": "Saldo",
+    "cumulative": "Acumulado",
+    "month": "Mes",
+    "category": "Categoría",
+    "value": "Valor",
+    "percentage": "%",
+    "transactions": "Transacciones",
+    "tag": "Etiqueta"
+  },
+  "series": {
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "cumulative": "Saldo acumulado",
+    "balance": "Saldo",
+    "projectedIncome": "Ing. proyectado",
+    "projectedExpenses": "Gas. proyectado"
+  },
+  "transactionsCount_one": "{{count}} transacción",
+  "transactionsCount_other": "{{count}} transacciones",
+  "pdf": {
+    "appSubtitle": "Gestión financiera personal",
+    "title": "Informe financiero",
+    "period": "{{month}} de {{year}}",
+    "generatedOn": "Generado el {{date}}",
+    "summary": "Resumen del período",
+    "byCategory": "Gastos por categoría",
+    "total": "Total",
+    "transactions": "Transacciones del período ({{count}})",
+    "date": "Fecha",
+    "description": "Descripción",
+    "status": "Estado",
+    "footer": "FinanceFlow — Informe generado automáticamente el {{date}}"
+  }
 }

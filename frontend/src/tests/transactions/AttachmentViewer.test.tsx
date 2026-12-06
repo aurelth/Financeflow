@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import AttachmentViewer from '@/features/transactions/components/AttachmentViewer'
 import api from '@/lib/axios'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 // Mock do axios
 vi.mock('@/lib/axios', () => ({
   default: {

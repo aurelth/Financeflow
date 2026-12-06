@@ -1,5 +1,7 @@
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import type { PeriodData } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface PeriodSummaryCardsProps {
   periods: PeriodData[]
@@ -27,11 +29,6 @@ const PERIOD_STYLES = [
   },
 ]
 
-const MONTHS = [
-  'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
-]
-
 function VariationBadge({ value }: { value: number | null }) {
   if (value === null) return null
   const isPositive = value > 0
@@ -57,6 +54,8 @@ function calcVariation(current: number, previous: number): number | null {
 }
 
 export default function PeriodSummaryCards({ periods }: PeriodSummaryCardsProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatMonthShort } = useLocale()
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
       {periods.map((period, index) => {
@@ -75,27 +74,27 @@ export default function PeriodSummaryCards({ periods }: PeriodSummaryCardsProps)
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: s.dot }} />
               <span className="text-sm font-semibold" style={{ color: s.text }}>
-                {MONTHS[period.month - 1]} {period.year}
+                {formatMonthShort(period.month)} {period.year}
               </span>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Receitas</span>
+                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('summary.income')}</span>
                 <div className="flex items-center gap-2">
                   <VariationBadge value={incomeVar} />
                   <span className="text-sm font-semibold" style={{ color: 'var(--ff-income)' }}>
-                    {period.totalIncome.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                    {formatCurrency(period.totalIncome)}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Despesas</span>
+                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('summary.expenses')}</span>
                 <div className="flex items-center gap-2">
                   <VariationBadge value={expensesVar} />
                   <span className="text-sm font-semibold" style={{ color: 'var(--ff-expense)' }}>
-                    {period.totalExpenses.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                    {formatCurrency(period.totalExpenses)}
                   </span>
                 </div>
               </div>
@@ -103,14 +102,14 @@ export default function PeriodSummaryCards({ periods }: PeriodSummaryCardsProps)
               <div className="h-px" style={{ background: 'var(--ff-border)' }} />
 
               <div className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Saldo</span>
+                <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('summary.balance')}</span>
                 <div className="flex items-center gap-2">
                   <VariationBadge value={balanceVar} />
                   <span
                     className="text-sm font-bold"
                     style={{ color: period.balance >= 0 ? 'var(--ff-text-primary)' : 'var(--ff-expense)' }}
                   >
-                    {period.balance.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                    {formatCurrency(period.balance)}
                   </span>
                 </div>
               </div>

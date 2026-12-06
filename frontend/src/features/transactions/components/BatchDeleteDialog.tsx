@@ -1,4 +1,5 @@
 import { Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { resolveType } from '@/lib/enumUtils'
 import { useBatchDeleteTransactions } from '../api/useTransactions'
@@ -11,6 +12,7 @@ interface BatchDeleteDialogProps {
 }
 
 export default function BatchDeleteDialog({ transactions, onClose, onDone }: BatchDeleteDialogProps) {
+  const { t } = useTranslation('transactions')
   const batchDelete = useBatchDeleteTransactions()
 
   const count         = transactions.length
@@ -41,19 +43,19 @@ export default function BatchDeleteDialog({ transactions, onClose, onDone }: Bat
         </div>
 
         <h2 id="batch-delete-title" className="mb-1 text-lg font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Remover {count} {count === 1 ? 'transação' : 'transações'}
+          {t('batch.delete.title', { count })}
         </h2>
         <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-          Esta ação não pode ser desfeita.
+          {t('batch.delete.warning')}
         </p>
 
         {(hasSeries || hasLinkedPair) && (
           <ul className="mt-3 list-disc space-y-1 pl-5 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
             {hasSeries && (
-              <li>Só as selecionadas saem: as demais ocorrências de recorrências e parcelas continuam.</li>
+              <li>{t('batch.delete.keepSeries')}</li>
             )}
             {hasLinkedPair && (
-              <li>O vínculo das transferências selecionadas é desfeito; a outra ponta fica sem par.</li>
+              <li>{t('batch.delete.unlinkNote')}</li>
             )}
           </ul>
         )}
@@ -65,7 +67,7 @@ export default function BatchDeleteDialog({ transactions, onClose, onDone }: Bat
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-medium"
             style={{ border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             type="button"
@@ -74,7 +76,7 @@ export default function BatchDeleteDialog({ transactions, onClose, onDone }: Bat
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
             style={{ background: 'var(--ff-expense)', color: 'var(--ff-on-expense)' }}
           >
-            {batchDelete.isPending ? 'Removendo...' : 'Remover'}
+            {batchDelete.isPending ? t('common:actions.removing') : t('common:actions.remove')}
           </button>
         </div>
       </div>

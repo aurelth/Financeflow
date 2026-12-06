@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { useAuthStore }   from '@/store/authStore'
-import { formatCurrency, formatDate, formatDateTime, formatMonthYear, formatNumber } from '@/lib/format'
+import {
+  formatCurrency, formatCurrencyCompact, formatDate, formatDateTime,
+  formatMonthName, formatMonthShort, formatMonthYear, formatNumber, getCurrencySymbol,
+} from '@/lib/format'
 import type { SupportedLanguage } from '@/lib/i18n'
 
 export function useLocale() {
@@ -13,8 +16,15 @@ export function useLocale() {
   return {
     language,
     currency,
-    formatCurrency: (value: number) =>
-      formatCurrency(value, language, currency),
+    currencySymbol: getCurrencySymbol(currency, language),
+    formatCurrency: (value: number, fractionDigits?: number) =>
+      formatCurrency(value, language, currency, fractionDigits),
+    formatCurrencyCompact: (value: number) =>
+      formatCurrencyCompact(value, language, currency),
+    formatMonthName: (month: number) =>
+      formatMonthName(month, language),
+    formatMonthShort: (month: number) =>
+      formatMonthShort(month, language),
     formatDate: (date: string | Date) =>
       formatDate(date, language),
     formatDateTime: (date: string | Date) =>

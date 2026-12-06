@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ComparisonPage from '@/features/dashboard/pages/ComparisonPage'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockPeriodComparison = {
   periods: [
     { month: 2, year: 2026, totalIncome: 4500, totalExpenses: 2500, balance: 2000 },
@@ -127,7 +129,7 @@ describe('ComparisonPage', () => {
       renderPage()
       const user = userEvent.setup()
 
-      await chooseOption(user, screen.getByRole('combobox', { name: 'select.label' }), 'acc-2')
+      await chooseOption(user, screen.getByRole('combobox', { name: 'Conta' }), 'acc-2')
 
       await waitFor(() => {
         expect(lastQuery().accountId).toBe('acc-2')

@@ -1,0 +1,22 @@
+{
+  "title": "Notifications",
+  "new_one": "{{count}} nouvelle",
+  "new_other": "{{count}} nouvelles",
+  "markAll": "Tout marquer",
+  "markAsRead": "Marquer comme lue",
+  "empty": "Aucune notification",
+  "types": {
+    "BudgetCritical": "Critique",
+    "BudgetWarning": "Avertissement",
+    "TransactionDueTomorrow": "Échéance demain",
+    "TransactionDueIn3Days": "Échéance dans 3 jours",
+    "TransactionDueToday": "Échéance aujourd'hui",
+    "TransactionOverdue": "En retard",
+    "WeeklySummary": "Résumé hebdomadaire",
+    "default": "Notification"
+  },
+  "toast": {
+    "markError": "Erreur lors du marquage de la notification comme lue.",
+    "markAllError": "Erreur lors du marquage de toutes les notifications comme lues."
+  }
+}

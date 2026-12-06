@@ -4,14 +4,10 @@ import {
 } from 'recharts'
 import type { ReportByTagDto } from '../../types/analytics.types'
 import { Cell } from 'recharts'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface Props { data: ReportByTagDto }
-
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
-const formatK = (v: number) =>
-  Math.abs(v) >= 1000 ? `R$ ${(v / 1000).toFixed(0)}k` : `R$ ${v.toFixed(0)}`
 
 const TAG_COLORS = [
   'var(--ff-chart-1)', 'var(--ff-chart-2)', 'var(--ff-chart-3)', 'var(--ff-chart-4)', 'var(--ff-chart-5)',
@@ -19,11 +15,13 @@ const TAG_COLORS = [
 ]
 
 export default function ByTagTab({ data }: Props) {
+  const { t } = useTranslation('reports')
+  const { formatCurrency, formatCurrencyCompact: formatK, formatNumber } = useLocale()
   const isEmpty = data.tags.length === 0
 
-  const chartData = data.tags.slice(0, 15).map(t => ({
-    name:  t.tag,
-    Valor: t.amount,
+  const chartData = data.tags.slice(0, 15).map(item => ({
+    name:   item.tag,
+    amount: item.amount,
   }))
 
   return (
@@ -35,7 +33,7 @@ export default function ByTagTab({ data }: Props) {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-          Total por Tags
+          {t('byTag.total')}
         </p>
         <p className="text-lg font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
           {formatCurrency(data.totalAmount)}
@@ -48,7 +46,7 @@ export default function ByTagTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhuma transação com tags no período seleccionado
+            {t('byTag.empty')}
           </p>
         </div>
       ) : (
@@ -60,10 +58,10 @@ export default function ByTagTab({ data }: Props) {
           >
             <div className="mb-4">
               <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-                Distribuição por Tag
+                {t('byTag.title')}
               </h3>
               <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-                Top 15 tags no período
+                {t('byTag.subtitle')}
               </p>
             </div>
             <ResponsiveContainer width="100%" height={Math.max(200, chartData.length * 40)}>
@@ -98,7 +96,7 @@ export default function ByTagTab({ data }: Props) {
                   }}
                   formatter={(value) => [formatCurrency(Number(value))]}
                 />
-                <Bar dataKey="Valor" radius={[0, 4, 4, 0]} maxBarSize={24}>
+                <Bar dataKey="amount" name={t('columns.value')} radius={[0, 4, 4, 0]} maxBarSize={24}>
                   {chartData.map((_, i) => (
                     <Cell key={i} fill={TAG_COLORS[i % TAG_COLORS.length]} />
                   ))}
@@ -120,15 +118,15 @@ export default function ByTagTab({ data }: Props) {
                 color: 'var(--ff-text-muted)',
               }}
             >
-              <span>Tag</span>
-              <span className="text-right">Valor</span>
-              <span className="text-right">%</span>
-              <span className="text-right">Transações</span>
+              <span>{t('columns.tag')}</span>
+              <span className="text-right">{t('columns.value')}</span>
+              <span className="text-right">{t('columns.percentage')}</span>
+              <span className="text-right">{t('columns.transactions')}</span>
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--ff-border)' }}>
-              {data.tags.map((t, i) => (
+              {data.tags.map((item, i) => (
                 <div
-                  key={t.tag}
+                  key={item.tag}
                   className="grid px-4 py-3 text-sm"
                   style={{
                     gridTemplateColumns: '1fr 1fr 1fr 1fr',
@@ -140,16 +138,16 @@ export default function ByTagTab({ data }: Props) {
                       className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                       style={{ background: TAG_COLORS[i % TAG_COLORS.length] }}
                     />
-                    <span style={{ color: 'var(--ff-text-primary)' }}>{t.tag}</span>
+                    <span style={{ color: 'var(--ff-text-primary)' }}>{item.tag}</span>
                   </div>
                   <span className="text-right" style={{ color: 'var(--ff-text-primary)' }}>
-                    {formatCurrency(t.amount)}
+                    {formatCurrency(item.amount)}
                   </span>
                   <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-                    {t.percentage.toFixed(1)}%
+                    {formatNumber(item.percentage, 1)}%
                   </span>
                   <span className="text-right" style={{ color: 'var(--ff-text-muted)' }}>
-                    {t.transactionCount} transações
+                    {t('transactionsCount', { count: item.transactionCount })}
                   </span>
                 </div>
               ))}

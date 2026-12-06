@@ -5,6 +5,8 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import GoalsPage from "@/features/goals/pages/GoalsPage";
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockCreateGoal = vi.fn();
 const mockUpdateGoal = vi.fn();
 const mockDeleteGoal = vi.fn();
@@ -194,7 +196,7 @@ describe("GoalsPage", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/Nenhuma contribuição registada ainda/i),
+        screen.getByText(/Nenhuma contribuição registrada ainda/i),
       ).toBeInTheDocument();
     });
   });

@@ -1,11 +1,56 @@
 {
-  "page": { "title": "Budgets", "subtitle": "Control your spending by category" },
-  "fields": { "category": "Category", "limit": "Limit", "spent": "Spent", "remaining": "Remaining", "period": "Period" },
+  "page": {
+    "title": "Budgets",
+    "subtitle": "Set monthly limits per category and track your spending"
+  },
+  "fields": {
+    "category": "Category",
+    "limit": "Limit",
+    "spent": "Spent",
+    "remaining": "Remaining",
+    "period": "Period"
+  },
   "actions": {
-    "add": "New budget", "edit": "Edit budget", "delete": "Delete budget",
+    "add": "New budget",
+    "edit": "Edit budget",
+    "delete": "Remove budget",
     "deleteConfirm": "Are you sure you want to delete this budget?"
   },
-  "status": { "ok": "Within limit", "warning": "Warning", "exceeded": "Limit exceeded" },
+  "status": {
+    "ok": "Within limit",
+    "warning": "Warning",
+    "exceeded": "Limit exceeded"
+  },
   "empty": "No budgets found",
-  "summary": { "total": "Total budgeted", "spent": "Total spent", "remaining": "Total remaining" }
+  "summary": {
+    "total": "Total budgeted",
+    "spent": "Total spent",
+    "remaining": "Total remaining"
+  },
+  "card": {
+    "used": "{{percentage}}% used",
+    "limitReached": "⚠️ Limit reached!",
+    "nearLimit": "🔔 Heads up: 80% of the limit reached"
+  },
+  "form": {
+    "category": "Expense category",
+    "limit": "Monthly limit ({{currency}})"
+  },
+  "delete": {
+    "title": "Remove budget",
+    "message": "Are you sure you want to remove the budget for \"{{category}}\" for {{period}}? This action cannot be undone."
+  },
+  "emptyState": {
+    "title": "No budget set",
+    "description": "There are no budgets for {{period}} yet. Set limits per category to keep your spending under control.",
+    "action": "Create first budget"
+  },
+  "toast": {
+    "created": "Budget created successfully!",
+    "updated": "Budget updated successfully!",
+    "removed": "Budget removed successfully!",
+    "createError": "Error creating budget. Please try again.",
+    "updateError": "Error updating budget. Please try again.",
+    "removeError": "Error removing budget. Please try again."
+  }
 }

@@ -1,7 +1,10 @@
 {
   "page": {
     "title": "Importer un relevé",
-    "subtitle": "Importez vos relevés bancaires en OFX ou CSV"
+    "subtitle": "Importez vos relevés bancaires en OFX ou CSV",
+    "refresh": "Actualiser",
+    "newFile": "Nouveau fichier",
+    "formatLabel": "Format du fichier"
   },
   "upload": {
     "drag": "Faites glisser le fichier OFX ici",
@@ -9,7 +12,9 @@
     "browse": "sélectionnez un fichier",
     "onlyOFX": "Seuls les fichiers .ofx sont pris en charge.",
     "send": "Envoyer",
-    "selected": "Fichier sélectionné"
+    "selected": "Fichier sélectionné",
+    "clickToSelect": "ou cliquez pour sélectionner",
+    "sending": "Envoi en cours..."
   },
   "history": {
     "title": "Historique des importations",
@@ -41,7 +46,97 @@
     "value": "Valeur",
     "duplicate": "Doublon",
     "noCategory": "Sans catégorie",
-    "learnedSuggestion": "Apprise de vos imports"
+    "learnedSuggestion": "Apprise de vos imports",
+    "confirmBlocked": "Choisissez la catégorie des lignes sélectionnées ou désélectionnez-les",
+    "importing": "Importation...",
+    "recordsFound_one": "{{count}} transaction trouvée",
+    "recordsFound_other": "{{count}} transactions trouvées",
+    "targetAccount": "Compte de destination",
+    "duplicatesDetected_one": "{{count}} doublon détecté",
+    "duplicatesDetected_other": "{{count}} doublons détectés",
+    "processing": "Traitement du fichier et recherche de doublons...",
+    "failed": "Impossible de traiter ce fichier. Envoyez-le à nouveau.",
+    "emptyFile": "Aucune transaction trouvée dans ce fichier",
+    "toast": {
+      "selectOne": "Sélectionnez au moins une transaction à importer.",
+      "chooseCategories": "Choisissez la catégorie de toutes les lignes sélectionnées.",
+      "imported_one": "{{count}} transaction importée avec succès !",
+      "imported_other": "{{count}} transactions importées avec succès !",
+      "fixRows": "Certaines lignes doivent être corrigées. Corrigez les lignes en surbrillance.",
+      "confirmError": "Erreur lors de la confirmation de l'importation. Veuillez réessayer.",
+      "accountChanged": "Compte modifié. Doublons revérifiés.",
+      "accountChangeError": "Impossible de changer le compte."
+    },
+    "of": "sur",
+    "summary": {
+      "importAnyway_one": "(+ {{count}} doublon à importer malgré tout)",
+      "importAnyway_other": "(+ {{count}} doublons à importer malgré tout)",
+      "linked_one": "{{count}} virement apparié",
+      "linked_other": "{{count}} virements appariés",
+      "outside": "{{count}} hors période"
+    },
+    "missing": {
+      "message_one": "{{count}} écriture sans catégorie. Choisissez la catégorie ou désélectionnez la ligne pour pouvoir confirmer l'importation.",
+      "message_other": "{{count}} écritures sans catégorie. Choisissez la catégorie ou désélectionnez la ligne pour pouvoir confirmer l'importation.",
+      "deselect": "Désélectionner sans catégorie"
+    },
+    "transferNotice": {
+      "before": "Les transactions identifiées comme des virements entre comptes affichent l'icône",
+      "after": "— cliquez pour les marquer comme virement et éviter le double comptage."
+    },
+    "sections": {
+      "linked": "Virements entre comptes ({{count}}) — les deux côtés seront liés",
+      "suggested": "Virements possibles ({{count}}) — décidez de les lier ou non",
+      "new": "Nouvelles transactions ({{count}})"
+    },
+    "empty": {
+      "noNewInPeriod": "Aucune nouvelle transaction sur la période choisie.",
+      "allExist": "Toutes les lignes de ce fichier existent déjà dans ce compte."
+    },
+    "duplicates": {
+      "title_one": "{{count}} doublon possible (ne sera pas importé)",
+      "title_other": "{{count}} doublons possibles (ne seront pas importés)",
+      "hint": "Ces écritures semblent déjà exister dans ce compte. Cochez celles que vous souhaitez importer malgré tout."
+    },
+    "outside": {
+      "title_one": "{{count}} hors période (ne sera pas importée)",
+      "title_other": "{{count}} hors période (ne seront pas importées)"
+    },
+    "review": "Examiner",
+    "hide": "Masquer",
+    "row": {
+      "importAnyway": "Importer malgré tout : {{description}}",
+      "select": "Sélectionner {{description}}",
+      "possibleDuplicate": "doublon possible",
+      "duplicate": "doublon",
+      "transfer": "Virement",
+      "markOriginal": "Marquer comme original",
+      "markTransfer": "Marquer comme virement",
+      "exists": "Existe déjà : {{date}} · {{description}} · {{amount}}",
+      "noDescription": "Sans description",
+      "categoryOf": "Catégorie de {{description}}",
+      "createExpense": "Créez des catégories de dépense",
+      "createIncome": "Créez des catégories de revenu",
+      "invalidCategory": "La catégorie de cette ligne est invalide. Choisissez-en une autre.",
+      "chooseCategory": "Choisissez une catégorie ou désélectionnez cette ligne."
+    },
+    "reason": {
+      "SameFitId": "Déjà importée dans ce compte (même identifiant bancaire)",
+      "SameContent": "Déjà importée dans ce compte (même date, montant et description)",
+      "PossibleManual": "Ressemble à une écriture saisie manuellement"
+    },
+    "pair": {
+      "linked": "Paire : {{account}} · {{date}} · {{description}}",
+      "suggested": "Virement possible avec {{account}} · {{date}} · {{description}}",
+      "otherAccount": "un autre compte",
+      "willConvert": "(sera converti en virement)",
+      "auto": "· appariée automatiquement",
+      "suggestion": "· suggestion",
+      "unlink": "Supprimer le lien",
+      "link": "Lier",
+      "unlinkAria": "Supprimer le lien : {{description}}",
+      "linkAria": "Lier : {{description}}"
+    }
   },
   "csv": {
     "drag": "Glissez le fichier CSV ici",
@@ -128,5 +223,23 @@
     "tooBig": "Le texte dépasse 5 Mo.",
     "continue": "Continuer",
     "clipboardDenied": "Impossible de lire le presse-papiers. Collez directement dans la zone."
+  },
+  "toast": {
+    "uploaded": "Fichier envoyé ! Traitement en cours...",
+    "uploadError": "Erreur lors de l'envoi du fichier. Vérifiez qu'il s'agit d'un OFX valide.",
+    "deleted": "Importation supprimée avec succès.",
+    "deleteError": "Erreur lors de la suppression de l'importation."
+  },
+  "period": {
+    "group": "Période de l'importation",
+    "introBefore": "Ce fichier contient des écritures sur",
+    "months_one": "{{count}} mois",
+    "months_other": "{{count}} mois",
+    "introAfter": "Choisissez la période que vous souhaitez importer.",
+    "all": "Tous",
+    "orRange": "Ou une plage",
+    "to": "au",
+    "start": "Début de la période",
+    "end": "Fin de la période"
   }
 }

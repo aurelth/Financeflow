@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Search, ShieldCheck, ShieldOff, UserCheck, UserX, Loader2, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   useAdminUsers,
@@ -8,6 +9,7 @@ import {
   useDemoteUser,
 } from '../api/useAdmin'
 import type { AdminUser } from '../types/admin.types'
+import { useLocale } from '@/hooks/useLocale'
 
 const badgeStyle = (isActive: boolean, role: string) => {
   if (role === 'Admin') return { background: 'color-mix(in srgb, var(--ff-brand) 12%, transparent)', color: 'var(--ff-brand-ink)', border: '1px solid color-mix(in srgb, var(--ff-brand) 30%, transparent)' }
@@ -15,7 +17,7 @@ const badgeStyle = (isActive: boolean, role: string) => {
   return                       { background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)',  color: 'var(--ff-transfer)',             border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }
 }
 
-const genderLabel = (g: string) => g === 'Male' ? 'Masculino' : g === 'Female' ? 'Feminino' : '—'
+const genderKey = (g: string) => g === 'Male' ? 'users.gender.male' : g === 'Female' ? 'users.gender.female' : null
 
 interface ConfirmAction {
   type:   'deactivate' | 'reactivate' | 'promote' | 'demote'
@@ -23,6 +25,8 @@ interface ConfirmAction {
 }
 
 export default function AdminUsersPage() {
+  const { t } = useTranslation('admin')
+  const { formatDate } = useLocale()
   const [page,     setPage]     = useState(1)
   const [search,   setSearch]   = useState('')
   const [isActive, setIsActive] = useState<boolean | undefined>(undefined)
@@ -51,28 +55,15 @@ export default function AdminUsersPage() {
     if (type === 'demote')     demote.mutate(user.id,     { onSuccess })
   }
 
-  const confirmLabels: Record<ConfirmAction['type'], string> = {
-    deactivate: 'Desativar usuário',
-    reactivate: 'Reativar usuário',
-    promote:    'Promover a Admin',
-    demote:     'Rebaixar a usuário comum',
-  }
-
-  const confirmDescriptions: Record<ConfirmAction['type'], (name: string) => string> = {
-    deactivate: name => `Deseja desativar a conta de ${name}? O usuário não conseguirá mais fazer login.`,
-    reactivate: name => `Deseja reativar a conta de ${name}? O usuário poderá fazer login novamente.`,
-    promote:    name => `Deseja promover ${name} a Admin? Ele terá acesso ao painel administrativo.`,
-    demote:     name => `Deseja rebaixar ${name} a usuário comum? Ele perderá acesso ao painel administrativo.`,
-  }
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold" style={{ color: 'var(--ff-text-primary)' }}>
-          Gestão de Usuários
+          {t('users.title')}
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--ff-text-muted)' }}>
-          Gerencie os usuários da plataforma
+          {t('users.subtitle')}
         </p>
       </div>
 
@@ -84,7 +75,7 @@ export default function AdminUsersPage() {
         <div className="relative flex-1 min-w-48">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--ff-text-muted)' }} />
           <input
-            placeholder="Buscar por nome ou email..."
+            placeholder={t('users.searchPlaceholder')}
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }}
             className="w-full pl-9 pr-4 py-2 rounded-xl text-sm outline-none"
@@ -94,7 +85,7 @@ export default function AdminUsersPage() {
 
         <div className="flex gap-2">
           {([undefined, true, false] as const).map((val, i) => {
-            const labels = ['Todos', 'Ativos', 'Inativos']
+            const labels = [t('users.filters.all'), t('users.filters.active'), t('users.filters.inactive')]
             const active = isActive === val
             return (
               <button
@@ -129,13 +120,13 @@ export default function AdminUsersPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--ff-border)' }}>
-                    {['Nome', 'Email', 'Gênero', 'Status', 'Criado em', 'Ações'].map(h => (
+                    {(['name', 'email', 'gender', 'status', 'createdAt', 'actions'] as const).map(col => (
                       <th
-                        key={h}
+                        key={col}
                         className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide"
                         style={{ color: 'var(--ff-text-muted)' }}
                       >
-                        {h}
+                        {t(`users.columns.${col}`)}
                       </th>
                     ))}
                   </tr>
@@ -153,18 +144,18 @@ export default function AdminUsersPage() {
                         {user.email}
                       </td>
                       <td className="px-4 py-3" style={{ color: 'var(--ff-text-secondary)' }}>
-                        {genderLabel(user.gender)}
+                        {genderKey(user.gender) ? t(genderKey(user.gender)!) : '—'}
                       </td>
                       <td className="px-4 py-3">
                         <span
                           className="px-2 py-0.5 rounded-full text-xs font-medium"
                           style={badgeStyle(user.isActive, user.role)}
                         >
-                          {user.role === 'Admin' ? 'Admin' : user.isActive ? 'Ativo' : 'Inativo'}
+                          {user.role === 'Admin' ? t('users.status.admin') : user.isActive ? t('users.status.active') : t('users.status.inactive')}
                         </span>
                       </td>
                       <td className="px-4 py-3" style={{ color: 'var(--ff-text-muted)' }}>
-                        {new Date(user.createdAt).toLocaleDateString('pt-BR')}
+                        {formatDate(user.createdAt)}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
@@ -172,7 +163,7 @@ export default function AdminUsersPage() {
                             <button
                               onClick={() => setConfirm({ type: 'deactivate', user })}
                               className="p-1.5 rounded-lg transition-colors"
-                              title="Desativar"
+                              title={t('users.action.deactivate.tooltip')}
                               style={{ color: 'var(--ff-text-muted)' }}
                               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-expense)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -183,7 +174,7 @@ export default function AdminUsersPage() {
                             <button
                               onClick={() => setConfirm({ type: 'reactivate', user })}
                               className="p-1.5 rounded-lg transition-colors"
-                              title="Reativar"
+                              title={t('users.action.reactivate.tooltip')}
                               style={{ color: 'var(--ff-text-muted)' }}
                               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -196,7 +187,7 @@ export default function AdminUsersPage() {
                             <button
                               onClick={() => setConfirm({ type: 'promote', user })}
                               className="p-1.5 rounded-lg transition-colors"
-                              title="Promover a Admin"
+                              title={t('users.action.promote.tooltip')}
                               style={{ color: 'var(--ff-text-muted)' }}
                               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -209,7 +200,7 @@ export default function AdminUsersPage() {
                             <button
                               onClick={() => setConfirm({ type: 'demote', user })}
                               className="p-1.5 rounded-lg transition-colors"
-                              title="Rebaixar a usuário comum"
+                              title={t('users.action.demote.tooltip')}
                               style={{ color: 'var(--ff-text-muted)' }}
                               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-expense)')}
                               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -232,7 +223,7 @@ export default function AdminUsersPage() {
                 style={{ borderTop: '1px solid var(--ff-border)' }}
               >
                 <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                  {data.total} usuário(s) encontrado(s)
+                  {t('users.found', { count: data.total })}
                 </p>
                 <div className="flex items-center gap-2">
                   <button
@@ -274,12 +265,12 @@ export default function AdminUsersPage() {
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
               <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-                {confirmLabels[confirm.type]}
+                {t(`users.action.${confirm.type}.title`)}
               </h2>
             </div>
             <div className="px-6 py-5">
               <p className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-                {confirmDescriptions[confirm.type](confirm.user.name)}
+                {t(`users.action.${confirm.type}.description`, { name: confirm.user.name })}
               </p>
             </div>
             <div className="flex gap-3 px-6 py-4" style={{ borderTop: '1px solid var(--ff-border)' }}>
@@ -289,7 +280,7 @@ export default function AdminUsersPage() {
                 className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
                 style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
               <button
                 onClick={handleConfirm}
@@ -303,8 +294,8 @@ export default function AdminUsersPage() {
                 }}
               >
                 {isPending
-                  ? <><Loader2 size={14} className="animate-spin" />Processando...</>
-                  : confirmLabels[confirm.type]
+                  ? <><Loader2 size={14} className="animate-spin" />{t('users.processing')}</>
+                  : t(`users.action.${confirm.type}.title`)
                 }
               </button>
             </div>

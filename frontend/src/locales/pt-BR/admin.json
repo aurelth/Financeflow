@@ -1,37 +1,125 @@
 {
-  "page": {
-    "title": "Administração",
-    "subtitle": "Gerencie utilizadores e categorias do sistema"
+  "dashboard": {
+    "title": "Painel Administrativo",
+    "subtitle": "Visão geral da plataforma",
+    "metrics": {
+      "totalUsers": "Total de usuários",
+      "activeUsers": "Usuários ativos",
+      "inactiveUsers": "Usuários inativos",
+      "activeAdmins": "Admins ativos",
+      "defaultCategories": "Categorias padrão"
+    },
+    "quickActions": "Ações rápidas",
+    "manageUsers": "Gerenciar usuários",
+    "usersRegistered_one": "{{count}} usuário cadastrado",
+    "usersRegistered_other": "{{count}} usuários cadastrados",
+    "categoriesConfigured_one": "{{count}} categoria configurada",
+    "categoriesConfigured_other": "{{count}} categorias configuradas"
   },
   "users": {
-    "title": "Utilizadores",
-    "subtitle": "Gerencie os utilizadores da plataforma",
-    "name": "Nome",
-    "email": "Email",
-    "role": "Função",
-    "status": "Estado",
-    "actions": "Ações",
-    "promote": "Promover a Admin",
-    "demote": "Remover Admin",
-    "activate": "Ativar",
-    "deactivate": "Desativar",
-    "confirmPromote": "Tem certeza que deseja promover este utilizador?",
-    "confirmDeactivate": "Tem certeza que deseja desativar este utilizador?"
+    "title": "Gestão de Usuários",
+    "subtitle": "Gerencie os usuários da plataforma",
+    "searchPlaceholder": "Buscar por nome ou e-mail...",
+    "filters": {
+      "all": "Todos",
+      "active": "Ativos",
+      "inactive": "Inativos"
+    },
+    "columns": {
+      "name": "Nome",
+      "email": "E-mail",
+      "gender": "Gênero",
+      "status": "Status",
+      "createdAt": "Criado em",
+      "actions": "Ações"
+    },
+    "gender": {
+      "male": "Masculino",
+      "female": "Feminino"
+    },
+    "status": {
+      "admin": "Admin",
+      "active": "Ativo",
+      "inactive": "Inativo"
+    },
+    "found_one": "{{count}} usuário encontrado",
+    "found_other": "{{count}} usuários encontrados",
+    "processing": "Processando...",
+    "action": {
+      "deactivate": {
+        "title": "Desativar usuário",
+        "tooltip": "Desativar",
+        "description": "Deseja desativar a conta de {{name}}? O usuário não conseguirá mais fazer login."
+      },
+      "reactivate": {
+        "title": "Reativar usuário",
+        "tooltip": "Reativar",
+        "description": "Deseja reativar a conta de {{name}}? O usuário poderá fazer login novamente."
+      },
+      "promote": {
+        "title": "Promover a Admin",
+        "tooltip": "Promover a Admin",
+        "description": "Deseja promover {{name}} a Admin? Ele terá acesso ao painel administrativo."
+      },
+      "demote": {
+        "title": "Rebaixar a usuário comum",
+        "tooltip": "Rebaixar a usuário comum",
+        "description": "Deseja rebaixar {{name}} a usuário comum? Ele perderá acesso ao painel administrativo."
+      }
+    }
   },
   "categories": {
-    "title": "Categorias do Sistema",
-    "subtitle": "Gerencie as categorias padrão da plataforma",
-    "add": "Nova categoria",
-    "edit": "Editar categoria",
-    "delete": "Eliminar categoria"
+    "title": "Categorias Padrão",
+    "subtitle": "Gerencie as categorias padrão disponíveis para todos os usuários",
+    "new": "Nova categoria",
+    "filters": {
+      "all": "Todas",
+      "expense": "Despesas",
+      "income": "Receitas"
+    },
+    "columns": {
+      "icon": "Ícone",
+      "name": "Nome",
+      "type": "Tipo",
+      "createdAt": "Criado em",
+      "actions": "Ações"
+    },
+    "type": {
+      "expense": "Despesa",
+      "income": "Receita"
+    },
+    "form": {
+      "createTitle": "Nova categoria padrão",
+      "editTitle": "Editar categoria padrão",
+      "name": "Nome",
+      "namePlaceholder": "Nome da categoria",
+      "color": "Cor",
+      "type": "Tipo",
+      "icon": "Ícone",
+      "create": "Criar categoria",
+      "save": "Salvar alterações"
+    },
+    "delete": {
+      "title": "Excluir categoria padrão",
+      "description": "Deseja excluir a categoria <strong>{{name}}</strong>? Esta ação não pode ser desfeita.",
+      "confirm": "Excluir categoria",
+      "deleting": "Excluindo..."
+    }
   },
-  "roles": {
-    "admin": "Administrador",
-    "user": "Utilizador"
-  },
-  "stats": {
-    "totalUsers": "Total de utilizadores",
-    "activeUsers": "Utilizadores ativos",
-    "totalCategories": "Total de categorias"
+  "toast": {
+    "userDeactivated": "Usuário desativado com sucesso.",
+    "userDeactivateError": "Erro ao desativar usuário.",
+    "userReactivated": "Usuário reativado com sucesso.",
+    "userReactivateError": "Erro ao reativar usuário.",
+    "userPromoted": "Usuário promovido a Admin.",
+    "userPromoteError": "Erro ao promover usuário.",
+    "userDemoted": "Admin rebaixado a usuário comum.",
+    "userDemoteError": "Erro ao rebaixar Admin.",
+    "categoryCreated": "Categoria padrão criada com sucesso.",
+    "categoryCreateError": "Erro ao criar categoria padrão.",
+    "categoryUpdated": "Categoria padrão atualizada com sucesso.",
+    "categoryUpdateError": "Erro ao atualizar categoria padrão.",
+    "categoryDeleted": "Categoria padrão excluída com sucesso.",
+    "categoryDeleteError": "Erro ao excluir categoria padrão."
   }
 }

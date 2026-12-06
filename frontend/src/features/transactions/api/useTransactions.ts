@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
+import i18n from '@/lib/i18n'
 import type { CancelInstallmentsResult, InstallmentPlan } from '../types/installment.types'
 import type {
   Transaction,
@@ -84,9 +85,9 @@ export const useCreateTransaction = () => {
       qc.invalidateQueries({ queryKey: ['accounts'] })
       // Parcelas futuras entram no orçamento dos meses em que vencem
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Transação criada com sucesso!')
+      toast.success(i18n.t('transactions:toast.created'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar transação. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.createError'))),
   })
 }
 
@@ -102,9 +103,9 @@ export const useUpdateTransaction = (id: string) => {
       // O saldo da conta e a conciliação com o extrato mudam a cada lançamento
       qc.invalidateQueries({ queryKey: ['accounts'] })
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Transação atualizada com sucesso!')
+      toast.success(i18n.t('transactions:toast.updated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar transação. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.updateError'))),
   })
 }
 
@@ -123,9 +124,9 @@ export const useDeleteTransaction = () => {
       // O saldo da conta e a conciliação com o extrato mudam a cada lançamento
       qc.invalidateQueries({ queryKey: ['accounts'] })
       qc.invalidateQueries({ queryKey: ['budgets'] })
-      toast.success('Transação removida com sucesso!')
+      toast.success(i18n.t('transactions:toast.removed'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover transação. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.removeError'))),
   })
 }
 
@@ -150,7 +151,7 @@ export const useBatchUpdateTransactions = () => {
       invalidateAfterBatch(qc)
       reportBatchResult(result, 'update')
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar as transações. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.batchUpdateError'))),
   })
 }
 
@@ -165,7 +166,7 @@ export const useBatchDeleteTransactions = () => {
       invalidateAfterBatch(qc)
       reportBatchResult(result, 'delete')
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover as transações. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.batchDeleteError'))),
   })
 }
 
@@ -193,7 +194,7 @@ export const useCancelInstallments = () => {
       qc.invalidateQueries({ queryKey: ['accounts'] })
       qc.invalidateQueries({ queryKey: ['budgets'] })
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao cancelar a compra parcelada. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.cancelPurchaseError'))),
   })
 }
 
@@ -212,9 +213,9 @@ export const useUploadAttachment = (id: string) => {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['transactions'] })
-      toast.success('Anexo enviado com sucesso!')
+      toast.success(i18n.t('transactions:toast.attachmentSent'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao enviar anexo. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.attachmentError'))),
   })
 }
 
@@ -226,9 +227,9 @@ export const useRemoveAttachment = (id: string) => {
       api.delete(`/api/transactions/${id}/attachment`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['transactions'] })
-      toast.success('Comprovante removido com sucesso!')
+      toast.success(i18n.t('transactions:toast.receiptRemoved'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover comprovante. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('transactions:toast.receiptRemoveError'))),
   })
 }
 

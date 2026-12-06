@@ -1,0 +1,90 @@
+{
+  "page": {
+    "title": "Objectifs financiers",
+    "subtitle": "Définissez des objectifs et enregistrez vos contributions via vos transactions"
+  },
+  "actions": {
+    "add": "Nouvel objectif",
+    "edit": "Modifier l'objectif",
+    "delete": "Supprimer l'objectif"
+  },
+  "empty": {
+    "title": "Aucun objectif défini",
+    "description": "Créez votre premier objectif financier et suivez automatiquement votre progression.",
+    "action": "Créer le premier objectif"
+  },
+  "sections": {
+    "active_one": "En cours — {{count}} objectif",
+    "active_other": "En cours — {{count}} objectifs",
+    "completed_one": "Terminés — {{count}} objectif",
+    "completed_other": "Terminés — {{count}} objectifs"
+  },
+  "summary": {
+    "total": "Total cumulé",
+    "totalHint": "Sur tous les objectifs",
+    "committed": "Engagé dans les objectifs",
+    "committedHint": "Somme des contributions",
+    "difference": "Écart",
+    "onTrack": "Objectif atteint ce mois-ci 🎯",
+    "surplus": "Au-delà du prévu",
+    "deficit": "Déficit ce mois-ci"
+  },
+  "card": {
+    "deadline": "Échéance : {{date}}",
+    "completedLabel": "terminé",
+    "accumulated": "Cumulé",
+    "thisMonth": "Ce mois-ci",
+    "planned": "Prévu : {{value}}",
+    "received": "Reçu : {{value}}",
+    "contributions": "Contributions",
+    "monthsLeft_one": "~{{count}} mois restant",
+    "monthsLeft_other": "~{{count}} mois restants",
+    "goalCompleted": "🎉 Objectif atteint !"
+  },
+  "status": {
+    "OnTrack": "Dans les temps",
+    "Behind": "En retard",
+    "Completed": "Terminé",
+    "Overdue": "Échu"
+  },
+  "form": {
+    "emoji": "Émoji",
+    "name": "Nom de l'objectif",
+    "namePlaceholder": "Ex. : Voyage en Europe",
+    "targetAmount": "Montant cible ({{currency}})",
+    "monthlyContribution": "Contribution mensuelle ({{currency}})",
+    "deadline": "Échéance",
+    "selectDate": "Sélectionner une date",
+    "create": "Créer l'objectif",
+    "saveChanges": "Enregistrer les modifications"
+  },
+  "validation": {
+    "nameMin": "2 caractères minimum",
+    "nameMax": "100 caractères maximum",
+    "amountRequired": "Montant obligatoire",
+    "positive": "Doit être supérieur à zéro",
+    "deadlineRequired": "Échéance obligatoire",
+    "emojiRequired": "Sélectionnez un émoji",
+    "contributionTooHigh": "La contribution mensuelle ne peut pas dépasser le montant cible",
+    "deadlineFuture": "L'échéance doit être une date future"
+  },
+  "delete": {
+    "message": "Voulez-vous vraiment supprimer l'objectif {{name}} ? Toute la progression accumulée sera perdue."
+  },
+  "contributions": {
+    "title": "Historique des contributions",
+    "target": "Objectif",
+    "progress": "Progression",
+    "empty": "Aucune contribution enregistrée pour le moment.",
+    "emptyHint": "Créez une transaction avec la catégorie",
+    "fallback": "Contribution"
+  },
+  "toast": {
+    "created": "Objectif créé avec succès !",
+    "updated": "Objectif mis à jour avec succès !",
+    "removed": "Objectif supprimé avec succès !",
+    "createError": "Erreur lors de la création de l'objectif. Veuillez réessayer.",
+    "updateError": "Erreur lors de la mise à jour de l'objectif. Veuillez réessayer.",
+    "removeError": "Erreur lors de la suppression de l'objectif. Veuillez réessayer."
+  }
+}

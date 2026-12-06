@@ -4,6 +4,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { useTranslation } from 'react-i18next'
 import GoalForm from './GoalForm'
 import DeleteGoalDialog from './DeleteGoalDialog'
 import { useCreateGoal, useUpdateGoal, useDeleteGoal } from '../api/useGoals'
@@ -20,13 +21,15 @@ interface GoalModalProps {
   onClose: () => void
 }
 
-const TITLES: Record<NonNullable<GoalModalState>['type'], string> = {
-  create: 'Nova meta',
-  edit:   'Editar meta',
-  delete: 'Remover meta',
+// Chave de tradução (namespace goals) do título de cada modal
+const TITLE_KEYS: Record<NonNullable<GoalModalState>['type'], string> = {
+  create: 'actions.add',
+  edit:   'actions.edit',
+  delete: 'actions.delete',
 }
 
 export default function GoalModal({ state, onClose }: GoalModalProps) {
+  const { t } = useTranslation('goals')
   const createGoal = useCreateGoal()
   const updateGoal = useUpdateGoal(state?.type === 'edit' ? state.goal.id : '')
   const deleteGoal = useDeleteGoal()
@@ -75,7 +78,7 @@ export default function GoalModal({ state, onClose }: GoalModalProps) {
       >
         <DialogHeader>
           <DialogTitle style={{ color: 'var(--ff-text-primary)' }}>
-            {state ? TITLES[state.type] : ''}
+            {state ? t(TITLE_KEYS[state.type]) : ''}
           </DialogTitle>
         </DialogHeader>
         {renderContent()}

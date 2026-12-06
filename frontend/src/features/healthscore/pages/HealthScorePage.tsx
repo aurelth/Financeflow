@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer,
@@ -25,6 +26,7 @@ function getScoreBg(score: number): string {
 
 // Gauge semicircular em SVG
 function ScoreGauge({ score }: { score: number }) {
+  const { t } = useTranslation('healthscore')
   const color      = getScoreColor(score)
   const radius     = 80
   const cx         = 110
@@ -85,7 +87,7 @@ function ScoreGauge({ score }: { score: number }) {
         fontSize="13"
         fill="var(--ff-text-muted)"
       >
-        de 100
+        {t('gauge.outOf')}
       </text>
       {/* Labels */}
       <text x="18" y="122" fontSize="11" fill="var(--ff-text-muted)">0</text>
@@ -96,6 +98,7 @@ function ScoreGauge({ score }: { score: number }) {
 
 // Card de critério
 function CriterionCard({ detail }: { detail: ScoreDetail }) {
+  const { t } = useTranslation('healthscore')
   const percentage = (detail.points / detail.maxPoints) * 100
   const color      = getScoreColor(percentage)
 
@@ -109,7 +112,7 @@ function CriterionCard({ detail }: { detail: ScoreDetail }) {
           {detail.criterion}
         </span>
         <span className="text-sm font-semibold" style={{ color }}>
-          {detail.points}/{detail.maxPoints} pts
+          {t('details.points', { points: detail.points, max: detail.maxPoints })}
         </span>
       </div>
       {/* Barra de progresso */}
@@ -130,6 +133,7 @@ function CriterionCard({ detail }: { detail: ScoreDetail }) {
 }
 
 export default function HealthScorePage() {
+  const { t } = useTranslation('healthscore')
   const { data: score,   isLoading: l1 } = useHealthScore()
   const { data: history, isLoading: l2 } = useHealthScoreHistory()
 
@@ -141,10 +145,10 @@ export default function HealthScorePage() {
       {/* Cabeçalho */}
       <div>
         <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Saúde Financeira
+          {t('page.title')}
         </h1>
         <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Avaliação das suas finanças com base nos dados do mês atual
+          {t('page.subtitle')}
         </p>
       </div>
 
@@ -174,14 +178,14 @@ export default function HealthScorePage() {
               {score.classification}
             </div>
             <p className="text-xs text-center max-w-sm" style={{ color: 'var(--ff-text-muted)' }}>
-              Score calculado com base no saldo do mês, controlo de orçamentos, receitas, diversificação de despesas e transações agendadas.
+              {t('explanation')}
             </p>
           </div>
 
           {/* Breakdown por critério */}
           <div>
             <h2 className="text-sm font-semibold mb-3 uppercase tracking-wide" style={{ color: 'var(--ff-text-muted)' }}>
-              Detalhes por critério
+              {t('details.title')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
               {score.details.map(detail => (
@@ -197,7 +201,7 @@ export default function HealthScorePage() {
               style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
             >
               <h2 className="text-sm font-semibold mb-4" style={{ color: 'var(--ff-text-primary)' }}>
-                Evolução dos últimos 6 meses
+                {t('history.title')}
               </h2>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={history} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
@@ -222,7 +226,7 @@ export default function HealthScorePage() {
                       fontSize:     '13px',
                       color:        'var(--ff-text-primary)',
                     }}
-                    formatter={(value) => [`${value} pts`, 'Score']}
+                    formatter={(value) => [t('history.points', { value }), t('history.score')]}
                   />
                   <Line
                     type="monotone"

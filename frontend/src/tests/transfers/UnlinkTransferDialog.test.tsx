@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import UnlinkTransferDialog from '@/features/transfers/components/UnlinkTransferDialog'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockUnlink = vi.fn()
 
 vi.mock('@/features/transfers/api/useTransfers', () => ({

@@ -1,7 +1,71 @@
 {
-  "page": { "title": "Tableau de bord", "subtitle": "Vue d'ensemble de vos finances" },
-  "summary": { "income": "Revenus", "expenses": "Dépenses", "balance": "Solde", "projectedBalance": "Solde projeté", "projectedSubtitle": "Inclut les transactions planifiées" },
-  "charts": { "balanceEvolution": "Évolution du solde", "expensesByCategory": "Dépenses par catégorie", "weeklyComparison": "Comparaison hebdomadaire", "noExpenses": "Aucune dépense sur cette période" },
-  "widgets": { "recentTransactions": "Dernières transactions", "topBudgets": "Top budgets", "noTransactions": "Aucune transaction récente", "noBudgets": "Aucun budget actif", "viewAll": "Voir tout" },
-  "comparison": { "title": "Comparaison historique", "subtitle": "Comparez jusqu'à 3 périodes", "periods": "Périodes sélectionnées", "addPeriod": "Ajouter une période", "removePeriod": "Supprimer la période", "evolutionChart": "Évolution entre les périodes", "categoryChart": "Dépenses par catégorie", "detailTable": "Détail par catégorie", "noData": "Sélectionnez au moins une période pour comparer" }
+  "page": {
+    "title": "Tableau de bord",
+    "subtitle": "Vue d'ensemble de vos finances"
+  },
+  "summary": {
+    "income": "Revenus",
+    "expenses": "Dépenses",
+    "balance": "Solde",
+    "projectedBalance": "Solde projeté",
+    "projectedSubtitle": "Inclut les transactions planifiées"
+  },
+  "charts": {
+    "balanceEvolution": "Évolution du solde",
+    "expensesByCategory": "Dépenses par catégorie",
+    "weeklyComparison": "Comparaison hebdomadaire",
+    "noExpenses": "Aucune dépense sur cette période",
+    "weeklyComparisonSubtitle": "Revenus vs dépenses par semaine",
+    "balanceEvolutionSubtitle": "Solde cumulé jour après jour dans le mois",
+    "expensesByCategorySubtitle": "Répartition des dépenses du mois",
+    "dayLabel": "Jour {{day}}",
+    "total": "Total",
+    "series": {
+      "income": "Revenu",
+      "expense": "Dépense",
+      "balance": "Solde"
+    }
+  },
+  "widgets": {
+    "recentTransactions": "Dernières transactions",
+    "topBudgets": "Top budgets",
+    "noTransactions": "Aucune transaction récente",
+    "noBudgets": "Aucun budget actif",
+    "viewAll": "Voir tout",
+    "recentSubtitle": "Les 5 transactions les plus récentes",
+    "topBudgetsSubtitle": "3 catégories les plus utilisées",
+    "viewAllBudgets": "Tout voir",
+    "noTransactionsPeriod": "Aucune transaction sur la période",
+    "noBudgetsPeriod": "Aucun budget sur la période",
+    "transfer": "Virement",
+    "status": {
+      "paid": "Payé",
+      "pending": "En attente",
+      "scheduled": "Planifié"
+    }
+  },
+  "comparison": {
+    "title": "Comparaison historique",
+    "subtitle": "Comparez jusqu'à 3 périodes",
+    "periods": "Périodes sélectionnées",
+    "addPeriod": "Ajouter une période",
+    "removePeriod": "Supprimer la période",
+    "evolutionChart": "Évolution entre les périodes",
+    "categoryChart": "Dépenses par catégorie",
+    "detailTable": "Détail par catégorie",
+    "noData": "Sélectionnez au moins une période pour comparer",
+    "evolutionSubtitle": "Revenus, dépenses et solde par période",
+    "categorySubtitle": "Comparaison entre les périodes",
+    "detailSubtitle": "Écart absolu et en pourcentage entre les périodes",
+    "noExpenses": "Aucune dépense sur les périodes sélectionnées",
+    "metrics": {
+      "income": "Revenus",
+      "expenses": "Dépenses",
+      "balance": "Solde"
+    },
+    "table": {
+      "category": "Catégorie",
+      "variation": "Variation"
+    }
+  }
 }

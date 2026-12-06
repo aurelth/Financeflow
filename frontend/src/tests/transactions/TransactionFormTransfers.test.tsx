@@ -9,6 +9,8 @@ import { TransactionStatus, RecurrenceType, type Transaction } from '@/features/
 import type { Account } from '@/features/accounts/types/account.types'
 import { makeAccount } from '../accounts/fixtures'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 let mockAccounts: Account[] = []

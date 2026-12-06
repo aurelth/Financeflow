@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FileDown, X } from 'lucide-react'
 import { useRequestReport } from '../api/useReports'
 import MonthYearPicker from '@/components/ui/MonthYearPicker'
@@ -12,6 +13,7 @@ interface ExportButtonProps {
 }
 
 export default function ExportButton({ defaultMonth, defaultYear, className }: ExportButtonProps) {
+  const { t } = useTranslation('reports')
   const now          = new Date()
   const initialMonth = defaultMonth ?? now.getMonth() + 1
   const initialYear  = defaultYear  ?? now.getFullYear()
@@ -44,7 +46,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
         }}
       >
         <FileDown size={16} />
-        Exportar CSV
+        {t('exports.csv')}
       </button>
 
       {showModal && (
@@ -58,7 +60,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
               style={{ borderBottom: '1px solid var(--ff-border)' }}
             >
               <h2 className="font-semibold text-lg" style={{ color: 'var(--ff-text-primary)' }}>
-                Exportar CSV
+                {t('exports.csv')}
               </h2>
               <button
                 onClick={handleClose}
@@ -83,7 +85,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
                   className="text-xs font-medium uppercase tracking-wide mb-2 block"
                   style={{ color: 'var(--ff-text-muted)' }}
                 >
-                  Período
+                  {t('exports.period')}
                 </label>
                 <MonthYearPicker
                   month={month}
@@ -94,7 +96,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
                 />
               </div>
               <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                O arquivo CSV será gerado em background. Você receberá uma notificação quando estiver pronto para download.
+                {t('exports.csvHint')}
               </p>
             </div>
 
@@ -109,7 +111,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
               <button
                 onClick={() => requestReport.mutate({ month, year }, { onSuccess: handleClose })}
@@ -119,7 +121,7 @@ export default function ExportButton({ defaultMonth, defaultYear, className }: E
                 onMouseEnter={e => { if (!requestReport.isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
                 onMouseLeave={e => { if (!requestReport.isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
               >
-                {requestReport.isPending ? 'Solicitando...' : 'Solicitar'}
+                {requestReport.isPending ? t('exports.requesting') : t('exports.submit')}
               </button>
             </div>
           </div>

@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import CategoriesPage from '@/features/categories/pages/CategoriesPage'
 import { TransactionType } from '@/features/categories/types/category.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('@/features/categories/api/useCategories', () => ({
   useCategories:       () => ({ data: mockCategories, isLoading: false }),
   useCreateCategory:   () => ({ mutate: vi.fn(), isPending: false }),

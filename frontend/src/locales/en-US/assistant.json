@@ -1,0 +1,22 @@
+{
+  "title": "AI Assistant",
+  "subtitle": "Ask questions about your finances in plain language",
+  "clear": "Clear conversation",
+  "welcome": {
+    "title": "Hi! I'm your financial assistant.",
+    "subtitle": "I can analyze your financial data and answer questions in plain language."
+  },
+  "suggestions": {
+    "spentThisMonth": "How much did I spend this month?",
+    "withinBudget": "Am I within my budget?",
+    "topExpenses": "What are my biggest expenses?",
+    "goals": "How are my financial goals going?",
+    "lastMonth": "How were my finances last month?"
+  },
+  "thinking": "Analyzing your data...",
+  "placeholder": "Write your question... (Enter to send)",
+  "sendButton": "Send",
+  "error": {
+    "send": "Could not get a response. Please try again."
+  }
+}

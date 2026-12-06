@@ -10,6 +10,8 @@ vi.mock('@/lib/axios', () => ({
 }))
 
 import api from '@/lib/axios'
+
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 const mockApi = api as unknown as { post: ReturnType<typeof vi.fn> }
 
 describe('useAssistant', () => {

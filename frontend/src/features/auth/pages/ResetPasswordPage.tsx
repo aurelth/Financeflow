@@ -1,16 +1,23 @@
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { useResetPassword } from '../api/useAuth'
 
-const schema = z.object({
-  newPassword:     z.string().min(8, 'Mínimo 8 caracteres.').regex(/[A-Z]/, 'Deve conter pelo menos uma letra maiúscula.').regex(/[0-9]/, 'Deve conter pelo menos um número.').regex(/[^a-zA-Z0-9]/, 'Deve conter pelo menos um símbolo.'),
+const buildSchema = (t: TFunction) => z.object({
+  newPassword: z.string()
+    .min(8, t('validation.passwordMin'))
+    .regex(/[A-Z]/, t('validation.passwordUpper'))
+    .regex(/[0-9]/, t('validation.passwordNumber'))
+    .regex(/[^a-zA-Z0-9]/, t('validation.passwordSymbol')),
   confirmPassword: z.string(),
-}).refine(d => d.newPassword === d.confirmPassword, { message: 'As senhas não coincidem.', path: ['confirmPassword'] })
+}).refine(d => d.newPassword === d.confirmPassword, { message: t('validation.passwordsMismatch'), path: ['confirmPassword'] })
 
-type FormData = z.infer<typeof schema>
+type FormData = z.infer<ReturnType<typeof buildSchema>>
 
 const inputStyle: React.CSSProperties = {
   width: '100%', background: 'var(--ff-bg-card)',
@@ -20,10 +27,12 @@ const inputStyle: React.CSSProperties = {
 }
 
 export default function ResetPasswordPage() {
+  const { t }                                = useTranslation('auth')
   const [searchParams]                       = useSearchParams()
   const token                                = searchParams.get('token') ?? ''
   const { mutate: resetPassword, isPending } = useResetPassword()
 
+  const schema = useMemo(() => buildSchema(t), [t])
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) })
 
   const onSubmit = (data: FormData) =>
@@ -32,9 +41,9 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <div className="w-full max-w-md mx-auto text-center">
-        <p className="mb-4" style={{ color: 'var(--ff-expense)' }}>Link de redefinição inválido ou expirado.</p>
+        <p className="mb-4" style={{ color: 'var(--ff-expense)' }}>{t('resetPassword.invalidLink')}</p>
         <Link to="/login" className="text-sm transition-colors" style={{ color: 'var(--ff-brand-ink)' }}>
-          Voltar para o login
+          {t('resetPassword.backToLogin')}
         </Link>
       </div>
     )
@@ -44,10 +53,10 @@ export default function ResetPasswordPage() {
     <div className="w-full">
       <div className="mb-8">
         <h1 className="text-3xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Redefinir senha
+          {t('resetPassword.title')}
         </h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-          Escolha uma nova senha para a sua conta.
+          {t('resetPassword.subtitle')}
         </p>
       </div>
 
@@ -55,7 +64,7 @@ export default function ResetPasswordPage() {
         <div className="space-y-1.5">
           {/* htmlFor + id */}
           <label htmlFor="newPassword" className="block text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-            Nova senha
+            {t('resetPassword.password')}
           </label>
           <input
             id="newPassword"
@@ -73,7 +82,7 @@ export default function ResetPasswordPage() {
         <div className="space-y-1.5">
           {/* htmlFor + id */}
           <label htmlFor="confirmPassword" className="block text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-            Confirmar senha
+            {t('resetPassword.confirmPassword')}
           </label>
           <input
             id="confirmPassword"
@@ -96,7 +105,7 @@ export default function ResetPasswordPage() {
           onMouseEnter={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand-hover)' }}
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
         >
-          {isPending ? 'Redefinindo...' : 'Redefinir senha'}
+          {isPending ? t('resetPassword.submitting') : t('resetPassword.submit')}
         </button>
       </form>
 
@@ -109,7 +118,7 @@ export default function ResetPasswordPage() {
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
         >
           <ArrowLeft size={14} />
-          Voltar para o login
+          {t('resetPassword.backToLogin')}
         </Link>
       </div>
     </div>

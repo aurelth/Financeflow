@@ -1,13 +1,77 @@
 {
-  "page": { "title": "Categories", "subtitle": "Organise your transactions by category" },
-  "fields": { "name": "Name", "icon": "Icon", "color": "Color", "type": "Type" },
-  "types": { "income": "Income", "expense": "Expense" },
-  "actions": {
-    "add": "New category", "edit": "Edit category", "delete": "Delete category",
-    "deleteConfirm": "Are you sure you want to delete this category?",
-    "addSubcategory": "New subcategory", "editSubcategory": "Edit subcategory", "deleteSubcategory": "Delete subcategory"
+  "page": {
+    "title": "Categories",
+    "subtitle": "Organize your income and expenses by category"
   },
-  "labels": { "default": "Default", "custom": "Custom", "subcategories": "Subcategories", "noSubcategories": "No subcategories" },
+  "fields": {
+    "name": "Name",
+    "icon": "Icon",
+    "color": "Color",
+    "type": "Type"
+  },
+  "types": {
+    "income": "Income",
+    "expense": "Expense"
+  },
+  "actions": {
+    "add": "New category",
+    "edit": "Edit category",
+    "delete": "Remove category",
+    "deleteConfirm": "Are you sure you want to delete this category?",
+    "addSubcategory": "New subcategory",
+    "editSubcategory": "Edit subcategory",
+    "deleteSubcategory": "Remove subcategory"
+  },
+  "labels": {
+    "default": "Default",
+    "custom": "Custom",
+    "subcategories": "Subcategories",
+    "noSubcategories": "No subcategories"
+  },
   "empty": "No categories found",
-  "filters": { "all": "All", "income": "Income", "expenses": "Expenses" }
+  "filters": {
+    "all": "All",
+    "income": "Income",
+    "expenses": "Expenses"
+  },
+  "form": {
+    "namePlaceholder": "E.g. Food",
+    "subNamePlaceholder": "E.g. Restaurant",
+    "create": "Create category",
+    "saveChanges": "Save changes"
+  },
+  "validation": {
+    "min": "Minimum 2 characters",
+    "max": "Maximum 100 characters",
+    "iconRequired": "Select an icon",
+    "invalidColor": "Invalid color"
+  },
+  "delete": {
+    "title": "Remove \"{{name}}\"?",
+    "categoryHint": "If there are linked transactions, the category will be deactivated and kept in the history. Otherwise, it will be permanently removed.",
+    "subcategoryHint": "If there are linked transactions, the subcategory will be deactivated and kept in the history. Otherwise, it will be permanently removed.",
+    "confirm": "Yes, remove"
+  },
+  "card": {
+    "addSubcategory": "Add subcategory"
+  },
+  "emptyByType": {
+    "income": "No income categories found",
+    "expense": "No expense categories found"
+  },
+  "createFirst": "Create first category",
+  "toast": {
+    "created": "Category created successfully!",
+    "updated": "Category updated successfully!",
+    "removed": "Category removed successfully!",
+    "createError": "Error creating category. Please try again.",
+    "updateError": "Error updating category. Please try again.",
+    "removeError": "Error removing category. Please try again.",
+    "subCreated": "Subcategory created successfully!",
+    "subUpdated": "Subcategory updated successfully!",
+    "subRemoved": "Subcategory removed successfully!",
+    "subCreateError": "Error creating subcategory. Please try again.",
+    "subUpdateError": "Error updating subcategory. Please try again.",
+    "subRemoveError": "Error removing subcategory. Please try again."
+  }
 }

@@ -10,6 +10,8 @@ import type { Account } from '@/features/accounts/types/account.types'
 import { makeAccount, nubank } from '../accounts/fixtures'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 let mockAccounts: Account[] = []

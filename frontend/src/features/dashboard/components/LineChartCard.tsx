@@ -3,21 +3,26 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts'
 import type { BalanceEvolution } from '../types/dashboard.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface LineChartCardProps {
   data: BalanceEvolution[]
 }
 
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
-const formatDate = (date: string) => {
-  const [, , day] = date.split('-')
-  return `Dia ${parseInt(day)}`
-}
-
 // Estilos do tooltip e grid com tokens da nova paleta
 export default function LineChartCard({ data }: LineChartCardProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatCurrencyCompact } = useLocale()
+
+  const formatDate = (date: string) => {
+    const [, , day] = date.split('-')
+    return t('charts.dayLabel', { day: parseInt(day) })
+  }
+
+  const seriesName = (key: unknown) =>
+    t(key === 'balance' ? 'charts.series.balance' : key === 'income' ? 'charts.series.income' : 'charts.series.expense')
+
   return (
     <div
       className="rounded-2xl p-5"
@@ -25,10 +30,10 @@ export default function LineChartCard({ data }: LineChartCardProps) {
     >
       <div className="mb-4">
         <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-          Evolução do Saldo
+          {t('charts.balanceEvolution')}
         </h3>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Saldo acumulado dia a dia no mês
+          {t('charts.balanceEvolutionSubtitle')}
         </p>
       </div>
 
@@ -44,7 +49,7 @@ export default function LineChartCard({ data }: LineChartCardProps) {
             interval="preserveStartEnd"
           />
           <YAxis
-            tickFormatter={v => `R$ ${(v / 1000).toFixed(0)}k`}
+            tickFormatter={formatCurrencyCompact}
             tick={{ fill: 'var(--ff-text-muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
@@ -62,13 +67,11 @@ export default function LineChartCard({ data }: LineChartCardProps) {
             labelFormatter={(label) => formatDate(String(label))}
             formatter={(value, name) => [
               formatCurrency(Number(value)),
-              name === 'balance' ? 'Saldo' : name === 'income' ? 'Receita' : 'Despesa',
+              seriesName(name),
             ]}
           />
           <Legend
-            formatter={(value) =>
-              value === 'balance' ? 'Saldo' : value === 'income' ? 'Receita' : 'Despesa'
-            }
+            formatter={seriesName}
             wrapperStyle={{ fontSize: 12, color: 'var(--ff-text-muted)' }}
           />
           <Line

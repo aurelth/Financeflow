@@ -7,6 +7,8 @@ import ReportCard from '@/features/reports/components/ReportCard'
 import { ReportStatus, ReportType } from '@/features/reports/types/report.types'
 import type { Report } from '@/features/reports/types/report.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockDeleteMutate = vi.fn()
 
 vi.mock('@/features/reports/api/useReports', () => ({

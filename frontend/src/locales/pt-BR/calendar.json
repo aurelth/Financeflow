@@ -53,5 +53,8 @@
     "overdue": "Vencida",
     "recurring": "Recorrente",
     "paidToast": "Baixa registrada: {{description}}"
+  },
+  "toast": {
+    "payError": "Erro ao dar baixa. Tente novamente."
   }
 }

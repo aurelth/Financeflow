@@ -14,14 +14,35 @@
     "balanceEvolution": "Evolução do Saldo",
     "expensesByCategory": "Despesas por Categoria",
     "weeklyComparison": "Comparação Semanal",
-    "noExpenses": "Nenhuma despesa no período"
+    "noExpenses": "Nenhuma despesa no período",
+    "weeklyComparisonSubtitle": "Receitas vs despesas por semana",
+    "balanceEvolutionSubtitle": "Saldo acumulado dia a dia no mês",
+    "expensesByCategorySubtitle": "Distribuição das despesas do mês",
+    "dayLabel": "Dia {{day}}",
+    "total": "Total",
+    "series": {
+      "income": "Receita",
+      "expense": "Despesa",
+      "balance": "Saldo"
+    }
   },
   "widgets": {
     "recentTransactions": "Últimas Transações",
     "topBudgets": "Top Orçamentos",
     "noTransactions": "Nenhuma transação recente",
     "noBudgets": "Nenhum orçamento ativo",
-    "viewAll": "Ver todas"
+    "viewAll": "Ver todas",
+    "recentSubtitle": "As 5 transações mais recentes",
+    "topBudgetsSubtitle": "3 categorias com maior uso",
+    "viewAllBudgets": "Ver todos",
+    "noTransactionsPeriod": "Nenhuma transação no período",
+    "noBudgetsPeriod": "Nenhum orçamento no período",
+    "transfer": "Transferência",
+    "status": {
+      "paid": "Pago",
+      "pending": "Pendente",
+      "scheduled": "Agendado"
+    }
   },
   "comparison": {
     "title": "Comparativo Histórico",
@@ -32,6 +53,19 @@
     "evolutionChart": "Evolução entre Períodos",
     "categoryChart": "Despesas por Categoria",
     "detailTable": "Detalhamento por Categoria",
-    "noData": "Selecione pelo menos um período para comparar"
+    "noData": "Selecione pelo menos um período para comparar",
+    "evolutionSubtitle": "Receitas, despesas e saldo por período",
+    "categorySubtitle": "Comparativo entre períodos",
+    "detailSubtitle": "Delta absoluto e percentual entre períodos",
+    "noExpenses": "Nenhuma despesa nos períodos selecionados",
+    "metrics": {
+      "income": "Receitas",
+      "expenses": "Despesas",
+      "balance": "Saldo"
+    },
+    "table": {
+      "category": "Categoria",
+      "variation": "Variação"
+    }
   }
 }

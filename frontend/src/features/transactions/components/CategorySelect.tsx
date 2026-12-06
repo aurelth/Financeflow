@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import {
   Popover,
@@ -21,10 +22,11 @@ export default function CategorySelect({
   categories,
   value,
   onChange,
-  placeholder = "Selecionar categoria",
+  placeholder,
   nullable = false,
-  nullLabel = "Todas as categorias",
+  nullLabel,
 }: CategorySelectProps) {
+  const { t } = useTranslation("transactions");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -61,7 +63,7 @@ export default function CategorySelect({
                 <span className="truncate">{selected.name}</span>
               </>
             ) : (
-              <span>{placeholder}</span>
+              <span>{placeholder ?? t("categorySelect.placeholder")}</span>
             )}
           </span>
           <ChevronsUpDown
@@ -92,7 +94,7 @@ export default function CategorySelect({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Pesquisar..."
+            placeholder={t("categorySelect.search")}
             autoFocus
             className="flex-1 bg-transparent text-sm focus:outline-none"
             style={{ color: "var(--ff-text-primary)" }}
@@ -120,7 +122,7 @@ export default function CategorySelect({
                 size={13}
                 style={{ flexShrink: 0, opacity: !value ? 1 : 0 }}
               />
-              {nullLabel}
+              {nullLabel ?? t("filters.allCategories")}
             </button>
           )}
 
@@ -129,7 +131,7 @@ export default function CategorySelect({
               className="text-sm text-center py-4"
               style={{ color: "var(--ff-text-muted)" }}
             >
-              Nenhuma categoria encontrada.
+              {t("categorySelect.empty")}
             </p>
           ) : (
             filtered.map((c) => (
