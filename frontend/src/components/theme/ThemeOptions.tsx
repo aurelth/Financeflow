@@ -11,7 +11,7 @@ export default function ThemeOptions() {
     <div
       role="radiogroup"
       aria-label={t('theme.label')}
-      className="grid grid-cols-3 gap-2"
+      className="flex flex-wrap gap-2"
     >
       {THEME_OPTIONS.map(({ value, icon: Icon, labelKey }) => {
         const selected = theme === value
@@ -22,7 +22,7 @@ export default function ThemeOptions() {
             role="radio"
             aria-checked={selected}
             onClick={() => setTheme(value)}
-            className="flex items-center justify-center gap-2 h-11 rounded-xl text-sm font-medium transition-colors"
+            className="flex items-center justify-center gap-2 h-10 px-4 rounded-xl text-sm font-medium transition-colors"
             style={{
               background: selected ? 'var(--ff-brand-soft)' : 'var(--ff-bg-elevated)',
               color: selected ? 'var(--ff-brand-ink)' : 'var(--ff-text-secondary)',

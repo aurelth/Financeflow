@@ -15,6 +15,7 @@ import { useSidebarStore } from '@/store/sidebarStore'
 import NotificationDropdown from '@/features/notifications/components/NotificationDropdown'
 import SidebarToggle from './SidebarToggle'
 import ThemeToggle from '@/components/theme/ThemeToggle'
+import UserAvatar from '@/components/ui/UserAvatar'
 
 export default function Header() {
   const { t }              = useTranslation('common')
@@ -22,13 +23,6 @@ export default function Header() {
   const { mutate: logout } = useLogout()
   const navigate           = useNavigate()
   const { toggle }         = useSidebarStore()
-
-  const initials = user?.name
-    .split(' ')
-    .map(n => n[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase() ?? 'U'
 
   return (
     <header
@@ -69,15 +63,11 @@ export default function Header() {
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0"
-                style={{
-                  background: 'var(--ff-brand-soft)',
-                  color:      'var(--ff-brand-ink)',
-                }}
-              >
-                {initials}
-              </div>
+              <UserAvatar
+                name={user?.name}
+                avatarUrl={user?.avatarUrl}
+                className="w-8 h-8 text-xs"
+              />
               <div className="text-left hidden sm:block">
                 <p className="text-sm font-medium leading-none" style={{ color: 'var(--ff-text-primary)' }}>
                   {user?.name}
