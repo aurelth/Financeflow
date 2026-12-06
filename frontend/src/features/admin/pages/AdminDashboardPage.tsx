@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Users, UserCheck, UserX, ShieldCheck, Tag, Loader2, ArrowRight } from 'lucide-react'
 import { useAdminMetrics } from '../api/useAdmin'
+import { useLocale } from '@/hooks/useLocale'
 
 interface MetricCardProps {
   label:   string
@@ -12,6 +14,7 @@ interface MetricCardProps {
 }
 
 function MetricCard({ label, value, icon, color, bg, border }: MetricCardProps) {
+  const { formatNumber } = useLocale()
   return (
     <div
       className="rounded-2xl p-5 flex items-center gap-4"
@@ -25,7 +28,7 @@ function MetricCard({ label, value, icon, color, bg, border }: MetricCardProps) 
       </div>
       <div>
         <p className="text-2xl font-bold" style={{ color: 'var(--ff-text-primary)' }}>
-          {value.toLocaleString('pt-BR')}
+          {formatNumber(value, 0)}
         </p>
         <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
           {label}
@@ -36,6 +39,7 @@ function MetricCard({ label, value, icon, color, bg, border }: MetricCardProps) 
 }
 
 export default function AdminDashboardPage() {
+  const { t } = useTranslation('admin')
   const { data: metrics, isLoading } = useAdminMetrics()
   const navigate = useNavigate()
 
@@ -49,7 +53,7 @@ export default function AdminDashboardPage() {
 
   const cards: MetricCardProps[] = [
     {
-      label:  'Total de usuários',
+      label:  t('dashboard.metrics.totalUsers'),
       value:  metrics?.totalUsers        ?? 0,
       icon:   <Users size={22} />,
       color:  'var(--ff-transfer)',
@@ -57,7 +61,7 @@ export default function AdminDashboardPage() {
       border: '1px solid color-mix(in srgb, var(--ff-scheduled) 20%, transparent)',
     },
     {
-      label:  'Usuários ativos',
+      label:  t('dashboard.metrics.activeUsers'),
       value:  metrics?.activeUsers       ?? 0,
       icon:   <UserCheck size={22} />,
       color:  'var(--ff-brand-ink)',
@@ -65,7 +69,7 @@ export default function AdminDashboardPage() {
       border: '1px solid color-mix(in srgb, var(--ff-income) 30%, transparent)',
     },
     {
-      label:  'Usuários inativos',
+      label:  t('dashboard.metrics.inactiveUsers'),
       value:  metrics?.inactiveUsers     ?? 0,
       icon:   <UserX size={22} />,
       color:  'var(--ff-expense)',
@@ -73,7 +77,7 @@ export default function AdminDashboardPage() {
       border: '1px solid color-mix(in srgb, var(--ff-expense) 20%, transparent)',
     },
     {
-      label:  'Admins ativos',
+      label:  t('dashboard.metrics.activeAdmins'),
       value:  metrics?.totalAdmins       ?? 0,
       icon:   <ShieldCheck size={22} />,
       color:  'var(--ff-pending)',
@@ -81,7 +85,7 @@ export default function AdminDashboardPage() {
       border: '1px solid color-mix(in srgb, var(--ff-pending) 20%, transparent)',
     },
     {
-      label:  'Categorias padrão',
+      label:  t('dashboard.metrics.defaultCategories'),
       value:  metrics?.defaultCategories ?? 0,
       icon:   <Tag size={22} />,
       color:  'var(--ff-scheduled)',
@@ -94,10 +98,10 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold" style={{ color: 'var(--ff-text-primary)' }}>
-          Painel Administrativo
+          {t('dashboard.title')}
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--ff-text-muted)' }}>
-          Visão geral da plataforma
+          {t('dashboard.subtitle')}
         </p>
       </div>
 
@@ -114,7 +118,7 @@ export default function AdminDashboardPage() {
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <h2 className="font-semibold mb-4" style={{ color: 'var(--ff-text-primary)' }}>
-          Ações rápidas
+          {t('dashboard.quickActions')}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
@@ -128,10 +132,10 @@ export default function AdminDashboardPage() {
               <Users size={16} style={{ color: 'var(--ff-brand-ink)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-                  Gerenciar usuários
+                  {t('dashboard.manageUsers')}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                  {metrics?.totalUsers ?? 0} usuário(s) cadastrado(s)
+                  {t('dashboard.usersRegistered', { count: metrics?.totalUsers ?? 0 })}
                 </p>
               </div>
             </div>
@@ -149,10 +153,10 @@ export default function AdminDashboardPage() {
               <Tag size={16} style={{ color: 'var(--ff-brand-ink)' }} />
               <div>
                 <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-                  Categorias padrão
+                  {t('dashboard.metrics.defaultCategories')}
                 </p>
                 <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                  {metrics?.defaultCategories ?? 0} categoria(s) configurada(s)
+                  {t('dashboard.categoriesConfigured', { count: metrics?.defaultCategories ?? 0 })}
                 </p>
               </div>
             </div>

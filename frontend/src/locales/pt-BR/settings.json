@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Configurações",
-    "subtitle": "Personalize a sua experiência"
+    "subtitle": "Personalize sua experiência"
   },
   "sections": {
     "language": "Idioma",
@@ -21,11 +21,44 @@
   "notifications": {
     "email": "Notificações por email",
     "push": "Notificações push",
-    "dueDates": "Alertas de vencimento"
+    "dueDates": "Alertas de vencimento",
+    "subtitle": "Escolha quais alertas deseja receber",
+    "budgetWarning": {
+      "label": "Aviso de orçamento (80%)",
+      "description": "Receba um alerta quando atingir 80% do limite de um orçamento"
+    },
+    "budgetCritical": {
+      "label": "Limite de orçamento atingido (100%)",
+      "description": "Receba um alerta quando ultrapassar o limite de um orçamento"
+    },
+    "dueTomorrow": {
+      "label": "Transação vence amanhã",
+      "description": "Receba um alerta quando uma despesa vencer no dia seguinte"
+    },
+    "dueIn3Days": {
+      "label": "Transação vence em 3 dias",
+      "description": "Receba um alerta quando uma despesa vencer em 3 dias"
+    },
+    "dueToday": {
+      "label": "Transação vence hoje",
+      "description": "Receba um lembrete no dia em que uma despesa vence"
+    },
+    "overdue": {
+      "label": "Transação vencida",
+      "description": "Receba um aviso quando uma despesa vencer sem ter sido paga"
+    },
+    "weeklySummary": {
+      "label": "Resumo semanal no app",
+      "description": "Toda segunda-feira, uma notificação com o balanço da semana que passou e o que vence nos próximos dias"
+    },
+    "weeklySummaryEmail": {
+      "label": "Resumo semanal por e-mail",
+      "description": "Receba o mesmo resumo na sua caixa de entrada, toda segunda-feira de manhã"
+    }
   },
   "actions": {
-    "save": "Guardar configurações",
-    "saved": "Configurações guardadas"
+    "save": "Salvar configurações",
+    "saved": "Configurações salvas"
   },
   "categoryRules": {
     "title": "Regras de categorização",
@@ -45,5 +78,36 @@
   },
   "appearance": {
     "subtitle": "Escolha como o FinanceFlow aparece para você. “Sistema” acompanha a configuração do seu aparelho."
+  },
+  "tutorial": {
+    "title": "Tutorial",
+    "subtitle": "Reveja o tour de introdução ao FinanceFlow",
+    "start": "Ver tutorial"
+  },
+  "session": {
+    "title": "Sessão",
+    "subtitle": "Encerre todas as sessões ativas em outros dispositivos",
+    "logoutAll": "Encerrar todas as sessões"
+  },
+  "danger": {
+    "title": "Zona de perigo",
+    "subtitle": "Ações irreversíveis — tenha cuidado",
+    "deleteAccount": "Excluir conta"
+  },
+  "deleteAccount": {
+    "title": "Excluir conta",
+    "subtitle": "Esta ação é permanente e não pode ser desfeita",
+    "description": "Todos os seus dados serão removidos permanentemente, incluindo transações, categorias, orçamentos e relatórios.",
+    "passwordLabel": "Confirme sua senha para continuar",
+    "deleting": "Excluindo..."
+  },
+  "toast": {
+    "prefsUpdated": "Preferências de notificação atualizadas.",
+    "prefsError": "Erro ao atualizar preferências.",
+    "loggedOutAll": "Todas as sessões foram encerradas.",
+    "logoutAllError": "Erro ao encerrar sessões.",
+    "accountDeleted": "Conta excluída com sucesso.",
+    "accountDeleteError": "Erro ao excluir conta. Tente novamente.",
+    "ruleForgetError": "Erro ao esquecer a regra."
   }
 }

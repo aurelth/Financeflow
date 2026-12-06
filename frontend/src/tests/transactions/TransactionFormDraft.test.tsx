@@ -7,6 +7,8 @@ import TransactionForm from '@/features/transactions/components/TransactionForm'
 import { TransactionType } from '@/features/categories/types/category.types'
 import type { QuickEntryDraft } from '@/features/quick-entry/types/quickEntry.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockCreate = vi.fn()
 
 vi.mock('@/features/accounts/api/useAccounts', () => ({
@@ -56,7 +58,7 @@ describe('TransactionForm com rascunho da IA', () => {
   it('abre preenchido com os valores sugeridos e avisa que veio da IA', () => {
     renderDraft()
 
-    expect(screen.getByTestId('ai-draft-banner')).toHaveTextContent('quickEntry.draftBanner')
+    expect(screen.getByTestId('ai-draft-banner')).toHaveTextContent('Sugerido pela IA — confira os dados antes de salvar.')
     expect(screen.getByDisplayValue('Almoço iFood')).toBeInTheDocument()
     expect(screen.getByDisplayValue('45.9')).toBeInTheDocument()
     expect(document.querySelector('[data-value="2026-11-23"]')).toBeInTheDocument()
@@ -105,8 +107,8 @@ describe('TransactionForm com rascunho da IA', () => {
     renderDraft({ draftProgress: { current: 2, total: 3 }, onDiscardDrafts })
     const user = userEvent.setup()
 
-    expect(screen.getByTestId('ai-draft-progress')).toHaveTextContent('quickEntry.draftProgress')
-    await user.click(screen.getByRole('button', { name: 'quickEntry.discardRest' }))
+    expect(screen.getByTestId('ai-draft-progress')).toHaveTextContent('Lançamento 2 de 3')
+    await user.click(screen.getByRole('button', { name: 'Descartar restantes' }))
 
     expect(onDiscardDrafts).toHaveBeenCalledOnce()
   })
@@ -115,7 +117,7 @@ describe('TransactionForm com rascunho da IA', () => {
     renderDraft({ draftProgress: { current: 1, total: 1 }, onDiscardDrafts: vi.fn() })
 
     expect(screen.queryByTestId('ai-draft-progress')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'quickEntry.discardRest' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Descartar restantes' })).not.toBeInTheDocument()
   })
 
   it('não mostra o aviso fora do fluxo de IA', () => {

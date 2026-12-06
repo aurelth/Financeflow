@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { resolveStatus, resolveType } from '@/lib/enumUtils'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus } from '@/features/transactions/types/transaction.types'
@@ -45,6 +46,7 @@ const MARKER_COLOR: Record<Marker, string> = {
 
 export default function CalendarGrid({ year, month, days, today, selectedKey, onSelect }: CalendarGridProps) {
   const { t } = useTranslation('calendar')
+  const { formatCurrency } = useLocale()
   const weeks = buildMonthGrid(year, month)
   const byKey = new Map(days.map(d => [dateKeyOf(d.date), d]))
 
@@ -113,7 +115,7 @@ export default function CalendarGrid({ year, month, days, today, selectedKey, on
 
                 {open > 0 && (
                   <span className="hidden sm:block text-[10px] truncate" style={{ color: 'var(--ff-text-muted)' }}>
-                    {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(open)}
+                    {formatCurrency(open, 0)}
                   </span>
                 )}
               </button>

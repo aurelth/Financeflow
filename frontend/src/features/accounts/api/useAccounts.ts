@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
+import i18n from '@/lib/i18n'
 import type {
   Account,
   AccountReconciliation,
@@ -43,7 +44,7 @@ export const useCreateAccount = () => {
     mutationFn: (data: CreateAccountRequest) =>
       api.post<Account>('/api/accounts', data).then(r => r.data),
     onSuccess: () => invalidateAccountDependents(qc),
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar conta.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.createError'))),
   })
 }
 
@@ -54,7 +55,7 @@ export const useUpdateAccount = (id: string) => {
     mutationFn: (data: UpdateAccountRequest) =>
       api.put<Account>(`/api/accounts/${id}`, data).then(r => r.data),
     onSuccess: () => invalidateAccountDependents(qc),
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar conta.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.updateError'))),
   })
 }
 
@@ -65,7 +66,7 @@ export const useArchiveAccount = () => {
   return useMutation({
     mutationFn: (id: string) => api.delete(`/api/accounts/${id}`),
     onSuccess: () => invalidateAccountDependents(qc),
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao arquivar conta.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.archiveError'))),
   })
 }
 
@@ -87,6 +88,6 @@ export const useRestoreAccount = () => {
         isArchived:         false,
       } satisfies UpdateAccountRequest).then(r => r.data),
     onSuccess: () => invalidateAccountDependents(qc),
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao reativar conta.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.restoreError'))),
   })
 }

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { Upload, FileText, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
@@ -13,6 +13,7 @@ interface Props {
 
 export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: Props) {
   const { t } = useTranslation('accounts')
+  const { t: tImports } = useTranslation('imports')
   // '' = reconhecer automaticamente (OFX → conta já aprendida → conta principal)
   const [accountId, setAccountId]   = useState('')
   const { data: accounts = [] }     = useAccounts()
@@ -23,7 +24,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
 
   function validateAndSelect(file: File) {
     if (!file.name.toLowerCase().endsWith('.ofx')) {
-      setError('Apenas arquivos .ofx são suportados.')
+      setError(tImports('upload.onlyOFX'))
       setSelectedFile(null)
       return
     }
@@ -31,12 +32,12 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
     setSelectedFile(file)
   }
 
-  const onDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+  function onDrop(e: React.DragEvent<HTMLDivElement>) {
     e.preventDefault()
     setDragging(false)
     const file = e.dataTransfer.files[0]
     if (file) validateAndSelect(file)
-  }, [])
+  }
 
   function onInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -83,10 +84,10 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
 
         <div className="text-center">
           <p className="text-sm font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            Arraste o arquivo OFX aqui
+            {tImports('upload.drag')}
           </p>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            ou clique para selecionar
+            {tImports('upload.clickToSelect')}
           </p>
         </div>
       </div>
@@ -149,7 +150,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
               }}
               onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
             >
-              {isLoading ? 'A enviar...' : 'Enviar'}
+              {isLoading ? tImports('upload.sending') : tImports('upload.send')}
             </button>
           </div>
         </div>

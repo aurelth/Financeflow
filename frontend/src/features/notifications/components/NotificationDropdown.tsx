@@ -1,7 +1,8 @@
 import { Bell, Check, CheckCheck } from 'lucide-react'
 import { useEffect } from 'react'
 import { formatDistanceToNow } from 'date-fns'
-import { ptBR } from 'date-fns/locale'
+import { useTranslation } from 'react-i18next'
+import { getDateFnsLocale } from '@/lib/dateLocale'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +13,7 @@ import { useNotifications, useMarkAsRead, useMarkAllAsRead } from '../api/useNot
 import type { Notification } from '../types/notification.types'
 
 export default function NotificationDropdown() {
+  const { t } = useTranslation('notifications')
   const { data, isLoading }       = useNotifications()
   const { mutate: markAsRead }    = useMarkAsRead()
   const { mutate: markAllAsRead } = useMarkAllAsRead()
@@ -29,16 +31,16 @@ export default function NotificationDropdown() {
 
   // Config de tipos com tokens da nova paleta
   const typeConfig: Record<string, { bg: string; border: string; color: string; label: string }> = {
-    BudgetCritical:         { bg: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)',  border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',  color: 'var(--ff-expense)',   label: '🚨 Crítico'        },
-    BudgetWarning:          { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: '🔔 Aviso'          },
-    TransactionDueTomorrow: { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: '⏰ Vence amanhã'   },
-    TransactionDueIn3Days:  { bg: 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)', color: 'var(--ff-scheduled)', label: '📅 Vence em 3 dias' },
-    TransactionDueToday:    { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: '🔔 Vence hoje'      },
-    TransactionOverdue:     { bg: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)',  border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',  color: 'var(--ff-expense)',   label: '⚠️ Vencida'         },
-    WeeklySummary:          { bg: 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)', color: 'var(--ff-scheduled)', label: '📊 Resumo semanal'  },
+    BudgetCritical:         { bg: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)',  border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',  color: 'var(--ff-expense)',   label: `🚨 ${t('types.BudgetCritical')}`        },
+    BudgetWarning:          { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: `🔔 ${t('types.BudgetWarning')}`          },
+    TransactionDueTomorrow: { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: `⏰ ${t('types.TransactionDueTomorrow')}`   },
+    TransactionDueIn3Days:  { bg: 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)', color: 'var(--ff-scheduled)', label: `📅 ${t('types.TransactionDueIn3Days')}` },
+    TransactionDueToday:    { bg: 'color-mix(in srgb, var(--ff-pending) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)', color: 'var(--ff-pending)',   label: `🔔 ${t('types.TransactionDueToday')}`      },
+    TransactionOverdue:     { bg: 'color-mix(in srgb, var(--ff-expense) 8%, transparent)',  border: 'color-mix(in srgb, var(--ff-expense) 20%, transparent)',  color: 'var(--ff-expense)',   label: `⚠️ ${t('types.TransactionOverdue')}`         },
+    WeeklySummary:          { bg: 'color-mix(in srgb, var(--ff-scheduled) 8%, transparent)', border: 'color-mix(in srgb, var(--ff-scheduled) 20%, transparent)', color: 'var(--ff-scheduled)', label: `📊 ${t('types.WeeklySummary')}`  },
   }
 
-  const defaultType = { bg: 'var(--ff-bg-elevated)', border: 'var(--ff-border)', color: 'var(--ff-text-muted)', label: '🔔 Notificação' }
+  const defaultType = { bg: 'var(--ff-bg-elevated)', border: 'var(--ff-border)', color: 'var(--ff-text-muted)', label: `🔔 ${t('types.default')}` }
 
   return (
     <DropdownMenu>
@@ -80,14 +82,14 @@ export default function NotificationDropdown() {
           <div className="flex items-center gap-2">
             <Bell size={15} style={{ color: 'var(--ff-text-muted)' }} />
             <span className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-              Notificações
+              {t('title')}
             </span>
             {unreadCount > 0 && (
               <span
                 className="text-xs px-2 py-0.5 rounded-full font-medium"
                 style={{ background: 'var(--ff-brand-soft)', color: 'var(--ff-brand-ink)' }}
               >
-                {unreadCount} nova{unreadCount > 1 ? 's' : ''}
+                {t('new', { count: unreadCount })}
               </span>
             )}
           </div>
@@ -100,7 +102,7 @@ export default function NotificationDropdown() {
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
             >
               <CheckCheck size={13} />
-              Marcar todas
+              {t('markAll')}
             </button>
           )}
         </div>
@@ -118,7 +120,7 @@ export default function NotificationDropdown() {
             <div className="flex flex-col items-center justify-center py-10 gap-2">
               <Bell size={28} style={{ color: 'var(--ff-text-muted)' }} />
               <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-                Nenhuma notificação
+                {t('empty')}
               </p>
             </div>
           ) : (
@@ -144,11 +146,12 @@ interface NotificationItemProps {
 }
 
 function NotificationItem({ notification, config, onMarkAsRead }: NotificationItemProps) {
+  const { t, i18n } = useTranslation('notifications')
   const dateStr = notification.createdAt.endsWith('Z')
     ? notification.createdAt
     : `${notification.createdAt}Z`
 
-  const timeAgo = formatDistanceToNow(new Date(dateStr), { addSuffix: true, locale: ptBR })
+  const timeAgo = formatDistanceToNow(new Date(dateStr), { addSuffix: true, locale: getDateFnsLocale(i18n.language) })
 
   return (
     <div
@@ -177,7 +180,7 @@ function NotificationItem({ notification, config, onMarkAsRead }: NotificationIt
         {!notification.isRead && (
           <button
             onClick={() => onMarkAsRead(notification.id)}
-            title="Marcar como lida"
+            title={t('markAsRead')}
             className="mt-1 flex-shrink-0 transition-colors"
             style={{ color: 'var(--ff-text-muted)' }}
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}

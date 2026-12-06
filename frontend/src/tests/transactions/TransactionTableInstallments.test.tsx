@@ -6,14 +6,7 @@ import TransactionTable from '@/features/transactions/components/TransactionTabl
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType, type Transaction } from '@/features/transactions/types/transaction.types'
 
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, opts?: Record<string, unknown>) => (opts ? `${key} ${JSON.stringify(opts)}` : key),
-    i18n: { changeLanguage: vi.fn(), language: 'pt-BR' },
-  }),
-  Trans: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  initReactI18next: { type: '3rdParty', init: vi.fn() },
-}))
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 
 const base: Transaction = {
   id: 'tx-1', amount: 100, type: TransactionType.Expense, date: '2026-12-24T00:00:00Z',

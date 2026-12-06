@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { resolveStatus } from '@/lib/enumUtils'
 import { useCancelInstallments, useInstallmentPlan } from '../api/useTransactions'
-import { formatBRL } from '../lib/installments'
+import { useLocale } from '@/hooks/useLocale'
 import { TransactionStatus } from '../types/transaction.types'
 
 interface InstallmentPlanDialogProps {
@@ -20,6 +20,7 @@ const STATUS_KEY: Record<TransactionStatus, string> = {
 
 export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentPlanDialogProps) {
   const { t } = useTranslation('transactions')
+  const { formatCurrency, formatDate } = useLocale()
   const { data: plan, isLoading, isError } = useInstallmentPlan(groupId)
   const cancel = useCancelInstallments()
   const [confirming, setConfirming] = useState(false)
@@ -82,7 +83,7 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
                 ] as const).map(([key, value]) => (
                   <div key={key} className="rounded-xl px-2 py-2" style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}>
                     <p className="text-[11px] uppercase tracking-wide" style={{ color: 'var(--ff-text-muted)' }}>{t(key)}</p>
-                    <p className="text-xs sm:text-sm font-semibold break-words" style={{ color: 'var(--ff-text-primary)' }}>{formatBRL(value)}</p>
+                    <p className="text-xs sm:text-sm font-semibold break-words" style={{ color: 'var(--ff-text-primary)' }}>{formatCurrency(value)}</p>
                   </div>
                 ))}
               </div>
@@ -98,13 +99,13 @@ export default function InstallmentPlanDialog({ groupId, onClose }: InstallmentP
                       style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
                     >
                       <span style={{ color: 'var(--ff-text-secondary)' }}>
-                        {item.number}/{plan.count} · {new Date(item.date).toLocaleDateString('pt-BR')}
+                        {item.number}/{plan.count} · {formatDate(item.date)}
                       </span>
                       <span className="flex items-center gap-3">
                         <span className="text-xs" style={{ color: status === TransactionStatus.Paid ? 'var(--ff-income)' : 'var(--ff-text-muted)' }}>
                           {t(STATUS_KEY[status])}
                         </span>
-                        <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>{formatBRL(item.amount)}</span>
+                        <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>{formatCurrency(item.amount)}</span>
                       </span>
                     </li>
                   )

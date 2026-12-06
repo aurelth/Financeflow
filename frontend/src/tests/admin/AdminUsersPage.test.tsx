@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import AdminUsersPage from '@/features/admin/pages/AdminUsersPage'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockDeactivate = vi.fn()
 const mockReactivate = vi.fn()
 const mockPromote = vi.fn()

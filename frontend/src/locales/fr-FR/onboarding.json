@@ -23,7 +23,8 @@
     "next": "Suivant →",
     "prev": "← Précédent",
     "done": "Commencer ✓",
-    "skip": "Passer le tour"
+    "skip": "Passer le tour",
+    "progress": "{{current}} sur {{total}}"
   },
   "checklist": {
     "title": "Premiers pas",

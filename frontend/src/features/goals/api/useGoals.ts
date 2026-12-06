@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type {
@@ -39,9 +40,9 @@ export const useCreateGoal = () => {
       qc.invalidateQueries({ queryKey: ['goals'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
       qc.invalidateQueries({ queryKey: ['categories', 'goals'] })
-      toast.success('Meta criada com sucesso!')
+      toast.success(i18n.t('goals:toast.created'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar meta. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('goals:toast.createError'))),
   })
 }
 
@@ -55,9 +56,9 @@ export const useUpdateGoal = (id: string) => {
       qc.invalidateQueries({ queryKey: ['goals'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
       qc.invalidateQueries({ queryKey: ['categories', 'goals'] })
-      toast.success('Meta atualizada com sucesso!')
+      toast.success(i18n.t('goals:toast.updated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar meta. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('goals:toast.updateError'))),
   })
 }
 
@@ -71,8 +72,8 @@ export const useDeleteGoal = () => {
       qc.invalidateQueries({ queryKey: ['goals'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
       qc.invalidateQueries({ queryKey: ['categories', 'goals'] })
-      toast.success('Meta removida com sucesso!')
+      toast.success(i18n.t('goals:toast.removed'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover meta. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('goals:toast.removeError'))),
   })
 }

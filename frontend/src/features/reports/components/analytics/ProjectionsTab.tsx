@@ -4,16 +4,14 @@ import {
   ReferenceLine,
 } from 'recharts'
 import type { ProjectionsDto, ProjectionMonthDto } from '../../types/analytics.types'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 
 interface Props { data: ProjectionsDto }
 
-const formatCurrency = (value: number) =>
-  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-
-const formatK = (v: number) =>
-  Math.abs(v) >= 1000 ? `R$ ${(v / 1000).toFixed(0)}k` : `R$ ${v.toFixed(0)}`
-
 function MonthRow({ m, isProjected }: { m: ProjectionMonthDto; isProjected: boolean }) {
+  const { t } = useTranslation('reports')
+  const { formatCurrency, formatMonthName } = useLocale()
   return (
     <div
       className="grid px-4 py-3 text-sm"
@@ -24,14 +22,14 @@ function MonthRow({ m, isProjected }: { m: ProjectionMonthDto; isProjected: bool
     >
       <div className="flex items-center gap-2">
         <span style={{ color: 'var(--ff-text-primary)' }}>
-          {m.monthName}/{m.year}
+          {formatMonthName(m.month)}/{m.year}
         </span>
         {isProjected && (
           <span
             className="px-1.5 py-0.5 rounded text-xs"
             style={{ background: 'color-mix(in srgb, var(--ff-transfer) 15%, transparent)', color: 'var(--ff-transfer)' }}
           >
-            proj.
+            {t('projections.projected')}
           </span>
         )}
       </div>
@@ -45,17 +43,19 @@ function MonthRow({ m, isProjected }: { m: ProjectionMonthDto; isProjected: bool
 }
 
 export default function ProjectionsTab({ data }: Props) {
+  const { t } = useTranslation('reports')
+  const { formatCurrency, formatCurrencyCompact: formatK, formatMonthShort } = useLocale()
   // Combina histórico + projecções para o gráfico
   const allMonths = [...data.historical, ...data.projected]
 
   const chartData = allMonths.map(m => ({
-    name:            `${m.monthName.substring(0, 3)}/${m.year}`,
-    Receitas:        !m.isProjected ? m.income    : undefined,
-    Despesas:        !m.isProjected ? m.expenses  : undefined,
-    'Rec. Projectada': m.isProjected ? m.income   : undefined,
-    'Desp. Projectada': m.isProjected ? m.expenses : undefined,
-    Saldo:           m.balance,
-    isProjected:     m.isProjected,
+    name:              `${formatMonthShort(m.month)}/${m.year}`,
+    income:            !m.isProjected ? m.income    : undefined,
+    expenses:          !m.isProjected ? m.expenses  : undefined,
+    projectedIncome:   m.isProjected ? m.income     : undefined,
+    projectedExpenses: m.isProjected ? m.expenses   : undefined,
+    balance:           m.balance,
+    isProjected:       m.isProjected,
   }))
 
   // Índice onde começa a projecção — para a linha de referência
@@ -79,7 +79,7 @@ export default function ProjectionsTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Meses analisados
+            {t('projections.monthsAnalysed')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
             {data.monthsAnalysed}
@@ -90,7 +90,7 @@ export default function ProjectionsTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Meses projectados
+            {t('projections.monthsProjected')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-transfer)' }}>
             {data.monthsAhead}
@@ -101,7 +101,7 @@ export default function ProjectionsTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Média rec. histórica
+            {t('projections.avgIncome')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-income)' }}>
             {formatCurrency(avgIncome)}
@@ -112,7 +112,7 @@ export default function ProjectionsTab({ data }: Props) {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <p className="text-xs uppercase tracking-wide mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Média desp. histórica
+            {t('projections.avgExpenses')}
           </p>
           <p className="text-lg font-semibold" style={{ color: 'var(--ff-expense)' }}>
             {formatCurrency(avgExpenses)}
@@ -127,9 +127,7 @@ export default function ProjectionsTab({ data }: Props) {
       >
         <span className="text-base">✦</span>
         <span>
-          As projecções são calculadas com <strong>regressão linear ponderada</strong> (meses recentes têm mais peso)
-          combinada com <strong>ajuste sazonal</strong> (mesmo mês em anos anteriores).
-          Os valores projectados são estimativas — não garantias.
+          {t('projections.note')}
         </span>
       </div>
 
@@ -140,10 +138,10 @@ export default function ProjectionsTab({ data }: Props) {
       >
         <div className="mb-4">
           <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Histórico + Projecção
+            {t('projections.title')}
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Barras sólidas = histórico real · Barras tracejadas = projecção
+            {t('projections.subtitle')}
           </p>
         </div>
 
@@ -196,23 +194,24 @@ export default function ProjectionsTab({ data }: Props) {
                 stroke="var(--ff-brand-ink)"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
-                label={{ value: 'Projecção →', fill: 'var(--ff-transfer)', fontSize: 10, position: 'top' }}
+                label={{ value: t('projections.marker'), fill: 'var(--ff-transfer)', fontSize: 10, position: 'top' }}
               />
             )}
 
             {/* Barras históricas */}
-            <Bar yAxisId="bars" dataKey="Receitas"          fill="var(--ff-income)" radius={[4,4,0,0]} maxBarSize={24} />
-            <Bar yAxisId="bars" dataKey="Despesas"          fill="var(--ff-expense)" radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="income"            name={t('series.income')} fill="var(--ff-income)" radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="expenses"          name={t('series.expenses')} fill="var(--ff-expense)" radius={[4,4,0,0]} maxBarSize={24} />
 
             {/* Barras projectadas — mais transparentes */}
-            <Bar yAxisId="bars" dataKey="Rec. Projectada"   fill="var(--ff-income)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
-            <Bar yAxisId="bars" dataKey="Desp. Projectada"  fill="var(--ff-expense)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="projectedIncome"   name={t('series.projectedIncome')} fill="var(--ff-income)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
+            <Bar yAxisId="bars" dataKey="projectedExpenses" name={t('series.projectedExpenses')} fill="var(--ff-expense)" fillOpacity={0.4} radius={[4,4,0,0]} maxBarSize={24} />
 
             {/* Linha de saldo */}
             <Line
               yAxisId="line"
               type="monotone"
-              dataKey="Saldo"
+              dataKey="balance"
+              name={t('series.balance')}
               stroke="var(--ff-brand-ink)"
               strokeWidth={2}
               strokeDasharray="0"
@@ -250,10 +249,10 @@ export default function ProjectionsTab({ data }: Props) {
             color: 'var(--ff-text-muted)',
           }}
         >
-          <span>Mês</span>
-          <span className="text-right">Receitas</span>
-          <span className="text-right">Despesas</span>
-          <span className="text-right">Saldo</span>
+          <span>{t('columns.month')}</span>
+          <span className="text-right">{t('columns.income')}</span>
+          <span className="text-right">{t('columns.expenses')}</span>
+          <span className="text-right">{t('columns.balance')}</span>
         </div>
         <div className="divide-y" style={{ borderColor: 'var(--ff-border)' }}>
           {data.historical.map(m => (

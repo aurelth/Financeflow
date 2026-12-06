@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type {
@@ -40,10 +41,10 @@ export function useDeactivateUser() {
     mutationFn: (id: string) => api.patch(`/api/admin/users/${id}/deactivate`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'users'] })
-      toast.success('Usuário desativado com sucesso.')
+      toast.success(i18n.t('admin:toast.userDeactivated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao desativar usuário.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.userDeactivateError')))
     },
   })
 }
@@ -56,10 +57,10 @@ export function useReactivateUser() {
     mutationFn: (id: string) => api.patch(`/api/admin/users/${id}/reactivate`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'users'] })
-      toast.success('Usuário reativado com sucesso.')
+      toast.success(i18n.t('admin:toast.userReactivated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao reativar usuário.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.userReactivateError')))
     },
   })
 }
@@ -72,10 +73,10 @@ export function usePromoteUser() {
     mutationFn: (id: string) => api.patch(`/api/admin/users/${id}/promote`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'users'] })
-      toast.success('Usuário promovido a Admin.')
+      toast.success(i18n.t('admin:toast.userPromoted'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao promover usuário.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.userPromoteError')))
     },
   })
 }
@@ -88,10 +89,10 @@ export function useDemoteUser() {
     mutationFn: (id: string) => api.patch(`/api/admin/users/${id}/demote`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'users'] })
-      toast.success('Admin rebaixado a usuário comum.')
+      toast.success(i18n.t('admin:toast.userDemoted'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao rebaixar Admin.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.userDemoteError')))
     },
   })
 }
@@ -117,10 +118,10 @@ export function useCreateDefaultCategory() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'categories'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria padrão criada com sucesso.')
+      toast.success(i18n.t('admin:toast.categoryCreated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao criar categoria padrão.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.categoryCreateError')))
     },
   })
 }
@@ -135,10 +136,10 @@ export function useUpdateDefaultCategory() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'categories'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria padrão atualizada com sucesso.')
+      toast.success(i18n.t('admin:toast.categoryUpdated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao atualizar categoria padrão.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.categoryUpdateError')))
     },
   })
 }
@@ -152,10 +153,10 @@ export function useDeleteDefaultCategory() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'categories'] })
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria padrão excluída com sucesso.')
+      toast.success(i18n.t('admin:toast.categoryDeleted'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao excluir categoria padrão.'))
+      toast.error(getApiErrorMessage(err, i18n.t('admin:toast.categoryDeleteError')))
     },
   })
 }

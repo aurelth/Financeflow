@@ -1,5 +1,8 @@
 {
-  "page": { "title": "Dashboard", "subtitle": "Overview of your finances" },
+  "page": {
+    "title": "Dashboard",
+    "subtitle": "Overview of your finances"
+  },
   "summary": {
     "income": "Income",
     "expenses": "Expenses",
@@ -11,24 +14,58 @@
     "balanceEvolution": "Balance Evolution",
     "expensesByCategory": "Expenses by Category",
     "weeklyComparison": "Weekly Comparison",
-    "noExpenses": "No expenses in this period"
+    "noExpenses": "No expenses in this period",
+    "weeklyComparisonSubtitle": "Income vs expenses per week",
+    "balanceEvolutionSubtitle": "Running balance day by day this month",
+    "expensesByCategorySubtitle": "Breakdown of this month's expenses",
+    "dayLabel": "Day {{day}}",
+    "total": "Total",
+    "series": {
+      "income": "Income",
+      "expense": "Expense",
+      "balance": "Balance"
+    }
   },
   "widgets": {
     "recentTransactions": "Recent Transactions",
     "topBudgets": "Top Budgets",
     "noTransactions": "No recent transactions",
     "noBudgets": "No active budgets",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "recentSubtitle": "The 5 most recent transactions",
+    "topBudgetsSubtitle": "3 categories with the highest usage",
+    "viewAllBudgets": "View all",
+    "noTransactionsPeriod": "No transactions in this period",
+    "noBudgetsPeriod": "No budgets in this period",
+    "transfer": "Transfer",
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "scheduled": "Scheduled"
+    }
   },
   "comparison": {
     "title": "Historical Comparison",
-    "subtitle": "Compare up to 3 periods and analyse the evolution of your finances",
+    "subtitle": "Compare up to 3 periods and analyze the evolution of your finances",
     "periods": "Selected periods",
     "addPeriod": "Add period",
     "removePeriod": "Remove period",
     "evolutionChart": "Evolution between Periods",
     "categoryChart": "Expenses by Category",
     "detailTable": "Category Breakdown",
-    "noData": "Select at least one period to compare"
+    "noData": "Select at least one period to compare",
+    "evolutionSubtitle": "Income, expenses and balance per period",
+    "categorySubtitle": "Comparison between periods",
+    "detailSubtitle": "Absolute and percentage change between periods",
+    "noExpenses": "No expenses in the selected periods",
+    "metrics": {
+      "income": "Income",
+      "expenses": "Expenses",
+      "balance": "Balance"
+    },
+    "table": {
+      "category": "Category",
+      "variation": "Change"
+    }
   }
 }

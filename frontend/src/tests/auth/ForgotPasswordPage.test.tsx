@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ForgotPasswordPage from '@/features/auth/pages/ForgotPasswordPage'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 vi.mock('@/features/auth/api/useAuth', () => ({

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  MAX_INSTALLMENTS, MIN_INSTALLMENTS, formatBRL, isTotalEnoughFor, isValidInstallmentCount, splitInstallments,
+  MAX_INSTALLMENTS, MIN_INSTALLMENTS, isTotalEnoughFor, isValidInstallmentCount, splitInstallments,
 } from '@/features/transactions/lib/installments'
 
 describe('installments (helper)', () => {
@@ -39,9 +39,5 @@ describe('installments (helper)', () => {
   it('exige ao menos um centavo por parcela', () => {
     expect(isTotalEnoughFor(0.1, 10)).toBe(true)
     expect(isTotalEnoughFor(0.09, 10)).toBe(false)
-  })
-
-  it('formata em reais', () => {
-    expect(formatBRL(1234.5).replace(/\s/g, ' ')).toBe('R$ 1.234,50')
   })
 })

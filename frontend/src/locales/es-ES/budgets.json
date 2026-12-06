@@ -1,8 +1,56 @@
 {
-  "page": { "title": "Presupuestos", "subtitle": "Controla tus gastos por categoría" },
-  "fields": { "category": "Categoría", "limit": "Límite", "spent": "Gastado", "remaining": "Restante", "period": "Período" },
-  "actions": { "add": "Nuevo presupuesto", "edit": "Editar presupuesto", "delete": "Eliminar presupuesto", "deleteConfirm": "¿Estás seguro de que deseas eliminar este presupuesto?" },
-  "status": { "ok": "Dentro del límite", "warning": "Atención", "exceeded": "Límite superado" },
+  "page": {
+    "title": "Presupuestos",
+    "subtitle": "Define límites mensuales por categoría y sigue tus gastos"
+  },
+  "fields": {
+    "category": "Categoría",
+    "limit": "Límite",
+    "spent": "Gastado",
+    "remaining": "Restante",
+    "period": "Período"
+  },
+  "actions": {
+    "add": "Nuevo presupuesto",
+    "edit": "Editar presupuesto",
+    "delete": "Eliminar presupuesto",
+    "deleteConfirm": "¿Estás seguro de que deseas eliminar este presupuesto?"
+  },
+  "status": {
+    "ok": "Dentro del límite",
+    "warning": "Atención",
+    "exceeded": "Límite superado"
+  },
   "empty": "No se encontraron presupuestos",
-  "summary": { "total": "Total presupuestado", "spent": "Total gastado", "remaining": "Total restante" }
+  "summary": {
+    "total": "Total presupuestado",
+    "spent": "Total gastado",
+    "remaining": "Total restante"
+  },
+  "card": {
+    "used": "{{percentage}}% utilizado",
+    "limitReached": "⚠️ ¡Límite alcanzado!",
+    "nearLimit": "🔔 Atención: 80 % del límite alcanzado"
+  },
+  "form": {
+    "category": "Categoría de gasto",
+    "limit": "Límite mensual ({{currency}})"
+  },
+  "delete": {
+    "title": "Eliminar presupuesto",
+    "message": "¿Seguro que quieres eliminar el presupuesto de \"{{category}}\" para {{period}}? Esta acción no se puede deshacer."
+  },
+  "emptyState": {
+    "title": "Ningún presupuesto definido",
+    "description": "Todavía no hay presupuestos para {{period}}. Define límites por categoría para controlar tus gastos.",
+    "action": "Crear primer presupuesto"
+  },
+  "toast": {
+    "created": "¡Presupuesto creado con éxito!",
+    "updated": "¡Presupuesto actualizado con éxito!",
+    "removed": "¡Presupuesto eliminado con éxito!",
+    "createError": "Error al crear el presupuesto. Inténtalo de nuevo.",
+    "updateError": "Error al actualizar el presupuesto. Inténtalo de nuevo.",
+    "removeError": "Error al eliminar el presupuesto. Inténtalo de nuevo."
+  }
 }

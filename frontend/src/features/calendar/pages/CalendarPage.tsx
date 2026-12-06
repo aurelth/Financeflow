@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { toast } from 'sonner'
 import { useCalendarMonth, usePayTransaction } from '../api/useCalendar'
 import CalendarGrid from '../components/CalendarGrid'
@@ -8,8 +9,6 @@ import DayEntriesPanel from '../components/DayEntriesPanel'
 import OverduePanel from '../components/OverduePanel'
 import { dateKeyOf, shiftMonth } from '../lib/calendarGrid'
 import type { CalendarEntry, CalendarTotals } from '../types/calendar.types'
-
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
 const TOTAL_CARDS: { key: keyof CalendarTotals; color: string }[] = [
   { key: 'toPay',     color: 'var(--ff-pending)' },
@@ -20,6 +19,7 @@ const TOTAL_CARDS: { key: keyof CalendarTotals; color: string }[] = [
 
 export default function CalendarPage() {
   const { t, i18n } = useTranslation('calendar')
+  const { formatCurrency } = useLocale()
 
   const now = new Date()
   const [{ year, month }, setPeriod] = useState({ year: now.getFullYear(), month: now.getMonth() + 1 })
@@ -117,7 +117,7 @@ export default function CalendarPage() {
                 <p className="text-[11px] uppercase tracking-wide" style={{ color: 'var(--ff-text-muted)' }}>
                   {t(`totals.${key}`)}
                 </p>
-                <p className="text-lg font-semibold" style={{ color }}>{brl.format(data.totals[key])}</p>
+                <p className="text-lg font-semibold" style={{ color }}>{formatCurrency(data.totals[key])}</p>
               </div>
             ))}
           </div>

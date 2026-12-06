@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "Salud Financiera",
+    "subtitle": "Evaluación de tus finanzas con base en los datos del mes actual"
+  },
+  "gauge": {
+    "outOf": "de 100"
+  },
+  "explanation": "Puntuación calculada con base en el saldo del mes, el control de presupuestos, los ingresos, la diversificación de gastos y las transacciones programadas.",
+  "details": {
+    "title": "Detalles por criterio",
+    "points": "{{points}}/{{max}} pts"
+  },
+  "history": {
+    "title": "Evolución de los últimos 6 meses",
+    "score": "Puntuación",
+    "points": "{{value}} pts"
+  }
+}

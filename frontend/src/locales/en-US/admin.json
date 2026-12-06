@@ -1,13 +1,125 @@
 {
-  "page": { "title": "Administration", "subtitle": "Manage users and system categories" },
-  "users": {
-    "title": "Users", "subtitle": "Manage platform users",
-    "name": "Name", "email": "Email", "role": "Role", "status": "Status", "actions": "Actions",
-    "promote": "Promote to Admin", "demote": "Remove Admin", "activate": "Activate", "deactivate": "Deactivate",
-    "confirmPromote": "Are you sure you want to promote this user?",
-    "confirmDeactivate": "Are you sure you want to deactivate this user?"
+  "dashboard": {
+    "title": "Admin Panel",
+    "subtitle": "Platform overview",
+    "metrics": {
+      "totalUsers": "Total users",
+      "activeUsers": "Active users",
+      "inactiveUsers": "Inactive users",
+      "activeAdmins": "Active admins",
+      "defaultCategories": "Default categories"
+    },
+    "quickActions": "Quick actions",
+    "manageUsers": "Manage users",
+    "usersRegistered_one": "{{count}} registered user",
+    "usersRegistered_other": "{{count}} registered users",
+    "categoriesConfigured_one": "{{count}} configured category",
+    "categoriesConfigured_other": "{{count}} configured categories"
   },
-  "categories": { "title": "System Categories", "subtitle": "Manage default platform categories", "add": "New category", "edit": "Edit category", "delete": "Delete category" },
-  "roles": { "admin": "Administrator", "user": "User" },
-  "stats": { "totalUsers": "Total users", "activeUsers": "Active users", "totalCategories": "Total categories" }
+  "users": {
+    "title": "User Management",
+    "subtitle": "Manage the platform's users",
+    "searchPlaceholder": "Search by name or email...",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "gender": "Gender",
+      "status": "Status",
+      "createdAt": "Created on",
+      "actions": "Actions"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "status": {
+      "admin": "Admin",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "found_one": "{{count}} user found",
+    "found_other": "{{count}} users found",
+    "processing": "Processing...",
+    "action": {
+      "deactivate": {
+        "title": "Deactivate user",
+        "tooltip": "Deactivate",
+        "description": "Do you want to deactivate {{name}}'s account? The user will no longer be able to sign in."
+      },
+      "reactivate": {
+        "title": "Reactivate user",
+        "tooltip": "Reactivate",
+        "description": "Do you want to reactivate {{name}}'s account? The user will be able to sign in again."
+      },
+      "promote": {
+        "title": "Promote to Admin",
+        "tooltip": "Promote to Admin",
+        "description": "Do you want to promote {{name}} to Admin? They will have access to the admin panel."
+      },
+      "demote": {
+        "title": "Demote to regular user",
+        "tooltip": "Demote to regular user",
+        "description": "Do you want to demote {{name}} to a regular user? They will lose access to the admin panel."
+      }
+    }
+  },
+  "categories": {
+    "title": "Default Categories",
+    "subtitle": "Manage the default categories available to all users",
+    "new": "New category",
+    "filters": {
+      "all": "All",
+      "expense": "Expenses",
+      "income": "Income"
+    },
+    "columns": {
+      "icon": "Icon",
+      "name": "Name",
+      "type": "Type",
+      "createdAt": "Created on",
+      "actions": "Actions"
+    },
+    "type": {
+      "expense": "Expense",
+      "income": "Income"
+    },
+    "form": {
+      "createTitle": "New default category",
+      "editTitle": "Edit default category",
+      "name": "Name",
+      "namePlaceholder": "Category name",
+      "color": "Color",
+      "type": "Type",
+      "icon": "Icon",
+      "create": "Create category",
+      "save": "Save changes"
+    },
+    "delete": {
+      "title": "Delete default category",
+      "description": "Do you want to delete the category <strong>{{name}}</strong>? This action cannot be undone.",
+      "confirm": "Delete category",
+      "deleting": "Deleting..."
+    }
+  },
+  "toast": {
+    "userDeactivated": "User deactivated successfully.",
+    "userDeactivateError": "Error deactivating user.",
+    "userReactivated": "User reactivated successfully.",
+    "userReactivateError": "Error reactivating user.",
+    "userPromoted": "User promoted to Admin.",
+    "userPromoteError": "Error promoting user.",
+    "userDemoted": "Admin demoted to regular user.",
+    "userDemoteError": "Error demoting Admin.",
+    "categoryCreated": "Default category created successfully.",
+    "categoryCreateError": "Error creating default category.",
+    "categoryUpdated": "Default category updated successfully.",
+    "categoryUpdateError": "Error updating default category.",
+    "categoryDeleted": "Default category deleted successfully.",
+    "categoryDeleteError": "Error deleting default category."
+  }
 }

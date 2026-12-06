@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type {
@@ -59,9 +60,9 @@ export const useCreateCategory = () => {
       api.post<Category>('/api/categories', data).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria criada com sucesso!')
+      toast.success(i18n.t('categories:toast.created'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar categoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.createError'))),
   })
 }
 
@@ -73,9 +74,9 @@ export const useUpdateCategory = (id: string) => {
       api.put<Category>(`/api/categories/${id}`, data).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria atualizada com sucesso!')
+      toast.success(i18n.t('categories:toast.updated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar categoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.updateError'))),
   })
 }
 
@@ -87,9 +88,9 @@ export const useDeleteCategory = () => {
       api.delete(`/api/categories/${id}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Categoria removida com sucesso!')
+      toast.success(i18n.t('categories:toast.removed'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover categoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.removeError'))),
   })
 }
 
@@ -105,9 +106,9 @@ export const useCreateSubcategory = (categoryId: string) => {
       ).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Subcategoria criada com sucesso!')
+      toast.success(i18n.t('categories:toast.subCreated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao criar subcategoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.subCreateError'))),
   })
 }
 
@@ -121,9 +122,9 @@ export const useUpdateSubcategory = (categoryId: string, subcategoryId: string) 
       ).then(r => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Subcategoria atualizada com sucesso!')
+      toast.success(i18n.t('categories:toast.subUpdated'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao atualizar subcategoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.subUpdateError'))),
   })
 }
 
@@ -135,9 +136,9 @@ export const useDeleteSubcategory = (categoryId: string) => {
       api.delete(`/api/categories/${categoryId}/subcategories/${subcategoryId}`),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['categories'] })
-      toast.success('Subcategoria removida com sucesso!')
+      toast.success(i18n.t('categories:toast.subRemoved'))
     },
-    onError: (err: unknown) => toast.error(getApiErrorMessage(err, 'Erro ao remover subcategoria. Tente novamente.')),
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('categories:toast.subRemoveError'))),
   })
 }
 

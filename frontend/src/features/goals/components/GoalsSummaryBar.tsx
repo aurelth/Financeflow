@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/hooks/useLocale";
+
 interface GoalsSummaryBarProps {
   available: number;
   committed: number;
@@ -9,8 +12,8 @@ export default function GoalsSummaryBar({
   committed,
   difference,
 }: GoalsSummaryBarProps) {
-  const fmt = (v: number) =>
-    v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const { t } = useTranslation("goals");
+  const { formatCurrency: fmt } = useLocale();
 
   // Diferença = planejado - recebido
   // Positivo = déficit, Negativo = excedente, Zero = em dia
@@ -21,10 +24,10 @@ export default function GoalsSummaryBar({
     isExcedente || isEmDia ? "var(--ff-income)" : "var(--ff-expense)";
 
   const differenceLabel = isEmDia
-    ? "Meta cumprida este mês 🎯"
+    ? t("summary.onTrack")
     : isExcedente
-      ? "Além do planejado"
-      : "Déficit este mês";
+      ? t("summary.surplus")
+      : t("summary.deficit");
 
   const differenceDisplay = isExcedente
     ? `+${fmt(Math.abs(difference))}`
@@ -45,7 +48,7 @@ export default function GoalsSummaryBar({
           className="text-xs uppercase tracking-wide"
           style={{ color: "var(--ff-text-muted)" }}
         >
-          Total acumulado
+          {t("summary.total")}
         </span>
         <span
           className="text-lg font-semibold"
@@ -54,7 +57,7 @@ export default function GoalsSummaryBar({
           {fmt(available)}
         </span>
         <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-          Em todas as metas
+          {t("summary.totalHint")}
         </span>
       </div>
 
@@ -63,7 +66,7 @@ export default function GoalsSummaryBar({
           className="text-xs uppercase tracking-wide"
           style={{ color: "var(--ff-text-muted)" }}
         >
-          Comprometido com metas
+          {t("summary.committed")}
         </span>
         <span
           className="text-lg font-semibold"
@@ -72,7 +75,7 @@ export default function GoalsSummaryBar({
           {fmt(committed)}
         </span>
         <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-          Soma das contribuições
+          {t("summary.committedHint")}
         </span>
       </div>
 
@@ -81,7 +84,7 @@ export default function GoalsSummaryBar({
           className="text-xs uppercase tracking-wide"
           style={{ color: "var(--ff-text-muted)" }}
         >
-          Diferença
+          {t("summary.difference")}
         </span>
         <span
           className="text-lg font-semibold"

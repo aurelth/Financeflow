@@ -5,6 +5,8 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AssistantPage from "@/features/assistant/pages/AssistantPage";
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 // Mock do hook useAssistant
 const mockSendMessage = vi.fn();
 const mockClearMessages = vi.fn();
@@ -50,7 +52,7 @@ describe("AssistantPage", () => {
   it("deve exibir mensagem de boas-vindas quando sem mensagens", () => {
     renderPage();
     expect(
-      screen.getByText(/Olá! Sou o seu assistente financeiro/i),
+      screen.getByText(/Olá! Sou seu assistente financeiro/i),
     ).toBeInTheDocument();
   });
 
@@ -71,7 +73,7 @@ describe("AssistantPage", () => {
 
     await user.click(screen.getByText("Quanto gastei este mês?"));
 
-    const textarea = screen.getByPlaceholderText(/Escreva a sua pergunta/i);
+    const textarea = screen.getByPlaceholderText(/Escreva sua pergunta/i);
     expect(textarea).toHaveValue("Quanto gastei este mês?");
   });
 
@@ -79,9 +81,9 @@ describe("AssistantPage", () => {
     renderPage();
     const user = userEvent.setup();
 
-    const textarea = screen.getByPlaceholderText(/Escreva a sua pergunta/i);
+    const textarea = screen.getByPlaceholderText(/Escreva sua pergunta/i);
     await user.type(textarea, "Qual o meu saldo?");
-    await user.click(screen.getByRole("button", { name: "" })); // botão Send
+    await user.click(screen.getByRole("button", { name: "Enviar" })); // botão Send
 
     expect(mockSendMessage).toHaveBeenCalledWith("Qual o meu saldo?");
   });
@@ -90,7 +92,7 @@ describe("AssistantPage", () => {
     renderPage();
     const user = userEvent.setup();
 
-    const textarea = screen.getByPlaceholderText(/Escreva a sua pergunta/i);
+    const textarea = screen.getByPlaceholderText(/Escreva sua pergunta/i);
     await user.type(textarea, "Como estão meus gastos?");
     await user.keyboard("{Enter}");
 
@@ -115,7 +117,7 @@ describe("AssistantPage", () => {
 
     renderPage();
 
-    expect(screen.getByText("A analisar os seus dados...")).toBeInTheDocument();
+    expect(screen.getByText("Analisando seus dados...")).toBeInTheDocument();
   });
 
   it("deve exibir mensagem de erro quando error não é null", () => {
@@ -159,7 +161,7 @@ describe("AssistantPage", () => {
     renderPage();
     const user = userEvent.setup();
 
-    const textarea = screen.getByPlaceholderText(/Escreva a sua pergunta/i);
+    const textarea = screen.getByPlaceholderText(/Escreva sua pergunta/i);
     await user.type(textarea, "Teste de limpeza");
     await user.keyboard("{Enter}");
 
@@ -176,7 +178,7 @@ describe("AssistantPage", () => {
       screen.getByText("Como foram minhas finanças no mês passado?"),
     );
 
-    const textarea = screen.getByPlaceholderText(/Escreva a sua pergunta/i);
+    const textarea = screen.getByPlaceholderText(/Escreva sua pergunta/i);
     expect(textarea).toHaveValue("Como foram minhas finanças no mês passado?");
   });
 });

@@ -1,0 +1,22 @@
+{
+  "title": "Asistente de IA",
+  "subtitle": "Resuelve dudas sobre tus finanzas en lenguaje natural",
+  "clear": "Borrar conversación",
+  "welcome": {
+    "title": "¡Hola! Soy tu asistente financiero.",
+    "subtitle": "Puedo analizar tus datos financieros y responder preguntas en lenguaje natural."
+  },
+  "suggestions": {
+    "spentThisMonth": "¿Cuánto gasté este mes?",
+    "withinBudget": "¿Estoy dentro de mi presupuesto?",
+    "topExpenses": "¿Cuáles son mis mayores gastos?",
+    "goals": "¿Cómo van mis metas financieras?",
+    "lastMonth": "¿Cómo fueron mis finanzas el mes pasado?"
+  },
+  "thinking": "Analizando tus datos...",
+  "placeholder": "Escribe tu pregunta... (Enter para enviar)",
+  "sendButton": "Enviar",
+  "error": {
+    "send": "No se pudo obtener una respuesta. Inténtalo de nuevo."
+  }
+}

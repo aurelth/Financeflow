@@ -1,21 +1,79 @@
 {
-  "page": { "title": "Transactions", "subtitle": "Manage your income and expenses" },
+  "page": {
+    "title": "Transactions",
+    "subtitle": "Record and track your income and expenses",
+    "transferBetweenAccounts": "Transfer between accounts",
+    "emptyTitle": "No transactions found",
+    "emptyDescription": "You don't have any transactions in the selected period yet. Create your first income or expense.",
+    "emptyAction": "Create first transaction"
+  },
   "fields": {
-    "description": "Description", "amount": "Amount", "date": "Date",
-    "type": "Type", "status": "Status", "category": "Category",
-    "subcategory": "Subcategory", "tags": "Tags", "attachment": "Attachment", "recurring": "Recurring"
+    "description": "Description",
+    "amount": "Amount",
+    "date": "Date",
+    "type": "Type",
+    "status": "Status",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "tags": "Tags",
+    "attachment": "Attachment",
+    "recurring": "Recurring",
+    "account": "Account"
   },
-  "types": { "income": "Income", "expense": "Expense" },
-  "status": { "paid": "Paid", "scheduled": "Scheduled", "pending": "Pending" },
-  "recurrence": { "none": "No recurrence", "monthly": "Monthly" },
+  "types": {
+    "income": "Income",
+    "expense": "Expense"
+  },
+  "status": {
+    "paid": "Paid",
+    "scheduled": "Scheduled",
+    "pending": "Pending"
+  },
+  "recurrence": {
+    "none": "No recurrence",
+    "monthly": "Monthly",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "yearly": "Yearly"
+  },
   "actions": {
-    "add": "New transaction", "edit": "Edit transaction", "delete": "Delete transaction",
+    "add": "New transaction",
+    "edit": "Edit transaction",
+    "delete": "Delete transaction",
     "deleteConfirm": "Are you sure you want to delete this transaction?",
-    "deleteFuture": "Delete this and future", "editFuture": "Update this and future"
+    "deleteFuture": "Delete this and future",
+    "editFuture": "Update this and future"
   },
-  "filters": { "all": "All", "income": "Income", "expenses": "Expenses", "search": "Search transactions..." },
+  "filters": {
+    "all": "All",
+    "income": "Income",
+    "expenses": "Expenses",
+    "search": "Search transactions...",
+    "searchPlaceholder": "Search...",
+    "type": "Type",
+    "allTypes": "All types",
+    "allStatuses": "All statuses",
+    "allCategories": "All categories",
+    "dateFrom": "Start date",
+    "dateTo": "End date",
+    "minAmount": "Minimum amount",
+    "maxAmount": "Maximum amount",
+    "clear": "Clear filters"
+  },
   "empty": "No transactions found",
-  "attachment": { "view": "View", "download": "Download", "remove": "Remove" },
+  "attachment": {
+    "view": "View",
+    "download": "Download",
+    "remove": "Remove",
+    "viewReceipt": "View receipt",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "closePreview": "Close preview",
+    "previewUnavailable": "Preview not available for this file type.",
+    "downloadFile": "Download file",
+    "sending": "Uploading...",
+    "add": "Add attachment"
+  },
   "quickEntry": {
     "button": "Add with AI",
     "title": "Add with AI",
@@ -63,9 +121,9 @@
     "cancelPurchase": "Cancel purchase",
     "cancelConfirm": "Cancel the unpaid installments? Installments already paid stay in your history.",
     "confirmCancel": "Yes, cancel",
-    "cancelling": "Cancelling…",
+    "cancelling": "Canceling…",
     "keep": "Keep",
-    "cancelled": "{{cancelled}} installment(s) cancelled; {{kept}} paid kept.",
+    "cancelled": "{{cancelled}} installment(s) canceled; {{kept}} paid kept.",
     "nothingToCancel": "All remaining installments are already paid.",
     "close": "Close",
     "deleteTitle": "Remove installment",
@@ -89,6 +147,120 @@
     "varies": "variable amount",
     "confirm": "Confirm",
     "dismiss": "Dismiss",
-    "confirmed": "Recurrence confirmed: {{count}} upcoming entry(ies) scheduled."
+    "confirmed": "Recurrence confirmed: {{count}} upcoming entry(ies) scheduled.",
+    "confirmError": "Error confirming the recurrence. Please try again.",
+    "dismissError": "Error dismissing the suggestion. Please try again.",
+    "restoreError": "Error restoring the suggestions. Please try again."
+  },
+  "form": {
+    "type": {
+      "income": "↑ Income",
+      "expense": "↓ Expense",
+      "transfer": "↔ Transfer"
+    },
+    "transferNotice": "Transfers between accounts don't count as income or expenses — they are internal movements.",
+    "directionLabel": "In this account, the money…",
+    "directionGroup": "Transfer direction",
+    "directionOut": "↗ Went out",
+    "directionIn": "↙ Came in",
+    "linkedHint": "Linked to {{account}}. To change the type, amount, account or direction, unlink it in the transactions list.",
+    "otherAccount": "another account",
+    "createHint": "To create both sides at once, use “Transfer between accounts”.",
+    "descriptionPlaceholder": "E.g. Lunch, Salary, Transfer...",
+    "looksLikeTransfer": "This looks like a transfer — click to mark it",
+    "goalNotice": "🎯 This expense will count toward the goal's progress",
+    "noSubcategory": "None",
+    "recurringToggle": "Recurring transaction",
+    "receipt": "Receipt",
+    "receiptDefaultName": "receipt",
+    "addReceipt": "Add receipt",
+    "replace": "Replace",
+    "tagPlaceholder": "Add tag...",
+    "propagate": {
+      "recurringTitle": "Edit recurring transaction",
+      "recurringBody": "This transaction is part of a recurring group. How do you want to apply the changes?",
+      "only": "Only this one",
+      "onlyDesc": "Changes only this occurrence. Future ones stay unchanged.",
+      "future": "This and all future ones",
+      "futureDesc": "Applies the changes to all future occurrences in the group."
+    }
+  },
+  "delete": {
+    "recurringTitle": "Remove recurring transaction",
+    "recurringBody": "is part of a recurring group. What do you want to remove?",
+    "onlyDesc": "Removes only this occurrence. Future ones remain.",
+    "futureDesc": "Removes this occurrence and all the next ones in the group.",
+    "fallbackName": "This transaction",
+    "fallbackNameLower": "this transaction",
+    "title": "Remove transaction",
+    "confirmPrefix": "Are you sure you want to remove",
+    "confirmSuffix": "? This action cannot be undone."
+  },
+  "batch": {
+    "bar": {
+      "label": "Batch actions",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "clear": "Clear selection"
+    },
+    "delete": {
+      "title_one": "Remove {{count}} transaction",
+      "title_other": "Remove {{count}} transactions",
+      "warning": "This action cannot be undone.",
+      "keepSeries": "Only the selected ones are removed: the other occurrences of recurrences and installments stay.",
+      "unlinkNote": "The link of the selected transfers is removed; the other side is left unpaired."
+    },
+    "edit": {
+      "title_one": "Edit {{count}} transaction",
+      "title_other": "Edit {{count}} transactions",
+      "hint": "Fill in only what you want to change. Blank fields stay as they are.",
+      "keep": "Don't change",
+      "mixedTypes": "The selection mixes income and expenses: entries of the other type are left out.",
+      "onlyTransfers": "Transfers don't get their category or status changed in batch. Only the account can change, and only on unpaired ones.",
+      "someTransfers": "Transfers are excluded from category and status changes, and only switch accounts if unpaired."
+    },
+    "result": {
+      "update_one": "{{count}} transaction updated.",
+      "update_other": "{{count}} transactions updated.",
+      "delete_one": "{{count}} transaction removed.",
+      "delete_other": "{{count}} transactions removed.",
+      "skipped_one": "{{count}} transaction was left out:",
+      "skipped_other": "{{count}} transactions were left out:"
+    }
+  },
+  "table": {
+    "empty": "No transactions found.",
+    "selectAll": "Select all on this page",
+    "selectAllAria": "Select all transactions on this page",
+    "selectRow": "Select {{name}}",
+    "rowFallback": "transaction",
+    "actions": "Actions",
+    "transfer": "Transfer",
+    "directionTo": "to {{account}}",
+    "directionFrom": "from {{account}}",
+    "unpaired": "unpaired",
+    "unlink": "Unlink transfer",
+    "unlinkAria": "Unlink: {{name}}",
+    "transferFallback": "transfer"
+  },
+  "categorySelect": {
+    "placeholder": "Select category",
+    "search": "Search...",
+    "empty": "No categories found."
+  },
+  "toast": {
+    "created": "Transaction created successfully!",
+    "createError": "Error creating transaction. Please try again.",
+    "updated": "Transaction updated successfully!",
+    "updateError": "Error updating transaction. Please try again.",
+    "removed": "Transaction removed successfully!",
+    "removeError": "Error removing transaction. Please try again.",
+    "batchUpdateError": "Error updating the transactions. Please try again.",
+    "batchDeleteError": "Error removing the transactions. Please try again.",
+    "cancelPurchaseError": "Error canceling the installment purchase. Please try again.",
+    "attachmentSent": "Attachment uploaded successfully!",
+    "attachmentError": "Error uploading attachment. Please try again.",
+    "receiptRemoved": "Receipt removed successfully!",
+    "receiptRemoveError": "Error removing receipt. Please try again."
   }
 }

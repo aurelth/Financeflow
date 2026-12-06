@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { GoalProgressResultDto } from '../types/goal.types'
 
 interface DeleteGoalDialogProps {
@@ -9,14 +10,11 @@ interface DeleteGoalDialogProps {
 }
 
 export default function DeleteGoalDialog({ goal, isPending, onCancel, onConfirm }: DeleteGoalDialogProps) {
+  const { t } = useTranslation('goals')
   return (
     <div className="space-y-4">
       <p className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-        Tens a certeza que queres remover a meta{' '}
-        <span className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          {goal.emoji} {goal.name}
-        </span>
-        ? Todo o progresso acumulado será perdido.
+        {t('delete.message', { name: `${goal.emoji} ${goal.name}` })}
       </p>
 
       <div className="flex gap-3">
@@ -27,7 +25,7 @@ export default function DeleteGoalDialog({ goal, isPending, onCancel, onConfirm 
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-border)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
         >
-          Cancelar
+          {t('common:actions.cancel')}
         </button>
         <button
           onClick={onConfirm}
@@ -38,8 +36,8 @@ export default function DeleteGoalDialog({ goal, isPending, onCancel, onConfirm 
           onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 15%, transparent)' }}
         >
           {isPending
-            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />Removendo...</span>
-            : 'Remover meta'
+            ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" />{t('common:actions.removing')}</span>
+            : t('actions.delete')
           }
         </button>
       </div>

@@ -7,6 +7,8 @@ import ImportsPreviewPage from '@/features/imports/pages/ImportsPreviewPage'
 import type { BankImportPreviewDto } from '@/features/imports/types/imports.types'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom')
   return { ...actual, useNavigate: () => vi.fn() }

@@ -5,12 +5,11 @@ import {
   addDays, addMonths, addYears, endOfMonth, endOfWeek, format, isAfter, isBefore, isSameDay,
   isSameMonth, isValid, parseISO, startOfDay, startOfMonth, startOfWeek,
 } from 'date-fns'
-import { enUS, es, fr, ptBR } from 'date-fns/locale'
-import type { Locale } from 'date-fns'
+import { enUS } from 'date-fns/locale'
+import { DATE_FNS_LOCALES } from '@/lib/dateLocale'
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
-const LOCALES: Record<string, Locale> = { 'pt-BR': ptBR, 'en-US': enUS, 'es-ES': es, 'fr-FR': fr }
 
 const ISO = 'yyyy-MM-dd'
 
@@ -65,7 +64,7 @@ export default function DatePicker({
   'aria-label': ariaLabel,
 }: DatePickerProps) {
   const { t, i18n } = useTranslation('common')
-  const locale      = LOCALES[i18n.language] ?? enUS
+  const locale      = DATE_FNS_LOCALES[i18n.language] ?? enUS
 
   const selected = parse(value)
   const minDate  = parse(min)

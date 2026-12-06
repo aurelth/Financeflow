@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import DeleteAccountDialog from '@/features/settings/components/DeleteAccountDialog'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 vi.mock('@/features/settings/api/useSettings', () => ({
@@ -28,11 +30,11 @@ const renderDialog = (onClose = vi.fn()) => {
 describe('DeleteAccountDialog', () => {
     beforeEach(() => vi.clearAllMocks())
 
-    it('deve renderizar o modal correctamente', () => {
+    it('deve renderizar o modal corretamente', () => {
         renderDialog()        
         expect(screen.getByRole('heading', { name: /excluir conta/i })).toBeInTheDocument()
         expect(screen.getByText(/esta ação é permanente/i)).toBeInTheDocument()
-        expect(screen.getByLabelText(/confirme a sua senha/i)).toBeInTheDocument()
+        expect(screen.getByLabelText(/confirme sua senha/i)).toBeInTheDocument()
     })
 
     it('deve chamar onClose ao clicar em cancelar', async () => {
@@ -55,7 +57,7 @@ describe('DeleteAccountDialog', () => {
         renderDialog()
         const user = userEvent.setup()
 
-        await user.type(screen.getByLabelText(/confirme a sua senha/i), 'Senha@123')
+        await user.type(screen.getByLabelText(/confirme sua senha/i), 'Senha@123')
 
         const confirmBtn = screen.getByRole('button', { name: /excluir conta/i })
         expect(confirmBtn).not.toBeDisabled()
@@ -65,7 +67,7 @@ describe('DeleteAccountDialog', () => {
         renderDialog()
         const user = userEvent.setup()
 
-        await user.type(screen.getByLabelText(/confirme a sua senha/i), 'Senha@123')
+        await user.type(screen.getByLabelText(/confirme sua senha/i), 'Senha@123')
         await user.click(screen.getByRole('button', { name: /excluir conta/i }))
 
         expect(mockMutate).toHaveBeenCalledWith({ currentPassword: 'Senha@123' })
@@ -75,7 +77,7 @@ describe('DeleteAccountDialog', () => {
         renderDialog()
         const user = userEvent.setup()
 
-        const input = screen.getByLabelText(/confirme a sua senha/i)
+        const input = screen.getByLabelText(/confirme sua senha/i)
         expect(input).toHaveAttribute('type', 'password')
 
         const toggleBtn = input.parentElement?.querySelector('button')

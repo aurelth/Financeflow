@@ -17,7 +17,12 @@
     "loading": "Cargando...",
     "yes": "Sí",
     "no": "No",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "remove": "Eliminar",
+    "removing": "Eliminando...",
+    "saving": "Guardando...",
+    "apply": "Aplicar",
+    "applying": "Aplicando..."
   },
   "messages": {
     "success": "Operación realizada con éxito.",
@@ -62,5 +67,23 @@
     "nextMonth": "Mes siguiente",
     "prevYear": "Año anterior",
     "nextYear": "Año siguiente"
+  },
+  "app": {
+    "subtitle": "Gestión Financiera"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "description": "Ocurrió un error inesperado en esta sección. Puedes intentarlo de nuevo o volver al Dashboard.",
+    "details": "Detalles del error (dev)",
+    "retry": "Intentar de nuevo",
+    "goDashboard": "Ir al Dashboard"
+  },
+  "command": {
+    "title": "Paleta de comandos",
+    "description": "Busca un comando para ejecutar..."
+  },
+  "pagination": {
+    "previous": "Anterior",
+    "next": "Siguiente"
   }
 }

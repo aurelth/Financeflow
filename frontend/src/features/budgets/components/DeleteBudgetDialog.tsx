@@ -1,4 +1,6 @@
 import { Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { useDeleteBudget } from '../api/useBudgets'
 import type { Budget } from '../types/budget.types'
 
@@ -8,9 +10,9 @@ interface DeleteBudgetDialogProps {
 }
 
 export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDialogProps) {
+  const { t } = useTranslation('budgets')
+  const { formatMonthYear } = useLocale()
   const deleteBudget = useDeleteBudget()
-
-  const monthName = new Date(budget.year, budget.month - 1).toLocaleString('pt-BR', { month: 'long' })
 
   return (
     <div className="fixed inset-0 z-50 flex justify-center p-4 !m-0 overflow-y-auto [align-items:safe_center] bg-[var(--ff-overlay)] backdrop-blur-sm">
@@ -26,18 +28,13 @@ export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDial
         </div>
 
         <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
-          Remover orçamento
+          {t('delete.title')}
         </h2>
         <p className="text-sm mb-6" style={{ color: 'var(--ff-text-muted)' }}>
-          Tens a certeza que queres remover o orçamento de{' '}
-          <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            "{budget.categoryName}"
-          </span>{' '}
-          para{' '}
-          <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            {monthName} de {budget.year}
-          </span>
-          ? Esta ação não pode ser desfeita.
+          {t('delete.message', {
+            category: budget.categoryName,
+            period:   formatMonthYear(budget.month, budget.year),
+          })}
         </p>
 
         <div className="flex gap-3">
@@ -48,7 +45,7 @@ export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDial
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             onClick={() => deleteBudget.mutate(budget.id, { onSuccess: onClose })}
@@ -58,7 +55,7 @@ export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDial
             onMouseEnter={e => { if (!deleteBudget.isPending) e.currentTarget.style.background = 'var(--ff-expense-hover)' }}
             onMouseLeave={e => { if (!deleteBudget.isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
           >
-            {deleteBudget.isPending ? 'Removendo...' : 'Remover'}
+            {deleteBudget.isPending ? t('common:actions.removing') : t('common:actions.remove')}
           </button>
         </div>
       </div>

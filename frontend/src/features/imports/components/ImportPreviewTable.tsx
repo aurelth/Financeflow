@@ -16,19 +16,18 @@ import {
   Link2,
   Unlink,
 } from "lucide-react";
-import type {
-  BankImportTransactionDto,
-  DuplicateReason,
-} from "../types/imports.types";
+import type { BankImportTransactionDto } from "../types/imports.types";
 import {
   TransactionType,
   type Category,
 } from "@/features/categories/types/category.types";
 import { isLikelyTransfer } from "@/lib/transferUtils";
 import Select from "@/components/ui/Select";
+import { useLocale } from "@/hooks/useLocale";
 import ImportPeriodBar from "./ImportPeriodBar";
 import {
   dateBounds,
+  dayOf,
   isInPeriod,
   listMonths,
   type ImportPeriod,
@@ -66,27 +65,10 @@ export interface ImportPreviewTableHandle {
   getCount: () => { selected: number; total: number };
 }
 
-function formatAmount(amount: number, type: string) {
-  const formatted = new Intl.NumberFormat("pt-PT", {
-    style: "currency",
-    currency: "BRL",
-  }).format(amount);
-  if (type === "Transfer") return `↔ ${formatted}`;
-  return type === "Expense" ? `- ${formatted}` : `+ ${formatted}`;
-}
-
 function getAmountColor(type: string): string {
   if (type === "Income") return "var(--ff-income)";
   if (type === "Transfer") return "var(--ff-transfer)";
   return "var(--ff-expense)";
-}
-
-function formatDate(date: string) {
-  return new Date(`${date}Z`).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
 }
 
 const EMPTY_GUID = "00000000-0000-0000-0000-000000000000";
@@ -103,12 +85,6 @@ interface RowState extends BankImportTransactionDto {
 function typeOf(row: RowState): RowType {
   return row.linked ? "Transfer" : row.localType;
 }
-
-const REASON_TEXT: Record<DuplicateReason, string> = {
-  SameFitId: "Já importada nesta conta (mesmo identificador do banco)",
-  SameContent: "Já importada nesta conta (mesma data, valor e descrição)",
-  PossibleManual: "Parece um lançamento que você digitou manualmente",
-};
 
 // Selecionada, não é transferência e sem categoria → bloqueia a confirmação
 function isMissingCategory(row: RowState) {
@@ -136,6 +112,26 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
   ({ transactions: initialTransactions, categories, errorIds = [], onSummaryChange }, ref) => {
     // `t` é a linha nos callbacks abaixo; o tradutor ganha outro nome
     const { t: translate } = useTranslation("imports");
+    const {
+      formatCurrency,
+      formatDate: formatLocaleDate,
+      formatMonthShort,
+    } = useLocale();
+
+    // A API manda a data sem fuso: o dia vem direto da string
+    const formatDate = (date: string) => formatLocaleDate(dayOf(date));
+
+    function formatAmount(amount: number, type: string) {
+      const formatted = formatCurrency(amount);
+      if (type === "Transfer") return `↔ ${formatted}`;
+      return type === "Expense" ? `- ${formatted}` : `+ ${formatted}`;
+    }
+
+    function monthLabel(key: string) {
+      const [year, month] = key.split("-");
+      return `${formatMonthShort(Number(month))}/${year}`;
+    }
+
     const [rows, setRows] = useState<RowState[]>(
       initialTransactions.map((t) => ({
         ...t,
@@ -150,7 +146,10 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
     const [period, setPeriod] = useState<ImportPeriod>({ mode: "all" });
 
     // Fatura ou extrato que mistura vários meses: a barra de período só aparece nesse caso
-    const months = listMonths(initialTransactions.map((t) => t.date));
+    const months = listMonths(
+      initialTransactions.map((t) => t.date),
+      monthLabel,
+    );
     const bounds = dateBounds(initialTransactions.map((t) => t.date));
 
     // Linhas fora do período ficam desmarcadas e à parte; o resto segue o fluxo de sempre
@@ -313,8 +312,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             checked={t.isSelected}
             aria-label={
               t.isDuplicate
-                ? `Importar mesmo assim: ${t.description}`
-                : `Selecionar ${t.description}`
+                ? translate("preview.row.importAnyway", { description: t.description })
+                : translate("preview.row.select", { description: t.description })
             }
             onChange={(e) => toggleOne(t.id, e.target.checked)}
             className="rounded"
@@ -357,8 +356,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 >
                   <AlertCircle size={10} />
                   {t.duplicateReason === "PossibleManual"
-                    ? "possível duplicata"
-                    : "duplicada"}
+                    ? translate("preview.row.possibleDuplicate")
+                    : translate("preview.row.duplicate")}
                 </span>
               )}
               {isTransfer && (
@@ -369,7 +368,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                     color: "var(--ff-transfer)",
                   }}
                 >
-                  Transferência
+                  {translate("preview.row.transfer")}
                 </span>
               )}
               {/* Toggle visível apenas para transações com palavras-chave de transferência */}
@@ -378,8 +377,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   onClick={() => toggleTransfer(t.id)}
                   title={
                     isTransfer
-                      ? "Marcar como original"
-                      : "Marcar como transferência"
+                      ? translate("preview.row.markOriginal")
+                      : translate("preview.row.markTransfer")
                   }
                   className="flex-shrink-0 p-1 rounded transition-colors"
                   style={{
@@ -407,14 +406,15 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 className="text-xs pl-6"
                 style={{ color: "var(--ff-text-muted)" }}
               >
-                <p>{REASON_TEXT[t.duplicateReason]}</p>
+                <p>{translate(`preview.reason.${t.duplicateReason}`)}</p>
                 {t.match && (
                   <p>
-                    Já existe: {formatDate(t.match.date)} · {t.match.description || "Sem descrição"} ·{" "}
-                    {new Intl.NumberFormat("pt-PT", {
-                      style: "currency",
-                      currency: "BRL",
-                    }).format(t.match.amount)}
+                    {translate("preview.row.exists", {
+                      date: formatDate(t.match.date),
+                      description:
+                        t.match.description || translate("preview.row.noDescription"),
+                      amount: formatCurrency(t.match.amount),
+                    })}
                   </p>
                 )}
               </div>
@@ -428,34 +428,38 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 style={{ color: t.linked ? "var(--ff-transfer)" : "var(--ff-text-muted)" }}
               >
                 <span>
-                  {t.linked
-                    ? `Par: ${pair.accountName ?? "outra conta"} · ${formatDate(pair.date)} · ${pair.description || "Sem descrição"}`
-                    : `Possível transferência com ${pair.accountName ?? "outra conta"} · ${formatDate(pair.date)} · ${pair.description || "Sem descrição"}`}
-                  {t.linked && pair.willConvert && " (será convertido em transferência)"}
+                  {translate(t.linked ? "preview.pair.linked" : "preview.pair.suggested", {
+                    account: pair.accountName ?? translate("preview.pair.otherAccount"),
+                    date: formatDate(pair.date),
+                    description: pair.description || translate("preview.row.noDescription"),
+                  })}
+                  {t.linked && pair.willConvert && ` ${translate("preview.pair.willConvert")}`}
                   {" "}
                   <span style={{ opacity: 0.8 }}>
-                    {pair.status === "Auto" ? "· pareada automaticamente" : "· sugestão"}
+                    {pair.status === "Auto"
+                      ? translate("preview.pair.auto")
+                      : translate("preview.pair.suggestion")}
                   </span>
                 </span>
                 {t.linked ? (
                   <button
                     type="button"
                     onClick={() => setLinked(t.id, false)}
-                    aria-label={`Desfazer vínculo: ${t.description}`}
+                    aria-label={translate("preview.pair.unlinkAria", { description: t.description })}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-medium"
                     style={{ border: "1px solid color-mix(in srgb, var(--ff-transfer) 35%, transparent)", color: "var(--ff-transfer)" }}
                   >
-                    <Unlink size={11} /> Desfazer vínculo
+                    <Unlink size={11} /> {translate("preview.pair.unlink")}
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setLinked(t.id, true)}
-                    aria-label={`Vincular: ${t.description}`}
+                    aria-label={translate("preview.pair.linkAria", { description: t.description })}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-medium"
                     style={{ border: "1px solid color-mix(in srgb, var(--ff-transfer) 35%, transparent)", color: "var(--ff-transfer)" }}
                   >
-                    <Link2 size={11} /> Vincular
+                    <Link2 size={11} /> {translate("preview.pair.link")}
                   </button>
                 )}
               </div>
@@ -468,8 +472,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 style={{ color: "var(--ff-expense)" }}
               >
                 {rejectedByServer && !missing
-                  ? "A categoria desta linha é inválida. Escolha outra."
-                  : "Escolha uma categoria ou desmarque esta linha."}
+                  ? translate("preview.row.invalidCategory")
+                  : translate("preview.row.chooseCategory")}
               </p>
             )}
           </div>
@@ -485,7 +489,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               className="text-xs px-2 py-1.5"
               style={{ color: "var(--ff-transfer)" }}
             >
-              Transferência
+              {translate("preview.row.transfer")}
             </span>
           ) : (
           <div className="min-w-0">
@@ -493,19 +497,19 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               size="xs"
               value={t.suggestedCategoryId ?? ""}
               disabled={t.isDuplicate && !t.isSelected}
-              aria-label={`Categoria de ${t.description}`}
+              aria-label={translate("preview.row.categoryOf", { description: t.description })}
               onChange={(v) => changeCategory(t.id, v)}
               style={hasError ? { borderColor: "var(--ff-expense)" } : undefined}
               options={[
-                { value: "", label: "Sem categoria" },
+                { value: "", label: translate("preview.noCategory") },
                 ...filteredCategories.map((c) => ({ value: c.id, label: c.name })),
                 ...(filteredCategories.length === 0
                   ? [{
                       value: "__empty",
                       disabled: true,
                       label: rowType === "Expense"
-                        ? "Crie categorias de despesa"
-                        : "Crie categorias de receita",
+                        ? translate("preview.row.createExpense")
+                        : translate("preview.row.createIncome"),
                     }]
                   : []),
               ]}
@@ -552,17 +556,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
               {selectedNew}
             </span>{" "}
-            de{" "}
+            {translate("preview.of")}{" "}
             <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
               {newRows.length}
             </span>{" "}
-            transações selecionadas
+            {translate("preview.selected")}
             {importAnywayCount > 0 &&
-              ` (+ ${importAnywayCount} duplicada${importAnywayCount > 1 ? "s" : ""} para importar mesmo assim)`}
+              ` ${translate("preview.summary.importAnyway", { count: importAnywayCount })}`}
             {linkedCount > 0 &&
-              ` · ${linkedCount} transferência${linkedCount > 1 ? "s" : ""} pareada${linkedCount > 1 ? "s" : ""}`}
+              ` · ${translate("preview.summary.linked", { count: linkedCount })}`}
             {outsideRows.length > 0 &&
-              ` · ${outsideRows.length} fora do período`}
+              ` · ${translate("preview.summary.outside", { count: outsideRows.length })}`}
           </p>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -573,7 +577,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               style={{ accentColor: "var(--ff-brand)" }}
             />
             <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-              Selecionar todas
+              {translate("preview.selectAll")}
             </span>
           </label>
         </div>
@@ -592,9 +596,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             <span className="flex items-start gap-2">
               <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
               <span>
-                {missingCount} lançamento{missingCount > 1 ? "s" : ""} sem
-                categoria. Escolha a categoria ou desmarque a linha para poder
-                confirmar a importação.
+                {translate("preview.missing.message", { count: missingCount })}
               </span>
             </span>
             <button
@@ -606,7 +608,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 color: "var(--ff-expense)",
               }}
             >
-              Desmarcar sem categoria
+              {translate("preview.missing.deselect")}
             </button>
           </div>
         )}
@@ -622,9 +624,9 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         >
           <ArrowLeftRight size={13} className="flex-shrink-0 mt-0.5" />
           <span>
-            Transações identificadas como transferências entre contas mostram o
-            ícone <ArrowLeftRight size={11} className="inline" /> — clique para
-            marcá-las como transferência e evitar dupla contagem.
+            {translate("preview.transferNotice.before")}{" "}
+            <ArrowLeftRight size={11} className="inline" />{" "}
+            {translate("preview.transferNotice.after")}
           </span>
         </div>
 
@@ -642,17 +644,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             }}
           >
             <span />
-            <span>Descrição</span>
-            <span>Data</span>
-            <span>Categoria</span>
-            <span className="text-right">Valor</span>
+            <span>{translate("preview.description")}</span>
+            <span>{translate("preview.date")}</span>
+            <span>{translate("preview.category")}</span>
+            <span className="text-right">{translate("preview.value")}</span>
           </div>
 
           <div className="divide-y" style={{ borderColor: "var(--ff-border)" }}>
             {linkedRows.length > 0 && (
               <SectionTitle
                 tone="transfer"
-                text={`Transferências entre contas (${linkedRows.length}) — as duas pontas serão vinculadas`}
+                text={translate("preview.sections.linked", { count: linkedRows.length })}
               />
             )}
             {linkedRows.map(renderRow)}
@@ -660,13 +662,16 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             {suggestedRows.length > 0 && (
               <SectionTitle
                 tone="suggestion"
-                text={`Possíveis transferências (${suggestedRows.length}) — decida se vincula`}
+                text={translate("preview.sections.suggested", { count: suggestedRows.length })}
               />
             )}
             {suggestedRows.map(renderRow)}
 
             {(linkedRows.length > 0 || suggestedRows.length > 0) && plainRows.length > 0 && (
-              <SectionTitle tone="plain" text={`Novas transações (${plainRows.length})`} />
+              <SectionTitle
+                tone="plain"
+                text={translate("preview.sections.new", { count: plainRows.length })}
+              />
             )}
             {plainRows.map(renderRow)}
             {newRows.length === 0 && (
@@ -675,8 +680,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 style={{ color: "var(--ff-text-muted)" }}
               >
                 {outsideRows.length > 0
-                  ? "Nenhuma transação nova no período escolhido."
-                  : "Todas as linhas deste arquivo já existem nesta conta."}
+                  ? translate("preview.empty.noNewInPeriod")
+                  : translate("preview.empty.allExist")}
               </p>
             )}
           </div>
@@ -702,13 +707,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   <ChevronRight size={15} style={{ color: "var(--ff-pending)" }} />
                 )}
                 <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
-                  {duplicateRows.length} possível
-                  {duplicateRows.length > 1 ? " duplicadas" : " duplicada"}{" "}
-                  (não serão importadas)
+                  {translate("preview.duplicates.title", { count: duplicateRows.length })}
                 </span>
               </span>
               <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-                {showDuplicates ? "Ocultar" : "Revisar"}
+                {showDuplicates ? translate("preview.hide") : translate("preview.review")}
               </span>
             </button>
 
@@ -721,8 +724,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                     background: "var(--ff-bg-elevated)",
                   }}
                 >
-                  Estes lançamentos já parecem existir nesta conta. Marque os que
-                  quiser importar mesmo assim.
+                  {translate("preview.duplicates.hint")}
                 </p>
                 <div
                   className="divide-y"
@@ -756,11 +758,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   <ChevronRight size={15} style={{ color: "var(--ff-text-muted)" }} />
                 )}
                 <span style={{ color: "var(--ff-text-primary)", fontWeight: 500 }}>
-                  {outsideRows.length} fora do período (não serão importadas)
+                  {translate("preview.outside.title", { count: outsideRows.length })}
                 </span>
               </span>
               <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
-                {showOutside ? "Ocultar" : "Revisar"}
+                {showOutside ? translate("preview.hide") : translate("preview.review")}
               </span>
             </button>
 

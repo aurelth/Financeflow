@@ -1,9 +1,77 @@
 {
-  "page": { "title": "Catégories", "subtitle": "Organisez vos transactions par catégorie" },
-  "fields": { "name": "Nom", "icon": "Icône", "color": "Couleur", "type": "Type" },
-  "types": { "income": "Revenu", "expense": "Dépense" },
-  "actions": { "add": "Nouvelle catégorie", "edit": "Modifier la catégorie", "delete": "Supprimer la catégorie", "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette catégorie ?", "addSubcategory": "Nouvelle sous-catégorie", "editSubcategory": "Modifier la sous-catégorie", "deleteSubcategory": "Supprimer la sous-catégorie" },
-  "labels": { "default": "Par défaut", "custom": "Personnalisée", "subcategories": "Sous-catégories", "noSubcategories": "Aucune sous-catégorie" },
+  "page": {
+    "title": "Catégories",
+    "subtitle": "Organisez vos revenus et dépenses par catégorie"
+  },
+  "fields": {
+    "name": "Nom",
+    "icon": "Icône",
+    "color": "Couleur",
+    "type": "Type"
+  },
+  "types": {
+    "income": "Revenu",
+    "expense": "Dépense"
+  },
+  "actions": {
+    "add": "Nouvelle catégorie",
+    "edit": "Modifier la catégorie",
+    "delete": "Supprimer la catégorie",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette catégorie ?",
+    "addSubcategory": "Nouvelle sous-catégorie",
+    "editSubcategory": "Modifier la sous-catégorie",
+    "deleteSubcategory": "Supprimer la sous-catégorie"
+  },
+  "labels": {
+    "default": "Par défaut",
+    "custom": "Personnalisée",
+    "subcategories": "Sous-catégories",
+    "noSubcategories": "Aucune sous-catégorie"
+  },
   "empty": "Aucune catégorie trouvée",
-  "filters": { "all": "Toutes", "income": "Revenus", "expenses": "Dépenses" }
+  "filters": {
+    "all": "Toutes",
+    "income": "Revenus",
+    "expenses": "Dépenses"
+  },
+  "form": {
+    "namePlaceholder": "Ex. : Alimentation",
+    "subNamePlaceholder": "Ex. : Restaurant",
+    "create": "Créer la catégorie",
+    "saveChanges": "Enregistrer les modifications"
+  },
+  "validation": {
+    "min": "2 caractères minimum",
+    "max": "100 caractères maximum",
+    "iconRequired": "Sélectionnez une icône",
+    "invalidColor": "Couleur invalide"
+  },
+  "delete": {
+    "title": "Supprimer « {{name}} » ?",
+    "categoryHint": "S'il existe des transactions liées, la catégorie sera désactivée et conservée dans l'historique. Sinon, elle sera supprimée définitivement.",
+    "subcategoryHint": "S'il existe des transactions liées, la sous-catégorie sera désactivée et conservée dans l'historique. Sinon, elle sera supprimée définitivement.",
+    "confirm": "Oui, supprimer"
+  },
+  "card": {
+    "addSubcategory": "Ajouter une sous-catégorie"
+  },
+  "emptyByType": {
+    "income": "Aucune catégorie de revenu trouvée",
+    "expense": "Aucune catégorie de dépense trouvée"
+  },
+  "createFirst": "Créer la première catégorie",
+  "toast": {
+    "created": "Catégorie créée avec succès !",
+    "updated": "Catégorie mise à jour avec succès !",
+    "removed": "Catégorie supprimée avec succès !",
+    "createError": "Erreur lors de la création de la catégorie. Veuillez réessayer.",
+    "updateError": "Erreur lors de la mise à jour de la catégorie. Veuillez réessayer.",
+    "removeError": "Erreur lors de la suppression de la catégorie. Veuillez réessayer.",
+    "subCreated": "Sous-catégorie créée avec succès !",
+    "subUpdated": "Sous-catégorie mise à jour avec succès !",
+    "subRemoved": "Sous-catégorie supprimée avec succès !",
+    "subCreateError": "Erreur lors de la création de la sous-catégorie. Veuillez réessayer.",
+    "subUpdateError": "Erreur lors de la mise à jour de la sous-catégorie. Veuillez réessayer.",
+    "subRemoveError": "Erreur lors de la suppression de la sous-catégorie. Veuillez réessayer."
+  }
 }

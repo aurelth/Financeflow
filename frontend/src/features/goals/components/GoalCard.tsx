@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Pencil, Trash2, CalendarClock, TrendingUp, History } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import type { GoalProgressResultDto } from '../types/goal.types'
 import GoalContributionsModal from './GoalContributionsModal'
 
@@ -9,12 +11,12 @@ interface GoalCardProps {
   onDelete: (goal: GoalProgressResultDto) => void
 }
 
-function getStatusStyle(status: GoalProgressResultDto['status']): { color: string; bg: string; label: string } {
+function getStatusStyle(status: GoalProgressResultDto['status']): { color: string; bg: string } {
   switch (status) {
-    case 'OnTrack':   return { color: 'var(--ff-income)',    bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  label: 'Em dia'     }
-    case 'Behind':    return { color: 'var(--ff-pending)',   bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)',  label: 'Atrasada'   }
-    case 'Completed': return { color: 'var(--ff-income)',   bg: 'color-mix(in srgb, var(--ff-income) 15%, transparent)', label: 'Concluída'  }
-    case 'Overdue':   return { color: 'var(--ff-expense)',   bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)',   label: 'Vencida'    }
+    case 'OnTrack':   return { color: 'var(--ff-income)',    bg: 'color-mix(in srgb, var(--ff-income) 10%, transparent)'  }
+    case 'Behind':    return { color: 'var(--ff-pending)',   bg: 'color-mix(in srgb, var(--ff-pending) 10%, transparent)'  }
+    case 'Completed': return { color: 'var(--ff-income)',   bg: 'color-mix(in srgb, var(--ff-income) 15%, transparent)' }
+    case 'Overdue':   return { color: 'var(--ff-expense)',   bg: 'color-mix(in srgb, var(--ff-expense) 10%, transparent)'   }
   }
 }
 
@@ -25,11 +27,9 @@ function getProgressColor(percentage: number): string {
   return 'var(--ff-expense)'
 }
 
-function fmt(v: number) {
-  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
 export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
+  const { t } = useTranslation('goals')
+  const { language, formatCurrency: fmt } = useLocale()
   const [showContributions, setShowContributions] = useState(false)
 
   const statusStyle   = getStatusStyle(goal.status)
@@ -39,7 +39,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
   const circumference = 2 * Math.PI * radius
   const offset        = circumference - (percentage / 100) * circumference
   const deadlineDate  = new Date(`${goal.deadline}Z`)
-  const deadlineLabel = deadlineDate.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })
+  const deadlineLabel = deadlineDate.toLocaleDateString(language, { month: 'short', year: 'numeric' })
 
   return (
     <>
@@ -65,7 +65,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
               <div className="flex items-center gap-1.5 mt-0.5">
                 <CalendarClock size={11} style={{ color: 'var(--ff-text-muted)' }} />
                 <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                  Prazo: {deadlineLabel}
+                  {t('card.deadline', { date: deadlineLabel })}
                 </span>
               </div>
             </div>
@@ -86,7 +86,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                   e.currentTarget.style.color      = 'var(--ff-text-muted)'
                   e.currentTarget.style.background = 'transparent'
                 }}
-                title="Editar"
+                title={t('common:actions.edit')}
               >
                 <Pencil size={14} />
               </button>
@@ -102,7 +102,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                   e.currentTarget.style.color      = 'var(--ff-text-muted)'
                   e.currentTarget.style.background = 'transparent'
                 }}
-                title="Remover"
+                title={t('common:actions.remove')}
               >
                 <Trash2 size={14} />
               </button>
@@ -132,14 +132,14 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                 {Math.round(percentage)}%
               </text>
               <text x="64" y="74" textAnchor="middle" fontSize="11" fill="var(--ff-text-muted)">
-                concluído
+                {t('card.completedLabel')}
               </text>
             </svg>
           </div>
 
           <div className="flex flex-col gap-2 flex-1">
             <div>
-              <p className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>Acumulado</p>
+              <p className="text-xs mb-0.5" style={{ color: 'var(--ff-text-muted)' }}>{t('card.accumulated')}</p>
               <p className="text-sm font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
                 {fmt(goal.accumulatedAmount)}
                 <span className="text-xs font-normal ml-1" style={{ color: 'var(--ff-text-muted)' }}>
@@ -155,17 +155,17 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                 style={{ background: 'var(--ff-bg-elevated)' }}
               >
                 <p className="text-xs mb-1" style={{ color: 'var(--ff-text-muted)' }}>
-                  Este mês
+                  {t('card.thisMonth')}
                 </p>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-xs" style={{ color: 'var(--ff-text-secondary)' }}>
-                    Planejado: {fmt(goal.plannedThisMonth)}
+                    {t('card.planned', { value: fmt(goal.plannedThisMonth) })}
                   </span>
                   <span
                     className="text-xs font-medium"
                     style={{ color: goal.receivedThisMonth >= goal.plannedThisMonth ? 'var(--ff-income)' : 'var(--ff-expense)' }}
                   >
-                    Recebido: {fmt(goal.receivedThisMonth)}
+                    {t('card.received', { value: fmt(goal.receivedThisMonth) })}
                   </span>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
             className="text-xs font-medium px-2.5 py-1 rounded-full"
             style={{ background: statusStyle.bg, color: statusStyle.color }}
           >
-            {statusStyle.label}
+            {t(`status.${goal.status}`)}
           </span>
 
           <div className="flex items-center gap-3 flex-wrap">
@@ -193,7 +193,7 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
               >
                 <History size={12} />
-                Contribuições
+                {t('card.contributions')}
               </button>
             )}
 
@@ -201,13 +201,13 @@ export default function GoalCard({ goal, onEdit, onDelete }: GoalCardProps) {
               <div className="flex items-center gap-1">
                 <TrendingUp size={12} style={{ color: 'var(--ff-text-muted)' }} />
                 <span className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                  ~{goal.monthsToComplete} {goal.monthsToComplete === 1 ? 'mês' : 'meses'} restantes
+                  {t('card.monthsLeft', { count: goal.monthsToComplete })}
                 </span>
               </div>
             )}
 
             {goal.isCompleted && (
-              <span className="text-xs" style={{ color: 'var(--ff-income)' }}>🎉 Meta concluída!</span>
+              <span className="text-xs" style={{ color: 'var(--ff-income)' }}>{t('card.goalCompleted')}</span>
             )}
           </div>
         </div>

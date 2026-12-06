@@ -75,7 +75,11 @@
     "created": "¡Cuenta creada con éxito!",
     "updated": "¡Cuenta actualizada con éxito!",
     "archived": "Cuenta archivada.",
-    "restored": "Cuenta reactivada."
+    "restored": "Cuenta reactivada.",
+    "createError": "Error al crear la cuenta.",
+    "updateError": "Error al actualizar la cuenta.",
+    "archiveError": "Error al archivar la cuenta.",
+    "restoreError": "Error al reactivar la cuenta."
   },
   "reconciliation": {
     "title": "Conciliación con el extracto",

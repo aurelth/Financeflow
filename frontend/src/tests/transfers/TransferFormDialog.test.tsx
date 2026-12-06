@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import TransferFormDialog from '@/features/transfers/components/TransferFormDialog'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockCreate = vi.fn()
 
 vi.mock('@/features/transfers/api/useTransfers', () => ({

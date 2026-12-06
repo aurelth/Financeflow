@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Paperclip, Eye, Download, X, FileText, Loader2, ZoomIn, ZoomOut } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import api from '@/lib/axios'
 import { getAttachmentUrl } from '../api/useTransactions'
 
@@ -18,6 +19,7 @@ export default function AttachmentViewer({
   fileName,
   triggerIcon = 'paperclip',
 }: AttachmentViewerProps) {
+  const { t } = useTranslation('transactions')
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [openUpward, setOpenUpward]     = useState(false)
   const [previewOpen, setPreviewOpen]   = useState(false)
@@ -97,7 +99,7 @@ export default function AttachmentViewer({
           style={{ color: 'var(--ff-text-muted)' }}
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
-          title="Ver comprovante"
+          title={t('attachment.viewReceipt')}
         >
           {triggerIcon === 'paperclip'
             ? <Paperclip size={12} />
@@ -118,7 +120,7 @@ export default function AttachmentViewer({
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
               <Eye size={14} style={{ color: 'var(--ff-brand-ink)', flexShrink: 0 }} />
-              Visualizar
+              {t('attachment.view')}
             </button>
             <div style={{ borderTop: '1px solid var(--ff-border)' }} />
             <button
@@ -129,7 +131,7 @@ export default function AttachmentViewer({
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
               <Download size={14} style={{ color: 'var(--ff-income)', flexShrink: 0 }} />
-              Baixar
+              {t('attachment.download')}
             </button>
           </div>
         )}
@@ -162,7 +164,7 @@ export default function AttachmentViewer({
                       style={{ color: 'var(--ff-text-muted)' }}
                       onMouseEnter={e => { if (zoom > MIN_ZOOM) e.currentTarget.style.color = 'var(--ff-text-primary)' }}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
-                      title="Diminuir zoom"
+                      title={t('attachment.zoomOut')}
                     >
                       <ZoomOut size={14} />
                     </button>
@@ -174,7 +176,7 @@ export default function AttachmentViewer({
                       style={{ color: 'var(--ff-text-muted)' }}
                       onMouseEnter={e => { if (zoom < MAX_ZOOM) e.currentTarget.style.color = 'var(--ff-text-primary)' }}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
-                      title="Aumentar zoom"
+                      title={t('attachment.zoomIn')}
                     >
                       <ZoomIn size={14} />
                     </button>
@@ -195,11 +197,11 @@ export default function AttachmentViewer({
                   }}
                 >
                   <Download size={13} />
-                  Baixar
+                  {t('attachment.download')}
                 </button>
                 <button
                   onClick={() => setPreviewOpen(false)}
-                  aria-label="Fechar preview"
+                  aria-label={t('attachment.closePreview')}
                   className="p-1.5 rounded-lg transition-colors"
                   style={{ color: 'var(--ff-text-muted)' }}
                   onMouseEnter={e => {
@@ -238,7 +240,7 @@ export default function AttachmentViewer({
               {!loading && objectUrl && !isImageContent && !isPdfContent && (
                 <div className="flex flex-col items-center gap-3 py-12" style={{ color: 'var(--ff-text-muted)' }}>
                   <FileText size={40} />
-                  <p className="text-sm">Pré-visualização não disponível para este tipo de arquivo.</p>
+                  <p className="text-sm">{t('attachment.previewUnavailable')}</p>
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-2 text-sm transition-colors"
@@ -247,7 +249,7 @@ export default function AttachmentViewer({
                     onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                   >
                     <Download size={14} />
-                    Baixar arquivo
+                    {t('attachment.downloadFile')}
                   </button>
                 </div>
               )}

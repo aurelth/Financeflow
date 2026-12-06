@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ExportsPage from '@/features/reports/pages/ExportsPage'
 import { ReportStatus, ReportType } from '@/features/reports/types/report.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockReports = [
   {
     id:          'report-1',

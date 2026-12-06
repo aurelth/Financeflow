@@ -5,6 +5,7 @@ import { TransactionType } from '../../categories/types/category.types'
 import CategoryIcon  from '../../categories/components/CategoryIcon'
 import AttachmentViewer from './AttachmentViewer'
 import { resolveType, resolveStatus } from '@/lib/enumUtils'
+import { useLocale } from '@/hooks/useLocale'
 
 interface TransactionTableProps {
   transactions: Transaction[]
@@ -27,21 +28,21 @@ export interface TransactionSelection {
   onToggleAll: () => void
 }
 
-const statusConfig: Record<TransactionStatus, { label: string; bg: string; color: string; border: string }> = {
+const statusConfig: Record<TransactionStatus, { labelKey: string; bg: string; color: string; border: string }> = {
   [TransactionStatus.Paid]: {
-    label:  'Pago',
+    labelKey: 'status.paid',
     bg:     'color-mix(in srgb, var(--ff-income) 10%, transparent)',
     color:  'var(--ff-income)',
     border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
   },
   [TransactionStatus.Pending]: {
-    label:  'Pendente',
+    labelKey: 'status.pending',
     bg:     'color-mix(in srgb, var(--ff-pending) 10%, transparent)',
     color:  'var(--ff-pending)',
     border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
   },
   [TransactionStatus.Scheduled]: {
-    label:  'Agendado',
+    labelKey: 'status.scheduled',
     // Agendado é neutro (sem cor própria), igual ao campo Status do formulário.
     bg:     'var(--ff-bg-elevated)',
     color:  'var(--ff-text-secondary)',
@@ -49,20 +50,16 @@ const statusConfig: Record<TransactionStatus, { label: string; bg: string; color
   },
 }
 
-const recurrenceLabel: Record<RecurrenceType, string> = {
+const recurrenceKey: Record<RecurrenceType, string> = {
   [RecurrenceType.None]:    '',
-  [RecurrenceType.Daily]:   'Diária',
-  [RecurrenceType.Weekly]:  'Semanal',
-  [RecurrenceType.Monthly]: 'Mensal',
-  [RecurrenceType.Yearly]:  'Anual',
+  [RecurrenceType.Daily]:   'recurrence.daily',
+  [RecurrenceType.Weekly]:  'recurrence.weekly',
+  [RecurrenceType.Monthly]: 'recurrence.monthly',
+  [RecurrenceType.Yearly]:  'recurrence.yearly',
 }
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('pt-BR')
-}
-
-function formatAmount(amount: number, type: TransactionType) {
-  const formatted = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(amount)
+function formatAmount(amount: number, type: TransactionType, formatCurrency: (value: number) => string) {
+  const formatted = formatCurrency(amount)
   if (type === TransactionType.Income)   return `+${formatted}`
   if (type === TransactionType.Transfer) return `↔ ${formatted}`
   return `-${formatted}`
@@ -77,6 +74,7 @@ function getAmountColor(type: TransactionType): string {
 
 export default function TransactionTable({ transactions, onEdit, onDelete, onUnlink, onShowInstallments, showAccount = false, selection }: TransactionTableProps) {
   const { t } = useTranslation('transactions')
+  const { formatCurrency, formatDate } = useLocale()
 
   const selectedCount = selection ? transactions.filter(tx => selection.selectedIds.has(tx.id)).length : 0
   const allSelected   = selection !== undefined && selectedCount === transactions.length && transactions.length > 0
@@ -90,7 +88,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-          Nenhuma transação encontrada.
+          {t('table.empty')}
         </p>
       </div>
     )
@@ -114,7 +112,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
             ref={el => { if (el) el.indeterminate = someSelected }}
             onChange={selection.onToggleAll}
           />
-          Selecionar todos da página
+          {t('table.selectAll')}
         </label>
       )}
       <table className="w-full text-sm max-md:block">
@@ -125,14 +123,14 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                 <input
                   type="checkbox"
                   className="size-4 cursor-pointer accent-[var(--ff-brand)]"
-                  aria-label="Selecionar todas as transações da página"
+                  aria-label={t('table.selectAllAria')}
                   checked={allSelected}
                   ref={el => { if (el) el.indeterminate = someSelected }}
                   onChange={selection.onToggleAll}
                 />
               </th>
             )}
-            {['Descrição', 'Categoria', 'Data', 'Status', 'Valor', 'Ações'].map((h, i) => (
+            {[t('fields.description'), t('fields.category'), t('fields.date'), t('fields.status'), t('fields.amount'), t('table.actions')].map((h, i) => (
               <th
                 key={h}
                 className={`px-4 py-3 font-medium text-xs uppercase tracking-wide ${i >= 4 ? 'text-right' : 'text-left'}`}
@@ -167,7 +165,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                     <input
                       type="checkbox"
                       className="size-4 cursor-pointer accent-[var(--ff-brand)] max-md:size-5"
-                      aria-label={`Selecionar ${tx.description || 'transação'}`}
+                      aria-label={t('table.selectRow', { name: tx.description || t('table.rowFallback') })}
                       checked={isSelected}
                       onChange={() => selection.onToggle(tx.id)}
                     />
@@ -186,7 +184,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                     {tx.attachmentPath && (
                       <AttachmentViewer
                         transactionId={tx.id}
-                        fileName={tx.attachmentName ?? tx.attachmentPath.split('/').pop() ?? 'comprovante'}
+                        fileName={tx.attachmentName ?? tx.attachmentPath.split('/').pop() ?? t('form.receiptDefaultName')}
                         triggerIcon="paperclip"
                       />
                     )}
@@ -208,7 +206,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         {tx.installmentNumber}/{tx.installmentCount}
                       </button>
                     )}
-                    {tx.isRecurring && recurrenceLabel[tx.recurrenceType] && (
+                    {tx.isRecurring && recurrenceKey[tx.recurrenceType] && (
                       <span
                         className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-md flex-shrink-0"
                         style={{
@@ -218,7 +216,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         }}
                       >
                         <RefreshCw size={10} />
-                        {recurrenceLabel[tx.recurrenceType]}
+                        {t(recurrenceKey[tx.recurrenceType])}
                       </span>
                     )}
                     {/* Badge Transfer */}
@@ -232,7 +230,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         }}
                       >
                         <ArrowLeftRight size={10} />
-                        Transferência
+                        {t('table.transfer')}
                       </span>
                     )}
                     {/* Outra ponta da transferência: para onde foi / de onde veio, ou "sem par" */}
@@ -242,8 +240,8 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         style={{ color: tx.transferLinkId ? 'var(--ff-text-muted)' : 'var(--ff-pending)' }}
                       >
                         {tx.transferLinkId
-                          ? `${tx.transferDirection === 'Out' ? 'para' : 'de'} ${tx.counterpartAccountName ?? 'outra conta'}`
-                          : 'sem par'}
+                          ? t(tx.transferDirection === 'Out' ? 'table.directionTo' : 'table.directionFrom', { account: tx.counterpartAccountName ?? t('form.otherAccount') })
+                          : t('table.unpaired')}
                       </span>
                     )}
                   </div>
@@ -320,14 +318,14 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                       className="text-xs px-2 py-0.5 rounded-full font-medium"
                       style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }}
                     >
-                      Transferência
+                      {t('table.transfer')}
                     </span>
                   ) : (
                     <span
                       className="text-xs px-2 py-0.5 rounded-full font-medium"
                       style={{ background: s.bg, color: s.color, border: `1px solid ${s.border}` }}
                     >
-                      {s.label}
+                      {t(s.labelKey)}
                     </span>
                   )}
                 </td>
@@ -335,7 +333,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                 {/* Valor */}
                 <td className={`px-4 py-3 text-right whitespace-nowrap font-semibold max-md:p-0 ${col2} max-md:row-start-1`}>
                   <span style={{ color: getAmountColor(type) }}>
-                    {formatAmount(tx.amount, type)}
+                    {formatAmount(tx.amount, type, formatCurrency)}
                   </span>
                 </td>
 
@@ -355,8 +353,8 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                           e.currentTarget.style.color      = 'var(--ff-text-muted)'
                           e.currentTarget.style.background = 'transparent'
                         }}
-                        title="Desfazer vínculo da transferência"
-                        aria-label={`Desfazer vínculo: ${tx.description || 'transferência'}`}
+                        title={t('table.unlink')}
+                        aria-label={t('table.unlinkAria', { name: tx.description || t('table.transferFallback') })}
                       >
                         <Unlink size={14} />
                       </button>
@@ -373,7 +371,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         e.currentTarget.style.color      = 'var(--ff-text-muted)'
                         e.currentTarget.style.background = 'transparent'
                       }}
-                      title="Editar"
+                      title={t('common:actions.edit')}
                     >
                       <Pencil size={14} />
                     </button>
@@ -389,7 +387,7 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         e.currentTarget.style.color      = 'var(--ff-text-muted)'
                         e.currentTarget.style.background = 'transparent'
                       }}
-                      title="Remover"
+                      title={t('common:actions.remove')}
                     >
                       <Trash2 size={14} />
                     </button>

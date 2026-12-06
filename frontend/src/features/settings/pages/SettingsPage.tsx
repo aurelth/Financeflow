@@ -8,7 +8,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useUpdateProfile } from '@/features/auth/api/useAuth'
 import { useOnboarding } from '@/hooks/useOnboarding'
 import { createDriver }  from '@/lib/driver'
-import { getTourSteps }  from '@/features/onboarding/steps/tourSteps'
+import { getTourSteps, getTourTexts }  from '@/features/onboarding/steps/tourSteps'
 import ChecklistRestoreButton from '@/features/onboarding/components/ChecklistRestoreButton'
 import {
   useNotificationPreferences,
@@ -126,6 +126,7 @@ export default function SettingsPage() {
       const driverObj = createDriver()
       driverObj.setSteps(getTourSteps(t))
       driverObj.setConfig({
+        ...getTourTexts(t),
         onDestroyStarted: () => driverObj.destroy(),
       })
       driverObj.drive()
@@ -228,68 +229,68 @@ export default function SettingsPage() {
           </h2>
         </div>
         <p className="text-xs mb-4" style={{ color: 'var(--ff-text-muted)' }}>
-          Escolha quais alertas deseja receber
+          {t('settings:notifications.subtitle')}
         </p>
 
         <div style={{ borderTop: '1px solid var(--ff-border)' }}>
           <Toggle
-            label="Aviso de orçamento (80%)"
-            description="Receba um alerta quando atingir 80% do limite de um orçamento"
+            label={t('settings:notifications.budgetWarning.label')}
+            description={t('settings:notifications.budgetWarning.description')}
             checked={currentPrefs.budgetWarningEnabled}
             onChange={val => handleToggle('budgetWarningEnabled', val)}
           />
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Limite de orçamento atingido (100%)"
-              description="Receba um alerta quando ultrapassar o limite de um orçamento"
+              label={t('settings:notifications.budgetCritical.label')}
+              description={t('settings:notifications.budgetCritical.description')}
               checked={currentPrefs.budgetCriticalEnabled}
               onChange={val => handleToggle('budgetCriticalEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Transação vence amanhã"
-              description="Receba um alerta quando uma despesa vencer no dia seguinte"
+              label={t('settings:notifications.dueTomorrow.label')}
+              description={t('settings:notifications.dueTomorrow.description')}
               checked={currentPrefs.transactionDueTomorrowEnabled}
               onChange={val => handleToggle('transactionDueTomorrowEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Transação vence em 3 dias"
-              description="Receba um alerta quando uma despesa vencer em 3 dias"
+              label={t('settings:notifications.dueIn3Days.label')}
+              description={t('settings:notifications.dueIn3Days.description')}
               checked={currentPrefs.transactionDueIn3DaysEnabled}
               onChange={val => handleToggle('transactionDueIn3DaysEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Transação vence hoje"
-              description="Receba um lembrete no dia em que uma despesa vence"
+              label={t('settings:notifications.dueToday.label')}
+              description={t('settings:notifications.dueToday.description')}
               checked={currentPrefs.transactionDueTodayEnabled}
               onChange={val => handleToggle('transactionDueTodayEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Transação vencida"
-              description="Receba um aviso quando uma despesa vencer sem ter sido paga"
+              label={t('settings:notifications.overdue.label')}
+              description={t('settings:notifications.overdue.description')}
               checked={currentPrefs.transactionOverdueEnabled}
               onChange={val => handleToggle('transactionOverdueEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Resumo semanal no app"
-              description="Toda segunda-feira, uma notificação com o balanço da semana que passou e o que vence nos próximos dias"
+              label={t('settings:notifications.weeklySummary.label')}
+              description={t('settings:notifications.weeklySummary.description')}
               checked={currentPrefs.weeklySummaryEnabled}
               onChange={val => handleToggle('weeklySummaryEnabled', val)}
             />
           </div>
           <div style={{ borderTop: '1px solid var(--ff-border-subtle)' }}>
             <Toggle
-              label="Resumo semanal por e-mail"
-              description="Receba o mesmo resumo na sua caixa de entrada, toda segunda-feira de manhã"
+              label={t('settings:notifications.weeklySummaryEmail.label')}
+              description={t('settings:notifications.weeklySummaryEmail.description')}
               checked={currentPrefs.weeklySummaryEmailEnabled}
               onChange={val => handleToggle('weeklySummaryEmailEnabled', val)}
             />
@@ -305,11 +306,11 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2 mb-2">
           <PlayCircle size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Tutorial
+            {t('settings:tutorial.title')}
           </h2>
         </div>
         <p className="text-xs mb-5" style={{ color: 'var(--ff-text-muted)' }}>
-          Rever o tour de introdução ao FinanceFlow
+          {t('settings:tutorial.subtitle')}
         </p>
 
         <button
@@ -326,7 +327,7 @@ export default function SettingsPage() {
           }}
         >
           <PlayCircle size={15} />
-          Ver tutorial
+          {t('settings:tutorial.start')}
         </button>
 
         {/* Só aparece depois de o checklist do Dashboard ser dispensado */}
@@ -346,11 +347,11 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2 mb-2">
           <LogOut size={16} style={{ color: 'var(--ff-brand-ink)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Sessão
+            {t('settings:session.title')}
           </h2>
         </div>
         <p className="text-xs mb-5" style={{ color: 'var(--ff-text-muted)' }}>
-          Encerre todas as sessões activas em outros dispositivos
+          {t('settings:session.subtitle')}
         </p>
 
         <button
@@ -368,7 +369,7 @@ export default function SettingsPage() {
           }}
         >
           <LogOut size={15} />
-          {logoutAll.isPending ? t('common:actions.loading') : 'Encerrar todas as sessões'}
+          {logoutAll.isPending ? t('common:actions.loading') : t('settings:session.logoutAll')}
         </button>
       </div>
 
@@ -380,11 +381,11 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2 mb-2">
           <TriangleAlert size={16} style={{ color: 'var(--ff-expense)' }} />
           <h2 className="font-semibold" style={{ color: 'var(--ff-expense)' }}>
-            Zona de perigo
+            {t('settings:danger.title')}
           </h2>
         </div>
         <p className="text-xs mb-5" style={{ color: 'var(--ff-text-muted)' }}>
-          Ações irreversíveis — proceda com cuidado
+          {t('settings:danger.subtitle')}
         </p>
 
         <button
@@ -395,7 +396,7 @@ export default function SettingsPage() {
           onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 10%, transparent)')}
         >
           <Trash2 size={15} />
-          Excluir conta
+          {t('settings:danger.deleteAccount')}
         </button>
       </div>
 

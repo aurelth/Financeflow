@@ -6,6 +6,8 @@ import DeleteTransactionDialog from '@/features/transactions/components/DeleteTr
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus, RecurrenceType, type Transaction } from '@/features/transactions/types/transaction.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 const mockMutate = vi.fn()
 
 vi.mock('@/features/transactions/api/useTransactions', () => ({

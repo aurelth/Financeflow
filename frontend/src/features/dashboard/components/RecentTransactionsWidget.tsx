@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowLeftRight } from 'lucide-react'
 import { useNavigate }    from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { TransactionType } from '@/features/categories/types/category.types'
 import { TransactionStatus } from '@/features/transactions/types/transaction.types'
 import CategoryIcon       from '@/features/categories/components/CategoryIcon'
@@ -10,25 +12,25 @@ interface RecentTransactionsWidgetProps {
   transactions: Transaction[]
 }
 
-const statusStyles: Record<TransactionStatus, { bg: string; color: string; border: string; label: string }> = {
+const statusStyles: Record<TransactionStatus, { bg: string; color: string; border: string; labelKey: string }> = {
   [TransactionStatus.Paid]: {
     bg:     'color-mix(in srgb, var(--ff-income) 10%, transparent)',
     color:  'var(--ff-income)',
     border: 'color-mix(in srgb, var(--ff-income) 20%, transparent)',
-    label:  'Pago',
+    labelKey: 'widgets.status.paid',
   },
   [TransactionStatus.Pending]: {
     bg:     'color-mix(in srgb, var(--ff-pending) 10%, transparent)',
     color:  'var(--ff-pending)',
     border: 'color-mix(in srgb, var(--ff-pending) 20%, transparent)',
-    label:  'Pendente',
+    labelKey: 'widgets.status.pending',
   },
   [TransactionStatus.Scheduled]: {
     // Agendado é neutro (sem cor própria), igual ao campo Status do formulário.
     bg:     'var(--ff-bg-elevated)',
     color:  'var(--ff-text-secondary)',
     border: 'var(--ff-border)',
-    label:  'Agendado',
+    labelKey: 'widgets.status.scheduled',
   },
 }
 
@@ -39,20 +41,16 @@ function getAmountColor(type: TransactionType): string {
   return 'var(--ff-expense)'
 }
 
-function formatAmount(amount: number, type: TransactionType) {
-  const formatted = new Intl.NumberFormat('pt-BR', {
-    style: 'currency', currency: 'BRL',
-  }).format(amount)
+function formatAmount(amount: number, type: TransactionType, formatCurrency: (value: number) => string) {
+  const formatted = formatCurrency(amount)
   if (type === TransactionType.Income)   return `+${formatted}`
   if (type === TransactionType.Transfer) return `↔ ${formatted}`
   return `-${formatted}`
 }
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('pt-BR')
-}
-
 export default function RecentTransactionsWidget({ transactions }: RecentTransactionsWidgetProps) {
+  const { t } = useTranslation('dashboard')
+  const { formatCurrency, formatDate } = useLocale()
   const navigate = useNavigate()
 
   return (
@@ -63,10 +61,10 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-semibold text-sm" style={{ color: 'var(--ff-text-primary)' }}>
-            Últimas Transações
+            {t('widgets.recentTransactions')}
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            As 5 transações mais recentes
+            {t('widgets.recentSubtitle')}
           </p>
         </div>
         <button
@@ -76,7 +74,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-hover)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
         >
-          Ver todas
+          {t('widgets.viewAll')}
           <ArrowRight size={12} />
         </button>
       </div>
@@ -84,7 +82,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
       {transactions.length === 0 ? (
         <div className="flex items-center justify-center py-8">
           <p className="text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-            Nenhuma transação no período
+            {t('widgets.noTransactionsPeriod')}
           </p>
         </div>
       ) : (
@@ -140,7 +138,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
                         className="text-xs px-1.5 py-0.5 rounded-full font-medium"
                         style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }}
                       >
-                        Transferência
+                        {t('widgets.transfer')}
                       </span>
                     )}
                     {type !== TransactionType.Transfer && (
@@ -148,7 +146,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
                         className="text-xs px-1.5 py-0.5 rounded-full font-medium"
                         style={{ background: s.bg, color: s.color, border: `1px solid ${s.border}` }}
                       >
-                        {s.label}
+                        {t(s.labelKey)}
                       </span>
                     )}
                   </div>
@@ -158,7 +156,7 @@ export default function RecentTransactionsWidget({ transactions }: RecentTransac
                   className="text-sm font-semibold flex-shrink-0"
                   style={{ color: getAmountColor(type) }}
                 >
-                  {formatAmount(tx.amount, type)}
+                  {formatAmount(tx.amount, type, formatCurrency)}
                 </span>
               </div>
             )

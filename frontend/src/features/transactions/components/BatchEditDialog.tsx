@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useCategories } from '@/features/categories/api/useCategories'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { TransactionType } from '@/features/categories/types/category.types'
@@ -27,6 +28,7 @@ const labelStyle: React.CSSProperties = {
 
 // Edita vários lançamentos de uma vez: só os campos escolhidos são alterados
 export default function BatchEditDialog({ transactions, onClose, onDone }: BatchEditDialogProps) {
+  const { t } = useTranslation('transactions')
   const { data: categories = [] } = useCategories()
   const { data: accounts = [] }   = useAccounts()
   const batchUpdate = useBatchUpdateTransactions()
@@ -77,65 +79,65 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
         <h2 id="batch-edit-title" className="mb-1 text-lg font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Editar {transactions.length} {transactions.length === 1 ? 'transação' : 'transações'}
+          {t('batch.edit.title', { count: transactions.length })}
         </h2>
         <p className="mb-5 text-sm" style={{ color: 'var(--ff-text-muted)' }}>
-          Preencha só o que deseja alterar. Os campos em branco continuam como estão.
+          {t('batch.edit.hint')}
         </p>
 
         <div className="space-y-4">
           <div>
-            <label htmlFor="batch-category" style={labelStyle}>Categoria</label>
+            <label htmlFor="batch-category" style={labelStyle}>{t('fields.category')}</label>
             <Select
               id="batch-category"
               value={categoryId}
               onChange={setCategoryId}
               disabled={onlyTransfers}
               options={[
-                { value: '', label: 'Não alterar' },
+                { value: '', label: t('batch.edit.keep') },
                 ...(mixedTypes
                   ? [
-                      ...incomeCategories.map(c => ({ value: c.id, label: c.name, group: 'Receitas' })),
-                      ...expenseCategories.map(c => ({ value: c.id, label: c.name, group: 'Despesas' })),
+                      ...incomeCategories.map(c => ({ value: c.id, label: c.name, group: t('filters.income') })),
+                      ...expenseCategories.map(c => ({ value: c.id, label: c.name, group: t('filters.expenses') })),
                     ]
                   : (hasIncome ? incomeCategories : expenseCategories).map(c => ({ value: c.id, label: c.name }))),
               ]}
             />
             {mixedTypes && (
               <p className="mt-1 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-                A seleção mistura receitas e despesas: os lançamentos de outro tipo ficam de fora.
+                {t('batch.edit.mixedTypes')}
               </p>
             )}
           </div>
 
           {canPickAccount && (
             <div>
-              <label htmlFor="batch-account" style={labelStyle}>Conta</label>
+              <label htmlFor="batch-account" style={labelStyle}>{t('fields.account')}</label>
               <Select
                 id="batch-account"
                 value={accountId}
                 onChange={setAccountId}
-                options={[{ value: '', label: 'Não alterar' }, ...openAccounts.map(a => ({ value: a.id, label: a.name }))]}
+                options={[{ value: '', label: t('batch.edit.keep') }, ...openAccounts.map(a => ({ value: a.id, label: a.name }))]}
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="batch-status" style={labelStyle}>Status</label>
+            <label htmlFor="batch-status" style={labelStyle}>{t('fields.status')}</label>
             <Select
               id="batch-status"
               value={status}
               onChange={setStatus}
               disabled={onlyTransfers}
-              options={[{ value: '', label: 'Não alterar' }, ...getStatusOptions()]}
+              options={[{ value: '', label: t('batch.edit.keep') }, ...getStatusOptions(t)]}
             />
           </div>
 
           {hasTransfer && (
             <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
               {onlyTransfers
-                ? 'Transferências não têm categoria nem status alterados em lote. Só a conta pode mudar, e apenas nas que não têm par.'
-                : 'Transferências ficam de fora de categoria e status, e só trocam de conta se não tiverem par.'}
+                ? t('batch.edit.onlyTransfers')
+                : t('batch.edit.someTransfers')}
             </p>
           )}
         </div>
@@ -147,7 +149,7 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-medium"
             style={{ border: '1px solid var(--ff-border)', color: 'var(--ff-text-secondary)' }}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             type="submit"
@@ -155,7 +157,7 @@ export default function BatchEditDialog({ transactions, onClose, onDone }: Batch
             className="flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
           >
-            {batchUpdate.isPending ? 'Aplicando...' : 'Aplicar'}
+            {batchUpdate.isPending ? t('common:actions.applying') : t('common:actions.apply')}
           </button>
         </div>
       </form>

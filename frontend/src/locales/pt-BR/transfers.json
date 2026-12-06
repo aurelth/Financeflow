@@ -1,0 +1,48 @@
+{
+  "pending": {
+    "aria": "Transferências sem par",
+    "title_one": "{{count}} transferência sem par",
+    "title_other": "{{count}} transferências sem par",
+    "missing": "— falta o lançamento na outra conta",
+    "fallbackDescription": "Transferência",
+    "in": "Entrada",
+    "out": "Saída",
+    "accountFallback": "Conta",
+    "probablePair": "Par provável: {{account}} · {{date}}",
+    "otherAccount": "outra conta",
+    "willConvert": "(vira transferência)",
+    "link": "Vincular",
+    "linkAria": "Vincular {{name}}",
+    "linkFallback": "transferência",
+    "noSuggestion": "Sem sugestão — importe o extrato da outra conta"
+  },
+  "form": {
+    "title": "Transferir entre contas",
+    "from": "De",
+    "to": "Para",
+    "select": "Selecione",
+    "sameAccount": "A conta de origem e a de destino devem ser diferentes.",
+    "amount": "Valor",
+    "date": "Data",
+    "description": "Descrição (opcional)",
+    "descriptionPlaceholder": "Ex: Reserva do mês",
+    "hint": "O valor sai de uma conta e entra na outra. Não conta como receita nem despesa.",
+    "submit": "Transferir"
+  },
+  "unlink": {
+    "title": "Desfazer transferência",
+    "intro": "Sem o vínculo, cada lado volta a ser um lançamento comum e passa a contar como despesa e receita. Escolha a categoria de cada um:",
+    "outCategory": "Categoria da saída (despesa)",
+    "inCategory": "Categoria da entrada (receita)",
+    "deleteBoth": "Excluir os dois lançamentos",
+    "confirm": "Desfazer vínculo"
+  },
+  "toast": {
+    "created": "Transferência registrada!",
+    "createError": "Erro ao registrar a transferência.",
+    "linked": "Transferência vinculada!",
+    "linkError": "Não foi possível vincular os lançamentos.",
+    "unlinked": "Vínculo desfeito.",
+    "unlinkError": "Não foi possível desfazer o vínculo."
+  }
+}

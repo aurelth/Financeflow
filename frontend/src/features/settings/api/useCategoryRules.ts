@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import type { CategoryRule } from '../types/settings.types'
@@ -29,7 +30,7 @@ export function useDeleteCategoryRule() {
       queryClient.invalidateQueries({ queryKey: CATEGORY_RULES_KEY })
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao esquecer a regra.'))
+      toast.error(getApiErrorMessage(err, i18n.t('settings:toast.ruleForgetError')))
     },
   })
 }

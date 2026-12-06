@@ -4,9 +4,9 @@ import { vi } from 'vitest'
 
 // Mock global do react-i18next
 const translations: Record<string, string> = {
-  'actions.save':            'Guardar',
+  'actions.save':            'Salvar',
   'actions.cancel':          'Cancelar',
-  'actions.delete':          'Eliminar',
+  'actions.delete':          'Excluir',
   'actions.edit':            'Editar',
   'actions.create':          'Criar',
   'actions.confirm':         'Confirmar',

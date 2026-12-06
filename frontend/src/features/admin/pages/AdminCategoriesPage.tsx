@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation, Trans } from 'react-i18next'
 import { Plus, Pencil, Trash2, Loader2 } from 'lucide-react'
 import {
   useAdminCategories,
@@ -9,6 +10,7 @@ import {
 import type { AdminCategory, CreateDefaultCategoryRequest, UpdateDefaultCategoryRequest } from '../types/admin.types'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
 import Select from '@/components/ui/Select'
+import { useLocale } from '@/hooks/useLocale'
 
 const ICONS = [
   'utensils', 'car', 'heart-pulse', 'house', 'graduation-cap',
@@ -53,6 +55,8 @@ const defaultForm: CategoryFormState = {
 }
 
 export default function AdminCategoriesPage() {
+  const { t } = useTranslation('admin')
+  const { language, formatDate } = useLocale()
   const [showForm,      setShowForm]      = useState(false)
   const [formMode,      setFormMode]      = useState<FormMode>('create')
   const [editingId,     setEditingId]     = useState<string | null>(null)
@@ -67,7 +71,7 @@ export default function AdminCategoriesPage() {
 
   const filtered = categories
     ?.filter(c => filterType === 'All' ? true : c.type === filterType)
-    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
+    .sort((a, b) => a.name.localeCompare(b.name, language))
 
   function openCreate() {
     setForm(defaultForm)
@@ -115,10 +119,10 @@ export default function AdminCategoriesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold" style={{ color: 'var(--ff-text-primary)' }}>
-            Categorias Padrão
+            {t('categories.title')}
           </h1>
           <p className="text-sm mt-1" style={{ color: 'var(--ff-text-muted)' }}>
-            Gerencie as categorias padrão disponíveis para todos os usuários
+            {t('categories.subtitle')}
           </p>
         </div>
         <button
@@ -129,14 +133,14 @@ export default function AdminCategoriesPage() {
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
-          Nova categoria
+          {t('categories.new')}
         </button>
       </div>
 
       {/* Filtro de tipo */}
       <div className="flex gap-2">
         {(['All', 'Expense', 'Income'] as const).map(type => {
-          const labels = { All: 'Todas', Expense: 'Despesas', Income: 'Receitas' }
+          const labels = { All: t('categories.filters.all'), Expense: t('categories.filters.expense'), Income: t('categories.filters.income') }
           const active = filterType === type
           return (
             <button
@@ -168,13 +172,13 @@ export default function AdminCategoriesPage() {
           <table className="w-full min-w-[480px] text-sm">
             <thead>
               <tr style={{ borderBottom: '1px solid var(--ff-border)' }}>
-                {['Ícone', 'Nome', 'Tipo', 'Criado em', 'Ações'].map(h => (
+                {(['icon', 'name', 'type', 'createdAt', 'actions'] as const).map(col => (
                   <th
-                    key={h}
+                    key={col}
                     className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide"
                     style={{ color: 'var(--ff-text-muted)' }}
                   >
-                    {h}
+                    {t(`categories.columns.${col}`)}
                   </th>
                 ))}
               </tr>
@@ -202,18 +206,18 @@ export default function AdminCategoriesPage() {
                         : { background: 'color-mix(in srgb, var(--ff-income) 10%, transparent)',  color: 'var(--ff-income)',  border: '1px solid color-mix(in srgb, var(--ff-income) 20%, transparent)'  }
                       }
                     >
-                      {cat.type === 'Expense' ? 'Despesa' : 'Receita'}
+                      {cat.type === 'Expense' ? t('categories.type.expense') : t('categories.type.income')}
                     </span>
                   </td>
                   <td className="px-4 py-3" style={{ color: 'var(--ff-text-muted)' }}>
-                    {new Date(cat.createdAt).toLocaleDateString('pt-BR')}
+                    {formatDate(cat.createdAt)}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => openEdit(cat)}
                         className="p-1.5 rounded-lg transition-colors"
-                        title="Editar"
+                        title={t('common:actions.edit')}
                         style={{ color: 'var(--ff-text-muted)' }}
                         onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-brand-ink)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -223,7 +227,7 @@ export default function AdminCategoriesPage() {
                       <button
                         onClick={() => setDeleteTarget(cat)}
                         className="p-1.5 rounded-lg transition-colors"
-                        title="Excluir"
+                        title={t('common:actions.delete')}
                         style={{ color: 'var(--ff-text-muted)' }}
                         onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-expense)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--ff-text-muted)')}
@@ -248,18 +252,18 @@ export default function AdminCategoriesPage() {
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
               <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-                {formMode === 'create' ? 'Nova categoria padrão' : 'Editar categoria padrão'}
+                {formMode === 'create' ? t('categories.form.createTitle') : t('categories.form.editTitle')}
               </h2>
             </div>
 
             <div className="px-6 py-5 space-y-4">
               <div>
-                <label style={labelStyle}>Nome</label>
+                <label style={labelStyle}>{t('categories.form.name')}</label>
                 <input
                   id="category-name"
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  placeholder="Nome da categoria"
+                  placeholder={t('categories.form.namePlaceholder')}
                   style={inputStyle}
                   onFocus={e => (e.target.style.borderColor = 'var(--ff-brand)')}
                   onBlur={e  => (e.target.style.borderColor = 'var(--ff-border)')}
@@ -268,7 +272,7 @@ export default function AdminCategoriesPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label style={labelStyle}>Cor</label>
+                  <label style={labelStyle}>{t('categories.form.color')}</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -285,13 +289,13 @@ export default function AdminCategoriesPage() {
 
                 {formMode === 'create' && (
                   <div>
-                    <label style={labelStyle}>Tipo</label>
+                    <label style={labelStyle}>{t('categories.form.type')}</label>
                     <Select
                       value={form.type}
                       onChange={v => setForm(f => ({ ...f, type: v as 'Expense' | 'Income' }))}
                       options={[
-                        { value: 'Expense', label: 'Despesa' },
-                        { value: 'Income',  label: 'Receita' },
+                        { value: 'Expense', label: t('categories.type.expense') },
+                        { value: 'Income',  label: t('categories.type.income') },
                       ]}
                     />
                   </div>
@@ -299,7 +303,7 @@ export default function AdminCategoriesPage() {
               </div>
 
               <div>
-                <label style={labelStyle}>Ícone</label>
+                <label style={labelStyle}>{t('categories.form.icon')}</label>
                 <div className="grid grid-cols-5 gap-2">
                   {ICONS.map(icon => (
                     <button
@@ -332,7 +336,7 @@ export default function AdminCategoriesPage() {
                 className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
                 style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
               <button
                 onClick={handleSubmit}
@@ -343,8 +347,8 @@ export default function AdminCategoriesPage() {
                 onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-brand)' }}
               >
                 {isPending
-                  ? <><Loader2 size={14} className="animate-spin" />Salvando...</>
-                  : formMode === 'create' ? 'Criar categoria' : 'Salvar alterações'
+                  ? <><Loader2 size={14} className="animate-spin" />{t('common:actions.saving')}</>
+                  : formMode === 'create' ? t('categories.form.create') : t('categories.form.save')
                 }
               </button>
             </div>
@@ -361,13 +365,17 @@ export default function AdminCategoriesPage() {
           >
             <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--ff-border)' }}>
               <h2 className="font-semibold" style={{ color: 'var(--ff-expense)' }}>
-                Excluir categoria padrão
+                {t('categories.delete.title')}
               </h2>
             </div>
             <div className="px-6 py-5">
               <p className="text-sm" style={{ color: 'var(--ff-text-secondary)' }}>
-                Deseja excluir a categoria <strong style={{ color: 'var(--ff-text-primary)' }}>{deleteTarget.name}</strong>?
-                Esta ação não pode ser desfeita.
+                <Trans
+                  t={t}
+                  i18nKey="categories.delete.description"
+                  values={{ name: deleteTarget.name }}
+                  components={{ strong: <strong style={{ color: 'var(--ff-text-primary)' }} /> }}
+                />
               </p>
             </div>
             <div className="flex gap-3 px-6 py-4" style={{ borderTop: '1px solid var(--ff-border)' }}>
@@ -377,7 +385,7 @@ export default function AdminCategoriesPage() {
                 className="flex-1 h-10 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
                 style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-secondary)', border: '1px solid var(--ff-border)' }}
               >
-                Cancelar
+                {t('common:actions.cancel')}
               </button>
               <button
                 onClick={handleDelete}
@@ -388,8 +396,8 @@ export default function AdminCategoriesPage() {
                 onMouseLeave={e => { if (!isPending) e.currentTarget.style.background = 'var(--ff-expense)' }}
               >
                 {isPending
-                  ? <><Loader2 size={14} className="animate-spin" />Excluindo...</>
-                  : 'Excluir categoria'
+                  ? <><Loader2 size={14} className="animate-spin" />{t('categories.delete.deleting')}</>
+                  : t('categories.delete.confirm')
                 }
               </button>
             </div>

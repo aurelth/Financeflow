@@ -17,7 +17,12 @@
     "loading": "Chargement...",
     "yes": "Oui",
     "no": "Non",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "remove": "Supprimer",
+    "removing": "Suppression...",
+    "saving": "Enregistrement...",
+    "apply": "Appliquer",
+    "applying": "Application..."
   },
   "messages": {
     "success": "Opération réalisée avec succès.",
@@ -62,5 +67,23 @@
     "nextMonth": "Mois suivant",
     "prevYear": "Année précédente",
     "nextYear": "Année suivante"
+  },
+  "app": {
+    "subtitle": "Gestion financière"
+  },
+  "errorBoundary": {
+    "title": "Une erreur est survenue",
+    "description": "Une erreur inattendue s'est produite dans cette section. Vous pouvez réessayer ou revenir au Dashboard.",
+    "details": "Détails de l'erreur (dev)",
+    "retry": "Réessayer",
+    "goDashboard": "Aller au Dashboard"
+  },
+  "command": {
+    "title": "Palette de commandes",
+    "description": "Recherchez une commande à exécuter..."
+  },
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant"
   }
 }

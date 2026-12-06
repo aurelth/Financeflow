@@ -10,14 +10,7 @@ const mockToastSuccess = vi.fn()
 let planState: { data?: InstallmentPlan; isLoading: boolean; isError: boolean }
 let cancelPending = false
 
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, opts?: Record<string, unknown>) => (opts ? `${key} ${JSON.stringify(opts)}` : key),
-    i18n: { changeLanguage: vi.fn(), language: 'pt-BR' },
-  }),
-  Trans: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  initReactI18next: { type: '3rdParty', init: vi.fn() },
-}))
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 
 vi.mock('sonner', () => ({ toast: { success: (...a: unknown[]) => mockToastSuccess(...a), error: vi.fn() } }))
 
@@ -56,8 +49,8 @@ describe('InstallmentPlanDialog', () => {
 
     const rows = screen.getAllByTestId('installment-row')
     expect(rows).toHaveLength(3)
-    expect(within(rows[0]).getByText('status.paid')).toBeInTheDocument()
-    expect(within(rows[1]).getByText('status.scheduled')).toBeInTheDocument()
+    expect(within(rows[0]).getByText('Pago')).toBeInTheDocument()
+    expect(within(rows[1]).getByText('Agendado')).toBeInTheDocument()
     expect(rows[2]).toHaveTextContent('3/3')
   })
 
@@ -69,25 +62,25 @@ describe('InstallmentPlanDialog', () => {
 
     planState = { isLoading: false, isError: true }
     render(<InstallmentPlanDialog groupId="grp-1" onClose={vi.fn()} />)
-    expect(screen.getByRole('alert')).toHaveTextContent('installments.loadError')
+    expect(screen.getByRole('alert')).toHaveTextContent('Não foi possível carregar as parcelas.')
   })
 
   it('cancelar a compra pede confirmação antes de chamar a API', async () => {
     renderDialog()
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole('button', { name: 'installments.cancelPurchase' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar compra' }))
 
-    expect(screen.getByRole('alertdialog')).toHaveTextContent('installments.cancelConfirm')
+    expect(screen.getByRole('alertdialog')).toHaveTextContent('Cancelar as parcelas ainda não pagas? As parcelas já pagas permanecem no histórico.')
     expect(mockCancel).not.toHaveBeenCalled()
   })
 
   it('"manter" desfaz a confirmação sem cancelar', async () => {
     renderDialog()
     const user = userEvent.setup()
-    await user.click(screen.getByRole('button', { name: 'installments.cancelPurchase' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar compra' }))
 
-    await user.click(screen.getByRole('button', { name: 'installments.keep' }))
+    await user.click(screen.getByRole('button', { name: 'Manter' }))
 
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
     expect(mockCancel).not.toHaveBeenCalled()
@@ -99,12 +92,11 @@ describe('InstallmentPlanDialog', () => {
     const { onClose } = renderDialog()
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole('button', { name: 'installments.cancelPurchase' }))
-    await user.click(screen.getByRole('button', { name: 'installments.confirmCancel' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar compra' }))
+    await user.click(screen.getByRole('button', { name: 'Sim, cancelar' }))
 
     expect(mockCancel).toHaveBeenCalledWith('grp-1', expect.any(Object))
-    expect(mockToastSuccess).toHaveBeenCalledWith(expect.stringContaining('"cancelled":2'))
-    expect(mockToastSuccess).toHaveBeenCalledWith(expect.stringContaining('"kept":1'))
+    expect(mockToastSuccess).toHaveBeenCalledWith('2 parcela(s) cancelada(s); 1 paga(s) mantida(s).')
     expect(onClose).toHaveBeenCalledOnce()
   })
 
@@ -112,14 +104,14 @@ describe('InstallmentPlanDialog', () => {
     planState = { data: plan([TransactionStatus.Paid, TransactionStatus.Paid]), isLoading: false, isError: false }
     renderDialog()
 
-    expect(screen.queryByRole('button', { name: 'installments.cancelPurchase' })).not.toBeInTheDocument()
-    expect(screen.getByText('installments.nothingToCancel')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancelar compra' })).not.toBeInTheDocument()
+    expect(screen.getByText('Todas as parcelas restantes já foram pagas.')).toBeInTheDocument()
   })
 
   it('fecha pelo botão fechar', async () => {
     const { onClose } = renderDialog()
 
-    await userEvent.setup().click(screen.getAllByRole('button', { name: 'installments.close' })[0])
+    await userEvent.setup().click(screen.getAllByRole('button', { name: 'Fechar' })[0])
 
     expect(onClose).toHaveBeenCalledOnce()
   })

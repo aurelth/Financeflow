@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "Saúde Financeira",
+    "subtitle": "Avaliação das suas finanças com base nos dados do mês atual"
+  },
+  "gauge": {
+    "outOf": "de 100"
+  },
+  "explanation": "Score calculado com base no saldo do mês, controle de orçamentos, receitas, diversificação de despesas e transações agendadas.",
+  "details": {
+    "title": "Detalhes por critério",
+    "points": "{{points}}/{{max}} pts"
+  },
+  "history": {
+    "title": "Evolução dos últimos 6 meses",
+    "score": "Score",
+    "points": "{{value}} pts"
+  }
+}

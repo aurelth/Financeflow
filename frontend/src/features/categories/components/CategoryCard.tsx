@@ -1,5 +1,6 @@
 import { Pencil, Trash2, ChevronDown, ChevronUp, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { TransactionType, type Category, type Subcategory } from '../types/category.types'
 import CategoryIcon from './CategoryIcon'
 
@@ -15,6 +16,7 @@ interface CategoryCardProps {
 export default function CategoryCard({
   category, onEdit, onDelete, onAddSub, onEditSub, onDeleteSub,
 }: CategoryCardProps) {
+  const { t } = useTranslation('categories')
   const [expanded, setExpanded] = useState(false)
   const isIncome = category.type === TransactionType.Income
 
@@ -44,7 +46,7 @@ export default function CategoryCard({
                 className="text-xs px-1.5 py-0.5 rounded-md flex-shrink-0"
                 style={{ background: 'var(--ff-bg-elevated)', color: 'var(--ff-text-muted)' }}
               >
-                Padrão
+                {t('labels.default')}
               </span>
             )}
           </div>
@@ -52,7 +54,7 @@ export default function CategoryCard({
             className="text-xs font-medium"
             style={{ color: isIncome ? 'var(--ff-income)' : 'var(--ff-expense)' }}
           >
-            {isIncome ? 'Receita' : 'Despesa'}
+            {isIncome ? t('types.income') : t('types.expense')}
           </span>
         </div>
 
@@ -71,7 +73,7 @@ export default function CategoryCard({
                   e.currentTarget.style.color = 'var(--ff-text-muted)'
                   e.currentTarget.style.background = 'transparent'
                 }}
-                title="Adicionar subcategoria"
+                title={t('card.addSubcategory')}
               >
                 <Plus size={15} />
               </button>
@@ -87,7 +89,7 @@ export default function CategoryCard({
                   e.currentTarget.style.color = 'var(--ff-text-muted)'
                   e.currentTarget.style.background = 'transparent'
                 }}
-                title="Editar"
+                title={t('common:actions.edit')}
               >
                 <Pencil size={15} />
               </button>
@@ -103,7 +105,7 @@ export default function CategoryCard({
                   e.currentTarget.style.color = 'var(--ff-text-muted)'
                   e.currentTarget.style.background = 'transparent'
                 }}
-                title="Remover"
+                title={t('common:actions.remove')}
               >
                 <Trash2 size={15} />
               </button>
@@ -160,7 +162,7 @@ export default function CategoryCard({
                       e.currentTarget.style.color = 'var(--ff-text-muted)'
                       e.currentTarget.style.background = 'transparent'
                     }}
-                    title="Editar subcategoria"
+                    title={t('actions.editSubcategory')}
                   >
                     <Pencil size={12} />
                   </button>
@@ -176,7 +178,7 @@ export default function CategoryCard({
                       e.currentTarget.style.color = 'var(--ff-text-muted)'
                       e.currentTarget.style.background = 'transparent'
                     }}
-                    title="Remover subcategoria"
+                    title={t('actions.deleteSubcategory')}
                   >
                     <Trash2 size={12} />
                   </button>

@@ -36,13 +36,13 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
           </div>
 
           <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
-            {isParcela ? t('installments.deleteTitle') : 'Remover transação recorrente'}
+            {isParcela ? t('installments.deleteTitle') : t('delete.recurringTitle')}
           </h2>
           <p className="text-sm mb-6" style={{ color: 'var(--ff-text-muted)' }}>
             <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-              "{transaction.description || 'Esta transação'}"
+              "{transaction.description || t('delete.fallbackName')}"
             </span>{' '}
-            {isParcela ? t('installments.deleteBody') : 'faz parte de um grupo recorrente. O que deseja remover?'}
+            {isParcela ? t('installments.deleteBody') : t('delete.recurringBody')}
           </p>
 
           <div className="flex flex-col gap-2">
@@ -54,9 +54,9 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              <p className="font-semibold">{isParcela ? t('installments.deleteOnly') : 'Apenas esta'}</p>
+              <p className="font-semibold">{isParcela ? t('installments.deleteOnly') : t('form.propagate.only')}</p>
               <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-                {isParcela ? t('installments.deleteOnlyDesc') : 'Remove somente esta ocorrência. As futuras permanecem.'}
+                {isParcela ? t('installments.deleteOnlyDesc') : t('delete.onlyDesc')}
               </p>
             </button>
             <button
@@ -71,10 +71,10 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
               onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--ff-expense) 5%, transparent)')}
             >
               <p className="font-semibold" style={{ color: 'var(--ff-expense)' }}>
-                {isParcela ? t('installments.deleteFuture') : 'Esta e todas as futuras'}
+                {isParcela ? t('installments.deleteFuture') : t('form.propagate.future')}
               </p>
               <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-                {isParcela ? t('installments.deleteFutureDesc') : 'Remove esta ocorrência e todas as próximas do grupo.'}
+                {isParcela ? t('installments.deleteFutureDesc') : t('delete.futureDesc')}
               </p>
             </button>
             <button
@@ -84,7 +84,7 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              Cancelar
+              {t('common:actions.cancel')}
             </button>
           </div>
         </div>
@@ -107,14 +107,14 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
         </div>
 
         <h2 className="font-semibold text-lg mb-1" style={{ color: 'var(--ff-text-primary)' }}>
-          Remover transação
+          {t('delete.title')}
         </h2>
         <p className="text-sm mb-6" style={{ color: 'var(--ff-text-muted)' }}>
-          Tens a certeza que queres remover{' '}
+          {t('delete.confirmPrefix')}{' '}
           <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
-            "{transaction.description || 'esta transação'}"
+            "{transaction.description || t('delete.fallbackNameLower')}"
           </span>
-          ? Esta ação não pode ser desfeita.
+          {t('delete.confirmSuffix')}
         </p>
 
         <div className="flex gap-3">
@@ -125,7 +125,7 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-bg-elevated)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
           >
-            Cancelar
+            {t('common:actions.cancel')}
           </button>
           <button
             onClick={() => handleDelete(false)}
@@ -135,7 +135,7 @@ export default function DeleteTransactionDialog({ transaction, onClose }: Delete
             onMouseEnter={e => (e.currentTarget.style.background = 'var(--ff-expense-hover)')}
             onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-expense)')}
           >
-            {deleteTransaction.isPending ? 'Removendo...' : 'Remover'}
+            {deleteTransaction.isPending ? t('common:actions.removing') : t('common:actions.remove')}
           </button>
         </div>
       </div>

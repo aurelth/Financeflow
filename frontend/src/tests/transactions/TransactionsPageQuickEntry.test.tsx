@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import TransactionsPage from '@/features/transactions/pages/TransactionsPage'
 import type { QuickEntryBatch, QuickEntryDraft } from '@/features/quick-entry/types/quickEntry.types'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('@/features/transactions/api/useTransactions', () => ({
   useTransactions:      () => ({ data: { items: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 1 }, isLoading: false }),
   useCreateTransaction: () => ({ mutate: vi.fn(), isPending: false }),
@@ -49,7 +51,7 @@ describe('TransactionsPage — lançamento por IA', () => {
     const user = userEvent.setup()
 
     expect(screen.queryByTestId('quick-entry-dialog')).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /quickEntry\.button/ }))
+    await user.click(screen.getByRole('button', { name: /lançar com ia/i }))
     expect(screen.getByTestId('quick-entry-dialog')).toBeInTheDocument()
 
     await user.click(screen.getByText('fechar-dialogo'))
@@ -60,7 +62,7 @@ describe('TransactionsPage — lançamento por IA', () => {
     renderPage()
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole('button', { name: /quickEntry\.button/ }))
+    await user.click(screen.getByRole('button', { name: /lançar com ia/i }))
     await user.click(screen.getByText('entregar-lote'))
 
     expect(screen.queryByTestId('quick-entry-dialog')).not.toBeInTheDocument()
@@ -78,9 +80,9 @@ describe('TransactionsPage — lançamento por IA', () => {
     renderPage()
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole('button', { name: /quickEntry\.button/ }))
+    await user.click(screen.getByRole('button', { name: /lançar com ia/i }))
     await user.click(screen.getByText('entregar-lote'))
-    await user.click(screen.getByRole('button', { name: 'quickEntry.discardRest' }))
+    await user.click(screen.getByRole('button', { name: 'Descartar restantes' }))
 
     expect(screen.queryByTestId('ai-draft-banner')).not.toBeInTheDocument()
     expect(screen.queryByDisplayValue('Segundo')).not.toBeInTheDocument()

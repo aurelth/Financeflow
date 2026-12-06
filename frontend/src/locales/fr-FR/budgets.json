@@ -1,8 +1,56 @@
 {
-  "page": { "title": "Budgets", "subtitle": "Contrôlez vos dépenses par catégorie" },
-  "fields": { "category": "Catégorie", "limit": "Limite", "spent": "Dépensé", "remaining": "Restant", "period": "Période" },
-  "actions": { "add": "Nouveau budget", "edit": "Modifier le budget", "delete": "Supprimer le budget", "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce budget ?" },
-  "status": { "ok": "Dans les limites", "warning": "Attention", "exceeded": "Limite dépassée" },
+  "page": {
+    "title": "Budgets",
+    "subtitle": "Définissez des plafonds mensuels par catégorie et suivez vos dépenses"
+  },
+  "fields": {
+    "category": "Catégorie",
+    "limit": "Limite",
+    "spent": "Dépensé",
+    "remaining": "Restant",
+    "period": "Période"
+  },
+  "actions": {
+    "add": "Nouveau budget",
+    "edit": "Modifier le budget",
+    "delete": "Supprimer le budget",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce budget ?"
+  },
+  "status": {
+    "ok": "Dans les limites",
+    "warning": "Attention",
+    "exceeded": "Limite dépassée"
+  },
   "empty": "Aucun budget trouvé",
-  "summary": { "total": "Total budgétisé", "spent": "Total dépensé", "remaining": "Total restant" }
+  "summary": {
+    "total": "Total budgétisé",
+    "spent": "Total dépensé",
+    "remaining": "Total restant"
+  },
+  "card": {
+    "used": "{{percentage}}% utilisé",
+    "limitReached": "⚠️ Plafond atteint !",
+    "nearLimit": "🔔 Attention : 80 % du plafond atteint"
+  },
+  "form": {
+    "category": "Catégorie de dépense",
+    "limit": "Plafond mensuel ({{currency}})"
+  },
+  "delete": {
+    "title": "Supprimer le budget",
+    "message": "Voulez-vous vraiment supprimer le budget « {{category}} » pour {{period}} ? Cette action est irréversible."
+  },
+  "emptyState": {
+    "title": "Aucun budget défini",
+    "description": "Il n'y a pas encore de budget pour {{period}}. Définissez des plafonds par catégorie pour maîtriser vos dépenses.",
+    "action": "Créer le premier budget"
+  },
+  "toast": {
+    "created": "Budget créé avec succès !",
+    "updated": "Budget mis à jour avec succès !",
+    "removed": "Budget supprimé avec succès !",
+    "createError": "Erreur lors de la création du budget. Veuillez réessayer.",
+    "updateError": "Erreur lors de la mise à jour du budget. Veuillez réessayer.",
+    "removeError": "Erreur lors de la suppression du budget. Veuillez réessayer."
+  }
 }

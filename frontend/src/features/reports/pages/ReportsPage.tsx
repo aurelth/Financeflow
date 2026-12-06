@@ -1,5 +1,6 @@
 import DatePicker from '@/components/ui/DatePicker'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   TrendingUp, TrendingDown, BarChart3, Tag, Sparkles, Loader2,
   ChevronLeft, ChevronRight,
@@ -27,12 +28,13 @@ function getDefaultRange() {
 
 // ─── Tabs ────────────────────────────────────────────────────────────────────
 
+// labelKey: chave do namespace reports
 const TABS = [
-  { id: 'cash-flow',       label: 'Fluxo de Caixa',  icon: TrendingUp  },
-  { id: 'annual',          label: 'Resumo Anual',     icon: BarChart3   },
-  { id: 'by-category',     label: 'Por Categoria',    icon: TrendingDown },
-  { id: 'by-tag',          label: 'Por Tag',          icon: Tag         },
-  { id: 'projections',     label: 'Projecções',       icon: Sparkles    },
+  { id: 'cash-flow',       labelKey: 'tabs.cashFlow',    icon: TrendingUp  },
+  { id: 'annual',          labelKey: 'tabs.annual',      icon: BarChart3   },
+  { id: 'by-category',     labelKey: 'tabs.byCategory',  icon: TrendingDown },
+  { id: 'by-tag',          labelKey: 'tabs.byTag',       icon: Tag         },
+  { id: 'projections',     labelKey: 'tabs.projections', icon: Sparkles    },
 ] as const
 
 type TabId = typeof TABS[number]['id']
@@ -40,6 +42,7 @@ type TabId = typeof TABS[number]['id']
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function ReportsPage() {
+  const { t } = useTranslation('reports')
   const [activeTab, setActiveTab] = useState<TabId>('cash-flow')
   const [range, setRange]         = useState(getDefaultRange)
   const [groupBy, setGroupBy]     = useState<'day' | 'month'>('month')
@@ -79,10 +82,10 @@ export default function ReportsPage() {
       {/* Cabeçalho */}
       <div>
         <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-          Relatórios
+          {t('page.title')}
         </h1>
         <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-          Analise as suas finanças em detalhe
+          {t('page.subtitle')}
         </p>
       </div>
 
@@ -101,7 +104,7 @@ export default function ReportsPage() {
         className="flex items-center gap-1 p-1 rounded-2xl overflow-x-auto"
         style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
       >
-        {TABS.map(({ id, label, icon: Icon }) => (
+        {TABS.map(({ id, labelKey, icon: Icon }) => (
           <button
             key={id}
             onClick={() => setActiveTab(id)}
@@ -124,7 +127,7 @@ export default function ReportsPage() {
             }}
           >
             <Icon size={15} />
-            {label}
+            {t(labelKey)}
           </button>
         ))}
       </div>
@@ -136,11 +139,11 @@ export default function ReportsPage() {
           style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
         >
           <div className="flex items-center gap-2">
-            <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>De</label>
+            <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('filters.from')}</label>
             <div className="w-[150px]">
               <DatePicker
                 size="sm"
-                aria-label="De"
+                aria-label={t('filters.from')}
                 value={range.from}
                 onChange={v => setRange(r => ({ ...r, from: v }))}
                 max={range.to}
@@ -148,11 +151,11 @@ export default function ReportsPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>Até</label>
+            <label className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('filters.to')}</label>
             <div className="w-[150px]">
               <DatePicker
                 size="sm"
-                aria-label="Até"
+                aria-label={t('filters.to')}
                 value={range.to}
                 onChange={v => setRange(r => ({ ...r, to: v }))}
                 min={range.from}
@@ -173,7 +176,7 @@ export default function ReportsPage() {
                     : { color: 'var(--ff-text-muted)' }
                   }
                 >
-                  {g === 'day' ? 'Dia' : 'Mês'}
+                  {g === 'day' ? t('filters.day') : t('filters.month')}
                 </button>
               ))}
             </div>
@@ -182,17 +185,17 @@ export default function ReportsPage() {
           {/* Tipo — só em por categoria */}
           {activeTab === 'by-category' && (
             <div className="flex items-center gap-1 rounded-xl p-1" style={{ background: 'var(--ff-bg-elevated)' }}>
-              {([undefined, 'Expense', 'Income'] as const).map(t => (
+              {([undefined, 'Expense', 'Income'] as const).map(type => (
                 <button
-                  key={String(t)}
-                  onClick={() => setCategoryType(t)}
+                  key={String(type)}
+                  onClick={() => setCategoryType(type)}
                   className="px-3 py-1 rounded-lg text-xs font-medium transition-all"
-                  style={categoryType === t
+                  style={categoryType === type
                     ? { background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }
                     : { color: 'var(--ff-text-muted)' }
                   }
                 >
-                  {t === undefined ? 'Todos' : t === 'Expense' ? 'Despesas' : 'Receitas'}
+                  {type === undefined ? t('filters.all') : type === 'Expense' ? t('filters.expenses') : t('filters.income')}
                 </button>
               ))}
             </div>

@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Orçamentos",
-    "subtitle": "Controle seus gastos por categoria"
+    "subtitle": "Defina limites mensais por categoria e acompanhe seus gastos"
   },
   "fields": {
     "category": "Categoria",
@@ -13,8 +13,8 @@
   "actions": {
     "add": "Novo orçamento",
     "edit": "Editar orçamento",
-    "delete": "Eliminar orçamento",
-    "deleteConfirm": "Tem certeza que deseja eliminar este orçamento?"
+    "delete": "Remover orçamento",
+    "deleteConfirm": "Tem certeza que deseja remover este orçamento?"
   },
   "status": {
     "ok": "Dentro do limite",
@@ -26,5 +26,31 @@
     "total": "Total orçado",
     "spent": "Total gasto",
     "remaining": "Total restante"
+  },
+  "card": {
+    "used": "{{percentage}}% utilizado",
+    "limitReached": "⚠️ Limite atingido!",
+    "nearLimit": "🔔 Atenção: 80% do limite atingido"
+  },
+  "form": {
+    "category": "Categoria de despesa",
+    "limit": "Limite mensal ({{currency}})"
+  },
+  "delete": {
+    "title": "Remover orçamento",
+    "message": "Tem certeza que deseja remover o orçamento de \"{{category}}\" para {{period}}? Esta ação não pode ser desfeita."
+  },
+  "emptyState": {
+    "title": "Nenhum orçamento definido",
+    "description": "Ainda não há orçamentos para {{period}}. Defina limites por categoria para controlar seus gastos.",
+    "action": "Criar primeiro orçamento"
+  },
+  "toast": {
+    "created": "Orçamento criado com sucesso!",
+    "updated": "Orçamento atualizado com sucesso!",
+    "removed": "Orçamento removido com sucesso!",
+    "createError": "Erro ao criar orçamento. Tente novamente.",
+    "updateError": "Erro ao atualizar orçamento. Tente novamente.",
+    "removeError": "Erro ao remover orçamento. Tente novamente."
   }
 }

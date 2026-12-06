@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import { Plus, PiggyBank, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useBudgetSummary }      from '../api/useBudgets'
 import BudgetCard                from '../components/BudgetCard'
@@ -14,6 +16,8 @@ function getCurrentPeriod() {
 }
 
 export default function BudgetsPage() {
+  const { t } = useTranslation('budgets')
+  const { formatMonthYear } = useLocale()
   const [period, setPeriod]                   = useState(getCurrentPeriod)
   const [showForm, setShowForm]               = useState(false)
   const [editingBudget, setEditingBudget]     = useState<Budget | null>(null)
@@ -22,9 +26,7 @@ export default function BudgetsPage() {
   const { data: summaries = [], isLoading } = useBudgetSummary(period)
   const isEmpty = !isLoading && summaries.length === 0
 
-  const monthLabel = new Date(period.year, period.month - 1).toLocaleString('pt-BR', {
-    month: 'long', year: 'numeric',
-  })
+  const monthLabel = formatMonthYear(period.month, period.year)
 
   function handlePrevMonth() {
     setPeriod(p => {
@@ -67,10 +69,10 @@ export default function BudgetsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold" style={{ color: 'var(--ff-text-primary)' }}>
-            Orçamentos
+            {t('page.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            Defina limites mensais por categoria e acompanhe os seus gastos
+            {t('page.subtitle')}
           </p>
         </div>
         <button
@@ -81,7 +83,7 @@ export default function BudgetsPage() {
           onMouseLeave={e => (e.currentTarget.style.background = 'var(--ff-brand)')}
         >
           <Plus size={16} />
-          Novo orçamento
+          {t('actions.add')}
         </button>
       </div>
 
@@ -152,10 +154,10 @@ export default function BudgetsPage() {
       {isEmpty && (
         <EmptyState
           icon={PiggyBank}
-          title="Nenhum orçamento definido"
-          description={`Ainda não tens orçamentos para ${monthLabel}. Define limites por categoria para controlar os teus gastos.`}
+          title={t('emptyState.title')}
+          description={t('emptyState.description', { period: monthLabel })}
           action={{
-            label:   'Criar primeiro orçamento',
+            label:   t('emptyState.action'),
             onClick: () => setShowForm(true),
           }}
         />

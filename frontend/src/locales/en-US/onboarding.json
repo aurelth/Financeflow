@@ -13,7 +13,7 @@
   },
   "categories": {
     "title": "🏷️ Categories",
-    "description": "Organise transactions by category. Create custom categories with icon and colour."
+    "description": "Organize transactions by category. Create custom categories with icon and color."
   },
   "budgets": {
     "title": "🎯 Budgets",
@@ -23,7 +23,8 @@
     "next": "Next →",
     "prev": "← Back",
     "done": "Get Started ✓",
-    "skip": "Skip tour"
+    "skip": "Skip tour",
+    "progress": "{{current}} of {{total}}"
   },
   "checklist": {
     "title": "Getting started",

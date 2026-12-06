@@ -10,6 +10,8 @@ import { toast } from 'sonner'
 import { makeAccount, nubank } from './../accounts/fixtures'
 import { chooseOption } from '../selectOption'
 
+vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
 vi.mock('sonner', () => ({
     toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }))
@@ -198,7 +200,7 @@ describe('ImportsPage', () => {
 
             await selectFile(user)
 
-            expect(screen.queryByText('import.question')).not.toBeInTheDocument()
+            expect(screen.queryByText('A qual conta pertence este extrato?')).not.toBeInTheDocument()
         })
 
         it('deve perguntar a conta quando há mais de uma e enviar a escolhida', async () => {
@@ -208,8 +210,8 @@ describe('ImportsPage', () => {
 
             const file = await selectFile(user)
 
-            expect(screen.getByText('import.question')).toBeInTheDocument()
-            await chooseOption(user, screen.getByLabelText('import.question'), 'acc-2')
+            expect(screen.getByText('A qual conta pertence este extrato?')).toBeInTheDocument()
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
             await user.click(screen.getByRole('button', { name: /enviar/i }))
 
             expect(mockUploadMutate).toHaveBeenCalledWith({ file, accountId: 'acc-2' }, expect.any(Object))
@@ -227,9 +229,9 @@ describe('ImportsPage', () => {
         })
 
         it.each([
-            ['Recognized', 'import.recognized'],
-            ['Learned',    'import.learned'],
-            ['Defaulted',  'import.defaulted'],
+            ['Recognized', 'Conta reconhecida pelo arquivo: Nubank'],
+            ['Learned',    'Conta Nubank vinculada a este banco. Os próximos extratos serão reconhecidos sozinhos.'],
+            ['Defaulted',  'Nenhuma conta informada — usamos Nubank. Você pode escolher outra antes de importar.'],
         ] as const)('deve avisar como a conta foi decidida (%s)', async (resolution, expectedKey) => {
             mockUploadMutate.mockImplementation((_vars, options) =>
                 options.onSuccess({ id: 'imp-9', accountName: 'Nubank', accountResolution: resolution }))

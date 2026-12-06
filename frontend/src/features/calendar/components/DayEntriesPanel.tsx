@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import { useLocale } from '@/hooks/useLocale'
 import CalendarEntryRow from './CalendarEntryRow'
 import type { CalendarDay, CalendarEntry } from '../types/calendar.types'
-
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
 interface DayEntriesPanelProps {
   /** yyyy-MM-dd do dia selecionado, ou null */
@@ -14,6 +13,7 @@ interface DayEntriesPanelProps {
 
 export default function DayEntriesPanel({ selectedKey, day, onPay, payingId }: DayEntriesPanelProps) {
   const { t, i18n } = useTranslation('calendar')
+  const { formatCurrency } = useLocale()
 
   if (!selectedKey) {
     return (
@@ -37,9 +37,9 @@ export default function DayEntriesPanel({ selectedKey, day, onPay, payingId }: D
         <h2 className="font-semibold capitalize" style={{ color: 'var(--ff-text-primary)' }}>{title}</h2>
         {day && (
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-            {day.totals.toPay > 0 && `${t('totals.toPay')}: ${brl.format(day.totals.toPay)}`}
+            {day.totals.toPay > 0 && `${t('totals.toPay')}: ${formatCurrency(day.totals.toPay)}`}
             {day.totals.toPay > 0 && day.totals.toReceive > 0 && ' · '}
-            {day.totals.toReceive > 0 && `${t('totals.toReceive')}: ${brl.format(day.totals.toReceive)}`}
+            {day.totals.toReceive > 0 && `${t('totals.toReceive')}: ${formatCurrency(day.totals.toReceive)}`}
           </p>
         )}
       </div>

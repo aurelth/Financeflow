@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import api from '@/lib/axios'
 import { getApiErrorMessage } from '@/lib/apiError'
 import { useAuthStore } from '@/store/authStore'
@@ -32,10 +33,10 @@ export function useUpdateNotificationPreferences() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['settings', 'notifications'] })
-      toast.success('Preferências de notificação atualizadas.')
+      toast.success(i18n.t('settings:toast.prefsUpdated'))
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao atualizar preferências.'))
+      toast.error(getApiErrorMessage(err, i18n.t('settings:toast.prefsError')))
     },
   })
 }
@@ -49,11 +50,11 @@ export function useLogoutAll() {
       await api.post('/api/settings/logout-all')
     },
     onSuccess: () => {
-      toast.success('Todas as sessões foram encerradas.')
+      toast.success(i18n.t('settings:toast.loggedOutAll'))
       logout()
     },
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao encerrar sessões.'))
+      toast.error(getApiErrorMessage(err, i18n.t('settings:toast.logoutAllError')))
     },
   })
 }
@@ -67,11 +68,11 @@ export function useDeleteAccount() {
       await api.delete('/api/settings/account', { data: body })
     },
     onSuccess: () => {
-      toast.success('Conta excluída com sucesso.')
+      toast.success(i18n.t('settings:toast.accountDeleted'))
       logout()
     },    
     onError: (err: unknown) => {
-      toast.error(getApiErrorMessage(err, 'Erro ao excluir conta. Tente novamente.'))
+      toast.error(getApiErrorMessage(err, i18n.t('settings:toast.accountDeleteError')))
     },
   })
 }

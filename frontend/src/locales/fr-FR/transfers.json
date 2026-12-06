@@ -1,0 +1,48 @@
+{
+  "pending": {
+    "aria": "Virements sans correspondance",
+    "title_one": "{{count}} virement sans correspondance",
+    "title_other": "{{count}} virements sans correspondance",
+    "missing": "— l'écriture de l'autre compte est manquante",
+    "fallbackDescription": "Virement",
+    "in": "Entrée",
+    "out": "Sortie",
+    "accountFallback": "Compte",
+    "probablePair": "Correspondance probable : {{account}} · {{date}}",
+    "otherAccount": "un autre compte",
+    "willConvert": "(devient un virement)",
+    "link": "Associer",
+    "linkAria": "Associer {{name}}",
+    "linkFallback": "virement",
+    "noSuggestion": "Aucune suggestion — importez le relevé de l'autre compte"
+  },
+  "form": {
+    "title": "Virement entre comptes",
+    "from": "De",
+    "to": "Vers",
+    "select": "Sélectionner",
+    "sameAccount": "Le compte source et le compte de destination doivent être différents.",
+    "amount": "Montant",
+    "date": "Date",
+    "description": "Description (facultative)",
+    "descriptionPlaceholder": "Ex. : Épargne du mois",
+    "hint": "Le montant sort d'un compte et entre dans l'autre. Il ne compte ni comme revenu ni comme dépense.",
+    "submit": "Virer"
+  },
+  "unlink": {
+    "title": "Annuler le virement",
+    "intro": "Sans le lien, chaque côté redevient une écriture ordinaire et compte comme dépense et revenu. Choisissez la catégorie de chacun :",
+    "outCategory": "Catégorie de la sortie (dépense)",
+    "inCategory": "Catégorie de l'entrée (revenu)",
+    "deleteBoth": "Supprimer les deux écritures",
+    "confirm": "Supprimer le lien"
+  },
+  "toast": {
+    "created": "Virement enregistré !",
+    "createError": "Erreur lors de l'enregistrement du virement.",
+    "linked": "Virement associé !",
+    "linkError": "Impossible d'associer les écritures.",
+    "unlinked": "Lien supprimé.",
+    "unlinkError": "Impossible de supprimer le lien."
+  }
+}
