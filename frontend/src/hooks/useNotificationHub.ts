@@ -11,10 +11,12 @@ export function useNotificationHub() {
     const token = sessionStorage.getItem('accessToken')
     if (!token) return
 
+    // O endereço da API vem do ambiente (dev: localhost; produção: o domínio do app)
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl('https://localhost:7195/hubs/notifications', {
+      .withUrl(`${import.meta.env.VITE_API_URL}/hubs/notifications`, {
         transport:   signalR.HttpTransportType.LongPolling,
-        accessTokenFactory: () => token,
+        // Lido a cada requisição: o token renovado pelo refresh vale também para o hub
+        accessTokenFactory: () => sessionStorage.getItem('accessToken') ?? '',
       })
       .withAutomaticReconnect()
       .build()

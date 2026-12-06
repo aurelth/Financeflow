@@ -10,7 +10,8 @@ export function useReportHub() {
 
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl('https://localhost:7195/hubs/reports', {
+      // O endereço da API vem do ambiente (dev: localhost; produção: o domínio do app)
+      .withUrl(`${import.meta.env.VITE_API_URL}/hubs/reports`, {
         accessTokenFactory: () =>
           sessionStorage.getItem('accessToken') ?? '',
         transport: signalR.HttpTransportType.LongPolling,
