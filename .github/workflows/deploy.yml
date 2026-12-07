@@ -81,4 +81,40 @@ jobs:
             cd /home/deploy/financeflow
             docker compose pull api workers
             docker compose up -d api workers
+
+            # Espera a API e os Workers ficarem saudáveis (HEALTHCHECK das imagens).
+            # Se algum não ficar, mostra o estado e os logs e falha o deploy. Não há rollback automático.
+            check_service() {
+              svc="$1"
+              cid=$(docker compose ps -q "$svc")
+              if [ -z "$cid" ]; then
+                echo "ERRO: serviço $svc não encontrado depois do up -d"
+                return 1
+              fi
+              status="starting"
+              for i in $(seq 1 24); do
+                status=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid")
+                echo "[$svc] verificação $i/24: $status"
+                if [ "$status" = "healthy" ]; then
+                  return 0
+                fi
+                if [ "$status" = "unhealthy" ] || [ "$status" = "none" ]; then
+                  break
+                fi
+                sleep 5
+              done
+              echo "ERRO: serviço $svc não ficou saudável (último estado: $status)"
+              docker compose ps
+              docker compose logs --tail 80 "$svc"
+              return 1
+            }
+
+            failed=0
+            check_service api || failed=1
+            check_service workers || failed=1
+            if [ "$failed" -ne 0 ]; then
+              exit 1
+            fi
+
+            # Só depois da verificação: se o deploy falhar, a imagem anterior continua disponível para um rollback manual
             docker image prune -f

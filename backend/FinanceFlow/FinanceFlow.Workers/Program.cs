@@ -103,6 +103,16 @@ builder.Services.AddQuartz(q =>
         .WithSimpleSchedule(s => s
             .WithIntervalInSeconds(10)
             .RepeatForever()));
+
+    // HeartbeatJob — sinal de vida lido pelo HEALTHCHECK do container (Dockerfile.Workers)
+    var heartbeatJobKey = new JobKey("HeartbeatJob");
+    q.AddJob<HeartbeatJob>(opts => opts.WithIdentity(heartbeatJobKey));
+    q.AddTrigger(opts => opts
+        .ForJob(heartbeatJobKey)
+        .WithIdentity("HeartbeatJob-trigger")
+        .WithSimpleSchedule(s => s
+            .WithIntervalInSeconds(15)
+            .RepeatForever()));
 });
 
 builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
