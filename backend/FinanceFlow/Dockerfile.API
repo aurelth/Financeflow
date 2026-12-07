@@ -29,6 +29,10 @@ COPY --from=build /app/publish .
 ENV ASPNETCORE_URLS=http://+:5000
 ENV ASPNETCORE_ENVIRONMENT=Production
 
+# Versão (commit) do deploy, enviada ao Sentry junto com cada erro. O deploy.yml informa o GIT_SHA no build
+ARG GIT_SHA=unknown
+ENV SENTRY_RELEASE=$GIT_SHA
+
 # /health responde 503 quando o SQL Server cai (Unhealthy); Redis fora é Degraded e continua 200
 HEALTHCHECK --interval=15s --timeout=5s --start-period=45s --retries=3 CMD curl -fsS -o /dev/null http://127.0.0.1:5000/health || exit 1
 

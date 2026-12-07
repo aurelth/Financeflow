@@ -24,6 +24,10 @@ COPY --from=build /app/publish .
 
 ENV ASPNETCORE_ENVIRONMENT=Production
 
+# Versão (commit) do deploy, enviada ao Sentry junto com cada erro. O deploy.yml informa o GIT_SHA no build
+ARG GIT_SHA=unknown
+ENV SENTRY_RELEASE=$GIT_SHA
+
 # Os Workers não têm endpoint HTTP: o HeartbeatJob atualiza este arquivo a cada 15 s.
 # Mais de 2 min sem atualizar = o agendador do Quartz parou de disparar jobs.
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=3 CMD test -f /tmp/financeflow-workers-alive && [ $(( $(date +%s) - $(stat -c %Y /tmp/financeflow-workers-alive) )) -lt 120 ] || exit 1

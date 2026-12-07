@@ -5,9 +5,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { Toaster } from '@/components/ui/sonner'
 import PwaPrompt from '@/components/pwa/PwaPrompt'
+import { initSentry } from '@/lib/sentry'
 import AppRouter from './routes/AppRouter'
 import './index.css'
 import './styles/palettes.css'
+
+// Relato de erros: só liga quando o build tem VITE_SENTRY_DSN
+initSentry()
 
 const queryClient = new QueryClient({
   defaultOptions: {

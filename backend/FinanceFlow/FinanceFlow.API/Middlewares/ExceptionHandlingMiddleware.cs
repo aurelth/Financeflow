@@ -19,8 +19,29 @@ public class ExceptionHandlingMiddleware(
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Unhandled exception: {Message}", ex.Message);
+            LogException(context, ex);
             await HandleExceptionAsync(context, ex);
+        }
+    }
+
+    // Respostas normais da API (validação, não encontrado, sem permissão, cota) ficam como Warning.
+    // Só o que é falha de verdade sai como Error, e é isso que o Sentry recebe.
+    private void LogException(HttpContext context, Exception ex)
+    {
+        switch (ex)
+        {
+            case ValidationException or NotFoundException or UnauthorizedException or QuotaExceededException:
+                logger.LogWarning(ex, "Handled exception ({ExceptionType}): {Message}", ex.GetType().Name, ex.Message);
+                break;
+
+            case OperationCanceledException when context.RequestAborted.IsCancellationRequested:
+                logger.LogInformation("Request cancelled by the client: {Method} {Path}",
+                    context.Request.Method, context.Request.Path);
+                break;
+
+            default:
+                logger.LogError(ex, "Unhandled exception: {Message}", ex.Message);
+                break;
         }
     }
 

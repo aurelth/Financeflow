@@ -182,4 +182,11 @@ public class AdminController(IMediator mediator) : ControllerBase
         var result = await mediator.Send(new GetMetricsQuery(), cancellationToken);
         return Ok(result);
     }
+
+    // POST api/admin/sentry-test
+    // Gera um erro de propósito para conferir, em produção, se o Sentry está recebendo (responde 500 e cria um evento).
+    [HttpPost("sentry-test")]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public IActionResult SentryTest()
+        => throw new InvalidOperationException("Teste do Sentry pedido por um administrador (pode ignorar)");
 }

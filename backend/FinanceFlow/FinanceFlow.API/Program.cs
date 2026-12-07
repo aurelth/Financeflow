@@ -4,15 +4,36 @@ using FinanceFlow.API.Middlewares;
 using FinanceFlow.Application;
 using FinanceFlow.Infrastructure;
 using FinanceFlow.Infrastructure.Persistence;
+using FinanceFlow.Infrastructure.Observability;
 using FinanceFlow.Infrastructure.Persistence.Context;
+using Sentry;
+using Sentry.Serilog;
 using Serilog;
+using Serilog.Events;
 using System.IdentityModel.Tokens.Jwt;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Sentry: relata os erros inesperados (nível Error). Sem DSN ("Sentry:Dsn") fica desligado, como em desenvolvimento e nos testes.
+// A versão (release) vem da variável SENTRY_RELEASE, definida na imagem Docker com o commit do deploy.
+builder.WebHost.UseSentry(options =>
+{
+    // Sem DSN a string vazia desliga o SDK. Nulo faria a API nem subir (desenvolvimento, CI e testes não têm DSN)
+    options.Dsn ??= string.Empty;
+    SentrySetup.ApplyDefaults(options);
+    options.Environment = builder.Environment.EnvironmentName;
+    options.UseSerilog();
+});
+
 // Serilog
 builder.Host.UseSerilog((ctx, lc) => lc
-    .ReadFrom.Configuration(ctx.Configuration));
+    .ReadFrom.Configuration(ctx.Configuration)
+    .WriteTo.Sentry(o =>
+    {
+        o.MinimumEventLevel = LogEventLevel.Error;
+        // Pistas só de Warning para cima: logs de Information podem trazer dados da pessoa
+        o.MinimumBreadcrumbLevel = LogEventLevel.Warning;
+    }));
 
 // Desativa o mapeamento automático de claims do JWT
 JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
@@ -32,6 +53,9 @@ builder.Services
 
 var app = builder.Build();
 
+// Aparece no log de inicialização (docker logs) e confirma se o DSN foi lido
+app.Logger.LogInformation("Sentry {Status}", SentrySdk.IsEnabled ? "ligado" : "desligado");
+
 // Middlewares
 app.UseIpRateLimiting();
 app.UseSerilogRequestLogging();
@@ -47,6 +71,17 @@ app.UseSwaggerUI(c =>
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
+
+// Nos erros do Sentry a pessoa aparece só pelo id (sem e-mail nem nome)
+app.Use(async (context, next) =>
+{
+    var userId = context.User.FindFirst("sub")?.Value;
+    if (userId is not null)
+        SentrySdk.ConfigureScope(scope => scope.User = new SentryUser { Id = userId });
+
+    await next();
+});
+
 app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");
