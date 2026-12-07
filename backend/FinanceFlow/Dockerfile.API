@@ -2,6 +2,9 @@ FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
 WORKDIR /app
 EXPOSE 5000
 
+# curl para o HEALTHCHECK (a imagem base do aspnet não traz)
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
@@ -25,5 +28,8 @@ COPY --from=build /app/publish .
 
 ENV ASPNETCORE_URLS=http://+:5000
 ENV ASPNETCORE_ENVIRONMENT=Production
+
+# /health responde 503 quando o SQL Server cai (Unhealthy); Redis fora é Degraded e continua 200
+HEALTHCHECK --interval=15s --timeout=5s --start-period=45s --retries=3 CMD curl -fsS -o /dev/null http://127.0.0.1:5000/health || exit 1
 
 ENTRYPOINT ["dotnet", "FinanceFlow.API.dll"]
