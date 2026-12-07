@@ -16,7 +16,13 @@ public static class SentrySetup
     // Protege a cota do plano gratuito quando algo falha em laço (ex.: Kafka fora do ar, com o consumidor tentando a cada 10 s).
     private static readonly TimeSpan RepeatWindow = TimeSpan.FromMinutes(10);
     private const int MaxTrackedErrors = 500;
+    private const string RequestLoggingSource = "Serilog.AspNetCore.RequestLoggingMiddleware";
     private static readonly ConcurrentDictionary<string, DateTime> LastSent = new();
+
+    private static readonly HashSet<string> IpHeaders = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "X-Forwarded-For", "X-Real-IP", "Forwarded", "True-Client-IP", "CF-Connecting-IP", "X-Client-IP", "X-Cluster-Client-IP",
+    };
 
     private static readonly Regex EmailPattern = new(
         @"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}",
@@ -43,18 +49,30 @@ public static class SentrySetup
         if (sentryEvent.Exception is OperationCanceledException)
             return null;
 
+        // O registro automático de requisições loga todo 5xx como Error ("HTTP POST /x responded 500"), mas o erro real
+        // já foi enviado com o stack trace pelo log da exceção. Sem este filtro cada 500 gastaria 2 eventos da cota.
+        if (sentryEvent.Logger == RequestLoggingSource)
+            return null;
+
         ScrubRequest(sentryEvent);
         MaskEmails(sentryEvent);
 
         return ShouldSend(sentryEvent) ? sentryEvent : null;
     }
 
-    // Os filtros das telas (busca, valores, datas) viajam na query string; o caminho da requisição basta para achar o erro
+    // Os filtros das telas (busca, valores, datas) viajam na query string; o caminho da requisição basta para achar o erro.
+    // O IP da pessoa viaja nos cabeçalhos que o Nginx (proxy) acrescenta; o SDK não os remove sozinho.
     private static void ScrubRequest(SentryEvent sentryEvent)
     {
         if (sentryEvent.Request is not { } request) return;
 
         request.QueryString = null;
+
+        foreach (var name in new List<string>(request.Headers.Keys))
+        {
+            if (IpHeaders.Contains(name))
+                request.Headers.Remove(name);
+        }
 
         if (request.Url is { } url)
         {
