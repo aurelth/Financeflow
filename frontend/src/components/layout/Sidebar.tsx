@@ -13,6 +13,7 @@ import { useSidebarStore } from '@/store/sidebarStore'
 import { useSidebarShortcut } from '@/lib/sidebarShortcut'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import UserAvatar from '@/components/ui/UserAvatar'
+import SidebarToggle, { SidebarLogoToggle } from './SidebarToggle'
 
 const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -138,8 +139,9 @@ export default function Sidebar() {
     { to: '/health-score', icon: HeartPulse,      label: t('nav.healthScore')  },
   ]
 
-  // compact = só ícones. Só o desktop recolhe; a gaveta do celular sempre mostra o menu completo
-  const renderContent = (compact: boolean) => {
+  // compact = só ícones. Só o desktop recolhe; a gaveta do celular sempre mostra o menu completo.
+  // showToggle = botão de recolher/expandir, só no desktop (no celular o menu abre pelo hambúrguer do cabeçalho)
+  const renderContent = (compact: boolean, showToggle: boolean) => {
     return (
       <aside
         className={cn(
@@ -148,33 +150,45 @@ export default function Sidebar() {
         )}
         style={{ background: 'var(--ff-bg-card)', borderRight: '1px solid var(--ff-border)' }}
       >
-        {/* Logo — mesma altura do cabeçalho, para a linha divisória ficar alinhada */}
+        {/* Logo — mesma altura do cabeçalho, para a linha divisória ficar alinhada.
+            Expandido: logo à esquerda e botão de recolher à direita, alinhado à borda dos itens do menu (pr-4).
+            Recolhido: só o logo; ao passar o mouse ou focar com Tab, ele vira o botão de expandir. */}
         <div
           className={cn(
             'flex h-16 flex-shrink-0 items-center transition-[padding] duration-200 motion-reduce:transition-none',
-            compact ? 'justify-center px-3' : 'justify-between px-6'
+            compact ? 'justify-center px-3' : 'justify-between pl-6 pr-4'
           )}
         >
-          <Link
-            to="/dashboard"
-            className={cn('flex items-center min-w-0 rounded-xl', compact ? 'gap-0' : 'gap-3')}
-          >
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--ff-brand)' }}
+          <div className="relative flex min-w-0">
+            {/* inert no recolhido: o botão de expandir fica por cima do logo e assume o clique e o foco */}
+            <Link
+              to="/dashboard"
+              inert={compact && showToggle}
+              className={cn('flex items-center min-w-0 rounded-xl', compact ? 'gap-0' : 'gap-3')}
             >
-              <TrendingUp size={18} style={{ color: 'var(--ff-on-brand)' }} />
-            </div>
-            <div
-              className={cn(
-                'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 motion-reduce:transition-none',
-                compact ? 'max-w-0 opacity-0' : 'max-w-[10rem] opacity-100'
-              )}
-            >
-              <p style={{ color: 'var(--ff-text-primary)', fontWeight: 600, fontSize: 14 }}>FinanceFlow</p>
-              <p style={{ color: 'var(--ff-text-muted)', fontSize: 11 }}>{t('app.subtitle')}</p>
-            </div>
-          </Link>
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                style={{ background: 'var(--ff-brand)' }}
+              >
+                <TrendingUp size={18} style={{ color: 'var(--ff-on-brand)' }} />
+              </div>
+              <div
+                className={cn(
+                  'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 motion-reduce:transition-none',
+                  compact ? 'max-w-0 opacity-0' : 'max-w-[10rem] opacity-100'
+                )}
+              >
+                <p style={{ color: 'var(--ff-text-primary)', fontWeight: 600, fontSize: 14 }}>FinanceFlow</p>
+                <p style={{ color: 'var(--ff-text-muted)', fontSize: 11 }}>{t('app.subtitle')}</p>
+              </div>
+            </Link>
+            {compact && showToggle && (
+              <SidebarLogoToggle className="absolute left-0 top-1/2 -translate-y-1/2" />
+            )}
+          </div>
+
+          {/* Recolher o menu: só no desktop */}
+          {!compact && showToggle && <SidebarToggle />}
 
           {/* Botão fechar em mobile */}
           <button
@@ -243,7 +257,7 @@ export default function Sidebar() {
     <TooltipProvider>
       {/* Desktop — sidebar sempre visível (aberta ou recolhida) */}
       <div className="hidden lg:flex">
-        {renderContent(collapsed)}
+        {renderContent(collapsed, true)}
       </div>
 
       {/* Mobile — sidebar com overlay animado */}
@@ -268,7 +282,7 @@ export default function Sidebar() {
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               className="fixed inset-y-0 left-0 z-50 lg:hidden"
             >
-              {renderContent(false)}
+              {renderContent(false, false)}
             </motion.div>
           </>
         )}

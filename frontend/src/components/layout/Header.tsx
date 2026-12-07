@@ -13,7 +13,6 @@ import { useNavigate }     from 'react-router-dom'
 import { useTranslation }  from 'react-i18next'
 import { useSidebarStore } from '@/store/sidebarStore'
 import NotificationDropdown from '@/features/notifications/components/NotificationDropdown'
-import SidebarToggle from './SidebarToggle'
 import ThemeToggle from '@/components/theme/ThemeToggle'
 import UserAvatar from '@/components/ui/UserAvatar'
 
@@ -31,7 +30,7 @@ export default function Header() {
         background:   'var(--ff-bg-base)',
       }}
     >
-      {/* Menu: hambúrguer no celular/tablet, recolher/expandir no desktop */}
+      {/* Menu: hambúrguer no celular/tablet. No desktop o botão de recolher/expandir fica no cabeçalho da Sidebar */}
       <div className="flex items-center">
         <button
           onClick={toggle}
@@ -48,7 +47,6 @@ export default function Header() {
         >
           <Menu size={20} />
         </button>
-        <SidebarToggle className="hidden lg:flex" />
       </div>
 
       <div className="flex items-center gap-3">
