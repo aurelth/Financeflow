@@ -1,6 +1,7 @@
 import { Component, type ReactNode, type ErrorInfo } from 'react'
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import * as Sentry from '@sentry/react'
 
 interface Props {
   children:  ReactNode
@@ -97,6 +98,10 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    // Erro de tela que o componente capturou não chega aos manipuladores globais, então é relatado aqui.
+    // Sem o Sentry ligado (initSentry em lib/sentry.ts) esta chamada não faz nada.
+    Sentry.captureException(error, { contexts: { react: { componentStack: info.componentStack } } })
+
     // Em desenvolvimento, loga o erro detalhado
     if (import.meta.env.DEV) {
       console.error('[ErrorBoundary]', error, info.componentStack)

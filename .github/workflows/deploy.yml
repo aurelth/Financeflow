@@ -34,6 +34,8 @@ jobs:
           file: ./backend/FinanceFlow/Dockerfile.API
           push: true
           tags: ${{ env.IMAGE_API }}:latest
+          build-args: |
+            GIT_SHA=${{ github.sha }}
 
       - name: Build e push imagem do Workers
         uses: docker/build-push-action@v5
@@ -42,6 +44,8 @@ jobs:
           file: ./backend/FinanceFlow/Dockerfile.Workers
           push: true
           tags: ${{ env.IMAGE_WORKERS }}:latest
+          build-args: |
+            GIT_SHA=${{ github.sha }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -59,6 +63,16 @@ jobs:
         working-directory: frontend
         env:
           VITE_API_URL: https://financeflowapp.io
+          # Sentry: sem os secrets (vazios) o site é gerado sem relato de erros e sem envio de source maps
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          VITE_SENTRY_RELEASE: ${{ github.sha }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+
+      # Garantia: source maps nunca vão para o servidor (o build já apaga depois de enviar ao Sentry)
+      - name: Remover source maps do pacote
+        run: find frontend/dist -name '*.map' -delete
 
       - name: Deploy frontend no VPS
         uses: appleboy/scp-action@v0.1.7

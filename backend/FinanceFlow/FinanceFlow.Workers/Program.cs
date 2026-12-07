@@ -3,15 +3,45 @@ using Confluent.Kafka.Admin;
 using FinanceFlow.Workers;
 using FinanceFlow.Workers.Jobs;
 using FinanceFlow.Workers.Services;
+using FinanceFlow.Infrastructure.Observability;
 using Quartz;
+using Sentry;
+using Sentry.Serilog;
 using Serilog;
+using Serilog.Events;
 using StackExchange.Redis;
 
 var builder = Host.CreateApplicationBuilder(args);
 
+// Sentry: relata os erros (nível Error). Sem DSN ("Sentry:Dsn") fica desligado.
+// O SDK precisa iniciar antes do Serilog. Ao encerrar, o "using" descarrega o que ainda estiver na fila.
+// A versão (release) vem da variável SENTRY_RELEASE, definida na imagem Docker com o commit do deploy.
+var sentryDsn = builder.Configuration["Sentry:Dsn"];
+using var sentry = string.IsNullOrWhiteSpace(sentryDsn)
+    ? null
+    : SentrySdk.Init(options =>
+    {
+        options.Dsn = sentryDsn;
+        options.Environment = builder.Environment.EnvironmentName;
+        SentrySetup.ApplyDefaults(options);
+        options.UseSerilog();
+    });
+
 // Serilog
 builder.Services.AddSerilog(config =>
-    config.ReadFrom.Configuration(builder.Configuration));
+{
+    config.ReadFrom.Configuration(builder.Configuration);
+
+    if (sentry is not null)
+    {
+        config.WriteTo.Sentry(o =>
+        {
+            o.MinimumEventLevel = LogEventLevel.Error;
+            // Pistas só de Warning para cima: logs de Information podem trazer dados da pessoa
+            o.MinimumBreadcrumbLevel = LogEventLevel.Warning;
+        });
+    }
+});
 
 // HttpClient para a API
 builder.Services.AddHttpClient("FinanceFlowApi", client =>
@@ -119,6 +149,10 @@ builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
+
+// Aparece no log de inicialização (docker logs) e confirma se o DSN foi lido
+host.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Sentry")
+    .LogInformation("Sentry {Status}", sentry is null ? "desligado" : "ligado");
 
 // Garante que os tópicos Kafka existem antes de iniciar
 var bootstrapServers = builder.Configuration["Kafka:BootstrapServers"]!;

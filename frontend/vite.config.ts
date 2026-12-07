@@ -2,6 +2,7 @@ import path from 'path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { sentryVitePlugin } from '@sentry/vite-plugin'
 
 /**
  * Paleta de cores do app: 'teal' (Verde #00bfa5) ou 'indigo' (Índigo).
@@ -47,6 +48,8 @@ function pwa() {
       ],
     },
     workbox: {
+      // O service worker não precisa de source map (o build.sourcemap do Sentry geraria um só para ele)
+      sourcemap: false,
       globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
       // Só os ícones da paleta ativa vão para o cache
       // O gerador de PDF é um pedaço grande e raro: baixa só quando alguém exporta, e fica guardado depois
@@ -66,6 +69,27 @@ function pwa() {
   })
 }
 
+/**
+ * Sentry: envio dos source maps, para os erros de produção mostrarem arquivo e linha legíveis.
+ * Só liga quando existe SENTRY_AUTH_TOKEN (no deploy). No CI, no dev e no seu computador nada é enviado
+ * e nenhum .map é gerado. Os .map são apagados da pasta dist depois do envio: não vão para o servidor.
+ * O nome da versão (VITE_SENTRY_RELEASE) é o mesmo que o site informa em src/lib/sentry.ts.
+ */
+const SENTRY_UPLOAD = Boolean(process.env.SENTRY_AUTH_TOKEN)
+
+function sentry() {
+  return sentryVitePlugin({
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    release: { name: process.env.VITE_SENTRY_RELEASE },
+    sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+    telemetry: false,
+    // Se o Sentry estiver fora do ar, o deploy não pode falhar por causa disso
+    errorHandler: err => console.warn('[sentry] envio dos source maps falhou:', err.message),
+  })
+}
+
 function paletteHtml() {
   return {
     name: 'ff-palette-html',
@@ -75,7 +99,10 @@ function paletteHtml() {
 }
 
 export default defineConfig({
-  plugins: [react(), paletteHtml(), pwa()],
+  // O plugin do Sentry vai por último, depois de todos os outros
+  plugins: [react(), paletteHtml(), pwa(), ...(SENTRY_UPLOAD ? [sentry()] : [])],
+  // 'hidden' gera os .map sem apontar para eles dentro do JS (só o Sentry usa)
+  build: { sourcemap: SENTRY_UPLOAD ? 'hidden' : false },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
