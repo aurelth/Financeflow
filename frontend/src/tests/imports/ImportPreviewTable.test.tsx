@@ -492,3 +492,130 @@ describe('ImportPreviewTable — compras estornadas', () => {
     expect(ref.current!.getSelected()).toEqual(['purchase'])
   })
 })
+
+describe('ImportPreviewTable — transferência pelo nome do próprio usuário', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    nextId = 1
+  })
+
+  const selfRow = (id: string, overrides: Partial<BankImportTransactionDto> = {}) =>
+    makeRow({
+      id,
+      description: 'PIX ENVIADO AUREL HESS',
+      merchantKey: 'aurel hess',
+      isSelfTransfer: true,
+      ...overrides,
+    })
+
+  it('deve vir marcada como transferência, com "Transferência" no combobox e o aviso do motivo', () => {
+    renderTable([selfRow('a')])
+
+    expect(combo('PIX ENVIADO AUREL HESS')).toHaveTextContent('Transferência')
+    expect(screen.getByTestId('self-transfer-note-a')).toHaveTextContent('a descrição tem o seu nome')
+  })
+
+  it('deve descartar a categoria sugerida da linha marcada', () => {
+    renderTable([selfRow('a', { suggestedCategoryId: 'cat-food', suggestedCategoryName: 'Alimentação', suggestionSource: 'Keyword' })])
+
+    expect(combo('PIX ENVIADO AUREL HESS')).toHaveTextContent('Transferência')
+    expect(combo('PIX ENVIADO AUREL HESS')).not.toHaveTextContent('Alimentação')
+  })
+
+  it('não deve exigir categoria da linha marcada', async () => {
+    const { onSummaryChange } = renderTable([selfRow('a')])
+
+    await waitFor(() => expect(lastSummary(onSummaryChange).missingCategory).toBe(0))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('deve enviar a linha como transferência, sem categoria', () => {
+    const { ref } = renderTable([selfRow('a')])
+
+    expect(ref.current!.getTransactions()).toEqual([
+      expect.objectContaining({ id: 'a', type: 'Transfer', categoryId: EMPTY_GUID }),
+    ])
+  })
+
+  it('deve enviar a receita do próprio usuário também como transferência', () => {
+    const { ref } = renderTable([
+      selfRow('in', { type: 'Income', description: 'PIX RECEBIDO AUREL HESS', merchantKey: 'aurel hess' }),
+    ])
+
+    expect(ref.current!.getTransactions()).toEqual([
+      expect.objectContaining({ id: 'in', type: 'Transfer', categoryId: EMPTY_GUID }),
+    ])
+  })
+
+  it('deve permitir desfazer pela setinha, voltando ao tipo original e sem o aviso', async () => {
+    const user = userEvent.setup()
+    const { ref, onSummaryChange } = renderTable([selfRow('a')])
+
+    await user.click(screen.getByRole('button', { name: 'Marcar como original' }))
+
+    expect(combo('PIX ENVIADO AUREL HESS')).toHaveTextContent('Sem categoria')
+    expect(screen.queryByTestId('self-transfer-note-a')).not.toBeInTheDocument()
+    expect(ref.current!.getTransactions()).toEqual([
+      expect.objectContaining({ id: 'a', type: 'Expense' }),
+    ])
+    await waitFor(() => expect(lastSummary(onSummaryChange).missingCategory).toBe(1))
+  })
+
+  it('deve permitir trocar a categoria, o que desfaz a marcação', async () => {
+    const user = userEvent.setup()
+    const { ref } = renderTable([selfRow('a')])
+
+    await chooseOption(user, combo('PIX ENVIADO AUREL HESS'), 'Alimentação')
+
+    expect(screen.queryByTestId('self-transfer-note-a')).not.toBeInTheDocument()
+    expect(ref.current!.getTransactions()).toEqual([
+      expect.objectContaining({ id: 'a', type: 'Expense', categoryId: 'cat-food' }),
+    ])
+  })
+
+  it('não deve marcar sozinha a linha que tem um par de transferência para decidir', () => {
+    renderTable([
+      selfRow('a', {
+        transferMatch: {
+          transactionId: 'other-account-tx',
+          accountId: 'acc-2',
+          accountName: 'Conta B',
+          date: '2026-12-05T00:00:00',
+          amount: 100,
+          description: 'PIX RECEBIDO AUREL HESS',
+          score: 70,
+          status: 'Suggested',
+          willConvert: true,
+        },
+      }),
+    ])
+
+    expect(screen.queryByTestId('self-transfer-note-a')).not.toBeInTheDocument()
+    expect(combo('PIX ENVIADO AUREL HESS')).not.toHaveTextContent('Transferência')
+  })
+
+  it('não deve afetar as outras linhas do arquivo', () => {
+    const { ref } = renderTable([selfRow('a'), primeAxis('b')])
+
+    expect(combo('PIX ENVIADO - PRIME AXIS')).toHaveTextContent('Sem categoria')
+    expect(screen.queryByTestId('self-transfer-note-b')).not.toBeInTheDocument()
+    expect(ref.current!.getTransactions().find(t => t.id === 'b')).toEqual(
+      expect.objectContaining({ type: 'Expense', categoryId: EMPTY_GUID }),
+    )
+  })
+
+  it('não deve propagar para a linha marcada a categoria escolhida em outra linha com a mesma chave', async () => {
+    const user = userEvent.setup()
+    const { ref } = renderTable([
+      selfRow('a'),
+      makeRow({ id: 'b', description: 'PIX ENVIADO AUREL HESS 2', merchantKey: 'aurel hess' }),
+    ])
+
+    await chooseOption(user, combo('PIX ENVIADO AUREL HESS 2'), 'Alimentação')
+
+    expect(combo('PIX ENVIADO AUREL HESS')).toHaveTextContent('Transferência')
+    expect(ref.current!.getTransactions().find(t => t.id === 'a')).toEqual(
+      expect.objectContaining({ type: 'Transfer', categoryId: EMPTY_GUID }),
+    )
+  })
+})

@@ -16,6 +16,7 @@ public class CategoryKeywordsTests
     private readonly Category _moradia = Cat("Moradia");
     private readonly Category _educacao = Cat("Educação");
     private readonly Category _lazer = Cat("Lazer");
+    private readonly Category _viagem = Cat("Viagem");
     private readonly Category _vestuario = Cat("Vestuário");
     private readonly Category _tecnologia = Cat("Tecnologia");
     private readonly Category _outrosDespesa = Cat("Outros");
@@ -26,7 +27,7 @@ public class CategoryKeywordsTests
 
     private List<Category> All() =>
     [
-        _alimentacao, _transporte, _saude, _moradia, _educacao, _lazer, _vestuario, _tecnologia,
+        _alimentacao, _transporte, _saude, _moradia, _educacao, _lazer, _viagem, _vestuario, _tecnologia,
         _outrosDespesa, _salario, _freelance, _investimentos, _outrosReceita,
     ];
 
@@ -91,6 +92,74 @@ public class CategoryKeywordsTests
         };
 
         Suggest(description).Should().Be(expected.Id);
+    }
+
+    // ── Viagem ────────────────────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData("AIRBNB * HMXYZ123")]
+    [InlineData("BOOKING.COM HOTEL")]
+    [InlineData("DECOLAR.COM")]
+    [InlineData("HURB")]
+    [InlineData("EXPEDIA 12345")]
+    [InlineData("CVC VIAGENS")]
+    [InlineData("TRIP.COM")]
+    [InlineData("HOTEL FAZENDA BELA VISTA")]
+    [InlineData("POUSADA DO MAR")]
+    [InlineData("RESORT COSTA DO SAUIPE")]
+    [InlineData("HOSTEL CENTRO")]
+    [InlineData("LATAM AIRLINES BRASIL")]
+    [InlineData("LATAM*BR")]
+    [InlineData("GOL LINHAS AEREAS")]
+    [InlineData("AZUL LINHAS AEREAS BRASILEIRAS")]
+    [InlineData("VOEPASS LINHAS AEREAS")]
+    [InlineData("AVIANCA")]
+    [InlineData("TAP AIR PORTUGAL")]
+    [InlineData("AIR FRANCE")]
+    [InlineData("LUFTHANSA")]
+    [InlineData("EMIRATES")]
+    [InlineData("QATAR AIRWAYS")]
+    [InlineData("PASSAGEM AEREA SAO PAULO")]
+    [InlineData("SEGURO VIAGEM ASSIST CARD")]
+    [InlineData("Hospedagem Beira Mar")]
+    public void Suggest_DeveSugerirViagem(string description) =>
+        Suggest(description).Should().Be(_viagem.Id);
+
+    [Theory]
+    [InlineData("HOTELARIA")]            // início de palavra: "hotel*" cobre
+    [InlineData("AIRBNB")]
+    [InlineData("GOL LINHAS AEREAS")]
+    public void Suggest_DeveSugerirLazer_QuandoOUsuarioNaoTemACategoriaViagem(string description)
+    {
+        var semViagem = All().Where(c => c != _viagem).ToList();
+
+        CategoryKeywords.Suggest(description, TransactionType.Expense, semViagem).Should().Be(_lazer.Id);
+    }
+
+    [Theory]
+    [InlineData("Viagens")]
+    [InlineData("VIAGEM")]
+    public void Suggest_DeveUsarQualquerCategoriaDeViagem_PeloNome(string nome)
+    {
+        var propria = Cat(nome);
+        var categorias = All().Where(c => c != _viagem).Append(propria).ToList();
+
+        CategoryKeywords.Suggest("BOOKING.COM", TransactionType.Expense, categorias).Should().Be(propria.Id);
+    }
+
+    [Theory]
+    [InlineData("TAPIOCARIA DO ZE")]     // "tap" não é palavra inteira de companhia aérea
+    [InlineData("GOLDEN BURGER")]         // "gol" só vale com "linhas"
+    [InlineData("AZULEJOS E CIA")]
+    [InlineData("BOOKINGS ASSESSORIA")]   // "booking" é palavra inteira
+    public void Suggest_NaoDeveSugerirViagem_ParaPalavrasParecidas(string description) =>
+        Suggest(description).Should().NotBe(_viagem.Id);
+
+    [Fact]
+    public void Suggest_NaoDeveSugerirViagem_ParaReceita()
+    {
+        // Não existe "Viagem" de receita: o crédito de uma companhia aérea (reembolso) cai em "Outros" de receita
+        Suggest("LATAM AIRLINES REEMBOLSO", TransactionType.Income).Should().Be(_outrosReceita.Id);
     }
 
     [Fact]

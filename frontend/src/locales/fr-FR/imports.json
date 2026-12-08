@@ -123,6 +123,7 @@
       "transfer": "Virement",
       "markOriginal": "Marquer comme original",
       "markTransfer": "Marquer comme virement",
+      "selfTransfer": "Marquée comme virement car la description contient votre nom. Si ce n’est pas le cas, cliquez sur les flèches pour annuler.",
       "exists": "Existe déjà : {{date}} · {{description}} · {{amount}}",
       "noDescription": "Sans description",
       "categoryOf": "Catégorie de {{description}}",

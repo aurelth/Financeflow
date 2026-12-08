@@ -8,6 +8,10 @@ namespace FinanceFlow.Application.DTOs.Imports;
 /// Linhas com a mesma chave são "iguais" para a tela de revisão, que replica a categoria escolhida em todas.
 /// Nulo quando a descrição não identifica ninguém (ex.: só "PIX ENVIADO").
 /// </param>
+/// <param name="IsSelfTransfer">
+/// Pix ou transferência cuja descrição traz o nome do próprio usuário: a tela de revisão já a marca como transferência.
+/// Nunca é verdadeiro para linhas duplicadas, com par de transferência ou compra estornada.
+/// </param>
 public record BankImportTransactionDto(
     Guid Id,
     string ExternalId,
@@ -24,7 +28,8 @@ public record BankImportTransactionDto(
     TransferMatchDto? TransferMatch = null,
     CategorySuggestionSource? SuggestionSource = null,
     ReversalMatchDto? Reversal = null,
-    string? MerchantKey = null
+    string? MerchantKey = null,
+    bool IsSelfTransfer = false
 );
 
 /// <summary>Lançamento já existente com o qual a linha do extrato foi confundida.</summary>
