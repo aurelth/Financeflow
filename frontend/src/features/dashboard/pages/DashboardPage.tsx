@@ -236,7 +236,7 @@ export default function DashboardPage() {
           <ChevronLeft size={18} />
         </button>
         <span
-          className="font-medium capitalize"
+          className="font-medium"
           style={{ color: "var(--ff-text-primary)" }}
         >
           {monthLabel}

@@ -1,5 +1,6 @@
 using FinanceFlow.Application.Common.Exceptions;
 using FinanceFlow.Application.DTOs.Imports;
+using FinanceFlow.Application.Services;
 using FinanceFlow.Domain.Entities;
 using FinanceFlow.Domain.Enums;
 using FinanceFlow.Domain.Interfaces;
@@ -34,6 +35,9 @@ public class GetImportPreviewQueryHandler(
         // Pares de transferência: só aparecem enquanto a outra ponta continua existindo e sem vínculo
         var transferMatches = await LoadTransferMatchesAsync(bankImport, request.UserId, cancellationToken);
 
+        // Compras estornadas no próprio arquivo: a compra e o estorno se anulam
+        var reversals = FindReversals(bankImport, transferMatches);
+
         var transactions = bankImport.Transactions
             .OrderBy(t => t.Date.Date)
             .ThenBy(t => t.Date)
@@ -53,7 +57,9 @@ public class GetImportPreviewQueryHandler(
                     ? new DuplicateMatchDto(m.Id, m.Date, m.Amount, m.Description)
                     : null,
                 TransferMatch: transferMatches.GetValueOrDefault(t.Id),
-                SuggestionSource: t.SuggestedCategoryId.HasValue ? t.SuggestionSource : null))
+                SuggestionSource: t.SuggestedCategoryId.HasValue ? t.SuggestionSource : null,
+                Reversal: reversals.GetValueOrDefault(t.Id),
+                MerchantKey: MerchantKeyOf(t.Description)))
             .ToList();
 
         return new BankImportPreviewDto(
@@ -67,6 +73,48 @@ public class GetImportPreviewQueryHandler(
             Status: bankImport.Status.ToString(),
             AutoTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Auto)),
             SuggestedTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Suggested)));
+    }
+
+    /// <summary>
+    /// Identidade do estabelecimento (a mesma chave das regras aprendidas). Vazia → nulo: sem ninguém identificado,
+    /// duas linhas "PIX ENVIADO" não são necessariamente do mesmo destinatário.
+    /// </summary>
+    private static string? MerchantKeyOf(string description)
+    {
+        var key = DescriptionNormalizer.ToKey(description);
+        return key.Length == 0 ? null : key;
+    }
+
+    /// <summary>
+    /// Pareia cada estorno com a compra que ele desfez. Linhas duplicadas (já existem na conta) e linhas que são
+    /// ponta de transferência ficam de fora: nesses casos o lançamento existente ou o vínculo já resolve a história.
+    /// </summary>
+    private static Dictionary<Guid, ReversalMatchDto> FindReversals(
+        BankImport bankImport,
+        Dictionary<Guid, TransferMatchDto> transferMatches)
+    {
+        var rows = bankImport.Transactions
+            .Where(t => !t.IsDuplicate && !transferMatches.ContainsKey(t.Id))
+            .ToDictionary(t => t.Id);
+
+        var pairs = ReversalMatcher.FindPairs(rows.Values
+            .Select(t => new ReversalMatcher.Row(t.Id, t.Date, t.Amount, t.Description, t.Type))
+            .ToList());
+
+        var result = new Dictionary<Guid, ReversalMatchDto>();
+
+        foreach (var pair in pairs)
+        {
+            var original = rows[pair.OriginalId];
+            var reversal = rows[pair.ReversalId];
+
+            result[original.Id] = new ReversalMatchDto(
+                "Original", reversal.Id, reversal.Date, reversal.Amount, reversal.Description);
+            result[reversal.Id] = new ReversalMatchDto(
+                "Reversal", original.Id, original.Date, original.Amount, original.Description);
+        }
+
+        return result;
     }
 
     private async Task<Dictionary<Guid, TransferMatchDto>> LoadTransferMatchesAsync(

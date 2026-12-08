@@ -36,6 +36,14 @@
     "confirm": "Confirm",
     "deleteConfirm": "Are you sure you want to delete this import?"
   },
+  "delete": {
+    "title": "Delete this import?",
+    "messagePending": "The import of “{{file}}” will be deleted. No transactions were created from it.",
+    "messageConfirmed_one": "The import of “{{file}}” will be deleted along with the {{count}} transaction it created. You can then import the file again.",
+    "messageConfirmed_other": "The import of “{{file}}” will be deleted along with the {{count}} transactions it created. You can then import the file again.",
+    "transferNote": "If any of them was a paired transfer, the pairing is undone and the other side stays in your account as an unpaired transfer.",
+    "confirm": "Delete import"
+  },
   "preview": {
     "title": "Import preview",
     "selected": "transactions selected",
@@ -48,6 +56,8 @@
     "noCategory": "No category",
     "learnedSuggestion": "Learned from your imports",
     "confirmBlocked": "Choose a category for the selected rows or deselect them",
+    "propagated_one": "Category also applied to {{count}} identical transaction.",
+    "propagated_other": "Category also applied to {{count}} identical transactions.",
     "importing": "Importing...",
     "recordsFound_one": "{{count}} transaction found",
     "recordsFound_other": "{{count}} transactions found",
@@ -87,7 +97,8 @@
     "sections": {
       "linked": "Transfers between accounts ({{count}}) — both sides will be linked",
       "suggested": "Possible transfers ({{count}}) — decide whether to link",
-      "new": "New transactions ({{count}})"
+      "new": "New transactions ({{count}})",
+      "reversed": "Refunded purchases ({{count}}) — the purchase and its refund cancel each other out, so they start unchecked"
     },
     "empty": {
       "noNewInPeriod": "No new transactions in the chosen period.",
@@ -136,6 +147,10 @@
       "link": "Link",
       "unlinkAria": "Undo link: {{description}}",
       "linkAria": "Link: {{description}}"
+    },
+    "reversal": {
+      "reversalOf": "Refund of: {{description}} · {{date}} · {{amount}}",
+      "reversedBy": "Refunded on {{date}} · {{description}}"
     }
   },
   "csv": {
@@ -228,6 +243,7 @@
     "uploaded": "File uploaded! Processing...",
     "uploadError": "Error uploading the file. Check that it is a valid OFX.",
     "deleted": "Import deleted successfully.",
+    "deletedWithTransactions": "Import and transactions deleted. You can import the file again now.",
     "deleteError": "Error deleting the import."
   },
   "period": {

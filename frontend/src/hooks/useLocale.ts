@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { useAuthStore }   from '@/store/authStore'
 import {
-  formatCurrency, formatCurrencyCompact, formatDate, formatDateTime,
-  formatMonthName, formatMonthShort, formatMonthYear, formatNumber, getCurrencySymbol,
+  capitalizeFirst, formatCurrency, formatCurrencyCompact, formatDate, formatDateTime,
+  formatMonthName, formatMonthShort, formatMonthYear, formatMonthYearInSentence, formatNumber, getCurrencySymbol,
 } from '@/lib/format'
 import type { SupportedLanguage } from '@/lib/i18n'
 
@@ -29,8 +29,15 @@ export function useLocale() {
       formatDate(date, language),
     formatDateTime: (date: string | Date) =>
       formatDateTime(date, language),
+    // Sozinho ou no início de frase: "Março de 2026"
     formatMonthYear: (month: number, year: number) =>
       formatMonthYear(month, year, language),
+    // No meio de uma frase: "março de 2026"
+    formatMonthYearInSentence: (month: number, year: number) =>
+      formatMonthYearInSentence(month, year, language),
+    // Inicial maiúscula para textos de data gerados pelo navegador ("segunda-feira, 8 de dezembro")
+    capitalizeFirst: (text: string) =>
+      capitalizeFirst(text, language),
     formatNumber: (value: number, decimals?: number) =>
       formatNumber(value, language, decimals),
   }

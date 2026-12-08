@@ -13,7 +13,7 @@ interface DayEntriesPanelProps {
 
 export default function DayEntriesPanel({ selectedKey, day, onPay, payingId }: DayEntriesPanelProps) {
   const { t, i18n } = useTranslation('calendar')
-  const { formatCurrency } = useLocale()
+  const { formatCurrency, capitalizeFirst } = useLocale()
 
   if (!selectedKey) {
     return (
@@ -23,9 +23,12 @@ export default function DayEntriesPanel({ selectedKey, day, onPay, payingId }: D
     )
   }
 
-  const title = new Date(`${selectedKey}T12:00:00`).toLocaleDateString(i18n.language || 'pt-BR', {
-    weekday: 'long', day: 'numeric', month: 'long',
-  })
+  // Abre o título: só a primeira letra fica maiúscula ("Segunda-feira, 8 de dezembro")
+  const title = capitalizeFirst(
+    new Date(`${selectedKey}T12:00:00`).toLocaleDateString(i18n.language || 'pt-BR', {
+      weekday: 'long', day: 'numeric', month: 'long',
+    }),
+  )
 
   return (
     <section
@@ -34,7 +37,7 @@ export default function DayEntriesPanel({ selectedKey, day, onPay, payingId }: D
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-semibold capitalize" style={{ color: 'var(--ff-text-primary)' }}>{title}</h2>
+        <h2 className="font-semibold" style={{ color: 'var(--ff-text-primary)' }}>{title}</h2>
         {day && (
           <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
             {day.totals.toPay > 0 && `${t('totals.toPay')}: ${formatCurrency(day.totals.toPay)}`}

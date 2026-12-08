@@ -4,6 +4,7 @@ import { useImports, useUploadOFX, useDeleteImport } from '../api/useImports'
 import OFXUploadZone from '../components/OFXUploadZone'
 import CsvImport from '../components/CsvImport'
 import PasteImport from '../components/PasteImport'
+import DeleteImportDialog from '../components/DeleteImportDialog'
 import type { BankImportDto, BankImportStatus } from '../types/imports.types'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
@@ -144,7 +145,8 @@ export default function ImportsPage() {
     setPastedFile(undefined)
     setMode(next)
   }
-  const [deletingId, setDeletingId]                = useState<string | null>(null)
+  // Importação aguardando a confirmação do usuário para ser excluída
+  const [importToDelete, setImportToDelete]        = useState<BankImportDto | null>(null)
 
   // Informa como a conta foi decidida, para o utilizador poder corrigir antes de confirmar, e abre o preview
   function openPreview(result: BankImportDto) {
@@ -173,16 +175,18 @@ export default function ImportsPage() {
     })
   }
 
-  // Handler de eliminar
-  function handleDelete(id: string) {
-    setDeletingId(id)
-    deleteImport(id, {
+  // Só exclui depois de confirmar no diálogo: importação concluída leva os lançamentos criados junto
+  function confirmDelete() {
+    const target = importToDelete
+    if (!target) return
+
+    deleteImport(target.id, {
       onSuccess: () => {
-        setDeletingId(null)
-        toast.success(tImports('toast.deleted'))
+        setImportToDelete(null)
+        toast.success(tImports(target.imported > 0 ? 'toast.deletedWithTransactions' : 'toast.deleted'))
       },
       onError: () => {
-        setDeletingId(null)
+        setImportToDelete(null)
         toast.error(tImports('toast.deleteError'))
       },
     })
@@ -312,13 +316,22 @@ export default function ImportsPage() {
                 key={item.id}
                 item={item}
                 onPreview={id => navigate(`/imports/${id}/preview`)}
-                onDelete={handleDelete}
-                isDeleting={isDeleting && deletingId === item.id}
+                onDelete={id => setImportToDelete(imports.find(i => i.id === id) ?? null)}
+                isDeleting={isDeleting && importToDelete?.id === item.id}
               />
             ))}
           </div>
         )}
       </div>
+
+      {importToDelete && (
+        <DeleteImportDialog
+          item={importToDelete}
+          isDeleting={isDeleting}
+          onConfirm={confirmDelete}
+          onClose={() => setImportToDelete(null)}
+        />
+      )}
     </div>
   )
 }

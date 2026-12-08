@@ -3,6 +3,11 @@ using FinanceFlow.Domain.Enums;
 
 namespace FinanceFlow.Application.DTOs.Imports;
 
+/// <param name="MerchantKey">
+/// Identidade do estabelecimento ou da pessoa na descrição ("PIX ENVIADO - PRIME AXIS" → "prime axis").
+/// Linhas com a mesma chave são "iguais" para a tela de revisão, que replica a categoria escolhida em todas.
+/// Nulo quando a descrição não identifica ninguém (ex.: só "PIX ENVIADO").
+/// </param>
 public record BankImportTransactionDto(
     Guid Id,
     string ExternalId,
@@ -17,7 +22,9 @@ public record BankImportTransactionDto(
     DuplicateReason? DuplicateReason = null,
     DuplicateMatchDto? Match = null,
     TransferMatchDto? TransferMatch = null,
-    CategorySuggestionSource? SuggestionSource = null
+    CategorySuggestionSource? SuggestionSource = null,
+    ReversalMatchDto? Reversal = null,
+    string? MerchantKey = null
 );
 
 /// <summary>Lançamento já existente com o qual a linha do extrato foi confundida.</summary>
@@ -41,4 +48,17 @@ public record TransferMatchDto(
     int Score,
     string Status,
     bool WillConvert
+);
+
+/// <summary>
+/// A outra ponta de uma compra estornada dentro do mesmo extrato.
+/// </summary>
+/// <param name="Role">"Original" quando esta linha é a compra estornada; "Reversal" quando é o estorno.</param>
+/// <param name="OtherId">Id da linha do extrato que está na outra ponta (compra ou estorno).</param>
+public record ReversalMatchDto(
+    string Role,
+    Guid OtherId,
+    DateTime Date,
+    decimal Amount,
+    string Description
 );

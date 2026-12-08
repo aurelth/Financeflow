@@ -1,5 +1,6 @@
 using FinanceFlow.Application.Common.Interfaces;
 using FinanceFlow.Application.DTOs.HealthScore;
+using FinanceFlow.Application.Services;
 using MediatR;
 
 namespace FinanceFlow.Application.UseCases.HealthScore.Queries.GetHealthScoreHistory;
@@ -27,8 +28,7 @@ public class GetHealthScoreHistoryQueryHandler(IHealthScoreService healthScoreSe
                 year,
                 cancellationToken);
 
-            var monthLabel = new DateTime(year, month, 1)
-                .ToString("MMM/yy", new System.Globalization.CultureInfo("pt-BR"));
+            var monthLabel = MonthLabels.Short(new DateTime(year, month, 1), "MMM/yy");
 
             result.Add(new HealthScoreHistoryItemDto(
                 Month: month,
