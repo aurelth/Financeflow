@@ -18,8 +18,8 @@ public class AnthropicService : IAnthropicService
         _logger = logger;
         var apiKey = configuration["Anthropic:ApiKey"]
             ?? throw new InvalidOperationException("Anthropic:ApiKey não configurada.");
-        _model = configuration["Anthropic:Model"] ?? "claude-sonnet-4-20250514";
-        _maxTokens = int.TryParse(configuration["Anthropic:MaxTokens"], out var mt) ? mt : 1024;
+        _model = configuration["Anthropic:Model"] ?? "claude-sonnet-5-5";
+        _maxTokens = int.TryParse(configuration["Anthropic:MaxTokens"], out var mt) ? mt : 4096;
         _client = new AnthropicClient(apiKey);
     }
 
@@ -34,6 +34,7 @@ public class AnthropicService : IAnthropicService
         {
             Model = _model,
             MaxTokens = _maxTokens,
+            OutputConfig = new OutputConfig { Effort = ThinkingEffort.low },
             System = [new SystemMessage(systemPrompt)],
             Messages =
             [
@@ -43,11 +44,9 @@ public class AnthropicService : IAnthropicService
 
         var response = await _client.Messages.GetClaudeMessageAsync(parameters, cancellationToken);
 
-        var content = response.Content.FirstOrDefault()?.ToString() ?? string.Empty;
-
         _logger.LogInformation("Resposta recebida da API Anthropic.");
 
-        return content;
+        return ReadText(response);
     }
 
     public async Task<string> SendMessageWithImagesAsync(
@@ -77,7 +76,8 @@ public class AnthropicService : IAnthropicService
         {
             Model = _model,
             MaxTokens = _maxTokens,
-            Temperature = 0m,
+            // Sem Temperature: os modelos novos (Sonnet 5.x) rejeitam temperature, top_p e top_k
+            OutputConfig = new OutputConfig { Effort = ThinkingEffort.low },
             System = [new SystemMessage(systemPrompt)],
             Messages = [new Message { Role = RoleType.User, Content = content }],
         };
@@ -86,6 +86,19 @@ public class AnthropicService : IAnthropicService
 
         _logger.LogInformation("Resposta recebida da API Anthropic.");
 
-        return response.Content.OfType<TextContent>().FirstOrDefault()?.Text ?? string.Empty;
+        return ReadText(response);
+    }
+
+    // Os modelos novos pensam por padrão: a resposta pode começar com um bloco de raciocínio (thinking) e o raciocínio
+    // conta no limite de MaxTokens. Por isso o esforço é baixo (basta para extrair lançamentos e responder perguntas
+    // curtas) e o texto vem só dos blocos de texto, nunca do primeiro bloco da resposta.
+    private string ReadText(MessageResponse response)
+    {
+        var text = response.Content.OfType<TextContent>().FirstOrDefault()?.Text;
+
+        if (string.IsNullOrEmpty(text))
+            _logger.LogWarning("Resposta da API Anthropic sem texto (stop_reason: {StopReason}).", response.StopReason);
+
+        return text ?? string.Empty;
     }
 }
