@@ -10,7 +10,8 @@ namespace FinanceFlow.Application.UseCases.Imports.Queries.GetImportPreview;
 
 public class GetImportPreviewQueryHandler(
     IBankImportRepository bankImportRepository,
-    ITransferRepository transferRepository)
+    ITransferRepository transferRepository,
+    IUserRepository userRepository)
     : IRequestHandler<GetImportPreviewQuery, BankImportPreviewDto>
 {
     public async Task<BankImportPreviewDto> Handle(
@@ -38,6 +39,10 @@ public class GetImportPreviewQueryHandler(
         // Compras estornadas no próprio arquivo: a compra e o estorno se anulam
         var reversals = FindReversals(bankImport, transferMatches);
 
+        // Pix e transferências com o nome do próprio usuário são dinheiro passando entre contas dele
+        var user = await userRepository.GetByIdAsync(request.UserId, cancellationToken);
+        var ownName = OwnNameMatcher.For(user?.Name);
+
         var transactions = bankImport.Transactions
             .OrderBy(t => t.Date.Date)
             .ThenBy(t => t.Date)
@@ -59,7 +64,11 @@ public class GetImportPreviewQueryHandler(
                 TransferMatch: transferMatches.GetValueOrDefault(t.Id),
                 SuggestionSource: t.SuggestedCategoryId.HasValue ? t.SuggestionSource : null,
                 Reversal: reversals.GetValueOrDefault(t.Id),
-                MerchantKey: MerchantKeyOf(t.Description)))
+                MerchantKey: MerchantKeyOf(t.Description),
+                IsSelfTransfer: !t.IsDuplicate
+                    && !transferMatches.ContainsKey(t.Id)
+                    && !reversals.ContainsKey(t.Id)
+                    && ownName.IsSelfTransfer(t.Description)))
             .ToList();
 
         return new BankImportPreviewDto(

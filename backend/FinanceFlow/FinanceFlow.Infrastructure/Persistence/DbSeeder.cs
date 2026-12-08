@@ -19,6 +19,7 @@ public static class DbSeeder
         {
             await context.Database.MigrateAsync();
             await SeedCategoriesAsync(context, logger);
+            await EnsureLaterDefaultCategoriesAsync(context, logger);
             await SeedAdminAsync(context, logger, configuration);
         }
         catch (Exception ex)
@@ -27,6 +28,9 @@ public static class DbSeeder
             throw;
         }
     }
+
+    /// <summary>Nome da categoria padrão de viagens (o resto do sistema a reconhece pelo início "Viage").</summary>
+    private const string TravelCategoryName = "Viagem";
 
     private static async Task SeedCategoriesAsync(
         FinanceFlowDbContext context,
@@ -49,6 +53,7 @@ public static class DbSeeder
             new() { Id = Guid.NewGuid(), Name = "Moradia",       Icon = "house",            Color = "#8b5cf6", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
             new() { Id = Guid.NewGuid(), Name = "Educação",      Icon = "graduation-cap",   Color = "#06b6d4", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
             new() { Id = Guid.NewGuid(), Name = "Lazer",         Icon = "gamepad-2",        Color = "#ec4899", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
+            new() { Id = Guid.NewGuid(), Name = TravelCategoryName, Icon = "plane",         Color = "#0ea5e9", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
             new() { Id = Guid.NewGuid(), Name = "Vestuário",     Icon = "shirt",            Color = "#f59e0b", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
             new() { Id = Guid.NewGuid(), Name = "Tecnologia",    Icon = "monitor",          Color = "#6366f1", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
             new() { Id = Guid.NewGuid(), Name = "Outros",        Icon = "ellipsis",         Color = "#6b7280", Type = TransactionType.Expense,  IsDefault = true, UserId = null },
@@ -66,6 +71,37 @@ public static class DbSeeder
 
         logger.LogInformation(
             "Seed concluído — {Count} categorias padrão criadas.", categories.Count);
+    }
+
+    /// <summary>
+    /// Categorias padrão criadas depois do lançamento do produto. O seed inicial só roda em banco sem categorias, então
+    /// os bancos que já existem recebem as novas aqui, a cada inicialização. Uma categoria que o admin excluiu (soft
+    /// delete) ou renomeou não volta: a busca olha o início do nome, inclusive entre as excluídas.
+    /// </summary>
+    private static async Task EnsureLaterDefaultCategoriesAsync(
+        FinanceFlowDbContext context,
+        ILogger logger)
+    {
+        var travelExists = await context.Categories
+            .IgnoreQueryFilters()
+            .AnyAsync(c => c.IsDefault && c.Type == TransactionType.Expense && c.Name.StartsWith("Viage"));
+
+        if (travelExists)
+            return;
+
+        await context.Categories.AddAsync(new Category
+        {
+            Id = Guid.NewGuid(),
+            Name = TravelCategoryName,
+            Icon = "plane",
+            Color = "#0ea5e9",
+            Type = TransactionType.Expense,
+            IsDefault = true,
+            UserId = null,
+        });
+        await context.SaveChangesAsync();
+
+        logger.LogInformation("Categoria padrão \"{Name}\" criada.", TravelCategoryName);
     }
 
     private static async Task SeedAdminAsync(

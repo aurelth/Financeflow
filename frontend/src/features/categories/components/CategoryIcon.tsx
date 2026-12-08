@@ -1,7 +1,7 @@
 import {
   Utensils, Car, HeartPulse, House, GraduationCap,
   Gamepad2, Shirt, Monitor, Ellipsis, Briefcase,
-  Laptop, TrendingUp, ArrowLeftRight, LucideProps,
+  Laptop, TrendingUp, ArrowLeftRight, Plane, LucideProps,
 } from 'lucide-react'
 
 // Mapa de nomes Lucide → componente
@@ -19,6 +19,7 @@ const LUCIDE_ICONS: Record<string, React.FC<LucideProps>> = {
   'laptop':         Laptop,
   'trending-up':    TrendingUp,
   'arrow-left-right': ArrowLeftRight,
+  'plane':          Plane,
 }
 
 interface CategoryIconProps {

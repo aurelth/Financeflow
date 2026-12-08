@@ -151,7 +151,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
     const [rows, setRows] = useState<RowState[]>(
       initialTransactions.map((t) => ({
         ...t,
-        localType: t.type as RowType,
+        // Pix/transferência com o nome do próprio usuário já vem marcado como transferência (sem categoria)
+        ...(t.isSelfTransfer && !t.isDuplicate && !t.transferMatch
+          ? { suggestedCategoryId: null, suggestedCategoryName: null, suggestionSource: null }
+          : {}),
+        localType: (t.isSelfTransfer && !t.isDuplicate && !t.transferMatch ? "Transfer" : t.type) as RowType,
         // Par automático já vem vinculado (dá para desfazer); sugestão só vincula se o usuário aceitar
         linked: t.transferMatch?.status === "Auto",
         // Compra + estorno se anulam: começam desmarcados para não gerar despesa e receita que nunca existiram
@@ -440,7 +444,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 </span>
               )}
               {/* Toggle visível apenas para transações com palavras-chave de transferência */}
-              {likelyTransfer && !t.isDuplicate && !pair && (
+              {(likelyTransfer || t.isSelfTransfer) && !t.isDuplicate && !pair && (
                 <button
                   onClick={() => toggleTransfer(t.id)}
                   title={
@@ -531,6 +535,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                   </button>
                 )}
               </div>
+            )}
+
+            {/* O nome do usuário está na descrição: o sistema marcou como transferência sozinho */}
+            {t.isSelfTransfer && markedAsTransfer && !t.isDuplicate && !pair && (
+              <p
+                data-testid={`self-transfer-note-${t.id}`}
+                className="text-xs pl-6"
+                style={{ color: "var(--ff-text-muted)" }}
+              >
+                {translate("preview.row.selfTransfer")}
+              </p>
             )}
 
             {/* Compra e estorno do mesmo valor no extrato */}

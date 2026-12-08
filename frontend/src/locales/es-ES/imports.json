@@ -123,6 +123,7 @@
       "transfer": "Transferencia",
       "markOriginal": "Marcar como original",
       "markTransfer": "Marcar como transferencia",
+      "selfTransfer": "Marcada como transferencia porque la descripción tiene tu nombre. Si no lo es, haz clic en las flechas para deshacer.",
       "exists": "Ya existe: {{date}} · {{description}} · {{amount}}",
       "noDescription": "Sin descripción",
       "categoryOf": "Categoría de {{description}}",
