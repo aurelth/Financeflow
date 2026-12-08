@@ -11,11 +11,12 @@ public class GetImportPreviewTransferMatchTests
 {
     private readonly Mock<IBankImportRepository> _bankImportRepository = new();
     private readonly Mock<ITransferRepository> _transferRepository = new();
+    private readonly Mock<IUserRepository> _userRepository = new();
     private readonly Guid _userId = Guid.NewGuid();
     private readonly Guid _importId = Guid.NewGuid();
 
     private GetImportPreviewQueryHandler CreateHandler() =>
-        new(_bankImportRepository.Object, _transferRepository.Object);
+        new(_bankImportRepository.Object, _transferRepository.Object, _userRepository.Object);
 
     private (BankImportTransaction Row, Transaction Candidate) Setup(
         TransferMatchStatus status = TransferMatchStatus.Auto,

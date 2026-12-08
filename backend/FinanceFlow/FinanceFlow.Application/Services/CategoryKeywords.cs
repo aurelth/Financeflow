@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text;
 using FinanceFlow.Domain.Entities;
 using FinanceFlow.Domain.Enums;
 
@@ -17,6 +15,25 @@ public static class CategoryKeywords
     private static readonly string[] NoSuggestion =
     [
         "mercado livre", "mercadolivre", "mercado pago", "mercadopago",
+    ];
+
+    // Plataformas de viagem, hospedagem e companhias aéreas. Valem para "Viagem" e, se o usuário não enxerga essa
+    // categoria, caem em "Lazer" (o grupo seguinte), como era antes de "Viagem" existir.
+    private static readonly string[] TravelTerms =
+    [
+        // plataformas, agências e seguros
+        "airbnb", "booking", "decolar", "hurb", "expedia", "trivago", "kayak", "agoda", "hostelworld", "vrbo",
+        "despegar", "viajanet", "voopter", "maxmilhas", "123milhas", "skyscanner", "momondo", "trip com", "cvc",
+        "azul viagens", "submarino viagens", "agencia de viagens", "turismo", "excursao*", "excursoes",
+        "cruzeiro*", "msc cruzeiros", "costa cruzeiros", "seguro viagem", "assist card", "viagem", "viagens",
+        // hospedagem
+        "hotel*", "hoteis", "pousada*", "hostel*", "resort*", "hospedagem", "hospedagens", "hospedaria*",
+        "chale", "chales", "albergue*",
+        // companhias aéreas e passagens
+        "linhas aereas", "passagem aerea", "passagens aereas", "airlines", "airways", "latam", "gol linhas",
+        "voegol", "voeazul", "azul linhas", "avianca", "voepass", "passaredo", "tap air", "tap portugal",
+        "jetsmart", "sky airline", "flybondi", "aerolineas", "aeromexico", "klm", "lufthansa", "iberia",
+        "emirates", "ryanair", "easyjet", "vueling", "air france", "air canada", "copa air",
     ];
 
     // Ordem importa: o primeiro grupo que casa E tem categoria do tipo da linha vence.
@@ -62,14 +79,15 @@ public static class CategoryKeywords
             "udemy", "alura", "coursera", "hotmart", "duolingo", "rocketseat", "platzi", "domestika",
             "pluralsight", "kumon", "wizard", "ccaa", "fisk", "saraiva",
         ]),
+        ("viage", TravelTerms),
         ("lazer",
         [
             "cinema*", "cinemark", "kinoplex", "teatro*", "netflix", "spotify", "steam*", "jogo*",
-            "viagem", "viagens", "hotel*", "pousada*", "hostel", "resort*", "airbnb", "booking", "decolar",
-            "cvc", "hurb", "latam", "gol linhas", "expedia", "ingresso*", "sympla", "eventim", "ticketmaster",
+            "ingresso*", "sympla", "eventim", "ticketmaster",
             "show", "shows", "balada*", "bar", "bares", "pub", "boteco*", "clube*", "parque*", "disney*",
             "hbo", "hbomax", "prime video", "primevideo", "youtube", "deezer", "tidal", "playstation", "xbox",
             "nintendo", "epic games", "globoplay", "paramount", "apple tv", "crunchyroll", "twitch", "boliche*",
+            .. TravelTerms,
         ]),
         ("moradia",
         [
@@ -130,7 +148,7 @@ public static class CategoryKeywords
     /// </summary>
     public static Guid? Suggest(string description, TransactionType type, IReadOnlyCollection<Category> categories)
     {
-        var tokens = Tokenize(description);
+        var tokens = TextTokens.Split(description);
         if (tokens.Count == 0)
             return null;
 
@@ -144,7 +162,7 @@ public static class CategoryKeywords
 
             var category = categories.FirstOrDefault(c =>
                 c.Type == type &&
-                RemoveAccents(c.Name.ToLowerInvariant()).Contains(categoryKey));
+                TextTokens.RemoveAccents(c.Name.ToLowerInvariant()).Contains(categoryKey));
 
             if (category is not null)
                 return category.Id;
@@ -187,47 +205,5 @@ public static class CategoryKeywords
         }
 
         return false;
-    }
-
-    // Minúsculas, sem acento; letras e dígitos formam palavras e qualquer outra coisa (*, -, /, .) separa
-    private static List<string> Tokenize(string? text)
-    {
-        var tokens = new List<string>();
-        if (string.IsNullOrWhiteSpace(text))
-            return tokens;
-
-        var current = new StringBuilder();
-
-        foreach (var c in RemoveAccents(text.ToLowerInvariant()))
-        {
-            if (char.IsLetterOrDigit(c))
-            {
-                current.Append(c);
-            }
-            else if (current.Length > 0)
-            {
-                tokens.Add(current.ToString());
-                current.Clear();
-            }
-        }
-
-        if (current.Length > 0)
-            tokens.Add(current.ToString());
-
-        return tokens;
-    }
-
-    private static string RemoveAccents(string text)
-    {
-        var decomposed = text.Normalize(NormalizationForm.FormD);
-        var sb = new StringBuilder(decomposed.Length);
-
-        foreach (var c in decomposed)
-        {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-                sb.Append(c);
-        }
-
-        return sb.ToString();
     }
 }

@@ -83,6 +83,8 @@ export interface BankImportTransactionDto {
   reversal?: ReversalMatchDto | null
   // Identidade do estabelecimento/pessoa na descrição; linhas com a mesma chave são "iguais" (nulo: sem identidade)
   merchantKey?: string | null
+  // Pix/transferência com o nome do próprio usuário: a revisão já a marca como transferência
+  isSelfTransfer?: boolean
 }
 
 export interface BankImportPreviewDto {

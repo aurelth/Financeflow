@@ -1,0 +1,29 @@
+import { describe, it, expect } from 'vitest'
+import { render } from '@testing-library/react'
+import CategoryIcon from '@/features/categories/components/CategoryIcon'
+
+describe('CategoryIcon', () => {
+  it('deve desenhar o ícone Lucide das categorias padrão, inclusive o avião de "Viagem"', () => {
+    for (const icon of ['utensils', 'gamepad-2', 'plane', 'arrow-left-right']) {
+      const { container, unmount } = render(<CategoryIcon icon={icon} color="#0ea5e9" />)
+
+      expect(container.querySelector('svg')).not.toBeNull()
+      expect(container).not.toHaveTextContent(icon)
+
+      unmount()
+    }
+  })
+
+  it('deve usar a cor recebida no ícone', () => {
+    const { container } = render(<CategoryIcon icon="plane" color="rgb(14, 165, 233)" size={24} />)
+
+    expect(container.querySelector('svg')).toHaveStyle({ color: 'rgb(14, 165, 233)' })
+  })
+
+  it('deve mostrar como texto o que não é um ícone conhecido (emoji)', () => {
+    const { container } = render(<CategoryIcon icon="🏷️" color="#6366f1" />)
+
+    expect(container.querySelector('svg')).toBeNull()
+    expect(container).toHaveTextContent('🏷️')
+  })
+})

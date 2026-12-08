@@ -123,6 +123,7 @@
       "transfer": "Transfer",
       "markOriginal": "Mark as original",
       "markTransfer": "Mark as transfer",
+      "selfTransfer": "Marked as a transfer because the description has your name. If it is not, click the arrows to undo.",
       "exists": "Already exists: {{date}} · {{description}} · {{amount}}",
       "noDescription": "No description",
       "categoryOf": "Category of {{description}}",
