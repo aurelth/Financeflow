@@ -182,6 +182,12 @@ export function useDeleteImport() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['imports'] })
+      // Excluir uma importação concluída leva os lançamentos criados junto: saldo, telas e pendências mudam
+      queryClient.invalidateQueries({ queryKey: ['accounts'] })
+      queryClient.invalidateQueries({ queryKey: ['transactions'] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] })
+      queryClient.invalidateQueries({ queryKey: ['budgets'] })
+      queryClient.invalidateQueries({ queryKey: ['transfers'] })
     },
   })
 }

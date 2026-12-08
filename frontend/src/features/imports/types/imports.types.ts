@@ -53,6 +53,16 @@ export interface DuplicateMatchDto {
   description: string
 }
 
+// Compra e estorno do mesmo valor dentro do próprio extrato: um desfaz o outro
+export interface ReversalMatchDto {
+  // 'Original' = esta linha é a compra estornada; 'Reversal' = esta linha é o estorno
+  role: 'Original' | 'Reversal'
+  otherId: string
+  date: string
+  amount: number
+  description: string
+}
+
 export interface BankImportTransactionDto {
   id: string
   externalId: string
@@ -70,6 +80,9 @@ export interface BankImportTransactionDto {
   duplicateReason?: DuplicateReason | null
   match?: DuplicateMatchDto | null
   transferMatch?: TransferMatchDto | null
+  reversal?: ReversalMatchDto | null
+  // Identidade do estabelecimento/pessoa na descrição; linhas com a mesma chave são "iguais" (nulo: sem identidade)
+  merchantKey?: string | null
 }
 
 export interface BankImportPreviewDto {

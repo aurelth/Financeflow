@@ -193,14 +193,31 @@ export function formatDateTime(
 }
 
 /**
- * Formata um mês/ano por extenso de acordo com o idioma
+ * Primeira letra maiúscula, no idioma informado. O restante do texto não muda:
+ * "dezembro de 2026" → "Dezembro de 2026" (e não "Dezembro De 2026", como faz o CSS `capitalize`).
+ */
+export function capitalizeFirst(
+  text: string,
+  language: SupportedLanguage | string = 'en-US'
+): string {
+  if (!text) return text
+
+  const lang = (language as SupportedLanguage) in DECIMAL_SEPARATORS
+    ? (language as SupportedLanguage)
+    : 'en-US'
+
+  return text.charAt(0).toLocaleUpperCase(lang) + text.slice(1)
+}
+
+/**
+ * Mês/ano por extenso no meio de uma frase: o mês fica em minúscula (em português, espanhol e francês).
  *
  * Exemplos:
- * formatMonthYear(3, 2026, 'pt-BR') → 'março de 2026'
- * formatMonthYear(3, 2026, 'en-US') → 'March 2026'
- * formatMonthYear(3, 2026, 'fr-FR') → 'mars 2026'
+ * formatMonthYearInSentence(3, 2026, 'pt-BR') → 'março de 2026'
+ * formatMonthYearInSentence(3, 2026, 'en-US') → 'March 2026'
+ * formatMonthYearInSentence(3, 2026, 'fr-FR') → 'mars 2026'
  */
-export function formatMonthYear(
+export function formatMonthYearInSentence(
   month: number,
   year: number,
   language: SupportedLanguage | string
@@ -213,6 +230,23 @@ export function formatMonthYear(
     month: 'long',
     year:  'numeric',
   })
+}
+
+/**
+ * Mês/ano por extenso quando aparece sozinho (título, campo, seletor) ou abre uma frase:
+ * a inicial é maiúscula. Para usar no meio de uma frase, veja formatMonthYearInSentence.
+ *
+ * Exemplos:
+ * formatMonthYear(3, 2026, 'pt-BR') → 'Março de 2026'
+ * formatMonthYear(3, 2026, 'en-US') → 'March 2026'
+ * formatMonthYear(3, 2026, 'fr-FR') → 'Mars 2026'
+ */
+export function formatMonthYear(
+  month: number,
+  year: number,
+  language: SupportedLanguage | string
+): string {
+  return capitalizeFirst(formatMonthYearInSentence(month, year, language), language)
 }
 
 /**

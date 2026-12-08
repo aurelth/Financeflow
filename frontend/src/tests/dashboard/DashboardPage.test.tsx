@@ -145,6 +145,16 @@ describe('DashboardPage', () => {
     expect(screen.getByText(new RegExp(monthLabel, 'i'))).toBeInTheDocument()
   })
 
+  it('deve exibir o mês do seletor com a inicial maiúscula e sem capitalizar a preposição', () => {
+    renderPage()
+    const now   = new Date()
+    const label = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' })
+    const expected = label.charAt(0).toUpperCase() + label.slice(1)
+
+    // Texto exato: "Dezembro de 2026", nunca "dezembro de 2026" nem "Dezembro De 2026"
+    expect(screen.getByText(expected)).toBeInTheDocument()
+  })
+
   it('deve exibir o widget de últimas transações', () => {
     renderPage()
     expect(screen.getByText('Últimas Transações')).toBeInTheDocument()

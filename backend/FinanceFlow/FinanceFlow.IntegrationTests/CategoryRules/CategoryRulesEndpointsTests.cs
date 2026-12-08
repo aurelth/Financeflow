@@ -168,11 +168,11 @@ public class CategoryRulesEndpointsTests(FinanceFlowWebApplicationFactory factor
     {
         var s = await AuthenticateAsync("regras.aprende@teste.com");
         var account = await CreateAccountAsync(s, "Conta Regras");
-        var category = await CreateCategoryAsync(s, "Ferragens e obras");
+        var category = await CreateCategoryAsync(s, "Tornearia e obras");
 
         // 1ª importação: nada a sugerir (descrição sem palavra-chave)
         var first = await UploadAndProcessAsync(s, account.Id,
-            BuildOfx("55501", "A1", new DateTime(2026, 2, 10), -120m, "COMPRA NO DEBITO 10/02 ACME FERRAGENS 1234"));
+            BuildOfx("55501", "A1", new DateTime(2026, 2, 10), -120m, "COMPRA NO DEBITO 10/02 ACME TORNEARIA 1234"));
         var firstRow = first.Transactions.Should().ContainSingle().Subject;
         firstRow.SuggestedCategoryId.Should().BeNull();
         firstRow.SuggestionSource.Should().BeNull();
@@ -181,22 +181,49 @@ public class CategoryRulesEndpointsTests(FinanceFlowWebApplicationFactory factor
 
         var rules = await ListRulesAsync(s);
         var rule = rules.Should().ContainSingle().Subject;
-        rule.Key.Should().Be("acme ferragens");
+        rule.Key.Should().Be("acme tornearia");
         rule.CategoryId.Should().Be(category.Id);
-        rule.CategoryName.Should().Be("Ferragens e obras");
+        rule.CategoryName.Should().Be("Tornearia e obras");
         rule.HitCount.Should().Be(1);
 
         // 2ª importação: outra data, valor e código na descrição, mesmo estabelecimento
         var second = await UploadAndProcessAsync(s, account.Id,
-            BuildOfx("55501", "A2", new DateTime(2026, 2, 20), -75m, "COMPRA CARTAO 20/02 ACME FERRAGENS 9876"));
+            BuildOfx("55501", "A2", new DateTime(2026, 2, 20), -75m, "COMPRA CARTAO 20/02 ACME TORNEARIA 9876"));
 
         var secondRow = second.Transactions.Should().ContainSingle().Subject;
         secondRow.SuggestedCategoryId.Should().Be(category.Id);
-        secondRow.SuggestedCategoryName.Should().Be("Ferragens e obras");
+        secondRow.SuggestedCategoryName.Should().Be("Tornearia e obras");
         secondRow.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
 
         await ConfirmAsync(s, second, category.Id);
         (await ListRulesAsync(s)).Single().HitCount.Should().Be(2);
+    }
+
+    [Fact]
+    public async Task Confirmar_DeveSugerirARegraAprendida_NoLugarDaPalavraChave()
+    {
+        var s = await AuthenticateAsync("regras.prioridade@teste.com");
+        var account = await CreateAccountAsync(s, "Conta Prioridade");
+        var category = await CreateCategoryAsync(s, "Ferragens e obras");
+
+        // 1ª importação: "ferragens" está no dicionário embutido, então a sugestão vem da palavra-chave (Moradia)
+        var first = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55503", "C1", new DateTime(2026, 2, 10), -120m, "COMPRA NO DEBITO 10/02 ACME FERRAGENS 1234"));
+        var firstRow = first.Transactions.Should().ContainSingle().Subject;
+        firstRow.SuggestedCategoryId.Should().NotBeNull();
+        firstRow.SuggestedCategoryId.Should().NotBe(category.Id);
+        firstRow.SuggestionSource.Should().Be(CategorySuggestionSource.Keyword);
+
+        // O usuário escolhe outra categoria: a regra aprendida passa a valer
+        await ConfirmAsync(s, first, category.Id);
+
+        // 2ª importação: mesma loja, a escolha do usuário vence o dicionário
+        var second = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55503", "C2", new DateTime(2026, 2, 20), -75m, "COMPRA CARTAO 20/02 ACME FERRAGENS 9876"));
+
+        var secondRow = second.Transactions.Should().ContainSingle().Subject;
+        secondRow.SuggestedCategoryId.Should().Be(category.Id);
+        secondRow.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
     }
 
     [Fact]

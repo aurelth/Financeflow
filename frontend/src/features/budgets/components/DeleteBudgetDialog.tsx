@@ -11,7 +11,7 @@ interface DeleteBudgetDialogProps {
 
 export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDialogProps) {
   const { t } = useTranslation('budgets')
-  const { formatMonthYear } = useLocale()
+  const { formatMonthYearInSentence } = useLocale()
   const deleteBudget = useDeleteBudget()
 
   return (
@@ -33,7 +33,7 @@ export default function DeleteBudgetDialog({ budget, onClose }: DeleteBudgetDial
         <p className="text-sm mb-6" style={{ color: 'var(--ff-text-muted)' }}>
           {t('delete.message', {
             category: budget.categoryName,
-            period:   formatMonthYear(budget.month, budget.year),
+            period:   formatMonthYearInSentence(budget.month, budget.year),
           })}
         </p>
 

@@ -36,6 +36,14 @@
     "confirm": "Confirmar",
     "deleteConfirm": "Tem certeza que deseja excluir esta importação?"
   },
+  "delete": {
+    "title": "Excluir esta importação?",
+    "messagePending": "A importação de “{{file}}” será excluída. Nenhum lançamento foi criado a partir dela.",
+    "messageConfirmed_one": "A importação de “{{file}}” será excluída junto com o {{count}} lançamento que ela criou. Depois disso você pode importar o arquivo de novo.",
+    "messageConfirmed_other": "A importação de “{{file}}” será excluída junto com os {{count}} lançamentos que ela criou. Depois disso você pode importar o arquivo de novo.",
+    "transferNote": "Se algum deles era uma transferência pareada, o par é desfeito e a outra ponta continua na sua conta como transferência sem par.",
+    "confirm": "Excluir importação"
+  },
   "preview": {
     "title": "Preview da importação",
     "selected": "transações selecionadas",
@@ -48,6 +56,8 @@
     "noCategory": "Sem categoria",
     "learnedSuggestion": "Aprendida das suas importações",
     "confirmBlocked": "Escolha a categoria das linhas selecionadas ou desmarque-as",
+    "propagated_one": "Categoria aplicada também a {{count}} lançamento igual.",
+    "propagated_other": "Categoria aplicada também a {{count}} lançamentos iguais.",
     "importing": "Importando...",
     "recordsFound_one": "{{count}} transação encontrada",
     "recordsFound_other": "{{count}} transações encontradas",
@@ -87,7 +97,8 @@
     "sections": {
       "linked": "Transferências entre contas ({{count}}) — as duas pontas serão vinculadas",
       "suggested": "Possíveis transferências ({{count}}) — decida se vincula",
-      "new": "Novas transações ({{count}})"
+      "new": "Novas transações ({{count}})",
+      "reversed": "Compras estornadas ({{count}}) — a compra e o estorno se anulam, por isso vêm desmarcados"
     },
     "empty": {
       "noNewInPeriod": "Nenhuma transação nova no período escolhido.",
@@ -136,6 +147,10 @@
       "link": "Vincular",
       "unlinkAria": "Desfazer vínculo: {{description}}",
       "linkAria": "Vincular: {{description}}"
+    },
+    "reversal": {
+      "reversalOf": "Estorno de: {{description}} · {{date}} · {{amount}}",
+      "reversedBy": "Estornada em {{date}} · {{description}}"
     }
   },
   "csv": {
@@ -228,6 +243,7 @@
     "uploaded": "Arquivo enviado! Processando...",
     "uploadError": "Erro ao enviar o arquivo. Verifique se é um OFX válido.",
     "deleted": "Importação excluída com sucesso.",
+    "deletedWithTransactions": "Importação e lançamentos excluídos. Você já pode importar o arquivo de novo.",
     "deleteError": "Erro ao excluir a importação."
   },
   "period": {

@@ -7,7 +7,9 @@ import BudgetsPage from '@/features/budgets/pages/BudgetsPage'
 
 vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
 
-const mockSummaries = [
+let mockSummaries: typeof defaultSummaries = []
+
+const defaultSummaries = [
   {
     id:            'budget-1',
     categoryId:    'cat-1',
@@ -34,6 +36,8 @@ const mockSummaries = [
   },
 ]
 
+mockSummaries = defaultSummaries
+
 vi.mock('@/features/budgets/api/useBudgets', () => ({
   useBudgetSummary: () => ({ data: mockSummaries, isLoading: false }),
   useCreateBudget:  () => ({ mutate: vi.fn(), isPending: false }),
@@ -57,7 +61,10 @@ const renderPage = () => {
 }
 
 describe('BudgetsPage', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockSummaries = defaultSummaries
+  })
 
   it('deve renderizar o título da página', () => {
     renderPage()
@@ -75,6 +82,42 @@ describe('BudgetsPage', () => {
     const now        = new Date()
     const monthLabel = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' })
     expect(screen.getByText(new RegExp(monthLabel, 'i'))).toBeInTheDocument()
+  })
+
+  it('deve exibir o mês com a inicial maiúscula e sem capitalizar a preposição', () => {
+    renderPage()
+    const now   = new Date()
+    const label = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' })
+    const expected = label.charAt(0).toUpperCase() + label.slice(1)
+
+    // Texto exato (diferente do teste acima, que ignora maiúsculas): "Dezembro de 2026", nunca "Dezembro De 2026"
+    expect(screen.getByText(expected)).toBeInTheDocument()
+    expect(screen.queryByText(/ De \d{4}/)).not.toBeInTheDocument()
+  })
+
+  it('deve exibir o Período do novo orçamento com a inicial maiúscula', async () => {
+    renderPage()
+    const user = userEvent.setup()
+    const now   = new Date()
+    const label = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' })
+    const expected = label.charAt(0).toUpperCase() + label.slice(1)
+
+    await user.click(screen.getByRole('button', { name: /novo orçamento/i }))
+    await screen.findByRole('heading', { name: 'Novo orçamento' })
+
+    // Uma vez no seletor da página e outra no campo Período do formulário
+    expect(screen.getAllByText(expected)).toHaveLength(2)
+  })
+
+  it('deve manter o mês em minúscula no meio da frase do estado vazio', () => {
+    mockSummaries = []
+    renderPage()
+    const now   = new Date()
+    const label = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' })
+
+    expect(
+      screen.getByText(`Ainda não há orçamentos para ${label}. Defina limites por categoria para controlar seus gastos.`),
+    ).toBeInTheDocument()
   })
 
   it('deve abrir modal ao clicar em novo orçamento', async () => {

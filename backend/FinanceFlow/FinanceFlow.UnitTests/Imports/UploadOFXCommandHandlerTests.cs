@@ -660,4 +660,84 @@ public class UploadOFXCommandHandlerTests
         _categoryRuleRepository.Verify(r => r.GetByKeysAsync(
             It.IsAny<Guid>(), It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()), Times.Never);
     }
+
+    // ── Reconhecimento automático por palavras-chave ─────────────────────────
+
+    [Theory]
+    [InlineData("COMPRA DÉBITO - IFD*DVINO EMPORIO")]
+    [InlineData("IFD*CONFEITARIA ARTE")]
+    [InlineData("IFOOD *RESTAURANTE")]
+    public async Task Handle_DeveSugerirAlimentacao_ParaComprasDoIfood(string description)
+    {
+        var userId = Guid.NewGuid();
+        var alimentacao = Cat("Alimentação");
+        var transporte = Cat("Transporte");
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([transporte, alimentacao]);
+
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -80.89m, description, "DEBIT"));
+
+        var row = import.Transactions.Should().ContainSingle().Subject;
+        row.SuggestedCategoryId.Should().Be(alimentacao.Id);
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Keyword);
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirOutrosReceita_ParaEstorno()
+    {
+        var userId = Guid.NewGuid();
+        var outrosDespesa = Cat("Outros");
+        var outrosReceita = Cat("Outros", TransactionType.Income);
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([outrosDespesa, outrosReceita]);
+
+        var import = await UploadAsync(userId,
+            Line(DateTime.UtcNow, 80.89m, "ESTORNO DE COMPRA DÉBITO - IFD D", "CREDIT"));
+
+        import.Transactions.Single().SuggestedCategoryId.Should().Be(outrosReceita.Id);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveSugerirCategoriaInativa_NemArquivada_NemDeMeta()
+    {
+        var userId = Guid.NewGuid();
+        var inativa = Cat("Alimentação");
+        inativa.IsActive = false;
+        var arquivada = Cat("Alimentação");
+        arquivada.IsArchived = true;
+        var deMeta = Cat("Alimentação");
+        deMeta.IsGoalCategory = true;
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([inativa, arquivada, deMeta]);
+
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -80m, "SUPERMERCADO BOM", "DEBIT"));
+
+        // Uma categoria que o usuário não vê na lista nunca pode aparecer como sugestão (o combobox ficaria vazio)
+        var row = import.Transactions.Should().ContainSingle().Subject;
+        row.SuggestedCategoryId.Should().BeNull();
+        row.SuggestionSource.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirACategoriaVisivel_QuandoExistemVisivelEInativa()
+    {
+        var userId = Guid.NewGuid();
+        var inativa = Cat("Alimentação");
+        inativa.IsActive = false;
+        var visivel = Cat("Alimentação");
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([inativa, visivel]);
+
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -80m, "SUPERMERCADO BOM", "DEBIT"));
+
+        import.Transactions.Single().SuggestedCategoryId.Should().Be(visivel.Id);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveSugerirNada_ParaMercadoLivre()
+    {
+        var userId = Guid.NewGuid();
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([Cat("Alimentação")]);
+
+        // "mercado" em "Mercado Livre" é marketplace, não supermercado
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -80m, "MERCADO LIVRE*PEDIDO", "DEBIT"));
+
+        import.Transactions.Single().SuggestedCategoryId.Should().BeNull();
+    }
 }

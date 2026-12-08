@@ -17,7 +17,7 @@ function getCurrentPeriod() {
 
 export default function BudgetsPage() {
   const { t } = useTranslation('budgets')
-  const { formatMonthYear } = useLocale()
+  const { formatMonthYear, formatMonthYearInSentence } = useLocale()
   const [period, setPeriod]                   = useState(getCurrentPeriod)
   const [showForm, setShowForm]               = useState(false)
   const [editingBudget, setEditingBudget]     = useState<Budget | null>(null)
@@ -26,7 +26,9 @@ export default function BudgetsPage() {
   const { data: summaries = [], isLoading } = useBudgetSummary(period)
   const isEmpty = !isLoading && summaries.length === 0
 
+  // Título do seletor: "Dezembro de 2026". Dentro de frase: "para dezembro de 2026"
   const monthLabel = formatMonthYear(period.month, period.year)
+  const monthInSentence = formatMonthYearInSentence(period.month, period.year)
 
   function handlePrevMonth() {
     setPeriod(p => {
@@ -107,7 +109,7 @@ export default function BudgetsPage() {
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="font-medium capitalize" style={{ color: 'var(--ff-text-primary)' }}>
+        <span className="font-medium" style={{ color: 'var(--ff-text-primary)' }}>
           {monthLabel}
         </span>
         <button
@@ -155,7 +157,7 @@ export default function BudgetsPage() {
         <EmptyState
           icon={PiggyBank}
           title={t('emptyState.title')}
-          description={t('emptyState.description', { period: monthLabel })}
+          description={t('emptyState.description', { period: monthInSentence })}
           action={{
             label:   t('emptyState.action'),
             onClick: () => setShowForm(true),

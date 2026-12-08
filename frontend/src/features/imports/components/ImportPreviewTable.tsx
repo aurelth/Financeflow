@@ -5,6 +5,7 @@ import {
   useImperativeHandle,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
   ArrowDownCircle,
   ArrowUpCircle,
@@ -72,6 +73,8 @@ function getAmountColor(type: string): string {
 }
 
 const EMPTY_GUID = "00000000-0000-0000-0000-000000000000";
+// Categoria padrão de transferência (mesmo id fixo do back-end)
+const TRANSFER_CATEGORY_ID = "00000000-0000-0000-0000-000000000001";
 
 type RowType = "Income" | "Expense" | "Transfer";
 
@@ -89,6 +92,19 @@ function typeOf(row: RowState): RowType {
 // Selecionada, não é transferência e sem categoria → bloqueia a confirmação
 function isMissingCategory(row: RowState) {
   return row.isSelected && typeOf(row) !== "Transfer" && !row.suggestedCategoryId;
+}
+
+// Compra e estorno lado a lado: a compra primeiro, o estorno logo abaixo
+function sortReversalRows(list: RowState[], all: RowState[]): RowState[] {
+  const position = new Map(all.map((t, index) => [t.id, index]));
+  const groupOf = (t: RowState) =>
+    t.reversal?.role === "Original" ? t.id : (t.reversal?.otherId ?? t.id);
+
+  return [...list].sort(
+    (a, b) =>
+      (position.get(groupOf(a)) ?? 0) - (position.get(groupOf(b)) ?? 0) ||
+      (a.reversal?.role === "Original" ? -1 : 1) - (b.reversal?.role === "Original" ? -1 : 1),
+  );
 }
 
 function SectionTitle({ text, tone }: { text: string; tone: "transfer" | "suggestion" | "plain" }) {
@@ -138,6 +154,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         localType: t.type as RowType,
         // Par automático já vem vinculado (dá para desfazer); sugestão só vincula se o usuário aceitar
         linked: t.transferMatch?.status === "Auto",
+        // Compra + estorno se anulam: começam desmarcados para não gerar despesa e receita que nunca existiram
+        isSelected: t.isSelected && !t.reversal,
       })),
     );
     const [selectAll, setSelectAll] = useState(true);
@@ -162,7 +180,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
     // Novas linhas separadas por situação: transferências pareadas, pares a decidir e o restante
     const linkedRows = newRows.filter((t) => t.linked && t.transferMatch);
     const suggestedRows = newRows.filter((t) => t.transferMatch && !t.linked);
-    const plainRows = newRows.filter((t) => !t.transferMatch);
+    const plainRows = newRows.filter((t) => !t.transferMatch && !t.reversal);
+    const reversalRows = sortReversalRows(
+      newRows.filter((t) => t.reversal && !t.transferMatch),
+      rows,
+    );
     const linkedCount = linkedRows.filter((t) => t.isSelected).length;
 
     const selectedNew = newRows.filter((t) => t.isSelected).length;
@@ -206,11 +228,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
 
     function toggleAll(checked: boolean) {
       setSelectAll(checked);
-      // Duplicadas nunca entram no "selecionar todas": exigem decisão explícita.
+      // Duplicadas e compras estornadas nunca entram no "selecionar todas": exigem decisão explícita.
       // Linhas fora do período também ficam de fora
       setRows(
         rows.map((t) =>
-          t.isDuplicate || !isInPeriod(t.date, period)
+          t.isDuplicate || t.reversal || !isInPeriod(t.date, period)
             ? t
             : { ...t, isSelected: checked },
         ),
@@ -226,7 +248,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         rows.map((t) => {
           if (!isInPeriod(t.date, next))
             return t.isSelected ? { ...t, isSelected: false } : t;
-          return t.isDuplicate || t.isSelected ? t : { ...t, isSelected: true };
+          return t.isDuplicate || t.reversal || t.isSelected ? t : { ...t, isSelected: true };
         }),
       );
     }
@@ -237,15 +259,60 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
       );
     }
 
-    function changeCategory(id: string, categoryId: string) {
-      setRows(
-        rows.map((t) =>
-          // Escolha manual: a categoria deixa de ser uma sugestão do sistema
-          t.id === id
-            ? { ...t, suggestedCategoryId: categoryId || null, suggestionSource: null }
-            : t,
-        ),
+    // Linha "igual" à que o usuário acabou de categorizar: mesmo estabelecimento e mesmo sentido (entrada ou
+    // saída), ainda por decidir. Só segue quem tinha a mesma categoria que a linha tinha antes (ou nenhuma, se
+    // era vazia): quem o usuário já ajustou à mão para outra categoria é respeitado
+    function followsCategory(t: RowState, source: RowState, previous: string | null) {
+      return (
+        t.id !== source.id &&
+        t.merchantKey === source.merchantKey &&
+        t.type === source.type &&
+        !t.isDuplicate &&
+        !t.reversal &&
+        !t.transferMatch &&
+        t.localType !== "Transfer" &&
+        (t.suggestedCategoryId ?? null) === previous
       );
+    }
+
+    function changeCategory(id: string, categoryId: string) {
+      const source = rows.find((t) => t.id === id);
+      if (!source) return;
+
+      // Linha marcada como transferência: "Transferência" já é a escolha; qualquer categoria de
+      // receita/despesa desfaz a marcação (o mesmo que clicar de novo na setinha)
+      if (source.localType === "Transfer" && (!categoryId || categoryId === TRANSFER_CATEGORY_ID)) return;
+
+      const previous = source.suggestedCategoryId ?? null;
+      const propagate =
+        !!categoryId &&
+        categoryId !== previous &&
+        !!source.merchantKey &&
+        !source.isDuplicate &&
+        !source.reversal &&
+        !source.transferMatch;
+
+      let propagated = 0;
+
+      setRows(
+        rows.map((t) => {
+          if (t.id === id) {
+            // Escolha manual: a categoria deixa de ser uma sugestão do sistema
+            return source.localType === "Transfer"
+              ? { ...t, localType: t.type as RowType, suggestedCategoryId: categoryId, suggestionSource: null }
+              : { ...t, suggestedCategoryId: categoryId || null, suggestionSource: null };
+          }
+
+          if (propagate && followsCategory(t, source, previous)) {
+            propagated++;
+            return { ...t, suggestedCategoryId: categoryId, suggestionSource: null };
+          }
+
+          return t;
+        }),
+      );
+
+      if (propagated > 0) toast.info(translate("preview.propagated", { count: propagated }));
     }
 
     function setLinked(id: string, linked: boolean) {
@@ -277,15 +344,16 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
       const rejectedByServer = errorIds.includes(t.id);
       const hasError = missing || rejectedByServer;
 
-      const filteredCategories = isTransfer
-        ? categories
-        : categories.filter((c) => {
-            if (rowType === "Income")
-              return c.type === TransactionType.Income;
-            if (rowType === "Expense")
-              return c.type === TransactionType.Expense;
-            return true;
-          });
+      // Marcada como transferência pela setinha (ainda não vinculada): o combobox mostra "Transferência"
+      // e oferece as categorias do tipo original, caso o usuário desista
+      const markedAsTransfer = t.localType === "Transfer" && !t.linked;
+      const categoryKind = markedAsTransfer ? (t.type as RowType) : rowType;
+
+      const filteredCategories = categories.filter((c) => {
+        if (categoryKind === "Income") return c.type === TransactionType.Income;
+        if (categoryKind === "Expense") return c.type === TransactionType.Expense;
+        return c.type !== TransactionType.Transfer;
+      });
 
       return (
         <div
@@ -465,6 +533,26 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               </div>
             )}
 
+            {/* Compra e estorno do mesmo valor no extrato */}
+            {t.reversal && !t.isDuplicate && (
+              <p
+                data-testid={`reversal-note-${t.id}`}
+                className="text-xs pl-6"
+                style={{ color: "var(--ff-text-muted)" }}
+              >
+                {t.reversal.role === "Reversal"
+                  ? translate("preview.reversal.reversalOf", {
+                      description: t.reversal.description,
+                      date: formatDate(t.reversal.date),
+                      amount: formatCurrency(t.reversal.amount),
+                    })
+                  : translate("preview.reversal.reversedBy", {
+                      date: formatDate(t.reversal.date),
+                      description: t.reversal.description,
+                    })}
+              </p>
+            )}
+
             {hasError && (
               <p
                 role="alert"
@@ -495,19 +583,21 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           <div className="min-w-0">
             <Select
               size="xs"
-              value={t.suggestedCategoryId ?? ""}
+              value={markedAsTransfer ? TRANSFER_CATEGORY_ID : (t.suggestedCategoryId ?? "")}
               disabled={t.isDuplicate && !t.isSelected}
               aria-label={translate("preview.row.categoryOf", { description: t.description })}
               onChange={(v) => changeCategory(t.id, v)}
               style={hasError ? { borderColor: "var(--ff-expense)" } : undefined}
               options={[
-                { value: "", label: translate("preview.noCategory") },
+                markedAsTransfer
+                  ? { value: TRANSFER_CATEGORY_ID, label: translate("preview.row.transfer") }
+                  : { value: "", label: translate("preview.noCategory") },
                 ...filteredCategories.map((c) => ({ value: c.id, label: c.name })),
                 ...(filteredCategories.length === 0
                   ? [{
                       value: "__empty",
                       disabled: true,
-                      label: rowType === "Expense"
+                      label: categoryKind === "Expense"
                         ? translate("preview.row.createExpense")
                         : translate("preview.row.createIncome"),
                     }]
@@ -674,6 +764,14 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               />
             )}
             {plainRows.map(renderRow)}
+
+            {reversalRows.length > 0 && (
+              <SectionTitle
+                tone="plain"
+                text={translate("preview.sections.reversed", { count: reversalRows.length })}
+              />
+            )}
+            {reversalRows.map(renderRow)}
             {newRows.length === 0 && (
               <p
                 className="px-4 py-6 text-sm text-center"
