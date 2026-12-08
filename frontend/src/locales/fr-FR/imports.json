@@ -36,6 +36,14 @@
     "confirm": "Confirmer",
     "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette importation ?"
   },
+  "delete": {
+    "title": "Supprimer cette importation ?",
+    "messagePending": "L'importation de « {{file}} » sera supprimée. Aucune écriture n'a été créée à partir d'elle.",
+    "messageConfirmed_one": "L'importation de « {{file}} » sera supprimée avec l'{{count}} écriture qu'elle a créée. Vous pourrez ensuite réimporter le fichier.",
+    "messageConfirmed_other": "L'importation de « {{file}} » sera supprimée avec les {{count}} écritures qu'elle a créées. Vous pourrez ensuite réimporter le fichier.",
+    "transferNote": "Si l'une d'elles était un virement apparié, l'appariement est défait et l'autre côté reste dans votre compte comme virement sans pair.",
+    "confirm": "Supprimer l'importation"
+  },
   "preview": {
     "title": "Aperçu de l'importation",
     "selected": "transactions sélectionnées",
@@ -48,6 +56,8 @@
     "noCategory": "Sans catégorie",
     "learnedSuggestion": "Apprise de vos imports",
     "confirmBlocked": "Choisissez la catégorie des lignes sélectionnées ou désélectionnez-les",
+    "propagated_one": "Catégorie également appliquée à {{count}} écriture identique.",
+    "propagated_other": "Catégorie également appliquée à {{count}} écritures identiques.",
     "importing": "Importation...",
     "recordsFound_one": "{{count}} transaction trouvée",
     "recordsFound_other": "{{count}} transactions trouvées",
@@ -87,7 +97,8 @@
     "sections": {
       "linked": "Virements entre comptes ({{count}}) — les deux côtés seront liés",
       "suggested": "Virements possibles ({{count}}) — décidez de les lier ou non",
-      "new": "Nouvelles transactions ({{count}})"
+      "new": "Nouvelles transactions ({{count}})",
+      "reversed": "Achats remboursés ({{count}}) — l'achat et son remboursement s'annulent, ils sont donc décochés"
     },
     "empty": {
       "noNewInPeriod": "Aucune nouvelle transaction sur la période choisie.",
@@ -136,6 +147,10 @@
       "link": "Lier",
       "unlinkAria": "Supprimer le lien : {{description}}",
       "linkAria": "Lier : {{description}}"
+    },
+    "reversal": {
+      "reversalOf": "Remboursement de : {{description}} · {{date}} · {{amount}}",
+      "reversedBy": "Remboursé le {{date}} · {{description}}"
     }
   },
   "csv": {
@@ -228,6 +243,7 @@
     "uploaded": "Fichier envoyé ! Traitement en cours...",
     "uploadError": "Erreur lors de l'envoi du fichier. Vérifiez qu'il s'agit d'un OFX valide.",
     "deleted": "Importation supprimée avec succès.",
+    "deletedWithTransactions": "Importation et écritures supprimées. Vous pouvez réimporter le fichier maintenant.",
     "deleteError": "Erreur lors de la suppression de l'importation."
   },
   "period": {

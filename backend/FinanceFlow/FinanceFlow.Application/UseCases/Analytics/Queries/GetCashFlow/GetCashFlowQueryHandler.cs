@@ -1,5 +1,6 @@
 using FinanceFlow.Application.Common.Interfaces;
 using FinanceFlow.Application.DTOs.Reports;
+using FinanceFlow.Application.Services;
 using FinanceFlow.Domain.Entities;
 using FinanceFlow.Domain.Interfaces;
 using MediatR;
@@ -117,7 +118,7 @@ public class GetCashFlowQueryHandler(
             cumulative += balance;
 
             periods.Add(new CashFlowPeriodDto(
-                Label: current.ToString("MMM/yyyy", PtBR),
+                Label: MonthLabels.Short(current, "MMM/yyyy"),
                 Income: income,
                 Expenses: expenses,
                 Balance: balance,

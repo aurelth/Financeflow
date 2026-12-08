@@ -36,6 +36,14 @@
     "confirm": "Confirmar",
     "deleteConfirm": "¿Estás seguro de que deseas eliminar esta importación?"
   },
+  "delete": {
+    "title": "¿Eliminar esta importación?",
+    "messagePending": "La importación de “{{file}}” se eliminará. No se creó ningún movimiento a partir de ella.",
+    "messageConfirmed_one": "La importación de “{{file}}” se eliminará junto con el {{count}} movimiento que creó. Después podrás importar el archivo de nuevo.",
+    "messageConfirmed_other": "La importación de “{{file}}” se eliminará junto con los {{count}} movimientos que creó. Después podrás importar el archivo de nuevo.",
+    "transferNote": "Si alguno era una transferencia emparejada, el emparejamiento se deshace y el otro extremo queda en tu cuenta como transferencia sin pareja.",
+    "confirm": "Eliminar importación"
+  },
   "preview": {
     "title": "Vista previa de importación",
     "selected": "transacciones seleccionadas",
@@ -48,6 +56,8 @@
     "noCategory": "Sin categoría",
     "learnedSuggestion": "Aprendida de tus importaciones",
     "confirmBlocked": "Elige la categoría de las filas seleccionadas o desmárcalas",
+    "propagated_one": "Categoría aplicada también a {{count}} movimiento igual.",
+    "propagated_other": "Categoría aplicada también a {{count}} movimientos iguales.",
     "importing": "Importando...",
     "recordsFound_one": "{{count}} transacción encontrada",
     "recordsFound_other": "{{count}} transacciones encontradas",
@@ -87,7 +97,8 @@
     "sections": {
       "linked": "Transferencias entre cuentas ({{count}}) — los dos extremos se vincularán",
       "suggested": "Posibles transferencias ({{count}}) — decide si se vinculan",
-      "new": "Nuevas transacciones ({{count}})"
+      "new": "Nuevas transacciones ({{count}})",
+      "reversed": "Compras reembolsadas ({{count}}) — la compra y su reembolso se anulan, por eso vienen sin marcar"
     },
     "empty": {
       "noNewInPeriod": "No hay transacciones nuevas en el período elegido.",
@@ -136,6 +147,10 @@
       "link": "Vincular",
       "unlinkAria": "Deshacer vínculo: {{description}}",
       "linkAria": "Vincular: {{description}}"
+    },
+    "reversal": {
+      "reversalOf": "Reembolso de: {{description}} · {{date}} · {{amount}}",
+      "reversedBy": "Reembolsada el {{date}} · {{description}}"
     }
   },
   "csv": {
@@ -228,6 +243,7 @@
     "uploaded": "¡Archivo enviado! Procesando...",
     "uploadError": "Error al enviar el archivo. Comprueba que sea un OFX válido.",
     "deleted": "Importación eliminada con éxito.",
+    "deletedWithTransactions": "Importación y movimientos eliminados. Ya puedes importar el archivo de nuevo.",
     "deleteError": "Error al eliminar la importación."
   },
   "period": {

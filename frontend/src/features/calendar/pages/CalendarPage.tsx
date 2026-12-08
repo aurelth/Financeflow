@@ -18,8 +18,8 @@ const TOTAL_CARDS: { key: keyof CalendarTotals; color: string }[] = [
 ]
 
 export default function CalendarPage() {
-  const { t, i18n } = useTranslation('calendar')
-  const { formatCurrency } = useLocale()
+  const { t } = useTranslation('calendar')
+  const { formatCurrency, formatMonthYear } = useLocale()
 
   const now = new Date()
   const [{ year, month }, setPeriod] = useState({ year: now.getFullYear(), month: now.getMonth() + 1 })
@@ -29,9 +29,7 @@ export default function CalendarPage() {
   const pay = usePayTransaction()
 
   const todayKey = data ? dateKeyOf(data.today) : null
-  const monthLabel = new Date(year, month - 1, 1).toLocaleDateString(i18n.language || 'pt-BR', {
-    month: 'long', year: 'numeric',
-  })
+  const monthLabel = formatMonthYear(month, year)
 
   // Ao abrir o mês corrente, o dia de hoje já vem selecionado
   const effectiveKey = selectedKey ?? (todayKey && todayKey.startsWith(`${year}-${String(month).padStart(2, '0')}`) ? todayKey : null)
@@ -74,7 +72,7 @@ export default function CalendarPage() {
           </button>
           <p
             data-testid="calendar-month-label"
-            className="flex-1 sm:flex-none sm:min-w-36 text-center text-sm font-medium capitalize"
+            className="flex-1 sm:flex-none sm:min-w-36 text-center text-sm font-medium"
             style={{ color: 'var(--ff-text-primary)' }}
           >
             {monthLabel}

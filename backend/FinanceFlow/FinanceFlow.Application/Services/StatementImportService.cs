@@ -1,4 +1,3 @@
-using System.Text;
 using FinanceFlow.Application.Common.Exceptions;
 using FinanceFlow.Application.Common.Interfaces;
 using FinanceFlow.Application.DTOs.Imports;
@@ -36,18 +35,6 @@ public class StatementImportService(
     IConfiguration configuration)
     : IStatementImportService
 {
-    // Palavras-chave para categorização automática
-    private static readonly Dictionary<string, string[]> KeywordMap = new()
-    {
-        { "alimentacao", ["mercado", "supermercado", "restaurante", "lanche", "padaria", "ifood", "rappi", "uber eats", "food"] },
-        { "transporte",  ["uber", "99", "taxi", "onibus", "metro", "combustivel", "gasolina", "posto", "estacionamento"] },
-        { "saude",       ["farmacia", "drogaria", "hospital", "clinica", "medico", "laboratorio", "exame"] },
-        { "educacao",    ["escola", "faculdade", "universidade", "curso", "livro", "livraria"] },
-        { "lazer",       ["cinema", "teatro", "netflix", "spotify", "steam", "jogo", "viagem", "hotel"] },
-        { "moradia",     ["aluguel", "condominio", "luz", "agua", "energia", "internet", "telefone"] },
-        { "vestuario",   ["roupa", "calcado", "tenis", "camisa", "calca", "vestido"] },
-    };
-
     public async Task<BankImportDto> CreateAsync(
         Guid userId,
         string fileName,
@@ -58,9 +45,12 @@ public class StatementImportService(
         // Define a conta da importação (escolhida, reconhecida pelo OFX ou "Conta principal")
         var (account, resolution) = await ResolveAccountAsync(userId, accountId, parseResult, cancellationToken);
 
-        // Busca categorias padrão para sugestão automática (palavras-chave)
+        // Categorias padrão para a sugestão por palavras-chave. Só entram as que o usuário enxerga na lista:
+        // sugerir uma categoria desativada, arquivada ou de meta deixaria o campo em branco na tela de revisão.
         var defaultCategories = await categoryRepository.GetAllDefaultAsync(cancellationToken);
-        var categoryList = defaultCategories.ToList();
+        var categoryList = defaultCategories
+            .Where(c => c.IsActive && !c.IsArchived && !c.IsGoalCategory)
+            .ToList();
 
         // Regras aprendidas com as confirmações anteriores do usuário têm prioridade sobre as palavras-chave
         var learnedRules = await LoadLearnedRulesAsync(userId, parseResult, cancellationToken);
@@ -196,7 +186,7 @@ public class StatementImportService(
         if (key.Length > 0 && learnedRules.TryGetValue((type, key), out var learned))
             return (learned, CategorySuggestionSource.Rule);
 
-        var byKeyword = SuggestCategory(description, defaultCategories, type);
+        var byKeyword = CategoryKeywords.Suggest(description, type, defaultCategories);
         return byKeyword is { } id ? (id, CategorySuggestionSource.Keyword) : (null, null);
     }
 
@@ -265,35 +255,5 @@ public class StatementImportService(
 
         var fallback = await accountRepository.GetOrCreateDefaultAsync(userId, cancellationToken);
         return (fallback, AccountResolutions.Defaulted);
-    }
-
-    // Recebe o tipo para filtrar categorias do tipo correto
-    private static Guid? SuggestCategory(string description, List<Category> categories, TransactionType type)
-    {
-        var normalized = RemoveAccents(description.ToLowerInvariant());
-
-        foreach (var (keyword, terms) in KeywordMap)
-        {
-            if (terms.Any(term => normalized.Contains(term)))
-            {
-                // Filtra apenas categorias do mesmo tipo da transação
-                var match = categories.FirstOrDefault(c =>
-                    c.Type == type &&
-                    RemoveAccents(c.Name.ToLowerInvariant()).Contains(keyword));
-                if (match is not null)
-                    return match.Id;
-            }
-        }
-
-        return null;
-    }
-
-    private static string RemoveAccents(string text)
-    {
-        var normalized = text.Normalize(NormalizationForm.FormD);
-        return new string(normalized
-            .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c)
-                        != System.Globalization.UnicodeCategory.NonSpacingMark)
-            .ToArray());
     }
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -23,6 +23,7 @@ vi.mock('@/features/accounts/api/useAccounts', () => ({
 
 const mockNavigate = vi.fn()
 const mockUploadMutate = vi.fn()
+const mockDeleteMutate = vi.fn()
 const mockRefetch = vi.fn()
 
 vi.mock('react-router-dom', async () => {
@@ -36,7 +37,7 @@ let mockImportsList: BankImportDto[] = []
 vi.mock('@/features/imports/api/useImports', () => ({
     useImports: () => ({ data: mockImportsList, isLoading: false, refetch: mockRefetch }),
     useUploadOFX: () => ({ mutate: mockUploadMutate, isPending: false }),
-    useDeleteImport: () => ({ mutate: vi.fn(), isPending: false }),
+    useDeleteImport: () => ({ mutate: mockDeleteMutate, isPending: false }),
 }))
 
 const mockImports: BankImportDto[] = [
@@ -78,6 +79,7 @@ const renderPage = () => {
 describe('ImportsPage', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        mockDeleteMutate.mockReset()
         mockImportsList = [...mockImports] // Reset da lista antes de cada teste
         mockAccounts = [makeAccount()]
     })
@@ -259,20 +261,97 @@ describe('ImportsPage', () => {
         expect(deleteButtons).toHaveLength(2)
     })
 
-    it('deve chamar deleteImport ao clicar em excluir', async () => {
-        const mockDeleteMutate = vi.fn()
-        vi.mocked(vi.fn()).mockReturnValue({ mutate: mockDeleteMutate, isPending: false })
+    describe('exclusão de importação', () => {
+        const openDialog = async (index: number) => {
+            const user = userEvent.setup()
+            renderPage()
+            await user.click(screen.getAllByTitle('Excluir importação')[index])
+            return user
+        }
 
-        // Recria o mock com deleteImport controlável
-        const { unmount } = renderPage()
-        const user = userEvent.setup()
+        it('deve pedir confirmação antes de excluir, sem chamar a API ao clicar na lixeira', async () => {
+            await openDialog(0)
 
-        const deleteButtons = screen.getAllByTitle('Excluir importação')
-        await user.click(deleteButtons[0])
+            expect(screen.getByRole('dialog')).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: 'Excluir esta importação?' })).toBeInTheDocument()
+            expect(mockDeleteMutate).not.toHaveBeenCalled()
+        })
 
-        // Verifica que o botão está presente e clicável
-        expect(deleteButtons[0]).toBeInTheDocument()
-        unmount()
+        it('deve avisar que os lançamentos criados saem junto quando a importação já foi confirmada', async () => {
+            await openDialog(0)
+
+            const dialog = screen.getByRole('dialog')
+            expect(dialog).toHaveTextContent('extrato-janeiro.ofx')
+            expect(dialog).toHaveTextContent('junto com os 4 lançamentos que ela criou')
+            expect(dialog).toHaveTextContent('Depois disso você pode importar o arquivo de novo')
+            expect(dialog).toHaveTextContent('transferência pareada')
+        })
+
+        it('deve usar o singular quando só um lançamento foi criado', async () => {
+            mockImportsList = [{ ...mockImports[0], imported: 1 }]
+            await openDialog(0)
+
+            expect(screen.getByRole('dialog')).toHaveTextContent('junto com o 1 lançamento que ela criou')
+        })
+
+        it('deve dizer que nada foi criado quando a importação ainda não foi confirmada', async () => {
+            await openDialog(1)
+
+            const dialog = screen.getByRole('dialog')
+            expect(dialog).toHaveTextContent('extrato-fevereiro.ofx')
+            expect(dialog).toHaveTextContent('Nenhum lançamento foi criado a partir dela')
+            expect(dialog).not.toHaveTextContent('transferência pareada')
+        })
+
+        it('deve fechar o diálogo sem excluir ao cancelar', async () => {
+            const user = await openDialog(0)
+
+            await user.click(screen.getByRole('button', { name: 'Cancelar' }))
+
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+            expect(mockDeleteMutate).not.toHaveBeenCalled()
+        })
+
+        it('deve excluir a importação escolhida ao confirmar', async () => {
+            const user = await openDialog(1)
+
+            await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Excluir importação' }))
+
+            expect(mockDeleteMutate).toHaveBeenCalledTimes(1)
+            expect(mockDeleteMutate.mock.calls[0][0]).toBe('imp-2')
+        })
+
+        it('deve fechar o diálogo e avisar que os lançamentos também saíram quando a importação concluída é excluída', async () => {
+            mockDeleteMutate.mockImplementation((_id: string, options: { onSuccess: () => void }) => options.onSuccess())
+            const user = await openDialog(0)
+
+            await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Excluir importação' }))
+
+            expect(mockDeleteMutate.mock.calls[0][0]).toBe('imp-1')
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+            expect(toast.success).toHaveBeenCalledWith(
+                'Importação e lançamentos excluídos. Você já pode importar o arquivo de novo.',
+            )
+        })
+
+        it('deve usar o aviso simples quando a importação excluída não tinha lançamentos', async () => {
+            mockDeleteMutate.mockImplementation((_id: string, options: { onSuccess: () => void }) => options.onSuccess())
+            const user = await openDialog(1)
+
+            await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Excluir importação' }))
+
+            expect(toast.success).toHaveBeenCalledWith('Importação excluída com sucesso.')
+        })
+
+        it('deve avisar o erro e fechar o diálogo quando a exclusão falha', async () => {
+            mockDeleteMutate.mockImplementation((_id: string, options: { onError: () => void }) => options.onError())
+            const user = await openDialog(0)
+
+            await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Excluir importação' }))
+
+            expect(toast.error).toHaveBeenCalledWith('Erro ao excluir a importação.')
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+        })
     })
 
     it('deve limpar arquivo selecionado ao clicar em X', async () => {

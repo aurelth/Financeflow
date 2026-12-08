@@ -206,7 +206,7 @@ public class GetCashFlowQueryHandlerTests
 
         // Assert — labels em português
         var periods = result.Periods.ToList();
-        periods[0].Label.Should().Be("jan./2026");
-        periods[1].Label.Should().Be("fev./2026");
+        periods[0].Label.Should().Be("Jan/2026");
+        periods[1].Label.Should().Be("Fev/2026");
     }
 }
