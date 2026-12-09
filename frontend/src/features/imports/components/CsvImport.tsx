@@ -2,9 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { FileText, Loader2, Upload, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
-import AccountSelect from '@/features/accounts/components/AccountSelect'
 import Select from '@/components/ui/Select'
-import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { useLocale } from '@/hooks/useLocale'
 import { getApiErrorMessage } from '@/lib/apiError'
 import { useCsvAnalysis, useUploadCsv } from '../api/useImports'
@@ -53,13 +51,14 @@ function Field({ id, label, children }: FieldProps) {
 
 interface Props {
   onImported: (result: BankImportDto) => void
+  // Conta escolhida na página; vazio = conta principal (o CSV não identifica o banco)
+  accountId?: string
   // Arquivo que já chega escolhido (ex.: texto colado na aba "Colar texto")
   initialFile?: File
 }
 
-export default function CsvImport({ onImported, initialFile }: Props) {
+export default function CsvImport({ onImported, accountId, initialFile }: Props) {
   const { t } = useTranslation('imports')
-  const { t: tAccounts } = useTranslation('accounts')
   const { formatCurrency, formatDate } = useLocale()
 
   const [file, setFile]         = useState<File | null>(initialFile ?? null)
@@ -69,9 +68,7 @@ export default function CsvImport({ onImported, initialFile }: Props) {
   // draft = edição em andamento; só vira applied depois de uma pausa, para não reenviar o arquivo a cada clique.
   const [applied, setApplied]     = useState<CsvMapping | null>(null)
   const [draft, setDraft]         = useState<CsvMapping | null>(null)
-  const [accountId, setAccountId] = useState('')
 
-  const { data: accounts = [] } = useAccounts()
   const { data, error, isFetching, isPlaceholderData } = useCsvAnalysis(file, applied)
   const { mutate: upload, isPending: isUploading } = useUploadCsv()
 
@@ -476,17 +473,6 @@ export default function CsvImport({ onImported, initialFile }: Props) {
           </details>
         )}
       </div>
-
-      {/* Conta: CSV não identifica o banco, então a escolha é sempre do usuário */}
-      {accounts.length > 1 && (
-        <div className="space-y-1.5">
-          <label htmlFor="csv-account" className="text-xs font-medium" style={{ color: 'var(--ff-text-secondary)' }}>
-            {tAccounts('import.question')}
-          </label>
-          <AccountSelect id="csv-account" value={accountId} onChange={setAccountId} emptyOption="default" />
-          <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('csv.accountHint')}</p>
-        </div>
-      )}
 
       <div className="flex justify-end gap-2">
         <button

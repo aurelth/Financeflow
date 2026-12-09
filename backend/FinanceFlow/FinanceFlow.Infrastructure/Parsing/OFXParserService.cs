@@ -50,14 +50,19 @@ public partial class OFXParserService : IOFXParserService
             ? ReadLedgerBalance(document)
             : (null, null);
 
+        // O OFXSharp não expõe a instituição (<FI><ORG>/<FID>): lê direto do texto
+        var (org, fid) = BankNames.ReadInstitution(ofxContent);
+        var bankId = document.Account?.BankID ?? string.Empty;
+
         return new OFXParseResult(
             AccountId: document.Account?.AccountID ?? string.Empty,
-            BankId: document.Account?.BankID ?? string.Empty,
+            BankId: bankId,
             StartDate: document.StatementStart,
             EndDate: document.StatementEnd,
             Transactions: transactions,
             LedgerBalance: ledgerBalance,
-            LedgerBalanceDate: ledgerBalanceDate
+            LedgerBalanceDate: ledgerBalanceDate,
+            BankName: BankNames.Resolve(bankId, fid, org)
         );
     }
 

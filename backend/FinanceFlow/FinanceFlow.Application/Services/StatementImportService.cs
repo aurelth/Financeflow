@@ -61,6 +61,7 @@ public class StatementImportService(
             UserId = userId,
             AccountId = account.Id,
             FileName = fileName,
+            BankName = CleanBankName(parseResult.BankName),
             Status = BankImportStatus.Pending,
             TotalRecords = parseResult.Transactions.Count(),
             LedgerBalance = parseResult.LedgerBalance,
@@ -133,7 +134,20 @@ public class StatementImportService(
             CreatedAt: bankImport.CreatedAt,
             AccountId: account.Id,
             AccountName: account.Name,
-            AccountResolution: resolution);
+            AccountResolution: resolution,
+            BankName: bankImport.BankName,
+            StatementStart: bankImport.StatementStart,
+            StatementEnd: bankImport.StatementEnd);
+    }
+
+    private static string? CleanBankName(string? name)
+    {
+        var text = name?.Trim();
+
+        if (string.IsNullOrEmpty(text))
+            return null;
+
+        return text.Length > BankNames.MaxLength ? text[..BankNames.MaxLength].TrimEnd() : text;
     }
 
     private static TransactionType TypeOf(OFXTransaction t) =>

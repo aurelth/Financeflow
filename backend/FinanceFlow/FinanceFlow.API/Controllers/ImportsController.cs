@@ -3,6 +3,7 @@ using FinanceFlow.Application.UseCases.Imports.Commands.ChangeImportAccount;
 using FinanceFlow.Application.UseCases.Imports.Commands.ConfirmImport;
 using FinanceFlow.Application.UseCases.Imports.Commands.DeleteImport;
 using FinanceFlow.Application.UseCases.Imports.Commands.ProcessImport;
+using FinanceFlow.Application.UseCases.Imports.Commands.RenameImport;
 using FinanceFlow.Application.UseCases.Imports.Commands.UploadCsv;
 using FinanceFlow.Application.UseCases.Imports.Commands.UploadOFX;
 using FinanceFlow.Application.UseCases.Imports.Queries.AnalyzeCsv;
@@ -171,6 +172,21 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
         CancellationToken cancellationToken)
     {
         var command = new ChangeImportAccountCommand(id, CurrentUserId, request.AccountId);
+        var result = await Mediator.Send(command, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>Renomeia a importação no histórico; nome vazio volta ao nome padrão (banco + período).</summary>
+    [HttpPut("{id:guid}/name")]
+    [ProducesResponseType(typeof(BankImportDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<IActionResult> Rename(
+        Guid id,
+        [FromBody] RenameImportRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var command = new RenameImportCommand(id, CurrentUserId, request.Name);
         var result = await Mediator.Send(command, cancellationToken);
         return Ok(result);
     }

@@ -25,6 +25,7 @@ const mockNavigate = vi.fn()
 const mockUploadMutate = vi.fn()
 const mockDeleteMutate = vi.fn()
 const mockRefetch = vi.fn()
+const mockRenameMutate = vi.fn()
 
 vi.mock('react-router-dom', async () => {
     const actual = await vi.importActual('react-router-dom')
@@ -38,6 +39,12 @@ vi.mock('@/features/imports/api/useImports', () => ({
     useImports: () => ({ data: mockImportsList, isLoading: false, refetch: mockRefetch }),
     useUploadOFX: () => ({ mutate: mockUploadMutate, isPending: false }),
     useDeleteImport: () => ({ mutate: mockDeleteMutate, isPending: false }),
+    useRenameImport: () => ({ mutate: mockRenameMutate, isPending: false }),
+}))
+
+// O CSV tem os próprios testes: aqui só interessa a conta que a página repassa
+vi.mock('@/features/imports/components/CsvImport', () => ({
+    default: ({ accountId }: { accountId?: string }) => <div data-testid="csv-import" data-account={accountId ?? ''} />,
 }))
 
 const mockImports: BankImportDto[] = [
@@ -196,13 +203,82 @@ describe('ImportsPage', () => {
             return file
         }
 
-        it('não deve perguntar a conta quando o utilizador só tem uma', async () => {
+        it('deve mostrar a escolha da conta antes de escolher o arquivo, mesmo com uma só conta', () => {
+            renderPage()
+
+            expect(screen.getByLabelText('A qual conta pertence este extrato?')).toBeInTheDocument()
+            expect(screen.queryByRole('button', { name: /enviar/i })).not.toBeInTheDocument()
+        })
+
+        it('não deve mostrar a escolha da conta quando ainda não há nenhuma conta', () => {
+            mockAccounts = []
+            renderPage()
+
+            expect(screen.queryByText('A qual conta pertence este extrato?')).not.toBeInTheDocument()
+        })
+
+        it('deve oferecer "Reconhecer automaticamente" e as contas, e começar em reconhecer', async () => {
+            mockAccounts = [makeAccount(), nubank]
             renderPage()
             const user = userEvent.setup()
 
-            await selectFile(user)
+            await user.click(screen.getByLabelText('A qual conta pertence este extrato?'))
+            const options = within(await screen.findByRole('listbox')).getAllByRole('option')
 
-            expect(screen.queryByText('A qual conta pertence este extrato?')).not.toBeInTheDocument()
+            expect(options.map(o => o.textContent?.trim())).toEqual(['Reconhecer automaticamente', 'Conta principal', 'Nubank'])
+        })
+
+        it('deve enviar a conta escolhida antes do arquivo', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
+            const file = await selectFile(user)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate).toHaveBeenCalledWith({ file, accountId: 'acc-2' }, expect.any(Object))
+        })
+
+        it('deve enviar a conta escolhida depois do arquivo também', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            const file = await selectFile(user)
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate).toHaveBeenCalledWith({ file, accountId: 'acc-2' }, expect.any(Object))
+        })
+
+        it('deve valer também para o CSV, que usa a conta principal quando nada é escolhido', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
+            await user.click(screen.getByRole('tab', { name: 'CSV' }))
+
+            expect(screen.getByTestId('csv-import')).toHaveAttribute('data-account', 'acc-2')
+            expect(screen.getByText(/Arquivos CSV não identificam a conta/)).toBeInTheDocument()
+
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'Conta principal')
+            expect(screen.getByTestId('csv-import')).toHaveAttribute('data-account', '')
+        })
+
+        it('deve manter a conta escolhida ao trocar de formato', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
+            await user.click(screen.getByRole('tab', { name: 'CSV' }))
+            await user.click(screen.getByRole('tab', { name: 'OFX' }))
+            const file = await selectFile(user)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate).toHaveBeenCalledWith({ file, accountId: 'acc-2' }, expect.any(Object))
         })
 
         it('deve perguntar a conta quando há mais de uma e enviar a escolhida', async () => {
@@ -354,6 +430,87 @@ describe('ImportsPage', () => {
         })
     })
 
+    describe('nome da importação no histórico', () => {
+        const withBank = {
+            ...mockImports[0],
+            fileName: 'colado-20261209-1521.ofx',
+            bankName: 'Nubank',
+            statementStart: '2026-10-01T00:00:00',
+            statementEnd: '2026-10-31T00:00:00',
+        }
+
+        it('deve mostrar "Banco Extrato período" quando o arquivo informa o banco e o período', () => {
+            mockImportsList = [withBank]
+            renderPage()
+
+            expect(screen.getByText('Nubank Extrato 01/10/26 - 31/10/26')).toBeInTheDocument()
+            expect(screen.queryByText('colado-20261209-1521.ofx')).not.toBeInTheDocument()
+        })
+
+        it('deve mostrar só "Extrato período" quando o arquivo não informa o banco', () => {
+            mockImportsList = [{ ...withBank, bankName: null }]
+            renderPage()
+
+            expect(screen.getByText('Extrato 01/10/26 - 31/10/26')).toBeInTheDocument()
+        })
+
+        it('deve manter o nome do arquivo quando não há banco nem período', () => {
+            renderPage()
+
+            expect(screen.getByText('extrato-janeiro.ofx')).toBeInTheDocument()
+        })
+
+        it('deve preferir o nome que o usuário deu', () => {
+            mockImportsList = [{ ...withBank, customName: 'Nubank - outubro' }]
+            renderPage()
+
+            expect(screen.getByText('Nubank - outubro')).toBeInTheDocument()
+            expect(screen.queryByText('Nubank Extrato 01/10/26 - 31/10/26')).not.toBeInTheDocument()
+        })
+
+        it('deve oferecer o lápis de renomear em cada linha do histórico', () => {
+            renderPage()
+
+            expect(screen.getAllByRole('button', { name: 'Renomear' })).toHaveLength(2)
+        })
+    })
+
+    describe('botão Atualizar', () => {
+        it('deve reler a lista de importações', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+            expect(mockRefetch).toHaveBeenCalledTimes(1)
+        })
+
+        it('deve mostrar que está atualizando e ficar desabilitado até terminar', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+            const busy = screen.getByRole('button', { name: 'Atualizando...' })
+            expect(busy).toBeDisabled()
+            expect(busy).toHaveAttribute('aria-busy', 'true')
+            expect(busy.querySelector('svg')).toHaveClass('animate-spin')
+
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Atualizar' })).toBeEnabled(), { timeout: 3000 })
+            expect(screen.getByRole('button', { name: 'Atualizar' }).querySelector('svg')).not.toHaveClass('animate-spin')
+        })
+
+        it('deve ignorar cliques repetidos enquanto atualiza', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('button', { name: 'Atualizar' }))
+            await user.click(screen.getByRole('button', { name: 'Atualizando...' }))
+
+            expect(mockRefetch).toHaveBeenCalledTimes(1)
+        })
+    })
+
     it('deve limpar arquivo selecionado ao clicar em X', async () => {
         renderPage()
         const user = userEvent.setup()
@@ -367,11 +524,7 @@ describe('ImportsPage', () => {
             expect(screen.getByText('extrato.ofx')).toBeInTheDocument()
         })
 
-        const clearButton = screen.getAllByRole('button').find(btn =>
-            btn.querySelector('svg') && !btn.textContent?.includes('Enviar')
-            && !btn.textContent?.includes('Atualizar')
-        )
-        await user.click(clearButton!)
+        await user.click(screen.getByRole('button', { name: 'Remover arquivo' }))
 
         await waitFor(() => {
             expect(screen.queryByRole('button', { name: /enviar/i })).not.toBeInTheDocument()

@@ -43,6 +43,12 @@ export interface BankImportDto {
   accountResolution?: AccountResolution | null
   // Só no upload de CSV: linhas do arquivo ignoradas por data ou valor inválido
   skippedRows?: number | null
+  // Nome no histórico: o do usuário (customName) ou, sem ele, o padrão "Banco Extrato período"
+  // montado na tela com o banco que o arquivo informa e o período do extrato (ISO, sem hora relevante)
+  bankName?: string | null
+  customName?: string | null
+  statementStart?: string | null
+  statementEnd?: string | null
 }
 
 // Lançamento já existente com o qual a linha foi confundida

@@ -5,6 +5,10 @@ import OFXUploadZone from '../components/OFXUploadZone'
 import CsvImport from '../components/CsvImport'
 import PasteImport from '../components/PasteImport'
 import DeleteImportDialog from '../components/DeleteImportDialog'
+import ImportNameEditor from '../components/ImportNameEditor'
+import AccountSelect from '@/features/accounts/components/AccountSelect'
+import { useAccounts } from '@/features/accounts/api/useAccounts'
+import { defaultImportName, importDisplayName } from '../lib/importName'
 import type { BankImportDto, BankImportStatus } from '../types/imports.types'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
@@ -12,6 +16,8 @@ import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/hooks/useLocale'
 
 type ImportMode = 'ofx' | 'csv' | 'paste'
+
+const REFRESH_MIN_MS = 600
 
 function StatusBadge({ status }: { status: BankImportStatus }) {
   const { t } = useTranslation('imports')
@@ -49,8 +55,11 @@ interface ImportHistoryRowProps {
 
 function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHistoryRowProps) {
   const { t } = useTranslation('imports')
-  const { formatDateTime } = useLocale()
+  const { formatDateTime, language } = useLocale()
   const date = formatDateTime(new Date(`${item.createdAt}Z`))
+  const statementLabel = t('history.defaultName')
+  const displayName = importDisplayName(item, statementLabel, language)
+  const defaultName = defaultImportName(item, statementLabel, language)
 
   const statusStr  = String(item.status)
   const isCompleted = statusStr === 'Completed' || statusStr === '3'
@@ -61,17 +70,15 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
       className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 sm:px-5 py-4 rounded-xl transition-colors"
       style={{ background: 'var(--ff-bg-card)', border: '1px solid var(--ff-border)' }}
     >
-      <div className="flex items-center gap-4 min-w-0">
+      <div className="flex items-center gap-4 min-w-0 flex-1">
         <div
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
           style={{ background: 'var(--ff-bg-elevated)' }}
         >
           <FileText size={16} style={{ color: 'var(--ff-brand-ink)' }} />
         </div>
-        <div className="min-w-0">
-          <p className="text-sm font-medium break-all" style={{ color: 'var(--ff-text-primary)' }}>
-            {item.fileName}
-          </p>
+        <div className="min-w-0 flex-1">
+          <ImportNameEditor item={item} displayName={displayName} defaultName={defaultName} />
           <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
             {date} · {item.totalRecords} {t('history.transactions')}{item.accountName ? ` · ${item.accountName}` : ''}
           </p>
@@ -134,10 +141,15 @@ export default function ImportsPage() {
   const { t }                                       = useTranslation('accounts')
   const { t: tImports }                             = useTranslation('imports')
   const { data: imports = [], isLoading, refetch } = useImports()
+  const { data: accounts = [] }                    = useAccounts()
   const { mutate: upload, isPending }              = useUploadOFX()
   const { mutate: deleteImport, isPending: isDeleting } = useDeleteImport()
   const [uploading, setUploading]                  = useState(false)
   const [mode, setMode]                          = useState<ImportMode>('ofx')
+  // Conta de destino, escolhida antes do arquivo e valendo para OFX, CSV e texto colado.
+  // '' = OFX: reconhecer pelo arquivo (conta já aprendida, depois a principal) · CSV: conta principal
+  const [accountId, setAccountId]                  = useState('')
+  const [refreshing, setRefreshing]                = useState(false)
   // Texto colado que já virou arquivo: segue para o formato detectado já escolhido
   const [pastedFile, setPastedFile]                = useState<File | undefined>()
 
@@ -160,9 +172,9 @@ export default function ImportsPage() {
     navigate(`/imports/${result.id}/preview`)
   }
 
-  function handleFileSelect(file: File, accountId?: string) {
+  function handleFileSelect(file: File) {
     setUploading(true)
-    upload({ file, accountId }, {
+    upload({ file, accountId: accountId || undefined }, {
       onSuccess: (result) => {
         setUploading(false)
         toast.success(tImports('toast.uploaded'))
@@ -192,6 +204,13 @@ export default function ImportsPage() {
     })
   }
 
+  // A lista só muda quando algo mudou no servidor; o giro mínimo mostra que o clique foi atendido
+  async function handleRefresh() {
+    setRefreshing(true)
+    await Promise.all([refetch(), new Promise(resolve => setTimeout(resolve, REFRESH_MIN_MS))])
+    setRefreshing(false)
+  }
+
   const isEmpty = !isLoading && imports.length === 0
 
   return (
@@ -208,8 +227,11 @@ export default function ImportsPage() {
           </p>
         </div>
         <button
-          onClick={() => refetch()}
-          className="flex items-center gap-2 h-9 px-3 rounded-xl text-sm transition-colors"
+          type="button"
+          onClick={handleRefresh}
+          disabled={refreshing}
+          aria-busy={refreshing}
+          className="flex items-center gap-2 h-9 px-3 rounded-xl text-sm transition-colors disabled:cursor-wait"
           style={{ color: 'var(--ff-text-muted)' }}
           onMouseEnter={e => {
             e.currentTarget.style.color = 'var(--ff-text-primary)'
@@ -220,8 +242,8 @@ export default function ImportsPage() {
             e.currentTarget.style.background = 'transparent'
           }}
         >
-          <RefreshCw size={15} />
-          {tImports('page.refresh')}
+          <RefreshCw size={15} className={refreshing ? 'animate-spin' : ''} />
+          {refreshing ? tImports('page.refreshing') : tImports('page.refresh')}
         </button>
       </div>
 
@@ -265,6 +287,25 @@ export default function ImportsPage() {
           </div>
         </div>
 
+        {/* Conta: escolhida antes do arquivo, para qualquer formato */}
+        {accounts.length > 0 && (
+          <div className="space-y-1.5 mb-4 sm:max-w-md">
+            <label htmlFor="import-account" className="text-xs font-medium" style={{ color: 'var(--ff-text-secondary)' }}>
+              {t('import.question')}
+            </label>
+            <AccountSelect
+              id="import-account"
+              value={accountId}
+              onChange={setAccountId}
+              emptyOption={mode === 'csv' ? 'default' : 'auto'}
+              disabled={isPending || uploading}
+            />
+            <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
+              {mode === 'csv' ? tImports('csv.accountHint') : t('import.hint')}
+            </p>
+          </div>
+        )}
+
         {mode === 'ofx' && (
           <OFXUploadZone
             onFileSelect={handleFileSelect}
@@ -272,7 +313,7 @@ export default function ImportsPage() {
             initialFile={pastedFile}
           />
         )}
-        {mode === 'csv' && <CsvImport onImported={openPreview} initialFile={pastedFile} />}
+        {mode === 'csv' && <CsvImport onImported={openPreview} accountId={accountId} initialFile={pastedFile} />}
         {mode === 'paste' && (
           <PasteImport
             onReady={(format, file) => {
