@@ -125,7 +125,7 @@ export default function AccountCard({ account, reconciliation, onEdit, onArchive
 
       {/* Conciliação só faz sentido para contas ativas */}
       {!account.isArchived && (
-        <ReconciliationStatusLine reconciliation={reconciliation} currency={account.currency} />
+        <ReconciliationStatusLine reconciliation={reconciliation} currency={account.currency} account={account} />
       )}
 
       <p className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--ff-text-muted)' }}>

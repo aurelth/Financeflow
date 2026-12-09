@@ -152,6 +152,22 @@
     "reversal": {
       "reversalOf": "Refund of: {{description}} · {{date}} · {{amount}}",
       "reversedBy": "Refunded on {{date}} · {{description}}"
+    },
+    "openingBalance": {
+      "region": "Suggested opening balance",
+      "title": "Set the account's opening balance",
+      "message": "The opening balance of the {{account}} account is {{current}}. According to the statement, the account had {{amount}} on {{date}}, before the first transaction in the file.",
+      "statementBalance": "Statement closing balance",
+      "transactionsTotal": "Sum of the transactions in the file",
+      "balanceBefore": "Balance before the 1st transaction (closing − sum)",
+      "accept": "Use as opening balance",
+      "accepting": "Setting...",
+      "dismiss": "Not now",
+      "appliedTitle": "Opening balance set: {{amount}}, valid since {{date}}",
+      "appliedMessage": "When you confirm the import, the account will close at the statement balance ({{balance}}).",
+      "undo": "Undo",
+      "dismissedMessage": "Opening balance suggestion dismissed. You can adjust it later in Accounts.",
+      "review": "Review suggestion"
     }
   },
   "csv": {

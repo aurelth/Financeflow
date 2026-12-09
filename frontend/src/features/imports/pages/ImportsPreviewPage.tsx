@@ -12,6 +12,7 @@ import {
   useGoalCategories,
 } from "@/features/categories/api/useCategories";
 import AccountSelect from "@/features/accounts/components/AccountSelect";
+import OpeningBalanceSuggestion from "../components/OpeningBalanceSuggestion";
 import ImportPreviewTable, {
   type ImportPreviewTableHandle,
   type ImportPreviewSummary,
@@ -253,6 +254,16 @@ export default function ImportsPreviewPage() {
             </div>
           )}
         </div>
+      )}
+
+      {/* Saldo inicial sugerido pelo extrato (primeira importação de uma conta sem saldo inicial) */}
+      {preview?.accountId && !isProcessing && !hasFailed && (
+        <OpeningBalanceSuggestion
+          key={preview.accountId}
+          suggestion={preview.openingBalance}
+          accountId={preview.accountId}
+          accountName={preview.accountName ?? ""}
+        />
       )}
 
       {/* Loading */}

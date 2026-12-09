@@ -82,7 +82,44 @@ public class GetImportPreviewQueryHandler(
             AccountName: bankImport.Account?.Name,
             Status: bankImport.Status.ToString(),
             AutoTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Auto)),
-            SuggestedTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Suggested)));
+            SuggestedTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Suggested)),
+            OpeningBalance: await SuggestOpeningBalanceAsync(bankImport, request.UserId, cancellationToken));
+    }
+
+    /// <summary>
+    /// Saldo inicial deduzido do extrato (saldo final menos a soma dos lançamentos do arquivo). Só aparece enquanto
+    /// a importação não foi confirmada, a conta tem saldo inicial zerado e nenhum lançamento até a data sugerida:
+    /// assim a sugestão nunca passa por cima de um saldo ou de lançamentos que a pessoa já tem.
+    /// </summary>
+    private async Task<OpeningBalanceSuggestionDto?> SuggestOpeningBalanceAsync(
+        BankImport bankImport,
+        Guid userId,
+        CancellationToken cancellationToken)
+    {
+        if (bankImport.ConfirmedAt is not null)
+            return null;
+
+        if (bankImport.Account is not { InitialBalance: 0 } account)
+            return null;
+
+        if (bankImport.LedgerBalance is not { } statementBalance ||
+            bankImport.LedgerBalanceDate is not { } statementDate)
+            return null;
+
+        var suggestion = OpeningBalanceSuggester.Suggest(
+            statementBalance,
+            statementDate,
+            bankImport.Transactions.Select(t =>
+                (t.Date, t.Type == TransactionType.Income ? t.Amount : -t.Amount)));
+
+        if (suggestion is null)
+            return null;
+
+        if (await bankImportRepository.HasAccountTransactionsUntilAsync(
+                userId, account.Id, suggestion.Date, cancellationToken))
+            return null;
+
+        return suggestion with { CurrentInitialBalanceDate = account.InitialBalanceDate };
     }
 
     /// <summary>

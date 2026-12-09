@@ -43,6 +43,14 @@ export interface UpdateAccountRequest extends CreateAccountRequest {
   isArchived: boolean
 }
 
+// Troca só o saldo inicial (e sua data) de uma conta: o ajuste a partir da conciliação
+// e a sugestão da revisão da importação
+export interface SetOpeningBalanceRequest {
+  accountId:          string
+  initialBalance:     number
+  initialBalanceDate: string | null
+}
+
 // Como a conta de um arquivo OFX foi resolvida no upload
 export type AccountResolution = 'Provided' | 'Recognized' | 'Learned' | 'Defaulted'
 

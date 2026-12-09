@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { capitalizeFirst, formatMonthYear, formatMonthYearInSentence } from '@/lib/format'
+import {
+  capitalizeFirst,
+  formatMonthYear,
+  formatMonthYearInSentence,
+  getNativeCurrencySymbol,
+  getNumberSeparators,
+} from '@/lib/format'
 
 describe('capitalizeFirst', () => {
   it('deve pôr só a primeira letra em maiúscula, sem mexer no resto', () => {
@@ -58,5 +64,32 @@ describe('formatMonthYearInSentence (no meio de uma frase)', () => {
 
   it('deve manter o mês em inglês com inicial maiúscula (regra do idioma)', () => {
     expect(formatMonthYearInSentence(12, 2026, 'en-US')).toBe('December 2026')
+  })
+})
+
+describe('getNumberSeparators', () => {
+  it.each([
+    ['pt-BR', ',', '.'],
+    ['en-US', '.', ','],
+    ['es-ES', ',', '.'],
+    ['fr-FR', ',', ' '],
+  ])('%s → decimal "%s" e milhar "%s"', (language, decimal, thousand) => {
+    expect(getNumberSeparators(language)).toEqual({ decimal, thousand })
+  })
+
+  it('deve usar os separadores de en-US para idioma desconhecido', () => {
+    expect(getNumberSeparators('xx-XX')).toEqual({ decimal: '.', thousand: ',' })
+  })
+})
+
+describe('getNativeCurrencySymbol', () => {
+  it.each([
+    ['BRL', 'R$'],
+    ['USD', '$'],
+    ['EUR', '€'],
+    ['GBP', '£'],
+    ['brl', 'R$'],
+  ])('%s → %s', (currency, symbol) => {
+    expect(getNativeCurrencySymbol(currency)).toBe(symbol)
   })
 })

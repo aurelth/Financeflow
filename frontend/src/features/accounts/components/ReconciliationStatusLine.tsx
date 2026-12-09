@@ -1,17 +1,22 @@
+import { useState } from 'react'
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatCurrency, formatDate } from '@/lib/format'
-import type { AccountReconciliation } from '../types/account.types'
+import AdjustOpeningBalanceDialog from './AdjustOpeningBalanceDialog'
+import type { Account, AccountReconciliation } from '../types/account.types'
 
 interface ReconciliationStatusLineProps {
   reconciliation?: AccountReconciliation
   currency:        string
+  /** Quando informada, a diferença ganha o botão "Ajustar saldo inicial". */
+  account?:        Account
 }
 
 // Situação da conta frente ao último extrato OFX confirmado: conciliada, com diferença,
 // sem extrato com saldo ou impossível de comparar.
-export default function ReconciliationStatusLine({ reconciliation, currency }: ReconciliationStatusLineProps) {
+export default function ReconciliationStatusLine({ reconciliation, currency, account }: ReconciliationStatusLineProps) {
   const { t, i18n } = useTranslation('accounts')
+  const [adjusting, setAdjusting] = useState(false)
 
   if (!reconciliation) return null
 
@@ -59,6 +64,33 @@ export default function ReconciliationStatusLine({ reconciliation, currency }: R
           </dd>
         </dl>
         <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{hint}</p>
+
+        {account && difference !== 0 && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setAdjusting(true)}
+              className="h-9 max-md:h-11 max-md:basis-full px-5 rounded-xl text-sm font-medium transition-colors hover:bg-[var(--ff-brand-hover)]"
+              style={{ background: 'var(--ff-brand)', color: 'var(--ff-on-brand)' }}
+            >
+              {t('reconciliation.adjustButton')}
+            </button>
+            <p className="text-xs flex-1 basis-[180px]" style={{ color: 'var(--ff-text-muted)' }}>
+              {t(difference > 0 ? 'reconciliation.adjustHintAdd' : 'reconciliation.adjustHintSubtract', {
+                amount:  formatCurrency(Math.abs(difference), i18n.language, currency),
+                current: formatCurrency(account.initialBalance, i18n.language, currency),
+              })}
+            </p>
+          </div>
+        )}
+
+        {adjusting && account && (
+          <AdjustOpeningBalanceDialog
+            account={account}
+            reconciliation={reconciliation}
+            onClose={() => setAdjusting(false)}
+          />
+        )}
       </div>
     )
   }

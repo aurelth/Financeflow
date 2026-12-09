@@ -28,6 +28,7 @@ vi.mock('sonner', () => ({
 
 const mockConfirmMutate = vi.fn()
 const mockChangeAccountMutate = vi.fn()
+const mockSetOpening = vi.fn()
 
 vi.mock('@/features/imports/api/useImports', () => ({
     useImportPreview: () => ({ data: mockPreview, isLoading: false }),
@@ -47,6 +48,7 @@ vi.mock('@/features/accounts/api/useAccounts', () => ({
             { id: 'acc-2', name: 'Itaú', isArchived: false },
         ],
     }),
+    useSetOpeningBalance: () => ({ mutateAsync: mockSetOpening, isPending: false }),
 }))
 
 const mockCategories = [
@@ -524,6 +526,60 @@ describe('ImportsPreviewPage', () => {
                 '')
 
             expect(screen.queryByTestId('learned-suggestion')).not.toBeInTheDocument()
+        })
+    })
+
+    describe('saldo inicial sugerido', () => {
+        const openingBalance = {
+            amount: 3697.39,
+            date: '2026-09-30T00:00:00',
+            statementBalance: 2882.59,
+            statementDate: '2026-10-30T00:00:00',
+            transactionsTotal: -814.8,
+            currentInitialBalanceDate: null,
+        }
+
+        it('deve mostrar a sugestão acima da tabela quando a API a devolve', () => {
+            mockPreview = { ...basePreview, openingBalance }
+            renderPage()
+
+            expect(screen.getByRole('region', { name: 'Saldo inicial sugerido' }))
+                .toHaveTextContent(/O saldo inicial da conta Nubank está em R\$\s?0,00/)
+        })
+
+        it('não deve mostrar nada quando a API não sugere saldo inicial', () => {
+            renderPage()
+
+            expect(screen.queryByTestId('opening-balance-suggestion')).not.toBeInTheDocument()
+        })
+
+        it('não deve mostrar a sugestão enquanto o arquivo ainda é processado', () => {
+            mockPreview = { ...basePreview, status: 'Processing', openingBalance }
+            renderPage()
+
+            expect(screen.queryByTestId('opening-balance-suggestion')).not.toBeInTheDocument()
+        })
+
+        it('deve definir o saldo inicial da conta de destino da importação', async () => {
+            mockSetOpening.mockResolvedValue({})
+            mockPreview = { ...basePreview, openingBalance }
+            renderPage()
+
+            await userEvent.setup().click(screen.getByRole('button', { name: 'Usar como saldo inicial' }))
+
+            expect(mockSetOpening).toHaveBeenCalledWith({
+                accountId: 'acc-1',
+                initialBalance: 3697.39,
+                initialBalanceDate: '2026-09-30T00:00:00',
+            })
+            expect(await screen.findByTestId('opening-balance-applied')).toBeInTheDocument()
+        })
+
+        it('não deve atrapalhar a confirmação da importação', async () => {
+            mockPreview = { ...basePreview, openingBalance }
+            renderPage()
+
+            expect(screen.getByRole('button', { name: /Confirmar/ })).toBeEnabled()
         })
     })
 })

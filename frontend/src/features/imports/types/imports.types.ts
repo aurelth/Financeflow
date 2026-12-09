@@ -89,6 +89,21 @@ export interface BankImportTransactionDto {
   isSelfTransfer?: boolean
 }
 
+// Saldo inicial que a conta teria que ter para fechar com o saldo do extrato:
+// saldo final do extrato menos a soma dos lançamentos do arquivo. Só vem na primeira importação de uma
+// conta com saldo inicial zero e sem lançamentos anteriores ao primeiro do arquivo.
+export interface OpeningBalanceSuggestionDto {
+  // Saldo sugerido (saldo final − soma dos lançamentos)
+  amount: number
+  // Dia anterior ao primeiro lançamento do arquivo (o saldo vale no fim desse dia)
+  date: string
+  statementBalance: number
+  statementDate: string
+  transactionsTotal: number
+  // Data do saldo inicial que a conta tem hoje (devolvida ao desfazer)
+  currentInitialBalanceDate: string | null
+}
+
 export interface BankImportPreviewDto {
   importId: string
   fileName: string
@@ -99,6 +114,7 @@ export interface BankImportPreviewDto {
   suggestedTransfers?: number
   accountId?: string | null
   accountName?: string | null
+  openingBalance?: OpeningBalanceSuggestionDto | null
   transactions: BankImportTransactionDto[]
 }
 
