@@ -110,4 +110,27 @@ describe('CategoryRulesCard', () => {
 
     expect(screen.queryByRole('button', { name: 'categoryRules.showAll' })).not.toBeInTheDocument()
   })
+
+  it('deve mostrar a subcategoria lembrada junto da categoria', () => {
+    mockState = {
+      data: [makeRule(1, { subcategoryId: 'sub-1', subcategoryName: 'Condomínio', categoryName: 'Casa' })],
+      isLoading: false,
+      isError: false,
+    }
+    render(<CategoryRulesCard />)
+
+    expect(screen.getByText(/Casa › Condomínio/)).toBeInTheDocument()
+  })
+
+  it('não deve mostrar separador quando a regra é só da categoria', () => {
+    mockState = {
+      data: [makeRule(1, { subcategoryId: null, subcategoryName: null, categoryName: 'Casa' })],
+      isLoading: false,
+      isError: false,
+    }
+    render(<CategoryRulesCard />)
+
+    expect(screen.getByText(/Casa/)).toBeInTheDocument()
+    expect(screen.queryByText(/›/)).not.toBeInTheDocument()
+  })
 })

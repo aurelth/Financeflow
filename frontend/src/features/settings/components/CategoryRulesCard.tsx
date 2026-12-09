@@ -68,6 +68,7 @@ export default function CategoryRulesCard() {
                   <span aria-hidden="true">→ </span>
                   <span style={{ color: rule.categoryColor }}>
                     {rule.categoryIcon} {rule.categoryName}
+                    {rule.subcategoryName && ` › ${rule.subcategoryName}`}
                   </span>
                   {' · '}
                   {t(`categoryRules.type.${rule.type}`)}

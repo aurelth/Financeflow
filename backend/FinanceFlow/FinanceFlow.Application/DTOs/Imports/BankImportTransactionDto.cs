@@ -12,6 +12,10 @@ namespace FinanceFlow.Application.DTOs.Imports;
 /// Pix ou transferência cuja descrição traz o nome do próprio usuário: a tela de revisão já a marca como transferência.
 /// Nunca é verdadeiro para linhas duplicadas, com par de transferência ou compra estornada.
 /// </param>
+/// <param name="SuggestedSubcategoryId">
+/// Subcategoria que acompanha a categoria sugerida. Só vem de uma regra aprendida (as palavras-chave apontam para
+/// categorias padrão, que não têm subcategorias) e só quando ela ainda existe, está ativa e pertence à categoria.
+/// </param>
 public record BankImportTransactionDto(
     Guid Id,
     string ExternalId,
@@ -29,7 +33,8 @@ public record BankImportTransactionDto(
     CategorySuggestionSource? SuggestionSource = null,
     ReversalMatchDto? Reversal = null,
     string? MerchantKey = null,
-    bool IsSelfTransfer = false
+    bool IsSelfTransfer = false,
+    Guid? SuggestedSubcategoryId = null
 );
 
 /// <summary>Lançamento já existente com o qual a linha do extrato foi confundida.</summary>

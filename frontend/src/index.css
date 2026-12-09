@@ -294,7 +294,7 @@ summary {
 
 /* Prévia de importação OFX: grade de 5 colunas no desktop, cartão compacto no celular. */
 .ff-import-grid {
-  grid-template-columns: 32px minmax(0, 1fr) 120px 140px 100px;
+  grid-template-columns: 32px minmax(0, 1fr) 120px 232px 100px;
 }
 
 @media (max-width: 767px) {

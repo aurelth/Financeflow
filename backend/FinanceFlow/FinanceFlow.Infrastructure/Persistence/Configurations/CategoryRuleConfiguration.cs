@@ -31,5 +31,13 @@ public class CategoryRuleConfiguration : IEntityTypeConfiguration<CategoryRule>
                .WithMany()
                .HasForeignKey(r => r.CategoryId)
                .OnDelete(DeleteBehavior.Cascade);
+
+        // Subcategoria apagada de verdade (sem lançamentos): a regra continua valendo só com a categoria.
+        // Não há caminho em cascata de Category até Subcategory (Restrict), então o SET NULL não conflita.
+        builder.HasOne(r => r.Subcategory)
+               .WithMany()
+               .HasForeignKey(r => r.SubcategoryId)
+               .OnDelete(DeleteBehavior.SetNull)
+               .IsRequired(false);
     }
 }

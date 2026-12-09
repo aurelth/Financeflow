@@ -73,6 +73,8 @@ export interface BankImportTransactionDto {
   hash?: string
   suggestedCategoryId: string | null
   suggestedCategoryName?: string | null
+  // Subcategoria aprendida junto com a categoria (só vem quando ela ainda existe e está ativa)
+  suggestedSubcategoryId?: string | null
   suggestionSource?: CategorySuggestionSource | null
   isDuplicate: boolean
   isSelected: boolean
@@ -104,6 +106,8 @@ export interface ConfirmImportItemDto {
   id:         string
   isSelected: boolean
   categoryId: string
+  // Só enviada quando o usuário escolheu uma subcategoria da categoria
+  subcategoryId?: string
   type?:      string
   // Só enviado para linhas duplicadas que o usuário decidiu importar mesmo assim
   importAnyway?: boolean
@@ -116,7 +120,7 @@ export interface ConfirmImportRequestDto {
 }
 
 // Códigos de erro por linha devolvidos pela API quando a confirmação é bloqueada (HTTP 422)
-export type ImportRowError = 'MissingCategory' | 'InvalidCategory' | 'UnknownTransferDirection'
+export type ImportRowError = 'MissingCategory' | 'InvalidCategory' | 'InvalidSubcategory' | 'UnknownTransferDirection'
 
 
 // ── Importação de CSV ─────────────────────────────────────────────────────────

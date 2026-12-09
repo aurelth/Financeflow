@@ -34,6 +34,7 @@ public class CategoryRuleRepository(FinanceFlowDbContext context) : ICategoryRul
         await context.CategoryRules
             .AsNoTracking()
             .Include(r => r.Category)
+            .Include(r => r.Subcategory)
             .Where(r => r.UserId == userId)
             .OrderByDescending(r => r.HitCount)
             .ThenByDescending(r => r.LastUsedAt)

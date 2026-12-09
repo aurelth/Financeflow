@@ -129,7 +129,7 @@
       "categoryOf": "Category of {{description}}",
       "createExpense": "Create expense categories",
       "createIncome": "Create income categories",
-      "invalidCategory": "This row's category is invalid. Choose another one.",
+      "invalidCategory": "This row's category or subcategory is invalid. Choose another one.",
       "chooseCategory": "Choose a category or deselect this row."
     },
     "reason": {
