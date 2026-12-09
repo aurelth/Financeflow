@@ -40,6 +40,7 @@ vi.mock('@/features/accounts/api/useAccounts', () => ({
   useAccounts: () => ({
     data: [{ id: 'acc-1', name: 'Conta A', isArchived: false }],
   }),
+  useSetOpeningBalance: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }))
 
 const basePreview: BankImportPreviewDto = {

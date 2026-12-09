@@ -42,13 +42,15 @@
     "bankNamePlaceholder": "Ex : BNP",
     "initialBalance": "Solde initial",
     "initialBalanceDate": "Solde valable depuis",
-    "initialBalanceHint": "Les opérations antérieures à cette date ne sont pas comptées dans le solde.",
+    "initialBalanceHint": "Le solde est celui de la fin de cette journée. Les opérations de cette date et antérieures ne sont pas comptées.",
     "color": "Couleur",
     "save": "Enregistrer",
     "saving": "Enregistrement...",
     "cancel": "Annuler",
     "nameRequired": "Indiquez le nom du compte.",
-    "close": "Fermer"
+    "close": "Fermer",
+    "negative": "Négatif",
+    "negativeAria": "Solde négatif"
   },
   "archiveDialog": {
     "title": "Archiver le compte",
@@ -79,7 +81,11 @@
     "createError": "Erreur lors de la création du compte.",
     "updateError": "Erreur lors de la mise à jour du compte.",
     "archiveError": "Erreur lors de l'archivage du compte.",
-    "restoreError": "Erreur lors de la réactivation du compte."
+    "restoreError": "Erreur lors de la réactivation du compte.",
+    "openingAdjusted": "Solde initial ajusté à {{amount}}",
+    "openingRestored": "Solde initial rétabli.",
+    "undo": "Annuler",
+    "openingError": "Erreur lors de l'ajustement du solde initial."
   },
   "reconciliation": {
     "title": "Rapprochement avec le relevé",
@@ -91,11 +97,30 @@
     "extraIncome": "FinanceFlow contient des entrées en trop (ou il manque des sorties). Vérifiez les doublons ou les saisies manuelles.",
     "noStatement": "Aucun relevé avec solde. Importez un fichier OFX pour rapprocher ce compte.",
     "unavailable": "Comparaison impossible : le solde initial du compte est postérieur à la date du relevé.",
-    "review": "Voir les comptes"
+    "review": "Voir les comptes",
+    "adjustButton": "Ajuster le solde initial",
+    "adjustHintAdd": "Ajoute {{amount}} au solde initial, actuellement {{current}}.",
+    "adjustHintSubtract": "Retire {{amount}} du solde initial, actuellement {{current}}."
   },
   "dashboardWidget": {
     "title": "Solde par compte",
     "viewAll": "Voir les comptes",
     "divergentHint": "Écart avec le relevé"
+  },
+  "adjustDialog": {
+    "title": "Ajuster le solde initial",
+    "messageAdd": "Nous allons ajouter l'écart de {{amount}} au solde initial du compte {{name}}. À utiliser quand l'écart correspond au solde que le compte avait déjà avant les opérations importées.",
+    "messageSubtract": "Nous allons retirer l'écart de {{amount}} du solde initial du compte {{name}}. À utiliser quand l'écart correspond au solde que le compte avait déjà avant les opérations importées.",
+    "initialBalance": "Solde initial",
+    "validSince": "Valable depuis",
+    "unchanged": "{{date}} (inchangé)",
+    "noDate": "Aucune date définie",
+    "currentBalance": "Solde actuel",
+    "statement": "Relevé du {{date}}",
+    "willMatch": "{{amount}} · sera rapproché",
+    "warning": "S'il manque des opérations de la période, importez-les avant d'ajuster. L'ajustement masquerait l'écart.",
+    "cancel": "Annuler",
+    "confirm": "Ajuster le solde initial",
+    "confirming": "Ajustement..."
   }
 }

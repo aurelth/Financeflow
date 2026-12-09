@@ -127,6 +127,25 @@ public class BankImportRepository(FinanceFlowDbContext context) : IBankImportRep
             .ThenByDescending(b => b.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
+    public async Task<bool> HasAccountTransactionsUntilAsync(
+        Guid userId,
+        Guid accountId,
+        DateTime until,
+        CancellationToken cancellationToken = default)
+    {
+        var endExclusive = until.Date.AddDays(1);
+
+        return await context.Transactions
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .AnyAsync(t =>
+                t.UserId == userId &&
+                t.AccountId == accountId &&
+                t.DeletedAt == null &&
+                t.Date < endExclusive,
+                cancellationToken);
+    }
+
     public async Task DeleteAsync(
         Guid id,
         Guid userId,

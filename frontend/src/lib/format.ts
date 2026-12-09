@@ -29,6 +29,22 @@ const THOUSAND_SEPARATORS: Record<SupportedLanguage, string> = {
 }
 
 /**
+ * Separadores de número do idioma (decimal e milhar), os mesmos usados por formatCurrency.
+ * Idiomas desconhecidos usam os de en-US.
+ *
+ * Exemplos:
+ * getNumberSeparators('pt-BR') → { decimal: ',', thousand: '.' }
+ * getNumberSeparators('en-US') → { decimal: '.', thousand: ',' }
+ */
+export function getNumberSeparators(language: SupportedLanguage | string): { decimal: string; thousand: string } {
+  const lang = (language as SupportedLanguage) in DECIMAL_SEPARATORS
+    ? (language as SupportedLanguage)
+    : 'en-US'
+
+  return { decimal: DECIMAL_SEPARATORS[lang], thousand: THOUSAND_SEPARATORS[lang] }
+}
+
+/**
  * Formata um valor monetário combinando:
  * - Símbolo da moeda (definido pela currency do perfil)
  * - Separadores (definidos pelo idioma escolhido)
@@ -93,6 +109,19 @@ export function getCurrencySymbol(currency: string, locale: string): string {
   } catch {
     return currency
   }
+}
+
+/**
+ * Símbolo da moeda como aparece em formatCurrency (pelo locale nativo da moeda, e não pelo idioma
+ * da tela): é o prefixo fixo dos campos de valor.
+ *
+ * Exemplos:
+ * getNativeCurrencySymbol('BRL') → 'R$'
+ * getNativeCurrencySymbol('USD') → '$'
+ * getNativeCurrencySymbol('EUR') → '€'
+ */
+export function getNativeCurrencySymbol(currency: string): string {
+  return getCurrencySymbol(currency, CURRENCY_LOCALES[currency.toUpperCase()] ?? 'en-US')
 }
 
 /**

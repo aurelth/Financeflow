@@ -10,5 +10,6 @@ public record BankImportPreviewDto(
     string? AccountName = null,
     string? Status = null,
     int AutoTransfers = 0,
-    int SuggestedTransfers = 0
+    int SuggestedTransfers = 0,
+    OpeningBalanceSuggestionDto? OpeningBalance = null
 );
