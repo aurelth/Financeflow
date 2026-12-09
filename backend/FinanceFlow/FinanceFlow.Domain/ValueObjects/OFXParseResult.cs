@@ -7,7 +7,9 @@ public record OFXParseResult(
     DateTime EndDate,
     IEnumerable<OFXTransaction> Transactions,
     decimal? LedgerBalance = null,
-    DateTime? LedgerBalanceDate = null
+    DateTime? LedgerBalanceDate = null,
+    // Banco que o arquivo informa (ver BankNames); o CSV não tem
+    string? BankName = null
 );
 
 public record OFXTransaction(

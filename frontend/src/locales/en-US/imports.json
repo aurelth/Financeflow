@@ -4,7 +4,8 @@
     "subtitle": "Import bank statements in OFX or CSV format",
     "refresh": "Refresh",
     "newFile": "New file",
-    "formatLabel": "File format"
+    "formatLabel": "File format",
+    "refreshing": "Refreshing..."
   },
   "upload": {
     "drag": "Drag the OFX file here",
@@ -14,7 +15,8 @@
     "send": "Send",
     "selected": "Selected file",
     "clickToSelect": "or click to select",
-    "sending": "Sending..."
+    "sending": "Sending...",
+    "clear": "Remove file"
   },
   "history": {
     "title": "Import history",
@@ -22,7 +24,14 @@
     "transactions": "transactions",
     "imported": "imported",
     "duplicates": "duplicates",
-    "errors": "errors"
+    "errors": "errors",
+    "defaultName": "Statement",
+    "rename": "Rename",
+    "renameLabel": "Import name",
+    "renameHint": "Leave blank to go back to the default name.",
+    "saveName": "Save name",
+    "cancelRename": "Cancel renaming",
+    "originalFile": "File: {{name}}"
   },
   "status": {
     "pending": "Pending",
@@ -261,7 +270,9 @@
     "uploadError": "Error uploading the file. Check that it is a valid OFX.",
     "deleted": "Import deleted successfully.",
     "deletedWithTransactions": "Import and transactions deleted. You can import the file again now.",
-    "deleteError": "Error deleting the import."
+    "deleteError": "Error deleting the import.",
+    "renamed": "Name updated.",
+    "renameError": "Couldn't rename the import. Please try again."
   },
   "period": {
     "group": "Import period",

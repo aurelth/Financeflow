@@ -47,6 +47,25 @@ public class BankImportRepository(FinanceFlowDbContext context) : IBankImportRep
         await context.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<BankImport?> SetCustomNameAsync(
+        Guid id,
+        Guid userId,
+        string? customName,
+        CancellationToken cancellationToken = default)
+    {
+        var bankImport = await context.BankImports
+            .Include(b => b.Account)
+            .FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId, cancellationToken);
+
+        if (bankImport is null)
+            return null;
+
+        bankImport.CustomName = customName;
+        await context.SaveChangesAsync(cancellationToken);
+
+        return bankImport;
+    }
+
     public async Task<IReadOnlyList<ImportedTransactionKey>> GetImportedKeysAsync(
         Guid userId,
         Guid accountId,

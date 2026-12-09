@@ -4,11 +4,23 @@ namespace FinanceFlow.Domain.Entities;
 
 public class BankImport : BaseEntity
 {
+    /// <summary>Tamanho máximo do nome que o usuário dá à importação.</summary>
+    public const int MaxCustomNameLength = 120;
+
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;
     public Guid AccountId { get; set; }
     public Account Account { get; set; } = null!;
     public string FileName { get; set; } = string.Empty;
+
+    /// <summary>Banco que o arquivo informa (ORG ou código do OFX). Nulo quando o arquivo não identifica o banco.</summary>
+    public string? BankName { get; set; }
+
+    /// <summary>
+    /// Nome dado pelo usuário no histórico. Nulo = nome padrão, montado na tela com o banco e o período do extrato.
+    /// </summary>
+    public string? CustomName { get; set; }
+
     public BankImportStatus Status { get; set; } = BankImportStatus.Pending;
     public int TotalRecords { get; set; } = 0;
     public int Imported { get; set; } = 0;

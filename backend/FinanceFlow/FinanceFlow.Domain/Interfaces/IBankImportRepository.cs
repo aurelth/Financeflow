@@ -11,6 +11,13 @@ public interface IBankImportRepository
     Task UpdateAsync(BankImport bankImport, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Grava só o nome dado pelo usuário (nulo volta ao nome padrão), sem carregar nem regravar as linhas
+    /// do extrato. Retorna a importação com a conta, ou nulo se ela não existe ou não é do usuário.
+    /// </summary>
+    Task<BankImport?> SetCustomNameAsync(
+        Guid id, Guid userId, string? customName, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Retorna os lançamentos já importados na conta cujo hash ou FITID estão entre os informados.
     /// Ignora lançamentos excluídos (soft delete), permitindo reimportar o que foi apagado.
     /// </summary>

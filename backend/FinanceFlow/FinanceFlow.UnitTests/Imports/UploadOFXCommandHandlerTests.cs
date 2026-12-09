@@ -115,6 +115,55 @@ public class UploadOFXCommandHandlerTests
     }
 
     [Fact]
+    public async Task Handle_DeveGuardarOBancoEDevolverBancoEPeriodo_QuandoOFXInformaOBanco()
+    {
+        var parseResult = new OFXParseResult(
+            AccountId: "12345",
+            BankId: "260",
+            StartDate: new DateTime(2026, 10, 1),
+            EndDate: new DateTime(2026, 10, 31),
+            Transactions: [new("FIT001", new DateTime(2026, 10, 10), -10m, "UBER", "DEBIT")],
+            BankName: "Nubank");
+
+        _ofxParserService.Setup(s => s.Parse(It.IsAny<Stream>())).Returns(parseResult);
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([]);
+
+        var result = await CreateHandler().Handle(
+            new UploadOFXCommand(Guid.NewGuid(), new MemoryStream(Encoding.UTF8.GetBytes("ofx")), "colado.ofx"), default);
+
+        result.BankName.Should().Be("Nubank");
+        result.StatementStart.Should().Be(new DateTime(2026, 10, 1));
+        result.StatementEnd.Should().Be(new DateTime(2026, 10, 31));
+        result.CustomName.Should().BeNull();
+
+        _bankImportRepository.Verify(r =>
+            r.AddAsync(It.Is<BankImport>(b => b.BankName == "Nubank" && b.CustomName == null), default),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveDeixarOBancoVazio_QuandoOArquivoNaoIdentificaOBanco()
+    {
+        var parseResult = new OFXParseResult(
+            AccountId: "12345",
+            BankId: "001",
+            StartDate: new DateTime(2026, 10, 1),
+            EndDate: new DateTime(2026, 10, 31),
+            Transactions: [new("FIT001", new DateTime(2026, 10, 10), -10m, "UBER", "DEBIT")]);
+
+        _ofxParserService.Setup(s => s.Parse(It.IsAny<Stream>())).Returns(parseResult);
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([]);
+
+        var result = await CreateHandler().Handle(
+            new UploadOFXCommand(Guid.NewGuid(), new MemoryStream(Encoding.UTF8.GetBytes("ofx")), "extrato.ofx"), default);
+
+        result.BankName.Should().BeNull();
+
+        _bankImportRepository.Verify(r =>
+            r.AddAsync(It.Is<BankImport>(b => b.BankName == null), default), Times.Once);
+    }
+
+    [Fact]
     public async Task Handle_DeveGuardarSaldoEPeriodoDoExtrato_QuandoOFXTrazLedgerBalance()
     {
         var userId = Guid.NewGuid();

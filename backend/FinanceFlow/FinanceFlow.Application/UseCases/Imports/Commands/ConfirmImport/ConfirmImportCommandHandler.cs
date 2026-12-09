@@ -253,18 +253,7 @@ public class ConfirmImportCommandHandler(
         if (touchedDates.Count > 0)
             await dashboardCacheInvalidator.InvalidateAsync(request.UserId, touchedDates, cancellationToken);
 
-        return new BankImportDto(
-            Id: bankImport.Id,
-            FileName: bankImport.FileName,
-            Status: bankImport.Status,
-            TotalRecords: bankImport.TotalRecords,
-            Imported: bankImport.Imported,
-            Duplicates: bankImport.Duplicates,
-            Errors: bankImport.Errors,
-            ErrorMessage: bankImport.ErrorMessage,
-            CreatedAt: bankImport.CreatedAt,
-            AccountId: bankImport.AccountId,
-            AccountName: bankImport.Account?.Name);
+        return bankImport.ToDto();
     }
 
     /// <summary>
