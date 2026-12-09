@@ -47,5 +47,15 @@ public interface IBankImportRepository
         Guid accountId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Indica se a conta já tem algum lançamento (não excluído) até o fim do dia informado, inclusive.
+    /// Usado para só sugerir o saldo inicial do extrato quando ele não passaria por cima de lançamentos existentes.
+    /// </summary>
+    Task<bool> HasAccountTransactionsUntilAsync(
+        Guid userId,
+        Guid accountId,
+        DateTime until,
+        CancellationToken cancellationToken = default);
+
     Task DeleteAsync(Guid id, Guid userId, CancellationToken cancellationToken = default);
 }

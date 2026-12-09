@@ -42,13 +42,15 @@
     "bankNamePlaceholder": "Ex: Nubank",
     "initialBalance": "Saldo inicial",
     "initialBalanceDate": "Saldo válido desde",
-    "initialBalanceHint": "Lançamentos anteriores a esta data não entram no saldo.",
+    "initialBalanceHint": "O saldo vale no fim deste dia. Lançamentos dessa data e anteriores não entram no cálculo.",
     "color": "Cor",
     "save": "Salvar",
     "saving": "Salvando...",
     "cancel": "Cancelar",
     "nameRequired": "Informe o nome da conta.",
-    "close": "Fechar"
+    "close": "Fechar",
+    "negative": "Negativo",
+    "negativeAria": "Saldo negativo"
   },
   "archiveDialog": {
     "title": "Arquivar conta",
@@ -79,7 +81,11 @@
     "createError": "Erro ao criar conta.",
     "updateError": "Erro ao atualizar conta.",
     "archiveError": "Erro ao arquivar conta.",
-    "restoreError": "Erro ao reativar conta."
+    "restoreError": "Erro ao reativar conta.",
+    "openingAdjusted": "Saldo inicial ajustado para {{amount}}",
+    "openingRestored": "Saldo inicial restaurado.",
+    "undo": "Desfazer",
+    "openingError": "Erro ao ajustar o saldo inicial."
   },
   "reconciliation": {
     "title": "Conciliação com o extrato",
@@ -91,11 +97,30 @@
     "extraIncome": "Há entradas a mais no FinanceFlow (ou faltam saídas). Confira lançamentos duplicados ou manuais.",
     "noStatement": "Sem extrato com saldo. Importe um OFX para conciliar esta conta.",
     "unavailable": "Não foi possível comparar: o saldo inicial da conta é posterior à data do extrato.",
-    "review": "Ver contas"
+    "review": "Ver contas",
+    "adjustButton": "Ajustar saldo inicial",
+    "adjustHintAdd": "Soma {{amount}} ao saldo inicial, hoje {{current}}.",
+    "adjustHintSubtract": "Subtrai {{amount}} do saldo inicial, hoje {{current}}."
   },
   "dashboardWidget": {
     "title": "Saldo por conta",
     "viewAll": "Ver contas",
     "divergentHint": "Diferença com o extrato"
+  },
+  "adjustDialog": {
+    "title": "Ajustar saldo inicial",
+    "messageAdd": "Vamos somar a diferença de {{amount}} ao saldo inicial da conta {{name}}. Use quando a diferença for o saldo que a conta já tinha antes dos lançamentos importados.",
+    "messageSubtract": "Vamos subtrair a diferença de {{amount}} do saldo inicial da conta {{name}}. Use quando a diferença for o saldo que a conta já tinha antes dos lançamentos importados.",
+    "initialBalance": "Saldo inicial",
+    "validSince": "Válido desde",
+    "unchanged": "{{date}} (não muda)",
+    "noDate": "Sem data definida",
+    "currentBalance": "Saldo atual",
+    "statement": "Extrato de {{date}}",
+    "willMatch": "{{amount}} · passa a bater",
+    "warning": "Se faltam lançamentos do período, importe-os antes de ajustar. O ajuste esconderia a diferença.",
+    "cancel": "Cancelar",
+    "confirm": "Ajustar saldo inicial",
+    "confirming": "Ajustando..."
   }
 }

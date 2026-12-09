@@ -42,13 +42,15 @@
     "bankNamePlaceholder": "Ej: Santander",
     "initialBalance": "Saldo inicial",
     "initialBalanceDate": "Saldo válido desde",
-    "initialBalanceHint": "Los movimientos anteriores a esta fecha no entran en el saldo.",
+    "initialBalanceHint": "El saldo corresponde al final de este día. Los movimientos de esta fecha y anteriores no entran en el cálculo.",
     "color": "Color",
     "save": "Guardar",
     "saving": "Guardando...",
     "cancel": "Cancelar",
     "nameRequired": "Indica el nombre de la cuenta.",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "negative": "Negativo",
+    "negativeAria": "Saldo negativo"
   },
   "archiveDialog": {
     "title": "Archivar cuenta",
@@ -79,7 +81,11 @@
     "createError": "Error al crear la cuenta.",
     "updateError": "Error al actualizar la cuenta.",
     "archiveError": "Error al archivar la cuenta.",
-    "restoreError": "Error al reactivar la cuenta."
+    "restoreError": "Error al reactivar la cuenta.",
+    "openingAdjusted": "Saldo inicial ajustado a {{amount}}",
+    "openingRestored": "Saldo inicial restaurado.",
+    "undo": "Deshacer",
+    "openingError": "Error al ajustar el saldo inicial."
   },
   "reconciliation": {
     "title": "Conciliación con el extracto",
@@ -91,11 +97,30 @@
     "extraIncome": "Hay ingresos de más en FinanceFlow (o faltan gastos). Revisa movimientos duplicados o manuales.",
     "noStatement": "Sin extracto con saldo. Importa un archivo OFX para conciliar esta cuenta.",
     "unavailable": "No se puede comparar: el saldo inicial de la cuenta es posterior a la fecha del extracto.",
-    "review": "Ver cuentas"
+    "review": "Ver cuentas",
+    "adjustButton": "Ajustar saldo inicial",
+    "adjustHintAdd": "Suma {{amount}} al saldo inicial, hoy {{current}}.",
+    "adjustHintSubtract": "Resta {{amount}} del saldo inicial, hoy {{current}}."
   },
   "dashboardWidget": {
     "title": "Saldo por cuenta",
     "viewAll": "Ver cuentas",
     "divergentHint": "Diferencia con el extracto"
+  },
+  "adjustDialog": {
+    "title": "Ajustar saldo inicial",
+    "messageAdd": "Vamos a sumar la diferencia de {{amount}} al saldo inicial de la cuenta {{name}}. Úsalo cuando la diferencia sea el saldo que la cuenta ya tenía antes de los movimientos importados.",
+    "messageSubtract": "Vamos a restar la diferencia de {{amount}} del saldo inicial de la cuenta {{name}}. Úsalo cuando la diferencia sea el saldo que la cuenta ya tenía antes de los movimientos importados.",
+    "initialBalance": "Saldo inicial",
+    "validSince": "Válido desde",
+    "unchanged": "{{date}} (no cambia)",
+    "noDate": "Sin fecha definida",
+    "currentBalance": "Saldo actual",
+    "statement": "Extracto del {{date}}",
+    "willMatch": "{{amount}} · pasa a coincidir",
+    "warning": "Si faltan movimientos del período, impórtalos antes de ajustar. El ajuste ocultaría la diferencia.",
+    "cancel": "Cancelar",
+    "confirm": "Ajustar saldo inicial",
+    "confirming": "Ajustando..."
   }
 }

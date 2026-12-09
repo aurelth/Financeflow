@@ -152,6 +152,22 @@
     "reversal": {
       "reversalOf": "Estorno de: {{description}} · {{date}} · {{amount}}",
       "reversedBy": "Estornada em {{date}} · {{description}}"
+    },
+    "openingBalance": {
+      "region": "Saldo inicial sugerido",
+      "title": "Definir o saldo inicial da conta",
+      "message": "O saldo inicial da conta {{account}} está em {{current}}. Pelo extrato, a conta tinha {{amount}} em {{date}}, antes do primeiro lançamento do arquivo.",
+      "statementBalance": "Saldo final do extrato",
+      "transactionsTotal": "Soma dos lançamentos do arquivo",
+      "balanceBefore": "Saldo antes do 1º lançamento (final − soma)",
+      "accept": "Usar como saldo inicial",
+      "accepting": "Definindo...",
+      "dismiss": "Agora não",
+      "appliedTitle": "Saldo inicial definido: {{amount}}, válido desde {{date}}",
+      "appliedMessage": "Ao confirmar a importação, a conta fecha com o extrato ({{balance}}).",
+      "undo": "Desfazer",
+      "dismissedMessage": "Sugestão de saldo inicial ignorada. Você pode ajustar depois em Contas.",
+      "review": "Rever sugestão"
     }
   },
   "csv": {

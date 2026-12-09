@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import AccountsPage from '@/features/accounts/pages/AccountsPage'
 import type { Account, AccountReconciliation } from '@/features/accounts/types/account.types'
@@ -17,7 +18,9 @@ vi.mock('@/features/accounts/api/useAccounts', () => ({
   useUpdateAccount:          () => ({ mutate: vi.fn(), isPending: false }),
   useArchiveAccount:         () => ({ mutate: vi.fn(), isPending: false }),
   useRestoreAccount:         () => ({ mutate: vi.fn(), isPending: false }),
+  useSetOpeningBalance:      () => ({ mutateAsync: vi.fn().mockResolvedValue({}), isPending: false }),
 }))
+vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 
 const renderPage = () =>
   render(
@@ -77,5 +80,25 @@ describe('AccountsPage — conciliação com o extrato', () => {
 
     expect(within(screen.getByTestId('account-card-acc-9')).queryByTestId('reconciliation-divergent'))
       .not.toBeInTheDocument()
+  })
+
+  it('deve oferecer o ajuste do saldo inicial no card da conta com diferença', async () => {
+    mockReconciliations = [
+      makeReconciliation({
+        accountId: 'acc-2', status: 'Divergent',
+        statementBalance: 1500, calculatedBalance: 1400, difference: 100,
+      }),
+    ]
+    renderPage()
+
+    expect(within(screen.getByTestId('account-card-acc-1')).queryByRole('button', { name: 'Ajustar saldo inicial' }))
+      .not.toBeInTheDocument()
+
+    await userEvent.setup().click(
+      within(screen.getByTestId('account-card-acc-2')).getByRole('button', { name: 'Ajustar saldo inicial' }),
+    )
+
+    const dialog = screen.getByRole('alertdialog', { name: 'Ajustar saldo inicial' })
+    expect(dialog).toHaveAccessibleDescription(/conta Nubank/)
   })
 })

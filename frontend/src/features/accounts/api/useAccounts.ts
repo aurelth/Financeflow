@@ -7,6 +7,7 @@ import type {
   Account,
   AccountReconciliation,
   CreateAccountRequest,
+  SetOpeningBalanceRequest,
   UpdateAccountRequest,
 } from '../types/account.types'
 
@@ -56,6 +57,23 @@ export const useUpdateAccount = (id: string) => {
       api.put<Account>(`/api/accounts/${id}`, data).then(r => r.data),
     onSuccess: () => invalidateAccountDependents(qc),
     onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.updateError'))),
+  })
+}
+
+// Define o saldo inicial e a data de uma conta (ajuste pela conciliação, sugestão da importação e desfazer).
+// A prévia da importação depende dele (a sugestão some quando o saldo inicial deixa de ser zero).
+export const useSetOpeningBalance = () => {
+  const qc = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ accountId, initialBalance, initialBalanceDate }: SetOpeningBalanceRequest) =>
+      api.put<Account>(`/api/accounts/${accountId}/opening-balance`, { initialBalance, initialBalanceDate })
+        .then(r => r.data),
+    onSuccess: () => {
+      invalidateAccountDependents(qc)
+      qc.invalidateQueries({ queryKey: ['imports'] })
+    },
+    onError: (err: unknown) => toast.error(getApiErrorMessage(err, i18n.t('accounts:toast.openingError'))),
   })
 }
 

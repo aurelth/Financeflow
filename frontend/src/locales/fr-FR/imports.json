@@ -152,6 +152,22 @@
     "reversal": {
       "reversalOf": "Remboursement de : {{description}} · {{date}} · {{amount}}",
       "reversedBy": "Remboursé le {{date}} · {{description}}"
+    },
+    "openingBalance": {
+      "region": "Solde initial suggéré",
+      "title": "Définir le solde initial du compte",
+      "message": "Le solde initial du compte {{account}} est de {{current}}. D'après le relevé, le compte avait {{amount}} le {{date}}, avant la première opération du fichier.",
+      "statementBalance": "Solde final du relevé",
+      "transactionsTotal": "Somme des opérations du fichier",
+      "balanceBefore": "Solde avant la 1re opération (final − somme)",
+      "accept": "Utiliser comme solde initial",
+      "accepting": "Définition...",
+      "dismiss": "Pas maintenant",
+      "appliedTitle": "Solde initial défini : {{amount}}, valable depuis le {{date}}",
+      "appliedMessage": "En confirmant l'importation, le compte est rapproché du relevé ({{balance}}).",
+      "undo": "Annuler",
+      "dismissedMessage": "Suggestion de solde initial ignorée. Vous pourrez l’ajuster plus tard dans Comptes.",
+      "review": "Revoir la suggestion"
     }
   },
   "csv": {

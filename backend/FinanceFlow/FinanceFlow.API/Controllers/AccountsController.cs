@@ -1,6 +1,7 @@
 using FinanceFlow.Application.DTOs.Accounts;
 using FinanceFlow.Application.UseCases.Accounts.Commands.ArchiveAccount;
 using FinanceFlow.Application.UseCases.Accounts.Commands.CreateAccount;
+using FinanceFlow.Application.UseCases.Accounts.Commands.SetOpeningBalance;
 using FinanceFlow.Application.UseCases.Accounts.Commands.UpdateAccount;
 using FinanceFlow.Application.UseCases.Accounts.Queries.GetAccountReconciliation;
 using FinanceFlow.Application.UseCases.Accounts.Queries.GetAccounts;
@@ -90,6 +91,29 @@ public class AccountsController(IMediator mediator) : BaseController(mediator)
             Color: request.Color,
             Icon: request.Icon,
             IsArchived: request.IsArchived);
+
+        var result = await Mediator.Send(command, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Define só o saldo inicial da conta e a data em que ele vale. Usado para ajustar o saldo a partir
+    /// do aviso de conciliação e para aceitar o saldo sugerido pelo extrato na importação.
+    /// </summary>
+    [HttpPut("{id:guid}/opening-balance")]
+    [ProducesResponseType(typeof(AccountDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<IActionResult> SetOpeningBalance(
+        Guid id,
+        [FromBody] SetOpeningBalanceRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var command = new SetOpeningBalanceCommand(
+            Id: id,
+            UserId: CurrentUserId,
+            InitialBalance: request.InitialBalance,
+            InitialBalanceDate: request.InitialBalanceDate);
 
         var result = await Mediator.Send(command, cancellationToken);
         return Ok(result);

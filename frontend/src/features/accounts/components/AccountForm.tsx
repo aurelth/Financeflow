@@ -6,6 +6,7 @@ import ColorPicker from '@/features/categories/components/ColorPicker'
 import { useCreateAccount, useUpdateAccount } from '../api/useAccounts'
 import Select from '@/components/ui/Select'
 import DatePicker from '@/components/ui/DatePicker'
+import MoneyInput from '@/components/ui/MoneyInput'
 import { ACCOUNT_TYPES, type Account, type AccountType } from '../types/account.types'
 
 interface AccountFormProps {
@@ -144,14 +145,15 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
 
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="account-balance" style={labelStyle}>{t('form.initialBalance')}</label>
-              <input
+              <MoneyInput
                 id="account-balance"
-                type="number"
-                step="0.01"
+                label={t('form.initialBalance')}
+                negativeLabel={t('form.negative')}
+                negativeAriaLabel={t('form.negativeAria')}
                 value={initialBalance}
-                onChange={e => setBalance(Number(e.target.value))}
-                style={{ ...inputStyle, height: '44px' }}
+                onChange={setBalance}
+                currency={account?.currency}
+                aria-describedby="account-balance-hint"
               />
             </div>
             <div>
@@ -163,7 +165,7 @@ export default function AccountForm({ account, onClose }: AccountFormProps) {
               />
             </div>
           </div>
-          <p className="text-xs -mt-2" style={{ color: 'var(--ff-text-muted)' }}>
+          <p id="account-balance-hint" className="text-xs -mt-2" style={{ color: 'var(--ff-text-muted)' }}>
             {t('form.initialBalanceHint')}
           </p>
 

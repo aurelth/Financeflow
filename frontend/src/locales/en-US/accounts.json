@@ -42,13 +42,15 @@
     "bankNamePlaceholder": "E.g. Chase",
     "initialBalance": "Opening balance",
     "initialBalanceDate": "Balance valid since",
-    "initialBalanceHint": "Transactions before this date are not part of the balance.",
+    "initialBalanceHint": "The balance is as of the end of this day. Transactions on or before this date are not counted.",
     "color": "Color",
     "save": "Save",
     "saving": "Saving...",
     "cancel": "Cancel",
     "nameRequired": "Enter the account name.",
-    "close": "Close"
+    "close": "Close",
+    "negative": "Negative",
+    "negativeAria": "Negative balance"
   },
   "archiveDialog": {
     "title": "Archive account",
@@ -79,7 +81,11 @@
     "createError": "Error creating account.",
     "updateError": "Error updating account.",
     "archiveError": "Error archiving account.",
-    "restoreError": "Error reactivating account."
+    "restoreError": "Error reactivating account.",
+    "openingAdjusted": "Opening balance adjusted to {{amount}}",
+    "openingRestored": "Opening balance restored.",
+    "undo": "Undo",
+    "openingError": "Error adjusting the opening balance."
   },
   "reconciliation": {
     "title": "Statement reconciliation",
@@ -91,11 +97,30 @@
     "extraIncome": "FinanceFlow has extra income (or is missing expenses). Check for duplicate or manual entries.",
     "noStatement": "No statement with a balance. Import an OFX file to reconcile this account.",
     "unavailable": "Cannot compare: the account's opening balance is dated after the statement.",
-    "review": "View accounts"
+    "review": "View accounts",
+    "adjustButton": "Adjust opening balance",
+    "adjustHintAdd": "Adds {{amount}} to the opening balance, currently {{current}}.",
+    "adjustHintSubtract": "Subtracts {{amount}} from the opening balance, currently {{current}}."
   },
   "dashboardWidget": {
     "title": "Balance by account",
     "viewAll": "View accounts",
     "divergentHint": "Difference from statement"
+  },
+  "adjustDialog": {
+    "title": "Adjust opening balance",
+    "messageAdd": "We'll add the {{amount}} difference to the opening balance of the {{name}} account. Use this when the difference is the balance the account already had before the imported transactions.",
+    "messageSubtract": "We'll subtract the {{amount}} difference from the opening balance of the {{name}} account. Use this when the difference is the balance the account already had before the imported transactions.",
+    "initialBalance": "Opening balance",
+    "validSince": "Valid since",
+    "unchanged": "{{date}} (unchanged)",
+    "noDate": "No date set",
+    "currentBalance": "Current balance",
+    "statement": "Statement of {{date}}",
+    "willMatch": "{{amount}} · will match",
+    "warning": "If transactions from the period are missing, import them before adjusting. The adjustment would hide the difference.",
+    "cancel": "Cancel",
+    "confirm": "Adjust opening balance",
+    "confirming": "Adjusting..."
   }
 }

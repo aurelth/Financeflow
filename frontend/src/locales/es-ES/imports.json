@@ -152,6 +152,22 @@
     "reversal": {
       "reversalOf": "Reembolso de: {{description}} · {{date}} · {{amount}}",
       "reversedBy": "Reembolsada el {{date}} · {{description}}"
+    },
+    "openingBalance": {
+      "region": "Saldo inicial sugerido",
+      "title": "Definir el saldo inicial de la cuenta",
+      "message": "El saldo inicial de la cuenta {{account}} es {{current}}. Según el extracto, la cuenta tenía {{amount}} el {{date}}, antes del primer movimiento del archivo.",
+      "statementBalance": "Saldo final del extracto",
+      "transactionsTotal": "Suma de los movimientos del archivo",
+      "balanceBefore": "Saldo antes del 1.er movimiento (final − suma)",
+      "accept": "Usar como saldo inicial",
+      "accepting": "Definiendo...",
+      "dismiss": "Ahora no",
+      "appliedTitle": "Saldo inicial definido: {{amount}}, válido desde el {{date}}",
+      "appliedMessage": "Al confirmar la importación, la cuenta cierra con el extracto ({{balance}}).",
+      "undo": "Deshacer",
+      "dismissedMessage": "Sugerencia de saldo inicial ignorada. Puedes ajustarlo después en Cuentas.",
+      "review": "Revisar sugerencia"
     }
   },
   "csv": {
