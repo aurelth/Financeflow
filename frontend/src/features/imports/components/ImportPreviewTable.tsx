@@ -59,6 +59,8 @@ export interface ImportPreviewTableHandle {
     id: string;
     isSelected: boolean;
     categoryId: string;
+    /** Só vai quando o usuário escolheu uma subcategoria (nunca em transferência) */
+    subcategoryId?: string;
     type: string;
     importAnyway?: boolean;
     transferAction?: "Link" | "Ignore";
@@ -75,6 +77,30 @@ function getAmountColor(type: string): string {
 const EMPTY_GUID = "00000000-0000-0000-0000-000000000000";
 // Categoria padrão de transferência (mesmo id fixo do back-end)
 const TRANSFER_CATEGORY_ID = "00000000-0000-0000-0000-000000000001";
+
+// Subcategoria é uma opção da mesma lista da categoria; o valor leva os dois ids ("categoria|subcategoria")
+const SUBCATEGORY_SEPARATOR = "|";
+
+function optionValue(categoryId: string, subcategoryId?: string | null) {
+  return subcategoryId ? `${categoryId}${SUBCATEGORY_SEPARATOR}${subcategoryId}` : categoryId;
+}
+
+function parseOptionValue(value: string): { categoryId: string; subcategoryId: string | null } {
+  const [categoryId, subcategoryId] = value.split(SUBCATEGORY_SEPARATOR);
+  return { categoryId, subcategoryId: subcategoryId || null };
+}
+
+function activeSubcategories(category: Category) {
+  return (category.subcategories ?? []).filter((s) => s.isActive);
+}
+
+function stillAvailableSubcategory(row: BankImportTransactionDto, categories: Category[]): string | null {
+  if (!row.suggestedCategoryId || !row.suggestedSubcategoryId) return null;
+  const category = categories.find((c) => c.id === row.suggestedCategoryId);
+  return category && activeSubcategories(category).some((s) => s.id === row.suggestedSubcategoryId)
+    ? row.suggestedSubcategoryId
+    : null;
+}
 
 type RowType = "Income" | "Expense" | "Transfer";
 
@@ -153,13 +179,15 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         ...t,
         // Pix/transferência com o nome do próprio usuário já vem marcado como transferência (sem categoria)
         ...(t.isSelfTransfer && !t.isDuplicate && !t.transferMatch
-          ? { suggestedCategoryId: null, suggestedCategoryName: null, suggestionSource: null }
+          ? { suggestedCategoryId: null, suggestedCategoryName: null, suggestedSubcategoryId: null, suggestionSource: null }
           : {}),
         localType: (t.isSelfTransfer && !t.isDuplicate && !t.transferMatch ? "Transfer" : t.type) as RowType,
         // Par automático já vem vinculado (dá para desfazer); sugestão só vincula se o usuário aceitar
         linked: t.transferMatch?.status === "Auto",
         // Compra + estorno se anulam: começam desmarcados para não gerar despesa e receita que nunca existiram
         isSelected: t.isSelected && !t.reversal,
+        // Subcategoria aprendida que deixou de existir (ou de estar ativa) não segue no envio: fica só a categoria
+        suggestedSubcategoryId: stillAvailableSubcategory(t, categories),
       })),
     );
     const [selectAll, setSelectAll] = useState(true);
@@ -215,6 +243,9 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
             id: t.id,
             isSelected: true,
             categoryId: t.suggestedCategoryId ?? EMPTY_GUID,
+            ...(t.suggestedSubcategoryId && typeOf(t) !== "Transfer"
+              ? { subcategoryId: t.suggestedSubcategoryId }
+              : {}),
             type: typeOf(t),
             // Só vai no payload quando a linha duplicada foi liberada pelo usuário
             ...(t.isDuplicate ? { importAnyway: true } : {}),
@@ -265,8 +296,13 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
 
     // Linha "igual" à que o usuário acabou de categorizar: mesmo estabelecimento e mesmo sentido (entrada ou
     // saída), ainda por decidir. Só segue quem tinha a mesma categoria que a linha tinha antes (ou nenhuma, se
-    // era vazia): quem o usuário já ajustou à mão para outra categoria é respeitado
-    function followsCategory(t: RowState, source: RowState, previous: string | null) {
+    // era vazia) e a mesma subcategoria: quem o usuário já ajustou à mão para outra é respeitado
+    function followsCategory(
+      t: RowState,
+      source: RowState,
+      previous: string | null,
+      previousSub: string | null,
+    ) {
       return (
         t.id !== source.id &&
         t.merchantKey === source.merchantKey &&
@@ -275,11 +311,13 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         !t.reversal &&
         !t.transferMatch &&
         t.localType !== "Transfer" &&
-        (t.suggestedCategoryId ?? null) === previous
+        (t.suggestedCategoryId ?? null) === previous &&
+        (t.suggestedSubcategoryId ?? null) === previousSub
       );
     }
 
-    function changeCategory(id: string, categoryId: string) {
+    function changeCategory(id: string, value: string) {
+      const { categoryId, subcategoryId } = parseOptionValue(value);
       const source = rows.find((t) => t.id === id);
       if (!source) return;
 
@@ -288,9 +326,10 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
       if (source.localType === "Transfer" && (!categoryId || categoryId === TRANSFER_CATEGORY_ID)) return;
 
       const previous = source.suggestedCategoryId ?? null;
+      const previousSub = source.suggestedSubcategoryId ?? null;
       const propagate =
         !!categoryId &&
-        categoryId !== previous &&
+        (categoryId !== previous || subcategoryId !== previousSub) &&
         !!source.merchantKey &&
         !source.isDuplicate &&
         !source.reversal &&
@@ -303,13 +342,29 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           if (t.id === id) {
             // Escolha manual: a categoria deixa de ser uma sugestão do sistema
             return source.localType === "Transfer"
-              ? { ...t, localType: t.type as RowType, suggestedCategoryId: categoryId, suggestionSource: null }
-              : { ...t, suggestedCategoryId: categoryId || null, suggestionSource: null };
+              ? {
+                  ...t,
+                  localType: t.type as RowType,
+                  suggestedCategoryId: categoryId,
+                  suggestedSubcategoryId: subcategoryId,
+                  suggestionSource: null,
+                }
+              : {
+                  ...t,
+                  suggestedCategoryId: categoryId || null,
+                  suggestedSubcategoryId: categoryId ? subcategoryId : null,
+                  suggestionSource: null,
+                };
           }
 
-          if (propagate && followsCategory(t, source, previous)) {
+          if (propagate && followsCategory(t, source, previous, previousSub)) {
             propagated++;
-            return { ...t, suggestedCategoryId: categoryId, suggestionSource: null };
+            return {
+              ...t,
+              suggestedCategoryId: categoryId,
+              suggestedSubcategoryId: subcategoryId,
+              suggestionSource: null,
+            };
           }
 
           return t;
@@ -334,7 +389,13 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           if (t.id !== id) return t;
           const newType: RowType =
             t.localType === "Transfer" ? (t.type as RowType) : "Transfer";
-          return { ...t, localType: newType, suggestedCategoryId: null, suggestionSource: null };
+          return {
+            ...t,
+            localType: newType,
+            suggestedCategoryId: null,
+            suggestedSubcategoryId: null,
+            suggestionSource: null,
+          };
         }),
       );
     }
@@ -358,6 +419,13 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         if (categoryKind === "Expense") return c.type === TransactionType.Expense;
         return c.type !== TransactionType.Transfer;
       });
+
+      // Valor do combobox: "categoria|subcategoria" quando a subcategoria ainda existe (ativa) na categoria
+      const currentCategory = filteredCategories.find((c) => c.id === t.suggestedCategoryId);
+      const currentSubcategoryId =
+        currentCategory && activeSubcategories(currentCategory).some((s) => s.id === t.suggestedSubcategoryId)
+          ? t.suggestedSubcategoryId
+          : null;
 
       return (
         <div
@@ -598,7 +666,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           <div className="min-w-0">
             <Select
               size="xs"
-              value={markedAsTransfer ? TRANSFER_CATEGORY_ID : (t.suggestedCategoryId ?? "")}
+              value={
+                markedAsTransfer
+                  ? TRANSFER_CATEGORY_ID
+                  : optionValue(t.suggestedCategoryId ?? "", currentSubcategoryId)
+              }
               disabled={t.isDuplicate && !t.isSelected}
               aria-label={translate("preview.row.categoryOf", { description: t.description })}
               onChange={(v) => changeCategory(t.id, v)}
@@ -607,7 +679,16 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 markedAsTransfer
                   ? { value: TRANSFER_CATEGORY_ID, label: translate("preview.row.transfer") }
                   : { value: "", label: translate("preview.noCategory") },
-                ...filteredCategories.map((c) => ({ value: c.id, label: c.name })),
+                // Cada categoria seguida das suas subcategorias (recuadas); só a categoria também é uma escolha válida
+                ...filteredCategories.flatMap((c) => [
+                  { value: c.id, label: c.name },
+                  ...activeSubcategories(c).map((s) => ({
+                    value: optionValue(c.id, s.id),
+                    label: s.name,
+                    indent: true,
+                    triggerLabel: `${c.name} › ${s.name}`,
+                  })),
+                ]),
                 ...(filteredCategories.length === 0
                   ? [{
                       value: "__empty",

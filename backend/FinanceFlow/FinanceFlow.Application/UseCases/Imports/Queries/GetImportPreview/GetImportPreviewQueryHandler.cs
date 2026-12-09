@@ -68,7 +68,8 @@ public class GetImportPreviewQueryHandler(
                 IsSelfTransfer: !t.IsDuplicate
                     && !transferMatches.ContainsKey(t.Id)
                     && !reversals.ContainsKey(t.Id)
-                    && ownName.IsSelfTransfer(t.Description)))
+                    && ownName.IsSelfTransfer(t.Description),
+                SuggestedSubcategoryId: t.SuggestedCategoryId.HasValue ? t.SuggestedSubcategoryId : null))
             .ToList();
 
         return new BankImportPreviewDto(

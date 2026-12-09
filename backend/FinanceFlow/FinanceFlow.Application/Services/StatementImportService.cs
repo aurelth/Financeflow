@@ -91,7 +91,8 @@ public class StatementImportService(
             var type = TypeOf(t);
 
             // Categorização: regra aprendida do usuário > palavras-chave
-            var (suggestedCategoryId, suggestionSource) = Suggest(t.Description, type, learnedRules, categoryList);
+            var (suggestedCategoryId, suggestedSubcategoryId, suggestionSource) =
+                Suggest(t.Description, type, learnedRules, categoryList);
 
             bankImport.Transactions.Add(new BankImportTransaction
             {
@@ -102,6 +103,7 @@ public class StatementImportService(
                 Type = type,
                 Hash = hash,
                 SuggestedCategoryId = suggestedCategoryId,
+                SuggestedSubcategoryId = suggestedSubcategoryId,
                 SuggestionSource = suggestionSource,
                 IsDuplicate = false,
                 IsSelected = true,
@@ -143,9 +145,10 @@ public class StatementImportService(
 
     /// <summary>
     /// Regras do usuário que valem para este arquivo: só entram as que apontam para uma categoria
-    /// ainda visível para ele (não excluída, arquivada ou de meta) e do mesmo tipo da regra.
+    /// ainda visível para ele (não excluída, arquivada ou de meta) e do mesmo tipo da regra. A subcategoria
+    /// da regra só acompanha quando ainda existe, está ativa e é dessa categoria; senão vale só a categoria.
     /// </summary>
-    private async Task<Dictionary<(TransactionType Type, string Key), Guid>> LoadLearnedRulesAsync(
+    private async Task<Dictionary<(TransactionType Type, string Key), (Guid CategoryId, Guid? SubcategoryId)>> LoadLearnedRulesAsync(
         Guid userId,
         OFXParseResult parseResult,
         CancellationToken cancellationToken)
@@ -156,7 +159,7 @@ public class StatementImportService(
             .Distinct()
             .ToList();
 
-        var result = new Dictionary<(TransactionType, string), Guid>();
+        var result = new Dictionary<(TransactionType, string), (Guid, Guid?)>();
         if (keys.Count == 0)
             return result;
 
@@ -165,29 +168,37 @@ public class StatementImportService(
             return result;
 
         var visible = (await categoryRepository.GetAllByUserAsync(userId, cancellationToken))
-            .ToDictionary(c => c.Id, c => c.Type);
+            .ToDictionary(c => c.Id);
 
         foreach (var rule in rules)
         {
-            if (visible.TryGetValue(rule.CategoryId, out var categoryType) && categoryType == rule.Type)
-                result[(rule.Type, rule.Key)] = rule.CategoryId;
+            if (!visible.TryGetValue(rule.CategoryId, out var category) || category.Type != rule.Type)
+                continue;
+
+            var subcategoryId = rule.SubcategoryId is { } sub
+                && category.Subcategories.Any(s => s.Id == sub && s.IsActive && s.DeletedAt == null)
+                    ? sub
+                    : (Guid?)null;
+
+            result[(rule.Type, rule.Key)] = (rule.CategoryId, subcategoryId);
         }
 
         return result;
     }
 
-    private static (Guid? CategoryId, CategorySuggestionSource? Source) Suggest(
+    private static (Guid? CategoryId, Guid? SubcategoryId, CategorySuggestionSource? Source) Suggest(
         string description,
         TransactionType type,
-        Dictionary<(TransactionType Type, string Key), Guid> learnedRules,
+        Dictionary<(TransactionType Type, string Key), (Guid CategoryId, Guid? SubcategoryId)> learnedRules,
         List<Category> defaultCategories)
     {
         var key = DescriptionNormalizer.ToKey(description);
         if (key.Length > 0 && learnedRules.TryGetValue((type, key), out var learned))
-            return (learned, CategorySuggestionSource.Rule);
+            return (learned.CategoryId, learned.SubcategoryId, CategorySuggestionSource.Rule);
 
+        // As palavras-chave só apontam para categorias padrão, que não têm subcategorias
         var byKeyword = CategoryKeywords.Suggest(description, type, defaultCategories);
-        return byKeyword is { } id ? (id, CategorySuggestionSource.Keyword) : (null, null);
+        return byKeyword is { } id ? (id, null, CategorySuggestionSource.Keyword) : (null, null, null);
     }
 
     // O parser devolve a data mínima quando o período não vem no arquivo

@@ -630,6 +630,107 @@ public class UploadOFXCommandHandlerTests
         row.SuggestionSource.Should().Be(CategorySuggestionSource.Keyword);
     }
 
+    private static Category UserCat(string name, params Subcategory[] subcategories)
+    {
+        var category = new Category { Id = Guid.NewGuid(), Name = name, Type = TransactionType.Expense, UserId = Guid.NewGuid() };
+        foreach (var sub in subcategories)
+        {
+            sub.CategoryId = category.Id;
+            category.Subcategories.Add(sub);
+        }
+        return category;
+    }
+
+    private async Task<BankImportTransaction> UploadWithRuleAsync(Category casa, Guid? subcategoryId)
+    {
+        var userId = Guid.NewGuid();
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([]);
+        _categoryRepository
+            .Setup(r => r.GetAllByUserAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([casa]);
+        _categoryRuleRepository
+            .Setup(r => r.GetByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([CategoryRule.Create(userId, TransactionType.Expense, "imobiliaria sol", casa.Id, subcategoryId: subcategoryId)]);
+
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -900m, "PIX ENVIADO - IMOBILIARIA SOL", "DEBIT"));
+
+        return import.Transactions.Should().ContainSingle().Subject;
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirASubcategoriaAprendida_JuntoComACategoria()
+    {
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var casa = UserCat("Casa", new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" }, condominio);
+
+        var row = await UploadWithRuleAsync(casa, condominio.Id);
+
+        row.SuggestedCategoryId.Should().Be(casa.Id);
+        row.SuggestedSubcategoryId.Should().Be(condominio.Id);
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirSoACategoria_QuandoARegraNaoTemSubcategoria()
+    {
+        var casa = UserCat("Casa", new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" });
+
+        var row = await UploadWithRuleAsync(casa, null);
+
+        row.SuggestedCategoryId.Should().Be(casa.Id);
+        row.SuggestedSubcategoryId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirSoACategoria_QuandoASubcategoriaAprendidaFoiApagada()
+    {
+        var apagada = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio", DeletedAt = DateTime.UtcNow };
+        var casa = UserCat("Casa", apagada);
+
+        var row = await UploadWithRuleAsync(casa, apagada.Id);
+
+        row.SuggestedCategoryId.Should().Be(casa.Id);
+        row.SuggestedSubcategoryId.Should().BeNull();
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirSoACategoria_QuandoASubcategoriaAprendidaFoiInativada()
+    {
+        var inativa = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio", IsActive = false };
+        var casa = UserCat("Casa", inativa);
+
+        var row = await UploadWithRuleAsync(casa, inativa.Id);
+
+        row.SuggestedCategoryId.Should().Be(casa.Id);
+        row.SuggestedSubcategoryId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Handle_DeveSugerirSoACategoria_QuandoASubcategoriaAprendidaNaoPertenceMaisACategoria()
+    {
+        var casa = UserCat("Casa", new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" });
+
+        var row = await UploadWithRuleAsync(casa, Guid.NewGuid());
+
+        row.SuggestedCategoryId.Should().Be(casa.Id);
+        row.SuggestedSubcategoryId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveSugerirSubcategoria_QuandoASugestaoVemDePalavraChave()
+    {
+        var userId = Guid.NewGuid();
+        var alimentacao = Cat("Alimentação");
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([alimentacao]);
+
+        var import = await UploadAsync(userId, Line(DateTime.UtcNow, -80m, "SUPERMERCADO BOM", "DEBIT"));
+
+        var row = import.Transactions.Should().ContainSingle().Subject;
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Keyword);
+        row.SuggestedSubcategoryId.Should().BeNull();
+    }
+
     [Fact]
     public async Task Handle_NaoDeveAplicarRegraDeDespesa_NumaReceita()
     {

@@ -33,6 +33,9 @@ export interface CategoryRule {
   categoryName: string
   categoryIcon: string
   categoryColor: string
+  // Subcategoria lembrada junto com a categoria (ausente quando a regra é só da categoria)
+  subcategoryId?:   string | null
+  subcategoryName?: string | null
   // Quantas vezes o usuário confirmou esta mesma categoria
   hitCount:     number
   lastUsedAt:   string

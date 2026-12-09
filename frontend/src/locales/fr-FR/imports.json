@@ -129,7 +129,7 @@
       "categoryOf": "Catégorie de {{description}}",
       "createExpense": "Créez des catégories de dépense",
       "createIncome": "Créez des catégories de revenu",
-      "invalidCategory": "La catégorie de cette ligne est invalide. Choisissez-en une autre.",
+      "invalidCategory": "La catégorie ou la sous-catégorie de cette ligne est invalide. Choisissez-en une autre.",
       "chooseCategory": "Choisissez une catégorie ou désélectionnez cette ligne."
     },
     "reason": {

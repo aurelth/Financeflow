@@ -276,6 +276,9 @@ namespace FinanceFlow.Infrastructure.Migrations
                     b.Property<Guid?>("SuggestedCategoryId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SuggestedSubcategoryId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SuggestionSource")
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
@@ -304,6 +307,8 @@ namespace FinanceFlow.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SuggestedCategoryId");
+
+                    b.HasIndex("SuggestedSubcategoryId");
 
                     b.HasIndex("TransactionId");
 
@@ -439,6 +444,9 @@ namespace FinanceFlow.Infrastructure.Migrations
                     b.Property<DateTime>("LastUsedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("SubcategoryId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -453,6 +461,8 @@ namespace FinanceFlow.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("SubcategoryId");
 
                     b.HasIndex("UserId", "Type", "Key")
                         .IsUnique();
@@ -1134,6 +1144,11 @@ namespace FinanceFlow.Infrastructure.Migrations
                         .HasForeignKey("SuggestedCategoryId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("FinanceFlow.Domain.Entities.Subcategory", "SuggestedSubcategory")
+                        .WithMany()
+                        .HasForeignKey("SuggestedSubcategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("FinanceFlow.Domain.Entities.Transaction", "Transaction")
                         .WithMany()
                         .HasForeignKey("TransactionId")
@@ -1142,6 +1157,8 @@ namespace FinanceFlow.Infrastructure.Migrations
                     b.Navigation("BankImport");
 
                     b.Navigation("SuggestedCategory");
+
+                    b.Navigation("SuggestedSubcategory");
 
                     b.Navigation("Transaction");
                 });
@@ -1183,7 +1200,14 @@ namespace FinanceFlow.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("FinanceFlow.Domain.Entities.Subcategory", "Subcategory")
+                        .WithMany()
+                        .HasForeignKey("SubcategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Category");
+
+                    b.Navigation("Subcategory");
                 });
 
             modelBuilder.Entity("FinanceFlow.Domain.Entities.Goal", b =>

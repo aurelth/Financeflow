@@ -13,6 +13,10 @@ export interface SelectOption {
   disabled?: boolean
   /** Título de grupo exibido acima da primeira opção do grupo. */
   group?:    string
+  /** Opção filha de outra (ex.: subcategoria): aparece recuada, com um canto indicando o vínculo. */
+  indent?:   boolean
+  /** Texto do gatilho quando esta opção está escolhida (ex.: "Casa › Condomínio"). Sem ele, usa `label`. */
+  triggerLabel?: string
 }
 
 interface SelectProps {
@@ -160,7 +164,9 @@ export default function Select({
         >
           <span className="flex min-w-0 items-center gap-2">
             {selected?.icon && <span className="flex flex-shrink-0 items-center">{selected.icon}</span>}
-            <span className="truncate">{selected ? selected.label : (placeholder ?? '')}</span>
+            <span className="truncate" title={selected ? (selected.triggerLabel ?? selected.label) : undefined}>
+              {selected ? (selected.triggerLabel ?? selected.label) : (placeholder ?? '')}
+            </span>
           </span>
           <ChevronDown
             size={16}
@@ -233,7 +239,7 @@ export default function Select({
                 className="flex items-center justify-between gap-3 text-sm"
                 style={{
                   minHeight:    '40px',
-                  padding:      '8px 12px',
+                  padding:      option.indent ? '8px 12px 8px 30px' : '8px 12px',
                   borderRadius: '10px',
                   cursor:       option.disabled ? 'not-allowed' : 'pointer',
                   opacity:      option.disabled ? 0.45 : 1,
@@ -248,6 +254,23 @@ export default function Select({
                 }}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
+                  {option.indent && (
+                    <span
+                      aria-hidden
+                      data-testid="select-option-indent"
+                      style={{
+                        flexShrink:   0,
+                        width:        '10px',
+                        height:       '10px',
+                        marginTop:    '-6px',
+                        marginLeft:   '-14px',
+                        borderLeft:   '1.5px solid var(--ff-text-muted)',
+                        borderBottom: '1.5px solid var(--ff-text-muted)',
+                        borderRadius: '0 0 0 4px',
+                        opacity:      0.6,
+                      }}
+                    />
+                  )}
                   {option.icon && <span className="flex flex-shrink-0 items-center">{option.icon}</span>}
                   <span className="truncate">{option.label}</span>
                 </span>

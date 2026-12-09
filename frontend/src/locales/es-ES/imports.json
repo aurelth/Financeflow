@@ -129,7 +129,7 @@
       "categoryOf": "Categoría de {{description}}",
       "createExpense": "Crea categorías de gasto",
       "createIncome": "Crea categorías de ingreso",
-      "invalidCategory": "La categoría de esta fila no es válida. Elige otra.",
+      "invalidCategory": "La categoría o la subcategoría de esta fila no es válida. Elige otra.",
       "chooseCategory": "Elige una categoría o desmarca esta fila."
     },
     "reason": {

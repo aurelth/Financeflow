@@ -20,6 +20,10 @@ public class BankImportTransaction : BaseEntity
     public Category? SuggestedCategory { get; set; }
     public CategorySuggestionSource? SuggestionSource { get; set; }
 
+    /// <summary>Subcategoria sugerida (só vem de uma regra aprendida) ou a que o usuário confirmou.</summary>
+    public Guid? SuggestedSubcategoryId { get; set; }
+    public Subcategory? SuggestedSubcategory { get; set; }
+
     // Status da transação no preview
     public bool IsDuplicate { get; set; } = false;
     public bool IsSelected { get; set; } = true;  // selecionada para importar

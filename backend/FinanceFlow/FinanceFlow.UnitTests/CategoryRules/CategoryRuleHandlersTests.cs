@@ -36,6 +36,46 @@ public class CategoryRuleHandlersTests
     }
 
     [Fact]
+    public async Task Listar_DeveMostrarASubcategoriaLembrada()
+    {
+        var category = new Category { Id = Guid.NewGuid(), Name = "Casa", Icon = "🏠", Color = "#00bfa5", Type = TransactionType.Expense };
+        var subcategory = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio", CategoryId = category.Id };
+        var rule = CategoryRule.Create(_userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: subcategory.Id);
+        rule.Category = category;
+        rule.Subcategory = subcategory;
+
+        _repository
+            .Setup(r => r.GetAllByUserAsync(_userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([rule]);
+
+        var result = await new GetCategoryRulesQueryHandler(_repository.Object)
+            .Handle(new GetCategoryRulesQuery(_userId), default);
+
+        var dto = result.Should().ContainSingle().Subject;
+        dto.SubcategoryId.Should().Be(subcategory.Id);
+        dto.SubcategoryName.Should().Be("Condomínio");
+    }
+
+    [Fact]
+    public async Task Listar_NaoDeveTerSubcategoria_QuandoARegraESoDaCategoria()
+    {
+        var category = new Category { Id = Guid.NewGuid(), Name = "Casa", Type = TransactionType.Expense };
+        var rule = CategoryRule.Create(_userId, TransactionType.Expense, "imobiliaria sol", category.Id);
+        rule.Category = category;
+
+        _repository
+            .Setup(r => r.GetAllByUserAsync(_userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([rule]);
+
+        var result = await new GetCategoryRulesQueryHandler(_repository.Object)
+            .Handle(new GetCategoryRulesQuery(_userId), default);
+
+        var dto = result.Should().ContainSingle().Subject;
+        dto.SubcategoryId.Should().BeNull();
+        dto.SubcategoryName.Should().BeNull();
+    }
+
+    [Fact]
     public async Task Excluir_DeveRemoverARegraEGravar()
     {
         var rule = CategoryRule.Create(_userId, TransactionType.Expense, "uber trip", Guid.NewGuid());
