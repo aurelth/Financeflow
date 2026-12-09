@@ -58,19 +58,11 @@ public class ChangeImportAccountCommandHandler(
 
         await bankImportRepository.UpdateAsync(bankImport, cancellationToken);
 
-        return new BankImportDto(
-            Id: bankImport.Id,
-            FileName: bankImport.FileName,
-            Status: bankImport.Status,
-            TotalRecords: bankImport.TotalRecords,
-            Imported: bankImport.Imported,
-            Duplicates: bankImport.Duplicates,
-            Errors: bankImport.Errors,
-            ErrorMessage: bankImport.ErrorMessage,
-            CreatedAt: bankImport.CreatedAt,
-            AccountId: account.Id,
-            AccountName: account.Name,
-            AccountResolution: AccountResolutions.Provided);
+        return bankImport.ToDto(AccountResolutions.Provided) with
+        {
+            AccountId = account.Id,
+            AccountName = account.Name,
+        };
     }
 
     // Mesma regra do upload: o arquivo não pode ir para uma conta diferente da que já o reconhece,

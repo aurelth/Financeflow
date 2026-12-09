@@ -15,17 +15,6 @@ public class GetImportsQueryHandler(
         var imports = await bankImportRepository.GetAllByUserAsync(
             request.UserId, cancellationToken);
 
-        return imports.Select(b => new BankImportDto(
-            Id: b.Id,
-            FileName: b.FileName,
-            Status: b.Status,
-            TotalRecords: b.TotalRecords,
-            Imported: b.Imported,
-            Duplicates: b.Duplicates,
-            Errors: b.Errors,
-            ErrorMessage: b.ErrorMessage,
-            CreatedAt: b.CreatedAt,
-            AccountId: b.AccountId,
-            AccountName: b.Account?.Name));
+        return imports.Select(b => b.ToDto());
     }
 }

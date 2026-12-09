@@ -1,4 +1,5 @@
 using FinanceFlow.Domain.Entities;
+using FinanceFlow.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -14,6 +15,9 @@ public class BankImportConfiguration : IEntityTypeConfiguration<BankImport>
         builder.Property(b => b.FileName)
                .IsRequired()
                .HasMaxLength(255);
+
+        builder.Property(b => b.BankName).HasMaxLength(BankNames.MaxLength);
+        builder.Property(b => b.CustomName).HasMaxLength(BankImport.MaxCustomNameLength);
 
         builder.Property(b => b.Status)
                .IsRequired()

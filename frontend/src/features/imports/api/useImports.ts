@@ -15,6 +15,25 @@ function getAuthHeaders() {
   return { Authorization: `Bearer ${token}` }
 }
 
+// Importação que o Worker ainda está processando (o status chega como texto ou como número)
+const IN_PROGRESS_STATUSES = new Set(['Pending', 'Processing', '1', '2'])
+
+export const IMPORTS_POLL_MS = 3_000
+// Importação "em andamento" há mais que isso não vai mais mudar sozinha: a lista para de insistir
+const IMPORTS_POLL_WINDOW_MS = 10 * 60_000
+
+/**
+ * Enquanto houver importação sendo processada, a lista se atualiza sozinha. Sem isso o usuário precisaria
+ * clicar em "Atualizar" para ver o "Pendente" virar "Concluído".
+ */
+export function importsRefetchInterval(data: BankImportDto[] | undefined, now = Date.now()): number | false {
+  const active = data?.some(item =>
+    IN_PROGRESS_STATUSES.has(String(item.status)) &&
+    now - new Date(`${item.createdAt}Z`).getTime() < IMPORTS_POLL_WINDOW_MS)
+
+  return active ? IMPORTS_POLL_MS : false
+}
+
 // GET /api/imports
 export function useImports() {
   return useQuery<BankImportDto[]>({
@@ -24,6 +43,31 @@ export function useImports() {
         headers: getAuthHeaders(),
       })
       return data
+    },
+    refetchInterval: query => importsRefetchInterval(query.state.data),
+  })
+}
+
+export interface RenameImportVariables {
+  id: string
+  // Em branco volta ao nome padrão (banco + período do extrato)
+  name: string
+}
+
+// PUT /api/imports/{id}/name
+export function useRenameImport() {
+  const queryClient = useQueryClient()
+  return useMutation<BankImportDto, Error, RenameImportVariables>({
+    mutationFn: async ({ id, name }) => {
+      const { data } = await axios.put(
+        `${API_URL}/api/imports/${id}/name`,
+        { name },
+        { headers: getAuthHeaders() }
+      )
+      return data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['imports'] })
     },
   })
 }

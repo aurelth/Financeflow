@@ -4,7 +4,8 @@
     "subtitle": "Importe extratos bancários em OFX ou CSV",
     "refresh": "Atualizar",
     "newFile": "Novo arquivo",
-    "formatLabel": "Formato do arquivo"
+    "formatLabel": "Formato do arquivo",
+    "refreshing": "Atualizando..."
   },
   "upload": {
     "drag": "Arraste o arquivo OFX aqui",
@@ -14,7 +15,8 @@
     "send": "Enviar",
     "selected": "arquivo selecionado",
     "clickToSelect": "ou clique para selecionar",
-    "sending": "Enviando..."
+    "sending": "Enviando...",
+    "clear": "Remover arquivo"
   },
   "history": {
     "title": "Histórico de importações",
@@ -22,7 +24,14 @@
     "transactions": "transações",
     "imported": "importadas",
     "duplicates": "duplicadas",
-    "errors": "erros"
+    "errors": "erros",
+    "defaultName": "Extrato",
+    "rename": "Renomear",
+    "renameLabel": "Nome da importação",
+    "renameHint": "Deixe em branco para voltar ao nome padrão.",
+    "saveName": "Salvar nome",
+    "cancelRename": "Cancelar nome",
+    "originalFile": "Arquivo: {{name}}"
   },
   "status": {
     "pending": "Pendente",
@@ -261,7 +270,9 @@
     "uploadError": "Erro ao enviar o arquivo. Verifique se é um OFX válido.",
     "deleted": "Importação excluída com sucesso.",
     "deletedWithTransactions": "Importação e lançamentos excluídos. Você já pode importar o arquivo de novo.",
-    "deleteError": "Erro ao excluir a importação."
+    "deleteError": "Erro ao excluir a importação.",
+    "renamed": "Nome atualizado.",
+    "renameError": "Não foi possível renomear a importação. Tente novamente."
   },
   "period": {
     "group": "Período da importação",

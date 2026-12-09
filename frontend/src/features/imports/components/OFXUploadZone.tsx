@@ -1,23 +1,17 @@
 import { useState } from 'react'
 import { Upload, FileText, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import AccountSelect from '@/features/accounts/components/AccountSelect'
-import { useAccounts } from '@/features/accounts/api/useAccounts'
 
 interface Props {
-  onFileSelect: (file: File, accountId?: string) => void
+  // A conta é escolhida na própria página (vale para OFX, CSV e texto colado)
+  onFileSelect: (file: File) => void
   isLoading: boolean
   // Arquivo que já chega escolhido (ex.: texto colado na aba "Colar texto")
   initialFile?: File
 }
 
 export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: Props) {
-  const { t } = useTranslation('accounts')
   const { t: tImports } = useTranslation('imports')
-  // '' = reconhecer automaticamente (OFX → conta já aprendida → conta principal)
-  const [accountId, setAccountId]   = useState('')
-  const { data: accounts = [] }     = useAccounts()
-  const showAccountQuestion         = accounts.length > 1
   const [dragging, setDragging]     = useState(false)
   const [selectedFile, setSelectedFile] = useState<File | null>(initialFile ?? null)
   const [error, setError]           = useState<string | null>(null)
@@ -45,7 +39,7 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
   }
 
   function handleUpload() {
-    if (selectedFile) onFileSelect(selectedFile, accountId || undefined)
+    if (selectedFile) onFileSelect(selectedFile)
   }
 
   function handleClear() {
@@ -97,22 +91,6 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
         <p className="text-xs px-1" style={{ color: 'var(--ff-expense)' }}>{error}</p>
       )}
 
-      {/* Qual conta? — só aparece quando há mais de uma conta */}
-      {selectedFile && !error && showAccountQuestion && (
-        <div className="space-y-1.5">
-          <label htmlFor="ofx-account" className="text-xs font-medium" style={{ color: 'var(--ff-text-secondary)' }}>
-            {t('import.question')}
-          </label>
-          <AccountSelect
-            id="ofx-account"
-            value={accountId}
-            onChange={setAccountId}
-            emptyOption="auto"
-          />
-          <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>{t('import.hint')}</p>
-        </div>
-      )}
-
       {/* Arquivo selecionado */}
       {selectedFile && !error && (
         <div
@@ -132,7 +110,10 @@ export default function OFXUploadZone({ onFileSelect, isLoading, initialFile }: 
           </div>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handleClear}
+              aria-label={tImports('upload.clear')}
+              title={tImports('upload.clear')}
               className="p-1.5 rounded-lg transition-colors"
               style={{ color: 'var(--ff-text-muted)' }}
               onMouseEnter={e => (e.currentTarget.style.color = 'var(--ff-text-primary)')}
