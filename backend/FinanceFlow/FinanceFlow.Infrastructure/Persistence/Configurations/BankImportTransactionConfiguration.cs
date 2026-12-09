@@ -56,6 +56,12 @@ public class BankImportTransactionConfiguration : IEntityTypeConfiguration<BankI
                .HasForeignKey(t => t.SuggestedCategoryId)
                .OnDelete(DeleteBehavior.SetNull);
 
+        builder.HasOne(t => t.SuggestedSubcategory)
+               .WithMany()
+               .HasForeignKey(t => t.SuggestedSubcategoryId)
+               .OnDelete(DeleteBehavior.SetNull)
+               .IsRequired(false);
+
         builder.HasOne(t => t.Transaction)
                .WithMany()
                .HasForeignKey(t => t.TransactionId)

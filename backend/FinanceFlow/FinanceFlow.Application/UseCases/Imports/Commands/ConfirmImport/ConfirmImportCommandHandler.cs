@@ -25,6 +25,7 @@ public class ConfirmImportCommandHandler(
         BankImportTransaction Row,
         TransactionType Type,
         Guid CategoryId,
+        Guid? SubcategoryId,
         TransferDirection? Direction,
         Transaction? LinkWith,
         Guid? RejectedCandidateId);
@@ -54,7 +55,7 @@ public class ConfirmImportCommandHandler(
         // 1) Valida tudo antes de gravar qualquer coisa: linha sem categoria nunca some em silêncio
         var plan = new List<PlannedRow>();
         var rowErrors = new Dictionary<string, string[]>();
-        var categoryIsValid = new Dictionary<Guid, bool>();
+        var categoriesById = new Dictionary<Guid, Category?>();
 
         foreach (var importTransaction in bankImport.Transactions)
         {
@@ -79,6 +80,7 @@ public class ConfirmImportCommandHandler(
                     importTransaction,
                     TransactionType.Transfer,
                     WellKnownIds.TransferCategoryId,
+                    null,
                     linkDecision.Direction,
                     linkDecision.Candidate,
                     null));
@@ -103,19 +105,39 @@ public class ConfirmImportCommandHandler(
                 categoryId = WellKnownIds.TransferCategoryId;
             }
 
+            // A subcategoria é opcional e só vale em lançamento comum: transferência não a tem
+            Guid? subcategoryId = null;
+
             if (categoryId != WellKnownIds.TransferCategoryId)
             {
-                if (!categoryIsValid.TryGetValue(categoryId, out var valid))
+                if (!categoriesById.TryGetValue(categoryId, out var category))
                 {
-                    valid = await categoryRepository.GetByIdAsync(
-                        categoryId, request.UserId, cancellationToken) is not null;
-                    categoryIsValid[categoryId] = valid;
+                    category = await categoryRepository.GetByIdAsync(
+                        categoryId, request.UserId, cancellationToken);
+                    categoriesById[categoryId] = category;
                 }
 
-                if (!valid)
+                if (category is null)
                 {
                     rowErrors[importTransaction.Id.ToString()] = [ImportRowErrors.InvalidCategory];
                     continue;
+                }
+
+                if (selection.SubcategoryId is { } requested
+                    && requested != Guid.Empty
+                    && transactionType != TransactionType.Transfer)
+                {
+                    // O repositório devolve também as subcategorias apagadas: só vale a viva, ativa e desta categoria
+                    var belongs = category.Subcategories
+                        .Any(s => s.Id == requested && s.IsActive && s.DeletedAt == null);
+
+                    if (!belongs)
+                    {
+                        rowErrors[importTransaction.Id.ToString()] = [ImportRowErrors.InvalidSubcategory];
+                        continue;
+                    }
+
+                    subcategoryId = requested;
                 }
             }
 
@@ -135,19 +157,20 @@ public class ConfirmImportCommandHandler(
             // "Não é transferência" dito explicitamente: lembra o par para não sugerir de novo
             var rejected = linkDecision.RejectedCandidateId;
 
-            plan.Add(new PlannedRow(importTransaction, transactionType, categoryId, direction, null, rejected));
+            plan.Add(new PlannedRow(
+                importTransaction, transactionType, categoryId, subcategoryId, direction, null, rejected));
         }
 
         if (rowErrors.Count > 0)
             throw new ValidationException(
-                $"{rowErrors.Count} lançamento(s) sem categoria válida. Escolha a categoria ou desmarque a linha para confirmar.",
+                $"{rowErrors.Count} lançamento(s) sem categoria ou subcategoria válida. Escolha a categoria ou desmarque a linha para confirmar.",
                 rowErrors);
 
         // 2) Grava
         var imported = 0;
         var errors = 0;
         var touchedDates = new List<DateTime>();
-        var confirmed = new List<(TransactionType Type, string Description, Guid CategoryId)>();
+        var confirmed = new List<(TransactionType Type, string Description, Guid CategoryId, Guid? SubcategoryId)>();
 
         foreach (var item in plan)
         {
@@ -155,10 +178,13 @@ public class ConfirmImportCommandHandler(
             {
                 var importTransaction = item.Row;
 
-                // A categoria final é a do usuário: só continua "aprendida" se ele manteve a sugestão
-                if (importTransaction.SuggestedCategoryId != item.CategoryId)
+                // A escolha final é a do usuário: só continua "aprendida" se ele manteve a sugestão inteira
+                // (categoria e subcategoria)
+                if (importTransaction.SuggestedCategoryId != item.CategoryId
+                    || importTransaction.SuggestedSubcategoryId != item.SubcategoryId)
                     importTransaction.SuggestionSource = null;
                 importTransaction.SuggestedCategoryId = item.CategoryId;
+                importTransaction.SuggestedSubcategoryId = item.SubcategoryId;
 
                 var transaction = new Transaction
                 {
@@ -171,6 +197,7 @@ public class ConfirmImportCommandHandler(
                     Description = importTransaction.Description,
                     Status = TransactionStatus.Paid,
                     CategoryId = item.CategoryId,
+                    SubcategoryId = item.SubcategoryId,
                     ImportHash = importTransaction.Hash,
                     ExternalId = string.IsNullOrWhiteSpace(importTransaction.ExternalId)
                         ? null
@@ -202,7 +229,7 @@ public class ConfirmImportCommandHandler(
 
                 // Transferência tem categoria fixa: não há o que aprender
                 if (item.Type != TransactionType.Transfer && item.CategoryId != WellKnownIds.TransferCategoryId)
-                    confirmed.Add((item.Type, importTransaction.Description, item.CategoryId));
+                    confirmed.Add((item.Type, importTransaction.Description, item.CategoryId, item.SubcategoryId));
             }
             catch
             {
@@ -241,30 +268,33 @@ public class ConfirmImportCommandHandler(
     }
 
     /// <summary>
-    /// Guarda "descrição normalizada → categoria" para as próximas importações. Quando a mesma descrição
-    /// aparece mais de uma vez no lote vale a última escolha. É um bônus da confirmação: se falhar,
+    /// Guarda "descrição normalizada → categoria + subcategoria" para as próximas importações. Quando a mesma
+    /// descrição aparece mais de uma vez no lote vale a última escolha. É um bônus da confirmação: se falhar,
     /// os lançamentos já gravados continuam valendo e a importação não pode virar erro.
     /// </summary>
     private async Task LearnRulesAsync(
         Guid userId,
-        List<(TransactionType Type, string Description, Guid CategoryId)> confirmed,
+        List<(TransactionType Type, string Description, Guid CategoryId, Guid? SubcategoryId)> confirmed,
         CancellationToken cancellationToken)
     {
         try
         {
-            var learned = new Dictionary<(TransactionType Type, string Key), (Guid CategoryId, int Times)>();
+            var learned = new Dictionary<(TransactionType Type, string Key), (Guid CategoryId, Guid? SubcategoryId, int Times)>();
 
-            foreach (var (type, description, categoryId) in confirmed)
+            foreach (var (type, description, categoryId, subcategoryId) in confirmed)
             {
                 var key = DescriptionNormalizer.ToKey(description);
                 if (key.Length == 0)
                     continue;
 
+                // A escolha é o par categoria + subcategoria: mudar qualquer um dos dois recomeça a contagem
                 var slot = (type, key);
-                var times = learned.TryGetValue(slot, out var previous) && previous.CategoryId == categoryId
-                    ? previous.Times + 1
-                    : 1;
-                learned[slot] = (categoryId, times);
+                var times = learned.TryGetValue(slot, out var previous)
+                    && previous.CategoryId == categoryId
+                    && previous.SubcategoryId == subcategoryId
+                        ? previous.Times + 1
+                        : 1;
+                learned[slot] = (categoryId, subcategoryId, times);
             }
 
             if (learned.Count == 0)
@@ -274,12 +304,12 @@ public class ConfirmImportCommandHandler(
                     userId, learned.Keys.Select(k => k.Key).Distinct().ToList(), cancellationToken))
                 .ToDictionary(r => (r.Type, r.Key));
 
-            foreach (var ((type, key), (categoryId, times)) in learned)
+            foreach (var ((type, key), (categoryId, subcategoryId, times)) in learned)
             {
                 if (existing.TryGetValue((type, key), out var rule))
-                    rule.Reinforce(categoryId, times);
+                    rule.Reinforce(categoryId, times, subcategoryId);
                 else
-                    categoryRuleRepository.Add(CategoryRule.Create(userId, type, key, categoryId, times));
+                    categoryRuleRepository.Add(CategoryRule.Create(userId, type, key, categoryId, times, subcategoryId));
             }
 
             await categoryRuleRepository.SaveChangesAsync(cancellationToken);

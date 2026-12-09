@@ -23,7 +23,10 @@ public class GetCategoryRulesQueryHandler(ICategoryRuleRepository categoryRuleRe
                 CategoryIcon: r.Category.Icon,
                 CategoryColor: r.Category.Color,
                 HitCount: r.HitCount,
-                LastUsedAt: r.LastUsedAt))
+                LastUsedAt: r.LastUsedAt,
+                // Subcategoria apagada some do Include (filtro de exclusão): a regra vale só com a categoria
+                SubcategoryId: r.Subcategory?.Id,
+                SubcategoryName: r.Subcategory?.Name))
             .ToList();
     }
 }

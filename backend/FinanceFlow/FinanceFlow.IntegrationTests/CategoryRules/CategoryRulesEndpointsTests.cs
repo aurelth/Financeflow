@@ -248,6 +248,166 @@ public class CategoryRulesEndpointsTests(FinanceFlowWebApplicationFactory factor
         rule.HitCount.Should().Be(1);
     }
 
+    // Subcategoria lembrada junto com a categoria
+
+    private static async Task<SubcategoryDto> CreateSubcategoryAsync(Session s, Guid categoryId, string name)
+    {
+        var response = await s.Client.PostAsJsonAsync(
+            $"/api/categories/{categoryId}/subcategories", new CreateSubcategoryRequestDto(name));
+
+        response.StatusCode.Should().Be(HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
+        return (await response.Content.ReadAsJsonAsync<SubcategoryDto>())!;
+    }
+
+    private static Task<HttpResponseMessage> ConfirmWithSubcategoryRawAsync(
+        Session s, BankImportPreviewDto preview, Guid categoryId, Guid? subcategoryId)
+    {
+        var items = preview.Transactions
+            .Select(t => new ConfirmImportItemDto(t.Id, true, categoryId, "Expense", SubcategoryId: subcategoryId))
+            .ToList();
+
+        return s.Client.PostAsJsonAsync(
+            $"/api/imports/{preview.ImportId}/confirm", new ConfirmImportRequestDto(items));
+    }
+
+    private static async Task ConfirmWithSubcategoryAsync(
+        Session s, BankImportPreviewDto preview, Guid categoryId, Guid? subcategoryId)
+    {
+        var response = await ConfirmWithSubcategoryRawAsync(s, preview, categoryId, subcategoryId);
+        response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task Confirmar_DeveGravarASubcategoria_EAprenderNaRegra_ESugeriNaProximaImportacao()
+    {
+        var s = await AuthenticateAsync("regras.subcategoria@teste.com");
+        var account = await CreateAccountAsync(s, "Conta Subcategoria");
+        var category = await CreateCategoryAsync(s, "Casa e condomínio");
+        var aluguel = await CreateSubcategoryAsync(s, category.Id, "Aluguel");
+        var condominio = await CreateSubcategoryAsync(s, category.Id, "Condomínio");
+
+        var first = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55511", "D1", new DateTime(2026, 2, 10), -900m, "PIX ENVIADO - IMOBILIARIA SOL 111"));
+        first.Transactions.Single().SuggestedSubcategoryId.Should().BeNull();
+
+        await ConfirmWithSubcategoryAsync(s, first, category.Id, condominio.Id);
+
+        // O lançamento criado já nasce com a subcategoria
+        var listed = await s.Client.GetAsync("/api/transactions?dateFrom=2026-01-01&dateTo=2026-12-31&pageSize=100");
+        listed.StatusCode.Should().Be(HttpStatusCode.OK);
+        var page = (await listed.Content.ReadAsJsonAsync<PagedResultDto<TransactionDto>>())!;
+        var created = page.Items.Should().ContainSingle(t => t.Description.StartsWith("PIX ENVIADO - IMOBILIARIA SOL")).Subject;
+        created.CategoryId.Should().Be(category.Id);
+        created.SubcategoryId.Should().Be(condominio.Id);
+
+        // A regra lembra a categoria E a subcategoria
+        var rule = (await ListRulesAsync(s)).Should().ContainSingle().Subject;
+        rule.CategoryId.Should().Be(category.Id);
+        rule.SubcategoryId.Should().Be(condominio.Id);
+        rule.SubcategoryName.Should().Be("Condomínio");
+        rule.HitCount.Should().Be(1);
+
+        // Próxima importação do mesmo recebedor: vem sugerido com categoria e subcategoria
+        var second = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55511", "D2", new DateTime(2026, 3, 10), -910m, "PIX ENVIADO - IMOBILIARIA SOL 222"));
+
+        var row = second.Transactions.Should().ContainSingle().Subject;
+        row.SuggestedCategoryId.Should().Be(category.Id);
+        row.SuggestedSubcategoryId.Should().Be(condominio.Id);
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
+
+        await ConfirmWithSubcategoryAsync(s, second, category.Id, condominio.Id);
+        (await ListRulesAsync(s)).Single().HitCount.Should().Be(2);
+
+        // Trocar só a subcategoria recomeça a contagem
+        var third = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55511", "D3", new DateTime(2026, 4, 10), -920m, "PIX ENVIADO - IMOBILIARIA SOL 333"));
+        await ConfirmWithSubcategoryAsync(s, third, category.Id, aluguel.Id);
+
+        var changed = (await ListRulesAsync(s)).Should().ContainSingle().Subject;
+        changed.SubcategoryId.Should().Be(aluguel.Id);
+        changed.HitCount.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task Confirmar_DeveEsquecerASubcategoriaDaRegra_QuandoOUsuarioEscolheSoACategoria()
+    {
+        var s = await AuthenticateAsync("regras.subcategoria.esquece@teste.com");
+        var account = await CreateAccountAsync(s, "Conta Esquece");
+        var category = await CreateCategoryAsync(s, "Casa esquecida");
+        var aluguel = await CreateSubcategoryAsync(s, category.Id, "Aluguel");
+
+        var first = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55512", "E1", new DateTime(2026, 2, 10), -900m, "PIX ENVIADO - IMOBILIARIA LUA 111"));
+        await ConfirmWithSubcategoryAsync(s, first, category.Id, aluguel.Id);
+
+        var second = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55512", "E2", new DateTime(2026, 3, 10), -900m, "PIX ENVIADO - IMOBILIARIA LUA 222"));
+        second.Transactions.Single().SuggestedSubcategoryId.Should().Be(aluguel.Id);
+        await ConfirmWithSubcategoryAsync(s, second, category.Id, null);
+
+        var rule = (await ListRulesAsync(s)).Should().ContainSingle().Subject;
+        rule.CategoryId.Should().Be(category.Id);
+        rule.SubcategoryId.Should().BeNull();
+        rule.SubcategoryName.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Confirmar_DeveRetornar422_QuandoASubcategoriaEDeOutraCategoria()
+    {
+        var s = await AuthenticateAsync("regras.subcategoria.invalida@teste.com");
+        var account = await CreateAccountAsync(s, "Conta Invalida");
+        var casa = await CreateCategoryAsync(s, "Casa inválida");
+        var carro = await CreateCategoryAsync(s, "Carro inválido");
+        var combustivel = await CreateSubcategoryAsync(s, carro.Id, "Combustível");
+
+        var preview = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55513", "F1", new DateTime(2026, 2, 10), -90m, "POSTO SOL 111"));
+
+        var response = await ConfirmWithSubcategoryRawAsync(s, preview, casa.Id, combustivel.Id);
+
+        response.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
+        var body = await response.Content.ReadAsStringAsync();
+        body.Should().Contain(preview.Transactions.Single().Id.ToString());
+        body.Should().Contain("InvalidSubcategory");
+
+        // Nada foi gravado: nem lançamento, nem regra
+        (await ListRulesAsync(s)).Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Importar_DeveSugerirSoACategoria_QuandoASubcategoriaDaRegraFoiApagada()
+    {
+        var s = await AuthenticateAsync("regras.subcategoria.apagada@teste.com");
+        var account = await CreateAccountAsync(s, "Conta Apagada");
+        var category = await CreateCategoryAsync(s, "Casa apagada");
+        var condominio = await CreateSubcategoryAsync(s, category.Id, "Condomínio");
+
+        var first = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55514", "G1", new DateTime(2026, 2, 10), -900m, "PIX ENVIADO - IMOBILIARIA MAR 111"));
+        await ConfirmWithSubcategoryAsync(s, first, category.Id, condominio.Id);
+
+        // Já tem lançamento: a subcategoria é apagada "por baixo" (soft delete), mas a regra continua apontando para ela
+        var delete = await s.Client.DeleteAsync($"/api/categories/{category.Id}/subcategories/{condominio.Id}");
+        delete.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        var rule = (await ListRulesAsync(s)).Should().ContainSingle().Subject;
+        rule.CategoryId.Should().Be(category.Id);
+        rule.SubcategoryId.Should().BeNull();
+        rule.SubcategoryName.Should().BeNull();
+
+        var second = await UploadAndProcessAsync(s, account.Id,
+            BuildOfx("55514", "G2", new DateTime(2026, 3, 10), -900m, "PIX ENVIADO - IMOBILIARIA MAR 222"));
+
+        var row = second.Transactions.Should().ContainSingle().Subject;
+        row.SuggestedCategoryId.Should().Be(category.Id);
+        row.SuggestedSubcategoryId.Should().BeNull();
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
+
+        // E confirmar só com a categoria segue funcionando
+        await ConfirmWithSubcategoryAsync(s, second, category.Id, null);
+    }
+
     // DELETE /api/categoryrules/{id}
 
     [Fact]

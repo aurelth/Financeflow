@@ -778,4 +778,310 @@ public class ConfirmImportCommandHandlerTests
         row.SuggestionSource.Should().BeNull();
         row.SuggestedCategoryId.Should().Be(category.Id);
     }
+
+    // ── Subcategoria na importação ───────────────────────────────────────────
+
+    private (BankImport Import, BankImportTransaction Row, Category Category) SubcategoryScenario(
+        Guid userId,
+        Guid importId,
+        string description,
+        params Subcategory[] subcategories)
+    {
+        var scenario = LearningScenario(userId, importId, description);
+        scenario.Category.UserId = userId;
+        scenario.Category.IsDefault = false;
+        foreach (var sub in subcategories)
+        {
+            sub.CategoryId = scenario.Category.Id;
+            scenario.Category.Subcategories.Add(sub);
+        }
+        return scenario;
+    }
+
+    private Task<BankImportDto> ConfirmWithSubcategoryAsync(
+        Guid userId, Guid importId, BankImportTransaction row, Guid categoryId, Guid? subcategoryId, string type = "Expense") =>
+        CreateHandler().Handle(new ConfirmImportCommand(importId, userId,
+            new ConfirmImportRequestDto([new ConfirmImportItemDto(
+                row.Id, true, categoryId, type, SubcategoryId: subcategoryId)])), default);
+
+    [Fact]
+    public async Task Handle_DeveGravarASubcategoria_QuandoPertenceACategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", condominio);
+
+        var result = await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        result.Imported.Should().Be(1);
+        _transactionRepository.Verify(r => r.AddAsync(
+            It.Is<Transaction>(t => t.CategoryId == category.Id && t.SubcategoryId == condominio.Id),
+            It.IsAny<CancellationToken>()), Times.Once);
+        row.SuggestedSubcategoryId.Should().Be(condominio.Id);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveGravarSubcategoria_QuandoSoACategoriaFoiEscolhida()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (_, row, category) = SubcategoryScenario(
+            userId, importId, "IMOBILIARIA SOL", new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" });
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, null);
+
+        _transactionRepository.Verify(r => r.AddAsync(
+            It.Is<Transaction>(t => t.CategoryId == category.Id && t.SubcategoryId == null),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveTratarSubcategoriaVaziaComoNenhuma()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL");
+
+        var result = await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, Guid.Empty);
+
+        result.Imported.Should().Be(1);
+        _transactionRepository.Verify(r => r.AddAsync(
+            It.Is<Transaction>(t => t.SubcategoryId == null), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveRecusarALinha_QuandoASubcategoriaEDeOutraCategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL");
+
+        var act = () => ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, Guid.NewGuid());
+
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors[row.Id.ToString()].Should().Contain(ImportRowErrors.InvalidSubcategory);
+        _transactionRepository.Verify(r => r.AddAsync(It.IsAny<Transaction>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_DeveRecusarALinha_QuandoASubcategoriaEstaInativa()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var inativa = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio", IsActive = false };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", inativa);
+
+        var act = () => ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, inativa.Id);
+
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors[row.Id.ToString()].Should().Contain(ImportRowErrors.InvalidSubcategory);
+    }
+
+    [Fact]
+    public async Task Handle_DeveRecusarALinha_QuandoASubcategoriaFoiApagada()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var apagada = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio", DeletedAt = DateTime.UtcNow };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", apagada);
+
+        var act = () => ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, apagada.Id);
+
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors[row.Id.ToString()].Should().Contain(ImportRowErrors.InvalidSubcategory);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveGravarNada_QuandoUmaLinhaTemSubcategoriaInvalida()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (bankImport, first, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL");
+        var second = new BankImportTransaction
+        {
+            Id = Guid.NewGuid(), Hash = "h2", Amount = 20m, Description = "PADARIA CENTRAL",
+            Type = TransactionType.Expense, Date = DateTime.UtcNow, IsSelected = true,
+        };
+        bankImport.Transactions = [first, second];
+
+        var act = () => CreateHandler().Handle(new ConfirmImportCommand(importId, userId,
+            new ConfirmImportRequestDto([
+                new ConfirmImportItemDto(first.Id, true, category.Id, "Expense"),
+                new ConfirmImportItemDto(second.Id, true, category.Id, "Expense", SubcategoryId: Guid.NewGuid()),
+            ])), default);
+
+        var ex = await act.Should().ThrowAsync<ValidationException>();
+        ex.Which.Errors.Keys.Should().ContainSingle().Which.Should().Be(second.Id.ToString());
+        _transactionRepository.Verify(r => r.AddAsync(It.IsAny<Transaction>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_DeveIgnorarSubcategoria_EmTransferencia()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (_, row, _) = SubcategoryScenario(userId, importId, "PIX ENVIADO");
+
+        var result = await ConfirmWithSubcategoryAsync(
+            userId, importId, row, Guid.Empty, Guid.NewGuid(), type: "Transfer");
+
+        result.Imported.Should().Be(1);
+        _transactionRepository.Verify(r => r.AddAsync(
+            It.Is<Transaction>(t => t.Type == TransactionType.Transfer && t.SubcategoryId == null),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveAprenderASubcategoria_AoConfirmar()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", condominio);
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        _categoryRuleRepository.Verify(r => r.Add(It.Is<CategoryRule>(c =>
+            c.Key == "imobiliaria sol" &&
+            c.CategoryId == category.Id &&
+            c.SubcategoryId == condominio.Id &&
+            c.HitCount == 1)), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveAprenderSoACategoria_QuandoNaoHaSubcategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var (_, row, category) = SubcategoryScenario(
+            userId, importId, "IMOBILIARIA SOL", new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" });
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, null);
+
+        _categoryRuleRepository.Verify(r => r.Add(It.Is<CategoryRule>(c =>
+            c.CategoryId == category.Id && c.SubcategoryId == null)), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveReforcarARegra_QuandoCategoriaESubcategoriaCoincidem()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", condominio);
+        var existing = CategoryRule.Create(
+            userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: condominio.Id);
+        existing.HitCount = 4;
+        _categoryRuleRepository
+            .Setup(r => r.GetTrackedByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([existing]);
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        existing.HitCount.Should().Be(5);
+        existing.SubcategoryId.Should().Be(condominio.Id);
+        _categoryRuleRepository.Verify(r => r.Add(It.IsAny<CategoryRule>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_DeveRecomecarARegra_QuandoSoASubcategoriaMuda()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", aluguel, condominio);
+        var existing = CategoryRule.Create(
+            userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: aluguel.Id);
+        existing.HitCount = 9;
+        _categoryRuleRepository
+            .Setup(r => r.GetTrackedByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([existing]);
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        existing.CategoryId.Should().Be(category.Id);
+        existing.SubcategoryId.Should().Be(condominio.Id);
+        existing.HitCount.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task Handle_DeveEsquecerASubcategoriaDaRegra_QuandoOUsuarioEscolheSoACategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", aluguel);
+        var existing = CategoryRule.Create(
+            userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: aluguel.Id);
+        _categoryRuleRepository
+            .Setup(r => r.GetTrackedByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([existing]);
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, null);
+
+        existing.SubcategoryId.Should().BeNull();
+        existing.HitCount.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task Handle_DeveValerAUltimaEscolha_QuandoAMesmaDescricaoTemSubcategoriasDiferentesNoLote()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (bankImport, first, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL 1", aluguel, condominio);
+        var second = new BankImportTransaction
+        {
+            Id = Guid.NewGuid(), Hash = "h2", Amount = 20m, Description = "IMOBILIARIA SOL 2",
+            Type = TransactionType.Expense, Date = DateTime.UtcNow, IsSelected = true,
+        };
+        bankImport.Transactions = [first, second];
+
+        await CreateHandler().Handle(new ConfirmImportCommand(importId, userId,
+            new ConfirmImportRequestDto([
+                new ConfirmImportItemDto(first.Id, true, category.Id, "Expense", SubcategoryId: aluguel.Id),
+                new ConfirmImportItemDto(second.Id, true, category.Id, "Expense", SubcategoryId: condominio.Id),
+            ])), default);
+
+        _categoryRuleRepository.Verify(r => r.Add(It.Is<CategoryRule>(c =>
+            c.Key == "imobiliaria sol" && c.SubcategoryId == condominio.Id && c.HitCount == 1)), Times.Once);
+        _categoryRuleRepository.Verify(r => r.Add(It.IsAny<CategoryRule>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveManterAOrigemDaSugestao_QuandoOUsuarioAceitaCategoriaESubcategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", condominio);
+        row.SuggestedCategoryId = category.Id;
+        row.SuggestedSubcategoryId = condominio.Id;
+        row.SuggestionSource = CategorySuggestionSource.Rule;
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        row.SuggestionSource.Should().Be(CategorySuggestionSource.Rule);
+    }
+
+    [Fact]
+    public async Task Handle_DeveLimparAOrigemDaSugestao_QuandoOUsuarioTrocaSoASubcategoria()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (_, row, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL", aluguel, condominio);
+        row.SuggestedCategoryId = category.Id;
+        row.SuggestedSubcategoryId = aluguel.Id;
+        row.SuggestionSource = CategorySuggestionSource.Rule;
+
+        await ConfirmWithSubcategoryAsync(userId, importId, row, category.Id, condominio.Id);
+
+        row.SuggestionSource.Should().BeNull();
+        row.SuggestedSubcategoryId.Should().Be(condominio.Id);
+    }
 }
