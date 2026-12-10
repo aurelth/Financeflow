@@ -116,3 +116,85 @@ describe('Select — cor da opção escolhida (accent)', () => {
     expect(trigger()).toHaveStyle({ fontWeight: '400' })
   })
 })
+
+describe('Select — rodapé e aviso de abertura', () => {
+  const trigger = () => screen.getByRole('combobox', { name: 'Categoria' })
+  const footer = () => <label><input type="checkbox" />Aplicar também aos iguais</label>
+
+  it('deve mostrar o rodapé só com o menu aberto', async () => {
+    const user = userEvent.setup()
+    const renderFooter = vi.fn(footer)
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" renderFooter={renderFooter} />)
+
+    expect(screen.queryByTestId('select-footer')).not.toBeInTheDocument()
+    expect(renderFooter).not.toHaveBeenCalled()
+
+    await user.click(trigger())
+
+    expect(await screen.findByTestId('select-footer')).toHaveTextContent('Aplicar também aos iguais')
+    // O rodapé fica fora da lista de opções
+    expect(within(await screen.findByRole('listbox')).queryByTestId('select-footer')).not.toBeInTheDocument()
+  })
+
+  it('não deve mostrar o rodapé quando a função devolve null', async () => {
+    const user = userEvent.setup()
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" renderFooter={() => null} />)
+
+    await user.click(trigger())
+    await screen.findByRole('listbox')
+
+    expect(screen.queryByTestId('select-footer')).not.toBeInTheDocument()
+  })
+
+  it('deve manter o menu aberto ao usar o rodapé', async () => {
+    const user = userEvent.setup()
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" renderFooter={footer} />)
+
+    await user.click(trigger())
+    await user.click(await screen.findByRole('checkbox', { name: 'Aplicar também aos iguais' }))
+
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Aplicar também aos iguais' })).toBeChecked()
+  })
+
+  it('deve levar o Tab para o rodapé em vez de fechar o menu', async () => {
+    const user = userEvent.setup()
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" renderFooter={footer} />)
+
+    await user.click(trigger())
+    await screen.findByRole('listbox')
+    await user.keyboard('{Tab}')
+
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Aplicar também aos iguais' })).toHaveFocus()
+  })
+
+  it('deve fechar o menu com o Tab quando não há rodapé', async () => {
+    const user = userEvent.setup()
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" />)
+
+    await user.click(trigger())
+    await screen.findByRole('listbox')
+    await user.keyboard('{Tab}')
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('deve avisar quando o menu abre, quando uma opção é escolhida e quando fecha com Escape', async () => {
+    const user = userEvent.setup()
+    const onOpenChange = vi.fn()
+    render(<Select value="" onChange={vi.fn()} options={options} aria-label="Categoria" onOpenChange={onOpenChange} />)
+
+    await user.click(trigger())
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+
+    await user.click(await screen.findByRole('option', { name: 'Carro' }))
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+
+    await user.click(trigger())
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+    await user.keyboard('{Escape}')
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+    expect(onOpenChange).toHaveBeenCalledTimes(4)
+  })
+})

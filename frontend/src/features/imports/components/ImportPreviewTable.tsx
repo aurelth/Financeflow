@@ -194,6 +194,8 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
     const [showDuplicates, setShowDuplicates] = useState(false);
     const [showOutside, setShowOutside] = useState(false);
     const [period, setPeriod] = useState<ImportPeriod>({ mode: "all" });
+    // Caixinha do menu de categoria: a escolha vale também para as linhas iguais. Volta a ficar marcada a cada abertura
+    const [applyToSimilar, setApplyToSimilar] = useState(true);
 
     // Fatura ou extrato que mistura vários meses: a barra de período só aparece nesse caso
     const months = listMonths(
@@ -316,6 +318,17 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
       );
     }
 
+    // Linhas que acompanhariam a próxima categoria escolhida para `source` (vazio quando ela não propaga)
+    function similarRows(source: RowState): RowState[] {
+      const canPropagate =
+        !!source.merchantKey && !source.isDuplicate && !source.reversal && !source.transferMatch;
+      if (!canPropagate) return [];
+
+      const previous = source.suggestedCategoryId ?? null;
+      const previousSub = source.suggestedSubcategoryId ?? null;
+      return rows.filter((t) => followsCategory(t, source, previous, previousSub));
+    }
+
     function changeCategory(id: string, value: string) {
       const { categoryId, subcategoryId } = parseOptionValue(value);
       const source = rows.find((t) => t.id === id);
@@ -327,15 +340,11 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
 
       const previous = source.suggestedCategoryId ?? null;
       const previousSub = source.suggestedSubcategoryId ?? null;
-      const propagate =
-        !!categoryId &&
-        (categoryId !== previous || subcategoryId !== previousSub) &&
-        !!source.merchantKey &&
-        !source.isDuplicate &&
-        !source.reversal &&
-        !source.transferMatch;
+      const changed = !!categoryId && (categoryId !== previous || subcategoryId !== previousSub);
 
-      let propagated = 0;
+      // Por padrão as iguais acompanham; a caixinha do menu ("aplicar também aos iguais") desliga isso só desta vez
+      const similar = changed ? similarRows(source) : [];
+      const followers = new Set((applyToSimilar ? similar : []).map((t) => t.id));
 
       setRows(
         rows.map((t) => {
@@ -357,8 +366,7 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
                 };
           }
 
-          if (propagate && followsCategory(t, source, previous, previousSub)) {
-            propagated++;
+          if (followers.has(t.id)) {
             return {
               ...t,
               suggestedCategoryId: categoryId,
@@ -371,7 +379,37 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
         }),
       );
 
-      if (propagated > 0) toast.info(translate("preview.propagated", { count: propagated }));
+      if (followers.size > 0) toast.info(translate("preview.propagated", { count: followers.size }));
+      else if (similar.length > 0) toast.info(translate("preview.appliedOnlyHere"));
+    }
+
+    // Rodapé do menu de categoria: só aparece quando a linha tem iguais que acompanhariam a escolha
+    function renderSimilarFooter(source: RowState) {
+      const count = similarRows(source).length;
+      if (count === 0) return null;
+
+      return (
+        <div>
+          <label
+            className="flex cursor-pointer items-start gap-2 py-0.5 text-xs leading-snug"
+            style={{ color: "var(--ff-text-primary)" }}
+          >
+            <input
+              type="checkbox"
+              checked={applyToSimilar}
+              onChange={(e) => setApplyToSimilar(e.target.checked)}
+              className="mt-0.5 rounded"
+              style={{ accentColor: "var(--ff-brand)" }}
+            />
+            <span>{translate("preview.applyToSimilar", { count })}</span>
+          </label>
+          {!applyToSimilar && (
+            <p className="mt-1.5 pl-6 text-[11px]" style={{ color: "var(--ff-text-muted)" }}>
+              {translate("preview.applyToSimilarOnlyThis")}
+            </p>
+          )}
+        </div>
+      );
     }
 
     function setLinked(id: string, linked: boolean) {
@@ -674,6 +712,10 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
               disabled={t.isDuplicate && !t.isSelected}
               aria-label={translate("preview.row.categoryOf", { description: t.description })}
               onChange={(v) => changeCategory(t.id, v)}
+              onOpenChange={(open) => {
+                if (open) setApplyToSimilar(true);
+              }}
+              renderFooter={() => renderSimilarFooter(t)}
               style={hasError ? { borderColor: "var(--ff-expense)" } : undefined}
               options={[
                 markedAsTransfer
