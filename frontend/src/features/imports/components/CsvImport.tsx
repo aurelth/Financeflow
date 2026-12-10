@@ -26,12 +26,6 @@ function sameMapping(a: CsvMapping, b: CsvMapping) {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
-// Mensagens do controller chegam como texto puro; as da aplicação, como { message, errors }
-function errorText(err: unknown, fallback: string) {
-  const data = (err as { response?: { data?: unknown } } | null)?.response?.data
-  return typeof data === 'string' && data.length > 0 ? data : getApiErrorMessage(err, fallback)
-}
-
 interface FieldProps {
   id: string
   label: string
@@ -124,7 +118,7 @@ export default function CsvImport({ onImported, accountId, initialFile }: Props)
         if (result.skippedRows) toast.warning(t('csv.skipped', { count: result.skippedRows }))
         onImported(result)
       },
-      onError: err => toast.error(errorText(err, t('csv.uploadError'))),
+      onError: err => toast.error(getApiErrorMessage(err, t('csv.uploadError'))),
     })
   }
 
@@ -230,7 +224,7 @@ export default function CsvImport({ onImported, accountId, initialFile }: Props)
         {fileBar}
         {error ? (
           <p role="alert" className="text-sm px-1" style={{ color: 'var(--ff-expense)' }}>
-            {errorText(error, t('csv.analyzeError'))}
+            {getApiErrorMessage(error, t('csv.analyzeError'))}
           </p>
         ) : (
           <div className="flex items-center gap-2 px-1 text-sm" style={{ color: 'var(--ff-text-muted)' }}>

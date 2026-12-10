@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -327,7 +327,128 @@ describe('ImportsPage', () => {
             mockImportsList = [{ ...mockImports[0], accountName: 'Nubank' }]
             renderPage()
 
-            expect(screen.getByText(/5 transações · Nubank/)).toBeInTheDocument()
+            expect(screen.getByText(/5 transações ·/)).toBeInTheDocument()
+            expect(screen.getByTestId('account-chip')).toHaveTextContent('Nubank')
+        })
+
+        it('deve pintar o nome da conta com a cor cadastrada nela', () => {
+            mockAccounts = [makeAccount(), makeAccount({ id: 'acc-2', name: 'Nubank', color: '#8a05be', isDefault: false })]
+            mockImportsList = [{ ...mockImports[0], accountId: 'acc-2', accountName: 'Nubank' }]
+            renderPage()
+
+            expect(screen.getByTestId('account-chip').firstElementChild).toHaveStyle({ background: '#8a05be' })
+        })
+
+        it('deve usar a cor da marca quando a conta da importação não está na lista', () => {
+            mockImportsList = [{ ...mockImports[0], accountId: 'acc-arquivada', accountName: 'Antiga' }]
+            renderPage()
+
+            expect(screen.getByTestId('account-chip').innerHTML).toContain('var(--ff-brand)')
+        })
+
+        it('não deve mostrar o nome da conta quando a importação não tem conta', () => {
+            renderPage()
+
+            expect(screen.queryByTestId('account-chip')).not.toBeInTheDocument()
+        })
+
+        it('não deve marcar como texto colado o arquivo que o usuário escolheu', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await selectFile(user)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate.mock.calls[0][0].pasted).toBeUndefined()
+        })
+    })
+
+    describe('texto colado', () => {
+        const OFX_TEXT = 'OFXHEADER:100\n<OFX>\n<STMTTRN><TRNAMT>-10.00</STMTTRN>\n</OFX>'
+
+        async function pasteAndContinue(user: ReturnType<typeof userEvent.setup>) {
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            fireEvent.change(screen.getByLabelText('Texto do extrato'), { target: { value: OFX_TEXT } })
+            await user.click(screen.getByRole('button', { name: 'Continuar' }))
+        }
+
+        it('deve enviar o texto colado com a conta escolhida e avisar que é texto colado', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await chooseOption(user, screen.getByLabelText('A qual conta pertence este extrato?'), 'acc-2')
+            await pasteAndContinue(user)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            const vars = mockUploadMutate.mock.calls[0][0]
+            expect(vars.accountId).toBe('acc-2')
+            expect(vars.pasted).toBe(true)
+            expect(vars.file.name).toMatch(/^colado-\d{8}-\d{4}\.ofx$/)
+        })
+
+        it('deve avisar que é texto colado também quando a conta fica em "Reconhecer automaticamente"', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await pasteAndContinue(user)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            const vars = mockUploadMutate.mock.calls[0][0]
+            expect(vars.accountId).toBeUndefined()
+            expect(vars.pasted).toBe(true)
+        })
+
+        it('deve voltar a enviar como arquivo comum depois de trocar o texto colado por um arquivo', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await pasteAndContinue(user)
+            await user.click(screen.getByRole('button', { name: 'Remover arquivo' }))
+            const file = new File(['ofx content'], 'extrato.ofx', { type: 'application/octet-stream' })
+            await user.upload(document.getElementById('ofx-input') as HTMLInputElement, file)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate.mock.calls[0][0].file).toBe(file)
+            expect(mockUploadMutate.mock.calls[0][0].pasted).toBeUndefined()
+        })
+    })
+
+    describe('erro no envio', () => {
+        const selectAndSend = async () => {
+            renderPage()
+            const user = userEvent.setup()
+            const input = document.getElementById('ofx-input') as HTMLInputElement
+            await user.upload(input, new File(['ofx content'], 'extrato.ofx', { type: 'application/octet-stream' }))
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+        }
+
+        it('deve mostrar o motivo que a API informou', async () => {
+            const message = 'Este arquivo pertence à conta "Itaú". Selecione essa conta para importar.'
+            mockUploadMutate.mockImplementation((_vars, options) =>
+                options.onError({ response: { data: { message } } }))
+
+            await selectAndSend()
+
+            expect(toast.error).toHaveBeenCalledWith(message)
+            expect(mockNavigate).not.toHaveBeenCalled()
+        })
+
+        it('deve mostrar o texto puro devolvido pelo controller', async () => {
+            mockUploadMutate.mockImplementation((_vars, options) =>
+                options.onError({ response: { data: 'Apenas ficheiros .ofx são suportados.' } }))
+
+            await selectAndSend()
+
+            expect(toast.error).toHaveBeenCalledWith('Apenas ficheiros .ofx são suportados.')
+        })
+
+        it('deve usar o aviso genérico quando a API não explica o erro', async () => {
+            mockUploadMutate.mockImplementation((_vars, options) => options.onError(new Error('Network Error')))
+
+            await selectAndSend()
+
+            expect(toast.error).toHaveBeenCalledWith('Erro ao enviar o arquivo. Verifique se é um OFX válido.')
         })
     })
 

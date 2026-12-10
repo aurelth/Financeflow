@@ -29,6 +29,16 @@ describe('getApiErrorMessage', () => {
     expect(getApiErrorMessage(axiosError({}), FALLBACK)).toBe(FALLBACK)
   })
 
+  it('deve usar o texto puro devolvido pelo controller', () => {
+    expect(getApiErrorMessage(axiosError('Apenas ficheiros .ofx são suportados.'), FALLBACK))
+      .toBe('Apenas ficheiros .ofx são suportados.')
+  })
+
+  it('deve usar o fallback quando o texto puro vem em branco', () => {
+    expect(getApiErrorMessage(axiosError('   '), FALLBACK)).toBe(FALLBACK)
+    expect(getApiErrorMessage(axiosError(''), FALLBACK)).toBe(FALLBACK)
+  })
+
   it('não deve expor o title técnico do ProblemDetails', () => {
     const err = axiosError({ title: 'An error occurred while processing your request.' })
 
