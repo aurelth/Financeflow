@@ -395,6 +395,186 @@ describe('ImportPreviewTable — propagação da categoria para linhas iguais', 
   })
 })
 
+describe('ImportPreviewTable — mudar a categoria só desta linha', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    nextId = 1
+  })
+
+  const applyBox = () => screen.findByRole('checkbox', { name: /aplicar também/i })
+
+  // Escolhe uma opção do menu que já está aberto (a caixinha do rodapé é mexida antes)
+  async function pickFromOpenMenu(user: ReturnType<typeof userEvent.setup>, value: string) {
+    const option = within(await screen.findByRole('listbox'))
+      .getAllByRole('option')
+      .find(o => o.getAttribute('data-value') === value)
+    if (!option) throw new Error(`Opção "${value}" não encontrada`)
+    await user.click(option)
+  }
+
+  it('deve oferecer a caixinha marcada, com a quantidade de linhas iguais', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b'), primeAxis('c')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+
+    const box = await applyBox()
+    expect(box).toBeChecked()
+    expect(screen.getByTestId('select-footer')).toHaveTextContent('Aplicar também aos 2 lançamentos iguais')
+  })
+
+  it('deve usar o singular quando só há mais uma linha igual', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+
+    expect(await screen.findByTestId('select-footer')).toHaveTextContent('Aplicar também a 1 lançamento igual')
+  })
+
+  it('não deve oferecer a caixinha quando não há outra linha igual', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), makeRow({ id: 'b', description: 'MERCADO CENTRAL', merchantKey: 'mercado central' })])
+
+    await user.click(combo('PIX ENVIADO - PRIME AXIS'))
+    await screen.findByRole('listbox')
+
+    expect(screen.queryByTestId('select-footer')).not.toBeInTheDocument()
+  })
+
+  it('não deve oferecer a caixinha quando a descrição não identifica ninguém', async () => {
+    const user = userEvent.setup()
+    renderTable([
+      makeRow({ id: 'a', description: 'PIX ENVIADO', merchantKey: null }),
+      makeRow({ id: 'b', description: 'PIX ENVIADO', merchantKey: null }),
+    ])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    await screen.findByRole('listbox')
+
+    expect(screen.queryByTestId('select-footer')).not.toBeInTheDocument()
+  })
+
+  it('não deve contar quem o usuário já ajustou para outra categoria', async () => {
+    const user = userEvent.setup()
+    renderTable([
+      primeAxis('a'),
+      primeAxis('b', { suggestedCategoryId: 'cat-transport' }),
+      primeAxis('c'),
+    ])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+
+    expect(await screen.findByTestId('select-footer')).toHaveTextContent('Aplicar também a 1 lançamento igual')
+  })
+
+  it('deve mudar só a linha escolhida quando a caixinha está desmarcada', async () => {
+    const user = userEvent.setup()
+    const { ref } = renderTable([primeAxis('a'), primeAxis('b'), primeAxis('c')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    await user.click(await applyBox())
+    await pickFromOpenMenu(user, 'cat-other')
+
+    const [a, b, c] = screen.getAllByRole('combobox')
+    expect(a).toHaveTextContent('Outros')
+    expect(b).toHaveTextContent('Sem categoria')
+    expect(c).toHaveTextContent('Sem categoria')
+    expect(ref.current!.getTransactions().map(t => t.categoryId)).toEqual(['cat-other', EMPTY_GUID, EMPTY_GUID])
+    expect(toast.info).toHaveBeenCalledTimes(1)
+    expect(toast.info).toHaveBeenCalledWith('Categoria alterada só neste lançamento.')
+  })
+
+  it('deve continuar aplicando às iguais quando a caixinha fica marcada', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b'), primeAxis('c')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    await applyBox()
+    await pickFromOpenMenu(user, 'cat-other')
+
+    for (const combobox of screen.getAllByRole('combobox'))
+      expect(combobox).toHaveTextContent('Outros')
+    expect(toast.info).toHaveBeenCalledWith('Categoria aplicada também a 2 lançamentos iguais.')
+  })
+
+  it('deve explicar que só esta linha muda enquanto a caixinha está desmarcada', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    expect(screen.queryByText('Só este lançamento será alterado.')).not.toBeInTheDocument()
+
+    await user.click(await applyBox())
+    expect(screen.getByText('Só este lançamento será alterado.')).toBeInTheDocument()
+
+    await user.click(await applyBox())
+    expect(screen.queryByText('Só este lançamento será alterado.')).not.toBeInTheDocument()
+  })
+
+  it('deve voltar a marcar a caixinha na próxima vez que o menu abrir', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b')])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    await user.click(await applyBox())
+    expect(await applyBox()).not.toBeChecked()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+
+    await user.click(screen.getAllByRole('combobox')[1])
+
+    expect(await applyBox()).toBeChecked()
+  })
+
+  it('não deve avisar nada quando a caixinha está desmarcada e a escolha não muda a categoria', async () => {
+    const user = userEvent.setup()
+    renderTable([
+      primeAxis('a', { suggestedCategoryId: 'cat-food' }),
+      primeAxis('b', { suggestedCategoryId: 'cat-food' }),
+    ])
+
+    await user.click(screen.getAllByRole('combobox')[0])
+    await user.click(await applyBox())
+    await pickFromOpenMenu(user, 'cat-food')
+
+    expect(toast.info).not.toHaveBeenCalled()
+  })
+
+  it('deve respeitar a linha ajustada só nela quando outra linha igual muda depois', async () => {
+    const user = userEvent.setup()
+    renderTable([primeAxis('a'), primeAxis('b'), primeAxis('c')])
+
+    // "b" muda sozinha para Outros
+    await user.click(screen.getAllByRole('combobox')[1])
+    await user.click(await applyBox())
+    await pickFromOpenMenu(user, 'cat-other')
+
+    // "a" muda com a caixinha marcada: só "c", que ainda tinha a categoria de "a", acompanha
+    await chooseOption(user, screen.getAllByRole('combobox')[0], 'cat-transport')
+
+    const [a, b, c] = screen.getAllByRole('combobox')
+    expect(a).toHaveTextContent('Transporte')
+    expect(b).toHaveTextContent('Outros')
+    expect(c).toHaveTextContent('Transporte')
+    expect(toast.info).toHaveBeenLastCalledWith('Categoria aplicada também a 1 lançamento igual.')
+  })
+
+  it('deve deixar mudar só uma linha mesmo depois de as iguais terem acompanhado', async () => {
+    const user = userEvent.setup()
+    const { ref } = renderTable([primeAxis('a'), primeAxis('b'), primeAxis('c')])
+
+    await chooseOption(user, screen.getAllByRole('combobox')[0], 'cat-food')
+
+    // Todas estão em Alimentação; "b" volta sozinha para Outros sem puxar nem desfazer as outras
+    await user.click(screen.getAllByRole('combobox')[1])
+    await user.click(await applyBox())
+    await pickFromOpenMenu(user, 'cat-other')
+
+    expect(ref.current!.getTransactions().map(t => t.categoryId)).toEqual(['cat-food', 'cat-other', 'cat-food'])
+  })
+})
+
 describe('ImportPreviewTable — compras estornadas', () => {
   beforeEach(() => {
     vi.clearAllMocks()

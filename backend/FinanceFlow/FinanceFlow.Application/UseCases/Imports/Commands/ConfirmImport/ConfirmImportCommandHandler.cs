@@ -258,8 +258,10 @@ public class ConfirmImportCommandHandler(
 
     /// <summary>
     /// Guarda "descrição normalizada → categoria + subcategoria" para as próximas importações. Quando a mesma
-    /// descrição aparece mais de uma vez no lote vale a última escolha. É um bônus da confirmação: se falhar,
-    /// os lançamentos já gravados continuam valendo e a importação não pode virar erro.
+    /// descrição aparece mais de uma vez no lote com escolhas diferentes (o usuário pode mudar só uma linha de um
+    /// estabelecimento), vale a escolha mais frequente; no empate, a que a regra já guardava e, se nenhuma delas,
+    /// a última do lote. Assim uma exceção não derruba uma regra que se repete. É um bônus da confirmação: se
+    /// falhar, os lançamentos já gravados continuam valendo e a importação não pode virar erro.
     /// </summary>
     private async Task LearnRulesAsync(
         Guid userId,
@@ -268,34 +270,41 @@ public class ConfirmImportCommandHandler(
     {
         try
         {
-            var learned = new Dictionary<(TransactionType Type, string Key), (Guid CategoryId, Guid? SubcategoryId, int Times)>();
+            // Por descrição: quantas vezes cada escolha (categoria + subcategoria) apareceu e em que posição foi a última
+            var tally = new Dictionary<
+                (TransactionType Type, string Key),
+                Dictionary<(Guid CategoryId, Guid? SubcategoryId), (int Times, int LastPosition)>>();
 
+            var position = 0;
             foreach (var (type, description, categoryId, subcategoryId) in confirmed)
             {
+                position++;
+
                 var key = DescriptionNormalizer.ToKey(description);
                 if (key.Length == 0)
                     continue;
 
-                // A escolha é o par categoria + subcategoria: mudar qualquer um dos dois recomeça a contagem
                 var slot = (type, key);
-                var times = learned.TryGetValue(slot, out var previous)
-                    && previous.CategoryId == categoryId
-                    && previous.SubcategoryId == subcategoryId
-                        ? previous.Times + 1
-                        : 1;
-                learned[slot] = (categoryId, subcategoryId, times);
+                if (!tally.TryGetValue(slot, out var choices))
+                    tally[slot] = choices = [];
+
+                var choice = (categoryId, subcategoryId);
+                choices[choice] = (choices.TryGetValue(choice, out var seen) ? seen.Times + 1 : 1, position);
             }
 
-            if (learned.Count == 0)
+            if (tally.Count == 0)
                 return;
 
             var existing = (await categoryRuleRepository.GetTrackedByKeysAsync(
-                    userId, learned.Keys.Select(k => k.Key).Distinct().ToList(), cancellationToken))
+                    userId, tally.Keys.Select(k => k.Key).Distinct().ToList(), cancellationToken))
                 .ToDictionary(r => (r.Type, r.Key));
 
-            foreach (var ((type, key), (categoryId, subcategoryId, times)) in learned)
+            foreach (var ((type, key), choices) in tally)
             {
-                if (existing.TryGetValue((type, key), out var rule))
+                existing.TryGetValue((type, key), out var rule);
+                var (categoryId, subcategoryId, times) = PickLearnedChoice(choices, rule);
+
+                if (rule is not null)
                     rule.Reinforce(categoryId, times, subcategoryId);
                 else
                     categoryRuleRepository.Add(CategoryRule.Create(userId, type, key, categoryId, times, subcategoryId));
@@ -307,6 +316,25 @@ public class ConfirmImportCommandHandler(
         {
             logger.LogWarning(ex, "Não foi possível gravar as regras de categorização aprendidas na importação.");
         }
+    }
+
+    /// <summary>
+    /// Escolhe o que a regra aprende: a escolha mais frequente do lote; no empate, a que a regra existente já
+    /// guardava; persistindo o empate, a mais recente. Devolve também quantas vezes ela apareceu.
+    /// </summary>
+    private static (Guid CategoryId, Guid? SubcategoryId, int Times) PickLearnedChoice(
+        Dictionary<(Guid CategoryId, Guid? SubcategoryId), (int Times, int LastPosition)> choices,
+        CategoryRule? existing)
+    {
+        var best = choices
+            .OrderByDescending(c => c.Value.Times)
+            .ThenByDescending(c => existing is not null
+                && c.Key.CategoryId == existing.CategoryId
+                && c.Key.SubcategoryId == existing.SubcategoryId)
+            .ThenByDescending(c => c.Value.LastPosition)
+            .First();
+
+        return (best.Key.CategoryId, best.Key.SubcategoryId, best.Value.Times);
     }
 
     private readonly record struct LinkDecision(

@@ -1051,6 +1051,90 @@ public class ConfirmImportCommandHandlerTests
         _categoryRuleRepository.Verify(r => r.Add(It.IsAny<CategoryRule>()), Times.Once);
     }
 
+    // ── Escolhas diferentes para a mesma descrição no lote (o usuário muda só uma linha) ───────────────
+
+    // Confirma as linhas do mesmo estabelecimento ("IMOBILIARIA SOL n"), cada uma com a sua subcategoria
+    private async Task ConfirmSameMerchantAsync(
+        Guid userId, Guid importId, BankImport bankImport, BankImportTransaction first, Guid categoryId,
+        params Guid[] subcategoryIds)
+    {
+        var rows = new List<BankImportTransaction> { first };
+        for (var i = 1; i < subcategoryIds.Length; i++)
+            rows.Add(new BankImportTransaction
+            {
+                Id = Guid.NewGuid(), Hash = "h" + (i + 1), Amount = 20m, Description = $"IMOBILIARIA SOL {i + 1}",
+                Type = TransactionType.Expense, Date = DateTime.UtcNow, IsSelected = true,
+            });
+        bankImport.Transactions = rows;
+
+        await CreateHandler().Handle(new ConfirmImportCommand(importId, userId,
+            new ConfirmImportRequestDto(rows
+                .Select((row, i) => new ConfirmImportItemDto(row.Id, true, categoryId, "Expense", SubcategoryId: subcategoryIds[i]))
+                .ToList())), default);
+    }
+
+    [Fact]
+    public async Task Handle_DeveAprenderAEscolhaMaisFrequente_QuandoAMesmaDescricaoDivergeNoLote()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (bankImport, first, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL 1", aluguel, condominio);
+
+        // Duas linhas em "Aluguel" e a última em "Condomínio": a exceção não vira a regra
+        await ConfirmSameMerchantAsync(userId, importId, bankImport, first, category.Id, aluguel.Id, aluguel.Id, condominio.Id);
+
+        _categoryRuleRepository.Verify(r => r.Add(It.Is<CategoryRule>(c =>
+            c.Key == "imobiliaria sol" && c.SubcategoryId == aluguel.Id && c.HitCount == 2)), Times.Once);
+        _categoryRuleRepository.Verify(r => r.Add(It.IsAny<CategoryRule>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_DeveManterARegraExistente_QuandoOLoteEmpataComEla()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (bankImport, first, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL 1", aluguel, condominio);
+        var existing = CategoryRule.Create(
+            userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: aluguel.Id);
+        existing.HitCount = 3;
+        _categoryRuleRepository
+            .Setup(r => r.GetTrackedByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([existing]);
+
+        // Empate de 1 a 1 e a última linha é a exceção: a regra que já existia continua valendo
+        await ConfirmSameMerchantAsync(userId, importId, bankImport, first, category.Id, aluguel.Id, condominio.Id);
+
+        existing.SubcategoryId.Should().Be(aluguel.Id);
+        existing.HitCount.Should().Be(4);
+        _categoryRuleRepository.Verify(r => r.Add(It.IsAny<CategoryRule>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_DeveTrocarARegraExistente_QuandoOutraEscolhaVenceNoLote()
+    {
+        var userId = Guid.NewGuid();
+        var importId = Guid.NewGuid();
+        var aluguel = new Subcategory { Id = Guid.NewGuid(), Name = "Aluguel" };
+        var condominio = new Subcategory { Id = Guid.NewGuid(), Name = "Condomínio" };
+        var (bankImport, first, category) = SubcategoryScenario(userId, importId, "IMOBILIARIA SOL 1", aluguel, condominio);
+        var existing = CategoryRule.Create(
+            userId, TransactionType.Expense, "imobiliaria sol", category.Id, subcategoryId: aluguel.Id);
+        existing.HitCount = 9;
+        _categoryRuleRepository
+            .Setup(r => r.GetTrackedByKeysAsync(userId, It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync([existing]);
+
+        // Duas linhas em "Condomínio" contra uma em "Aluguel": a maioria do lote vence a regra antiga
+        await ConfirmSameMerchantAsync(userId, importId, bankImport, first, category.Id, condominio.Id, aluguel.Id, condominio.Id);
+
+        existing.SubcategoryId.Should().Be(condominio.Id);
+        existing.HitCount.Should().Be(2);
+    }
+
     [Fact]
     public async Task Handle_DeveManterAOrigemDaSugestao_QuandoOUsuarioAceitaCategoriaESubcategoria()
     {
