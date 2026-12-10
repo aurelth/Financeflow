@@ -267,7 +267,7 @@
   },
   "toast": {
     "uploaded": "¡Archivo enviado! Procesando...",
-    "uploadError": "Error al enviar el archivo. Comprueba que sea un OFX válido.",
+    "uploadError": "No se pudo enviar el archivo. Inténtalo de nuevo en unos instantes.",
     "deleted": "Importación eliminada con éxito.",
     "deletedWithTransactions": "Importación y movimientos eliminados. Ya puedes importar el archivo de nuevo.",
     "deleteError": "Error al eliminar la importación.",

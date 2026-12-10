@@ -267,7 +267,7 @@
   },
   "toast": {
     "uploaded": "Arquivo enviado! Processando...",
-    "uploadError": "Erro ao enviar o arquivo. Verifique se é um OFX válido.",
+    "uploadError": "Não foi possível enviar o arquivo. Tente novamente em instantes.",
     "deleted": "Importação excluída com sucesso.",
     "deletedWithTransactions": "Importação e lançamentos excluídos. Você já pode importar o arquivo de novo.",
     "deleteError": "Erro ao excluir a importação.",

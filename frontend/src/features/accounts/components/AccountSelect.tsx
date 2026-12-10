@@ -46,6 +46,7 @@ export default function AccountSelect({
     ...visible.map(a => ({
       value: a.id,
       label: `${a.name}${a.isArchived ? ` (${t('card.archived')})` : ''}`,
+      accent: a.color,
     })),
   ]
 

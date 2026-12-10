@@ -436,11 +436,11 @@ describe('ImportsPage', () => {
 
         it('deve mostrar o texto puro devolvido pelo controller', async () => {
             mockUploadMutate.mockImplementation((_vars, options) =>
-                options.onError({ response: { data: 'Apenas ficheiros .ofx são suportados.' } }))
+                options.onError({ response: { data: 'Apenas arquivos .ofx são suportados.' } }))
 
             await selectAndSend()
 
-            expect(toast.error).toHaveBeenCalledWith('Apenas ficheiros .ofx são suportados.')
+            expect(toast.error).toHaveBeenCalledWith('Apenas arquivos .ofx são suportados.')
         })
 
         it('deve usar o aviso genérico quando a API não explica o erro', async () => {
@@ -448,7 +448,31 @@ describe('ImportsPage', () => {
 
             await selectAndSend()
 
-            expect(toast.error).toHaveBeenCalledWith('Erro ao enviar o arquivo. Verifique se é um OFX válido.')
+            expect(toast.error).toHaveBeenCalledWith('Não foi possível enviar o arquivo. Tente novamente em instantes.')
+        })
+
+        it('deve mostrar o aviso em português no erro do servidor, não a mensagem genérica em inglês', async () => {
+            mockUploadMutate.mockImplementation((_vars, options) =>
+                options.onError({
+                    response: {
+                        status: 500,
+                        data: { status: 500, message: 'An internal error occurred. Please try again.' },
+                    },
+                }))
+
+            await selectAndSend()
+
+            expect(toast.error).toHaveBeenCalledWith('Não foi possível enviar o arquivo. Tente novamente em instantes.')
+        })
+
+        it('deve mostrar o motivo de um OFX ilegível (422)', async () => {
+            const message = 'Não foi possível ler este arquivo OFX. Confira se ele é um extrato exportado pelo banco, sem alterações.'
+            mockUploadMutate.mockImplementation((_vars, options) =>
+                options.onError({ response: { status: 422, data: { status: 422, message } } }))
+
+            await selectAndSend()
+
+            expect(toast.error).toHaveBeenCalledWith(message)
         })
     })
 

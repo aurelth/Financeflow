@@ -54,3 +54,65 @@ describe('Select — opções recuadas', () => {
     expect(onChange).toHaveBeenCalledWith('casa|aluguel')
   })
 })
+
+describe('Select — cor da opção escolhida (accent)', () => {
+  const colored: SelectOption[] = [
+    { value: 'a', label: 'Itaú',   accent: '#ec7000' },
+    { value: 'b', label: 'Nubank', accent: '#8a05be' },
+    { value: 'c', label: 'Dinheiro' },
+  ]
+  const trigger = () => screen.getByRole('combobox', { name: 'Conta' })
+
+  it('deve acender a bolinha na cor da opção escolhida e pôr o texto em negrito', () => {
+    render(<Select value="b" onChange={vi.fn()} options={colored} aria-label="Conta" />)
+
+    expect(within(trigger()).getByTestId('select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+    expect(trigger()).toHaveStyle({ fontWeight: '600' })
+  })
+
+  it('deve manter o gatilho como sempre quando a opção escolhida não tem cor', () => {
+    render(<Select value="c" onChange={vi.fn()} options={colored} aria-label="Conta" />)
+
+    expect(within(trigger()).queryByTestId('select-accent-dot')).not.toBeInTheDocument()
+    expect(trigger()).not.toHaveStyle({ fontWeight: '600' })
+  })
+
+  it('deve manter o gatilho como sempre quando nada foi escolhido', () => {
+    render(<Select value="" onChange={vi.fn()} options={colored} placeholder="Escolha" aria-label="Conta" />)
+
+    expect(within(trigger()).queryByTestId('select-accent-dot')).not.toBeInTheDocument()
+    expect(trigger()).not.toHaveStyle({ fontWeight: '600' })
+  })
+
+  it('deve colorir na lista só a linha da opção escolhida', async () => {
+    const user = userEvent.setup()
+    render(<Select value="a" onChange={vi.fn()} options={colored} aria-label="Conta" />)
+
+    await user.click(trigger())
+    const items = within(await screen.findByRole('listbox')).getAllByRole('option')
+
+    expect(within(items[0]).getByTestId('select-option-accent-dot')).toHaveStyle({ background: '#ec7000' })
+    expect(within(items[1]).queryByTestId('select-option-accent-dot')).not.toBeInTheDocument()
+    expect(within(items[2]).queryByTestId('select-option-accent-dot')).not.toBeInTheDocument()
+  })
+
+  it('deve passar a cor para a nova opção ao escolher', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(<Select value="a" onChange={vi.fn()} options={colored} aria-label="Conta" />)
+
+    expect(within(trigger()).getByTestId('select-accent-dot')).toHaveStyle({ background: '#ec7000' })
+    rerender(<Select value="b" onChange={vi.fn()} options={colored} aria-label="Conta" />)
+    expect(within(trigger()).getByTestId('select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+
+    await user.click(trigger())
+    const items = within(await screen.findByRole('listbox')).getAllByRole('option')
+    expect(within(items[0]).queryByTestId('select-option-accent-dot')).not.toBeInTheDocument()
+    expect(within(items[1]).getByTestId('select-option-accent-dot')).toHaveStyle({ background: '#8a05be' })
+  })
+
+  it('deve deixar o estilo recebido de fora valer sobre o da cor', () => {
+    render(<Select value="a" onChange={vi.fn()} options={colored} aria-label="Conta" style={{ fontWeight: 400 }} />)
+
+    expect(trigger()).toHaveStyle({ fontWeight: '400' })
+  })
+})

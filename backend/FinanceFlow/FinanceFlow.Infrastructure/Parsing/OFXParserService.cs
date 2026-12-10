@@ -1,14 +1,29 @@
+using FinanceFlow.Application.Common.Exceptions;
 using FinanceFlow.Domain.Interfaces;
 using FinanceFlow.Domain.ValueObjects;
+using Microsoft.Extensions.Logging;
 using System.Text.RegularExpressions;
 using OFXSharp;
 
 namespace FinanceFlow.Infrastructure.Parsing;
 
-public partial class OFXParserService : IOFXParserService
+public partial class OFXParserService(ILogger<OFXParserService> logger) : IOFXParserService
 {
     private const string PlaceholderBalance =
         "<LEDGERBAL><BALAMT>0.00</BALAMT><DTASOF>20000101</DTASOF></LEDGERBAL>";
+
+    // O OFXSharp só lê o cabeçalho SGML se ele for exatamente este: nesta ordem, com VERSION:102 e sem linhas a mais
+    // ou a menos. Os bancos variam (PagBank manda VERSION:100, outros 151, ENCODING:UTF-8, CHARSET:NONE...), então
+    // o cabeçalho é reescrito no formato esperado. O texto já chega decodificado, então ENCODING/CHARSET não importam.
+    private const string CanonicalHeader =
+        "OFXHEADER:100\r\nDATA:OFXSGML\r\nVERSION:102\r\nSECURITY:NONE\r\nENCODING:USASCII\r\n" +
+        "CHARSET:1252\r\nCOMPRESSION:NONE\r\nOLDFILEUID:NONE\r\nNEWFILEUID:NONE\r\n";
+
+    private const string UnreadableMessage =
+        "Não foi possível ler este arquivo OFX. Confira se ele é um extrato exportado pelo banco, sem alterações.";
+
+    [GeneratedRegex(@"OFXHEADER\s*:", RegexOptions.IgnoreCase)]
+    private static partial Regex SgmlHeaderMarker { get; }
 
     [GeneratedRegex(@"<LEDGERBAL\s*>", RegexOptions.IgnoreCase)]
     private static partial Regex LedgerBalTag { get; }
@@ -19,13 +34,7 @@ public partial class OFXParserService : IOFXParserService
     public OFXParseResult Parse(Stream stream)
     {
         using var reader = new StreamReader(stream);
-        var ofxContent = reader.ReadToEnd();
-   
-        ofxContent = ofxContent
-            .Replace("ENCODING:UTF-8", "ENCODING:USASCII")
-            .Replace("ENCODING:UTF8", "ENCODING:USASCII")
-            .Replace("ENCODING:UNICODE", "ENCODING:USASCII")
-            .Replace("CHARSET:NONE", "CHARSET:1252");
+        var ofxContent = NormalizeHeader(reader.ReadToEnd());
 
         // LEDGERBAL é opcional no OFX, mas o OFXSharp recusa o arquivo sem ele: insere um saldo neutro
         // só para o arquivo ser lido e ignora esse valor depois (sem saldo, sem conciliação)
@@ -33,8 +42,7 @@ public partial class OFXParserService : IOFXParserService
         if (!hasBalance)
             ofxContent = StatementEndTag.Replace(ofxContent, PlaceholderBalance + "$0", 1);
 
-        var parser = new OFXDocumentParser();
-        var document = parser.Import(ofxContent);
+        var document = Import(ofxContent);
 
         var transactions = document.Transactions?
             .Select(t => new OFXTransaction(
@@ -64,6 +72,35 @@ public partial class OFXParserService : IOFXParserService
             LedgerBalanceDate: ledgerBalanceDate,
             BankName: BankNames.Resolve(bankId, fid, org)
         );
+    }
+
+    private static string NormalizeHeader(string content)
+    {
+        content = content.TrimStart('\uFEFF', ' ', '\t', '\r', '\n');
+
+        var bodyStart = content.IndexOf('<');
+        if (bodyStart <= 0)
+            return content;
+
+        // Sem "OFXHEADER:" é o OFX 2.x em XML (começa em "<?xml"), que o OFXSharp lê como está
+        return SgmlHeaderMarker.IsMatch(content.AsSpan(0, bodyStart))
+            ? CanonicalHeader + content[bodyStart..]
+            : content;
+    }
+
+    // Arquivo que não é OFX (ou está corrompido) faz o OFXSharp lançar de OFXParseException a NullReferenceException;
+    // para o usuário é sempre "arquivo ilegível" (422), nunca um erro interno do servidor
+    private OFXDocument Import(string ofxContent)
+    {
+        try
+        {
+            return new OFXDocumentParser().Import(ofxContent);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning("Arquivo OFX ilegível ({ExceptionType}): {Reason}", ex.GetType().Name, ex.Message);
+            throw new ValidationException(UnreadableMessage);
+        }
     }
 
     // O saldo (LEDGERBAL) é opcional no OFX e o OFXSharp lança exceção quando ele não foi informado;
