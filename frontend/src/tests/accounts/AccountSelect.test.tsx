@@ -43,6 +43,54 @@ describe('AccountSelect', () => {
     expect(screen.getByRole('option', { name: 'Reconhecer automaticamente' })).toBeInTheDocument()
   })
 
+  describe('destaque de "Reconhecer automaticamente"', () => {
+    const hasSparkles = (el: HTMLElement) => !!el.querySelector('svg.lucide-sparkles')
+
+    it('deve destacar o gatilho enquanto a escolha é reconhecer automaticamente', () => {
+      mockAccounts = [makeAccount(), nubank]
+      render(<AccountSelect value="" onChange={vi.fn()} emptyOption="auto" />)
+
+      const trigger = screen.getByRole('combobox')
+      expect(hasSparkles(trigger)).toBe(true)
+      expect(trigger).toHaveStyle({ fontWeight: '600' })
+    })
+
+    it('deve voltar ao visual normal quando uma conta é escolhida', () => {
+      mockAccounts = [makeAccount(), nubank]
+      render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="auto" />)
+
+      const trigger = screen.getByRole('combobox')
+      expect(hasSparkles(trigger)).toBe(false)
+      expect(trigger).not.toHaveStyle({ fontWeight: '600' })
+    })
+
+    it('deve manter a opção destacada também na lista aberta', async () => {
+      mockAccounts = [makeAccount(), nubank]
+      render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="auto" />)
+
+      await userEvent.setup().click(screen.getByRole('combobox'))
+
+      expect(hasSparkles(screen.getByRole('option', { name: 'Reconhecer automaticamente' }))).toBe(true)
+      expect(hasSparkles(screen.getByRole('option', { name: 'Nubank' }))).toBe(false)
+    })
+
+    it.each(['all', 'default'] as const)('não deve destacar a opção vazia de "%s"', (emptyOption) => {
+      mockAccounts = [makeAccount(), nubank]
+      render(<AccountSelect value="" onChange={vi.fn()} emptyOption={emptyOption} />)
+
+      const trigger = screen.getByRole('combobox')
+      expect(hasSparkles(trigger)).toBe(false)
+      expect(trigger).not.toHaveStyle({ fontWeight: '600' })
+    })
+
+    it('deve deixar o estilo recebido de fora valer sobre o destaque', () => {
+      mockAccounts = [makeAccount(), nubank]
+      render(<AccountSelect value="" onChange={vi.fn()} emptyOption="auto" style={{ fontWeight: 400 }} />)
+
+      expect(screen.getByRole('combobox')).toHaveStyle({ fontWeight: '400' })
+    })
+  })
+
   it('não deve renderizar nada com hideWhenSingle quando só existe uma conta', () => {
     mockAccounts = [makeAccount()]
     const { container } = render(<AccountSelect value="" onChange={vi.fn()} hideWhenSingle />)

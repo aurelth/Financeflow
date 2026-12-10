@@ -1,5 +1,6 @@
+import { Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import Select from '@/components/ui/Select'
+import Select, { type SelectOption } from '@/components/ui/Select'
 import { useAccounts } from '../api/useAccounts'
 
 interface AccountSelectProps {
@@ -29,13 +30,17 @@ export default function AccountSelect({
 
   if (hideWhenSingle && visible.length <= 1) return null
 
-  const options = [
+  // "Reconhecer automaticamente" ganha a cor da marca: é a escolha que deixa o app decidir e precisa ser vista
+  const highlightAuto = emptyOption === 'auto'
+
+  const options: SelectOption[] = [
     ...(emptyOption
       ? [{
           value: '',
           label: emptyOption === 'all'
             ? t('select.allAccounts')
             : emptyOption === 'default' ? t('import.default') : t('import.auto'),
+          ...(highlightAuto ? { icon: <Sparkles size={15} aria-hidden />, color: 'var(--ff-brand-ink)' } : null),
         }]
       : []),
     ...visible.map(a => ({
@@ -43,6 +48,15 @@ export default function AccountSelect({
       label: `${a.name}${a.isArchived ? ` (${t('card.archived')})` : ''}`,
     })),
   ]
+
+  // Gatilho tingido enquanto a escolha é "Reconhecer automaticamente"; com uma conta escolhida volta ao normal
+  const autoStyle: React.CSSProperties | undefined = highlightAuto && value === ''
+    ? {
+        background:  'color-mix(in srgb, var(--ff-brand) 14%, var(--ff-bg-card))',
+        borderColor: 'color-mix(in srgb, var(--ff-brand) 55%, var(--ff-border))',
+        fontWeight:  600,
+      }
+    : undefined
 
   return (
     <Select
@@ -53,7 +67,7 @@ export default function AccountSelect({
       onChange={onChange}
       options={options}
       size={size}
-      style={style}
+      style={{ ...autoStyle, ...style }}
     />
   )
 }

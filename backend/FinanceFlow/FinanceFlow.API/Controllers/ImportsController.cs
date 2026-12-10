@@ -23,7 +23,10 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
     // Limite de upload (OFX e CSV): 5 MB do arquivo mais margem para os campos do formulário
     private const long UploadRequestLimit = CsvStatementParser.MaxBytes + 64 * 1024;
 
-    /// <summary>Faz upload de um ficheiro OFX e inicia o processamento.</summary>
+    /// <summary>
+    /// Faz upload de um ficheiro OFX e inicia o processamento. Com <c>pasted</c> (texto colado na tela) a
+    /// identificação de conta do arquivo é ignorada: vale a conta escolhida ou a principal.
+    /// </summary>
     [HttpPost("ofx")]
     [RequestSizeLimit(UploadRequestLimit)]
     [ProducesResponseType(typeof(BankImportDto), StatusCodes.Status201Created)]
@@ -31,6 +34,7 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
     public async Task<IActionResult> UploadOFX(
         IFormFile? file,
         [FromForm] Guid? accountId,
+        [FromForm] bool pasted,
         CancellationToken cancellationToken)
     {
         if (file is null || file.Length == 0)
@@ -45,7 +49,8 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
             UserId: CurrentUserId,
             FileStream: stream,
             FileName: file.FileName,
-            AccountId: accountId);
+            AccountId: accountId,
+            Pasted: pasted);
 
         var result = await Mediator.Send(command, cancellationToken);
         return CreatedAtAction(nameof(GetPreview), new { id = result.Id }, result);
