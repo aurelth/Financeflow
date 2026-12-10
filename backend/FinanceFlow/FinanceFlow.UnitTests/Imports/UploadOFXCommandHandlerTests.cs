@@ -487,6 +487,80 @@ public class UploadOFXCommandHandlerTests
         _bankImportRepository.Verify(r => r.AddAsync(It.IsAny<BankImport>(), default), Times.Never);
     }
 
+    // Texto colado: a identificação do arquivo não é confiável (IA repete códigos inventados), então vale a escolha
+
+    [Fact]
+    public async Task Handle_DeveUsarAContaEscolhida_QuandoOTextoColadoTemOCodigoDeOutraConta()
+    {
+        var userId = Guid.NewGuid();
+        var chosen = NewAccount(userId, "PagBank");
+        var owner = NewAccount(userId, "Itaú", key: "chave-da-conta");
+        SetupOfx();
+        _accountRepository.Setup(r => r.GetByIdAsync(chosen.Id, userId, default)).ReturnsAsync(chosen);
+        _accountRepository.Setup(r => r.GetByKeyAsync(userId, "001", "chave-da-conta", default)).ReturnsAsync(owner);
+
+        var result = await CreateHandler().Handle(
+            new UploadOFXCommand(userId, new MemoryStream(), "colado-20261209-1720.ofx", chosen.Id, Pasted: true), default);
+
+        result.AccountId.Should().Be(chosen.Id);
+        result.AccountName.Should().Be("PagBank");
+        result.AccountResolution.Should().Be(AccountResolutions.Provided);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveVincularOCodigoAConta_QuandoOTextoColado()
+    {
+        var userId = Guid.NewGuid();
+        var chosen = NewAccount(userId, "PagBank");
+        SetupOfx();
+        _accountRepository.Setup(r => r.GetByIdAsync(chosen.Id, userId, default)).ReturnsAsync(chosen);
+
+        await CreateHandler().Handle(
+            new UploadOFXCommand(userId, new MemoryStream(), "colado-20261209-1720.ofx", chosen.Id, Pasted: true), default);
+
+        chosen.AccountKeyHash.Should().BeNull();
+        chosen.BankId.Should().BeNull();
+        _accountRepository.Verify(r => r.UpdateAsync(It.IsAny<Account>(), default), Times.Never);
+        _accountRepository.Verify(r =>
+            r.GetByKeyAsync(It.IsAny<Guid>(), It.IsAny<string?>(), It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+        _bankImportRepository.Verify(r =>
+            r.AddAsync(It.Is<BankImport>(b =>
+                b.AccountKeyHash == null && b.BankId == null && b.AccountLast4 == null),
+            default), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_NaoDeveReconhecerConta_QuandoOTextoColadoENenhumaContaEscolhida()
+    {
+        var userId = Guid.NewGuid();
+        var known = NewAccount(userId, "Itaú", key: "chave-da-conta");
+        SetupOfx();
+        _accountRepository.Setup(r => r.GetByKeyAsync(userId, "001", "chave-da-conta", default)).ReturnsAsync(known);
+
+        var result = await CreateHandler().Handle(
+            new UploadOFXCommand(userId, new MemoryStream(), "colado-20261209-1720.ofx", Pasted: true), default);
+
+        result.AccountResolution.Should().Be(AccountResolutions.Defaulted);
+        result.AccountId.Should().NotBe(known.Id);
+    }
+
+    [Fact]
+    public async Task Handle_DeveManterOBancoDoArquivo_QuandoOTextoColado()
+    {
+        var date = new DateTime(2026, 11, 10);
+        _ofxParserService
+            .Setup(s => s.Parse(It.IsAny<Stream>()))
+            .Returns(new OFXParseResult("12345", "290", date, date,
+                [new("FIT1", date, -10m, "CAFE", "DEBIT")], BankName: "PagBank"));
+        _categoryRepository.Setup(r => r.GetAllDefaultAsync(default)).ReturnsAsync([]);
+
+        var result = await CreateHandler().Handle(
+            new UploadOFXCommand(Guid.NewGuid(), new MemoryStream(), "colado-20261209-1720.ofx", Pasted: true), default);
+
+        result.BankName.Should().Be("PagBank");
+    }
+
     [Fact]
     public async Task Handle_DeveRecusar_QuandoContaEscolhidaEstaArquivada()
     {

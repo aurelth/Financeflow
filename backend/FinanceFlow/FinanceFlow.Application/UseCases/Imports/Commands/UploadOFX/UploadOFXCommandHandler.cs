@@ -16,6 +16,12 @@ public class UploadOFXCommandHandler(
     {
         var parseResult = ofxParserService.Parse(request.FileStream);
 
+        // Texto colado costuma ser gerado por IA, com códigos de conta inventados e repetidos entre bancos.
+        // Sem a identificação, vale só a conta que o usuário escolheu (ou a principal): nada é reconhecido
+        // nem vinculado a uma conta por um código que ninguém garante.
+        if (request.Pasted)
+            parseResult = parseResult with { AccountId = string.Empty, BankId = string.Empty };
+
         return await statementImportService.CreateAsync(
             request.UserId, request.FileName, request.AccountId, parseResult, cancellationToken);
     }

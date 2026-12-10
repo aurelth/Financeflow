@@ -114,17 +114,20 @@ export function useChangeImportAccount(id: string) {
 export interface UploadOFXVariables {
   file: File
   accountId?: string
+  // Texto colado na tela: o back-end ignora a identificação de conta do OFX (não é confiável)
+  pasted?: boolean
 }
 
 // POST /api/imports/ofx
 export function useUploadOFX() {
   const queryClient = useQueryClient()
   return useMutation<BankImportDto, Error, UploadOFXVariables>({
-    mutationFn: async ({ file, accountId }) => {
+    mutationFn: async ({ file, accountId, pasted }) => {
       const formData = new FormData()
       formData.append('file', file)
       // Sem accountId o back-end reconhece a conta pelo OFX ou usa a conta principal
       if (accountId) formData.append('accountId', accountId)
+      if (pasted) formData.append('pasted', 'true')
       const { data } = await axios.post(`${API_URL}/api/imports/ofx`, formData, {
         headers: {
           ...getAuthHeaders(),

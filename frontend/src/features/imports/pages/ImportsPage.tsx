@@ -6,6 +6,7 @@ import CsvImport from '../components/CsvImport'
 import PasteImport from '../components/PasteImport'
 import DeleteImportDialog from '../components/DeleteImportDialog'
 import ImportNameEditor from '../components/ImportNameEditor'
+import AccountChip from '../components/AccountChip'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { defaultImportName, importDisplayName } from '../lib/importName'
@@ -14,6 +15,7 @@ import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/hooks/useLocale'
+import { getApiErrorMessage } from '@/lib/apiError'
 
 type ImportMode = 'ofx' | 'csv' | 'paste'
 
@@ -48,12 +50,14 @@ function StatusBadge({ status }: { status: BankImportStatus }) {
 
 interface ImportHistoryRowProps {
   item: BankImportDto
+  // Cor cadastrada na conta da importação (vazia quando a conta não está na lista, ex.: arquivada)
+  accountColor?: string
   onPreview: (id: string) => void
   onDelete: (id: string) => void
   isDeleting: boolean
 }
 
-function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHistoryRowProps) {
+function ImportHistoryRow({ item, accountColor, onPreview, onDelete, isDeleting }: ImportHistoryRowProps) {
   const { t } = useTranslation('imports')
   const { formatDateTime, language } = useLocale()
   const date = formatDateTime(new Date(`${item.createdAt}Z`))
@@ -79,8 +83,9 @@ function ImportHistoryRow({ item, onPreview, onDelete, isDeleting }: ImportHisto
         </div>
         <div className="min-w-0 flex-1">
           <ImportNameEditor item={item} displayName={displayName} defaultName={defaultName} />
-          <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            {date} · {item.totalRecords} {t('history.transactions')}{item.accountName ? ` · ${item.accountName}` : ''}
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs" style={{ color: 'var(--ff-text-muted)' }}>
+            <span>{date} · {item.totalRecords} {t('history.transactions')}{item.accountName ? ' ·' : ''}</span>
+            {item.accountName && <AccountChip name={item.accountName} color={accountColor} />}
           </p>
         </div>
       </div>
@@ -174,15 +179,18 @@ export default function ImportsPage() {
 
   function handleFileSelect(file: File) {
     setUploading(true)
-    upload({ file, accountId: accountId || undefined }, {
+    // O texto colado vira um arquivo em memória (pastedFile): é ele que o servidor não deve reconhecer por código
+    const pasted = !!pastedFile && file === pastedFile
+    upload({ file, accountId: accountId || undefined, pasted: pasted || undefined }, {
       onSuccess: (result) => {
         setUploading(false)
         toast.success(tImports('toast.uploaded'))
         openPreview(result)
       },
-      onError: () => {
+      onError: (error) => {
         setUploading(false)
-        toast.error(tImports('toast.uploadError'))
+        // A API diz o motivo (ex.: o arquivo pertence a outra conta): mostra isso em vez do aviso genérico
+        toast.error(getApiErrorMessage(error, tImports('toast.uploadError')))
       },
     })
   }
@@ -356,6 +364,7 @@ export default function ImportsPage() {
               <ImportHistoryRow
                 key={item.id}
                 item={item}
+                accountColor={accounts.find(a => a.id === item.accountId)?.color}
                 onPreview={id => navigate(`/imports/${id}/preview`)}
                 onDelete={id => setImportToDelete(imports.find(i => i.id === id) ?? null)}
                 isDeleting={isDeleting && importToDelete?.id === item.id}
