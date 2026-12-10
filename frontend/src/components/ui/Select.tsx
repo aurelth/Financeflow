@@ -39,6 +39,13 @@ interface SelectProps {
   /** Estilo extra do botão (gatilho). */
   style?:            CSSProperties
   align?:            'start' | 'center' | 'end'
+  /**
+   * Conteúdo fixo abaixo da lista (ex.: uma caixinha que muda o efeito da escolha). É chamada só com o menu aberto;
+   * devolver null/false não mostra o rodapé. Com rodapé, o Tab sai da lista para ele em vez de fechar o menu.
+   */
+  renderFooter?:     () => ReactNode
+  /** Avisa quando o menu abre ou fecha (por clique, teclado ou ao escolher uma opção). */
+  onOpenChange?:     (open: boolean) => void
   'aria-label'?:     string
   'aria-labelledby'?: string
 }
@@ -62,6 +69,8 @@ export default function Select({
   className,
   style,
   align = 'start',
+  renderFooter,
+  onOpenChange,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
 }: SelectProps) {
@@ -74,6 +83,7 @@ export default function Select({
   const selectedIndex = useMemo(() => options.findIndex(o => o.value === value), [options, value])
   const selected      = selectedIndex >= 0 ? options[selectedIndex] : undefined
   const accent        = selected?.accent
+  const footer        = open ? renderFooter?.() : null
 
   function firstEnabled(from: number, step: 1 | -1) {
     for (let i = from; i >= 0 && i < options.length; i += step) {
@@ -82,18 +92,23 @@ export default function Select({
     return -1
   }
 
+  function changeOpen(next: boolean) {
+    setOpen(next)
+    onOpenChange?.(next)
+  }
+
   function handleOpenChange(next: boolean) {
     if (next) {
       setActive(selectedIndex >= 0 && !options[selectedIndex].disabled ? selectedIndex : firstEnabled(0, 1))
     }
-    setOpen(next)
+    changeOpen(next)
   }
 
   function choose(index: number) {
     const option = options[index]
     if (!option || option.disabled) return
     onChange(option.value)
-    setOpen(false)
+    changeOpen(false)
   }
 
   function move(step: 1 | -1) {
@@ -114,7 +129,8 @@ export default function Select({
         choose(activeIndex)
         return
       case 'Tab':
-        setOpen(false)
+        // Com rodapé, o Tab segue o fluxo normal e cai nele; sem rodapé, fecha o menu
+        if (!footer) changeOpen(false)
         return
     }
 
@@ -304,6 +320,20 @@ export default function Select({
             )
           })}
         </div>
+        {footer && (
+          <div
+            data-testid="select-footer"
+            style={{
+              margin:       '4px -4px -4px',
+              padding:      '10px 12px',
+              background:   'var(--ff-bg-elevated)',
+              borderTop:    '1px solid var(--ff-border)',
+              borderRadius: '0 0 13px 13px',
+            }}
+          >
+            {footer}
+          </div>
+        )}
       </PopoverContent>
     </Popover>
   )
