@@ -9,9 +9,6 @@ namespace FinanceFlow.Infrastructure.Parsing;
 
 public partial class OFXParserService(ILogger<OFXParserService> logger) : IOFXParserService
 {
-    private const string PlaceholderBalance =
-        "<LEDGERBAL><BALAMT>0.00</BALAMT><DTASOF>20000101</DTASOF></LEDGERBAL>";
-
     // O OFXSharp só lê o cabeçalho SGML se ele for exatamente este: nesta ordem, com VERSION:102 e sem linhas a mais
     // ou a menos. Os bancos variam (PagBank manda VERSION:100, outros 151, ENCODING:UTF-8, CHARSET:NONE...), então
     // o cabeçalho é reescrito no formato esperado. O texto já chega decodificado, então ENCODING/CHARSET não importam.
@@ -25,24 +22,12 @@ public partial class OFXParserService(ILogger<OFXParserService> logger) : IOFXPa
     [GeneratedRegex(@"OFXHEADER\s*:", RegexOptions.IgnoreCase)]
     private static partial Regex SgmlHeaderMarker { get; }
 
-    [GeneratedRegex(@"<LEDGERBAL\s*>", RegexOptions.IgnoreCase)]
-    private static partial Regex LedgerBalTag { get; }
-
-    [GeneratedRegex(@"</(CC)?STMTRS\s*>", RegexOptions.IgnoreCase)]
-    private static partial Regex StatementEndTag { get; }
-
     public OFXParseResult Parse(Stream stream)
     {
         using var reader = new StreamReader(stream);
         var ofxContent = NormalizeHeader(reader.ReadToEnd());
 
-        // LEDGERBAL é opcional no OFX, mas o OFXSharp recusa o arquivo sem ele: insere um saldo neutro
-        // só para o arquivo ser lido e ignora esse valor depois (sem saldo, sem conciliação)
-        var hasBalance = LedgerBalTag.IsMatch(ofxContent);
-        if (!hasBalance)
-            ofxContent = StatementEndTag.Replace(ofxContent, PlaceholderBalance + "$0", 1);
-
-        var document = Import(ofxContent);
+        var document = Import(ofxContent, out var hasBalance);
 
         var transactions = document.Transactions?
             .Select(t => new OFXTransaction(
@@ -90,11 +75,14 @@ public partial class OFXParserService(ILogger<OFXParserService> logger) : IOFXPa
 
     // Arquivo que não é OFX (ou está corrompido) faz o OFXSharp lançar de OFXParseException a NullReferenceException;
     // para o usuário é sempre "arquivo ilegível" (422), nunca um erro interno do servidor
-    private OFXDocument Import(string ofxContent)
+    private OFXDocument Import(string ofxContent, out bool hasBalance)
     {
         try
         {
-            return new OFXDocumentParser().Import(ofxContent);
+            // Tipo e valor dos lançamentos e o saldo, como cada banco escreve, viram o que o OFXSharp aceita.
+            // Saldo ausente ou ilegível não impede a importação: o arquivo só não entra na conciliação.
+            var sanitized = OFXTextSanitizer.Sanitize(ofxContent, out hasBalance);
+            return new OFXDocumentParser().Import(sanitized);
         }
         catch (Exception ex)
         {
