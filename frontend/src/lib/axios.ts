@@ -1,4 +1,5 @@
 import axios from 'axios'
+import i18n from './i18n'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -6,10 +7,14 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Request interceptor — injeta Access Token
+// Request interceptor — injeta Access Token e o idioma do app
 api.interceptors.request.use(config => {
   const token = sessionStorage.getItem('accessToken')
   if (token) config.headers.Authorization = `Bearer ${token}`
+
+  // A API escolhe o idioma das mensagens de erro (erro interno, sessão expirada, validação) por este cabeçalho.
+  // Sem ele valeria o idioma do navegador, e quem usa o app em português com o navegador em inglês via o erro em inglês.
+  if (/^[a-z]{2}-[A-Z]{2}$/.test(i18n.language ?? '')) config.headers['Accept-Language'] = i18n.language
   return config
 })
 

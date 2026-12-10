@@ -33,11 +33,11 @@ public class LocalAttachmentService(
     {
         if (!AllowedContentTypes.Contains(contentType))
             throw new InvalidOperationException(
-                "Tipo de ficheiro não permitido. Apenas imagens (JPEG, PNG, WebP) e PDF são aceites.");
+                "Tipo de arquivo não permitido. Apenas imagens (JPEG, PNG, WebP) e PDF são aceitos.");
 
         if (fileStream.Length > MaxFileSizeBytes)
             throw new InvalidOperationException(
-                "O ficheiro excede o tamanho máximo permitido de 10MB.");
+                "O arquivo excede o tamanho máximo permitido de 10MB.");
 
         var userFolder = Path.Combine(BasePath, userId.ToString());
         Directory.CreateDirectory(userFolder);

@@ -24,7 +24,7 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
     private const long UploadRequestLimit = CsvStatementParser.MaxBytes + 64 * 1024;
 
     /// <summary>
-    /// Faz upload de um ficheiro OFX e inicia o processamento. Com <c>pasted</c> (texto colado na tela) a
+    /// Faz upload de um arquivo OFX e inicia o processamento. Com <c>pasted</c> (texto colado na tela) a
     /// identificação de conta do arquivo é ignorada: vale a conta escolhida ou a principal.
     /// </summary>
     [HttpPost("ofx")]
@@ -38,10 +38,10 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
         CancellationToken cancellationToken)
     {
         if (file is null || file.Length == 0)
-            return UnprocessableEntity("Nenhum ficheiro enviado.");
+            return UnprocessableEntity("Nenhum arquivo enviado.");
 
         if (!file.FileName.EndsWith(".ofx", StringComparison.OrdinalIgnoreCase))
-            return UnprocessableEntity("Apenas ficheiros .ofx são suportados.");
+            return UnprocessableEntity("Apenas arquivos .ofx são suportados.");
 
         await using var stream = file.OpenReadStream();
 
@@ -115,10 +115,10 @@ public class ImportsController(IMediator mediator) : BaseController(mediator)
         error = string.Empty;
 
         if (file is null || file.Length == 0)
-            error = "Nenhum ficheiro enviado.";
+            error = "Nenhum arquivo enviado.";
         else if (!file.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)
                  && !file.FileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
-            error = "Apenas ficheiros .csv são suportados.";
+            error = "Apenas arquivos .csv ou .txt são suportados.";
         else if (file.Length > CsvStatementParser.MaxBytes)
             error = "O arquivo é maior que 5 MB.";
 

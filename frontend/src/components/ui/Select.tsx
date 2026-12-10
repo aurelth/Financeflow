@@ -17,6 +17,12 @@ export interface SelectOption {
   indent?:   boolean
   /** Texto do gatilho quando esta opção está escolhida (ex.: "Casa › Condomínio"). Sem ele, usa `label`. */
   triggerLabel?: string
+  /**
+   * Cor da própria opção (ex.: a cor da conta), aplicada só quando ela está escolhida: tinge o fundo e a borda do
+   * gatilho e a linha da lista e acende uma bolinha na cor. O texto continua na cor normal, em negrito.
+   * Sem estar escolhida, a opção fica como qualquer outra.
+   */
+  accent?: string
 }
 
 interface SelectProps {
@@ -67,6 +73,7 @@ export default function Select({
 
   const selectedIndex = useMemo(() => options.findIndex(o => o.value === value), [options, value])
   const selected      = selectedIndex >= 0 ? options[selectedIndex] : undefined
+  const accent        = selected?.accent
 
   function firstEnabled(from: number, step: 1 | -1) {
     for (let i = from; i >= 0 && i < options.length; i += step) {
@@ -158,11 +165,20 @@ export default function Select({
             fontSize:     size === 'xs' ? '12px' : '14px',
             color:        selected ? (selected.color ?? 'var(--ff-text-primary)') : 'var(--ff-text-muted)',
             cursor:       disabled ? 'not-allowed' : 'pointer',
+            ...(accent ? {
+              background:  `color-mix(in srgb, ${accent} 14%, var(--ff-bg-card))`,
+              borderColor: `color-mix(in srgb, ${accent} 55%, var(--ff-border))`,
+              fontWeight:  600,
+            } : null),
             ...style,
-            ...(open ? { borderColor: 'var(--ff-brand)', boxShadow: '0 0 0 3px color-mix(in srgb, var(--ff-brand) 18%, transparent)' } : null),
+            ...(open ? {
+              borderColor: accent ?? 'var(--ff-brand)',
+              boxShadow:   `0 0 0 3px color-mix(in srgb, ${accent ?? 'var(--ff-brand)'} 18%, transparent)`,
+            } : null),
           }}
         >
           <span className="flex min-w-0 items-center gap-2">
+            {accent && <span aria-hidden data-testid="select-accent-dot" className="flex-shrink-0 rounded-full" style={{ width: 9, height: 9, background: accent }} />}
             {selected?.icon && <span className="flex flex-shrink-0 items-center">{selected.icon}</span>}
             <span className="truncate" title={selected ? (selected.triggerLabel ?? selected.label) : undefined}>
               {selected ? (selected.triggerLabel ?? selected.label) : (placeholder ?? '')}
@@ -246,7 +262,7 @@ export default function Select({
                   fontWeight:   isSelected ? 600 : 400,
                   color:        option.color ?? (isSelected ? 'var(--ff-text-primary)' : 'var(--ff-text-secondary)'),
                   background:   isSelected
-                    ? 'color-mix(in srgb, var(--ff-brand) 12%, transparent)'
+                    ? `color-mix(in srgb, ${option.accent ?? 'var(--ff-brand)'} ${option.accent ? 16 : 12}%, transparent)`
                     : isActive
                       ? 'var(--ff-bg-elevated)'
                       : 'transparent',
@@ -271,10 +287,18 @@ export default function Select({
                       }}
                     />
                   )}
+                  {isSelected && option.accent && (
+                    <span
+                      aria-hidden
+                      data-testid="select-option-accent-dot"
+                      className="flex-shrink-0 rounded-full"
+                      style={{ width: 9, height: 9, background: option.accent }}
+                    />
+                  )}
                   {option.icon && <span className="flex flex-shrink-0 items-center">{option.icon}</span>}
                   <span className="truncate">{option.label}</span>
                 </span>
-                {isSelected && <Check size={16} aria-hidden style={{ flexShrink: 0, color: 'var(--ff-brand-ink)' }} />}
+                {isSelected && <Check size={16} aria-hidden style={{ flexShrink: 0, color: option.accent ? 'var(--ff-text-primary)' : 'var(--ff-brand-ink)' }} />}
               </div>
               </Fragment>
             )

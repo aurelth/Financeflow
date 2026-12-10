@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 import type { Account } from '@/features/accounts/types/account.types'
-import { makeAccount, nubank } from './fixtures'
+import { itau, makeAccount, nubank } from './fixtures'
 import { chooseOption } from '../selectOption'
 
 vi.mock('react-i18next', async () => (await import('./i18nMock')).accountsI18nMock)
@@ -55,13 +55,11 @@ describe('AccountSelect', () => {
       expect(trigger).toHaveStyle({ fontWeight: '600' })
     })
 
-    it('deve voltar ao visual normal quando uma conta é escolhida', () => {
+    it('deve tirar o destaque da marca quando uma conta é escolhida', () => {
       mockAccounts = [makeAccount(), nubank]
       render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="auto" />)
 
-      const trigger = screen.getByRole('combobox')
-      expect(hasSparkles(trigger)).toBe(false)
-      expect(trigger).not.toHaveStyle({ fontWeight: '600' })
+      expect(hasSparkles(screen.getByRole('combobox'))).toBe(false)
     })
 
     it('deve manter a opção destacada também na lista aberta', async () => {
@@ -88,6 +86,70 @@ describe('AccountSelect', () => {
       render(<AccountSelect value="" onChange={vi.fn()} emptyOption="auto" style={{ fontWeight: 400 }} />)
 
       expect(screen.getByRole('combobox')).toHaveStyle({ fontWeight: '400' })
+    })
+  })
+
+  describe('cor da conta escolhida', () => {
+    const itauLaranja  = { ...itau, color: '#ec7000' }
+    const nubankRoxo   = { ...nubank, color: '#8a05be' }
+    const dotOf = (el: HTMLElement, testId: string) => within(el).queryByTestId(testId)
+
+    it('deve mostrar no gatilho a bolinha na cor da conta escolhida, em negrito', () => {
+      mockAccounts = [makeAccount(), nubankRoxo, itauLaranja]
+      render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="auto" />)
+
+      const trigger = screen.getByRole('combobox')
+      expect(dotOf(trigger, 'select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+      expect(trigger).toHaveStyle({ fontWeight: '600' })
+    })
+
+    it('deve mudar para a cor de cada conta ao trocar a escolha', () => {
+      mockAccounts = [makeAccount(), nubankRoxo, itauLaranja]
+      const { rerender } = render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="auto" />)
+      expect(dotOf(screen.getByRole('combobox'), 'select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+
+      rerender(<AccountSelect value="acc-3" onChange={vi.fn()} emptyOption="auto" />)
+      expect(dotOf(screen.getByRole('combobox'), 'select-accent-dot')).toHaveStyle({ background: '#ec7000' })
+    })
+
+    it('deve ficar sem cor enquanto nenhuma conta foi escolhida', () => {
+      mockAccounts = [makeAccount(), nubankRoxo, itauLaranja]
+      render(<AccountSelect value="" onChange={vi.fn()} emptyOption="all" />)
+
+      const trigger = screen.getByRole('combobox')
+      expect(dotOf(trigger, 'select-accent-dot')).toBeNull()
+      expect(trigger).not.toHaveStyle({ fontWeight: '600' })
+    })
+
+    it('deve colorir na lista aberta só a conta escolhida, deixando as outras como estão', async () => {
+      mockAccounts = [makeAccount(), nubankRoxo, itauLaranja]
+      render(<AccountSelect value="acc-3" onChange={vi.fn()} emptyOption="auto" />)
+
+      await userEvent.setup().click(screen.getByRole('combobox'))
+
+      expect(dotOf(screen.getByRole('option', { name: 'Itaú' }), 'select-option-accent-dot'))
+        .toHaveStyle({ background: '#ec7000' })
+      expect(dotOf(screen.getByRole('option', { name: 'Nubank' }), 'select-option-accent-dot')).toBeNull()
+      expect(dotOf(screen.getByRole('option', { name: 'Conta principal' }), 'select-option-accent-dot')).toBeNull()
+      expect(dotOf(screen.getByRole('option', { name: 'Reconhecer automaticamente' }), 'select-option-accent-dot')).toBeNull()
+    })
+
+    it('deve valer também nos seletores de filtro e de formulário', () => {
+      mockAccounts = [makeAccount(), nubankRoxo]
+
+      const { unmount } = render(<AccountSelect value="acc-2" onChange={vi.fn()} emptyOption="all" size="sm" />)
+      expect(dotOf(screen.getByRole('combobox'), 'select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+      unmount()
+
+      render(<AccountSelect value="acc-2" onChange={vi.fn()} />)
+      expect(dotOf(screen.getByRole('combobox'), 'select-accent-dot')).toHaveStyle({ background: '#8a05be' })
+    })
+
+    it('não deve colorir quando a conta não tem cor', () => {
+      mockAccounts = [makeAccount(), { ...nubank, color: '' }]
+      render(<AccountSelect value="acc-2" onChange={vi.fn()} />)
+
+      expect(dotOf(screen.getByRole('combobox'), 'select-accent-dot')).toBeNull()
     })
   })
 

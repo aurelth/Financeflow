@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { getApiErrorMessage } from '@/lib/apiError'
 
 const FALLBACK = 'Erro genérico. Tente novamente.'
-const axiosError = (data: unknown) => ({ response: { data } })
+const axiosError = (data: unknown, status?: number) => ({ response: { data, status } })
 
 describe('getApiErrorMessage', () => {
   it('deve juntar todos os erros de validação em uma mensagem', () => {
@@ -30,8 +30,29 @@ describe('getApiErrorMessage', () => {
   })
 
   it('deve usar o texto puro devolvido pelo controller', () => {
-    expect(getApiErrorMessage(axiosError('Apenas ficheiros .ofx são suportados.'), FALLBACK))
-      .toBe('Apenas ficheiros .ofx são suportados.')
+    expect(getApiErrorMessage(axiosError('Apenas arquivos .ofx são suportados.', 422), FALLBACK))
+      .toBe('Apenas arquivos .ofx são suportados.')
+  })
+
+  it('deve usar o fallback no erro do servidor, mesmo com a mensagem genérica em inglês', () => {
+    const err = axiosError({ status: 500, message: 'An internal error occurred. Please try again.' }, 500)
+
+    expect(getApiErrorMessage(err, FALLBACK)).toBe(FALLBACK)
+  })
+
+  it.each([500, 502, 503, 504])('deve usar o fallback no status %i', status => {
+    expect(getApiErrorMessage(axiosError('Bad Gateway', status), FALLBACK)).toBe(FALLBACK)
+  })
+
+  it('deve manter a mensagem da API nos erros do cliente (4xx)', () => {
+    expect(getApiErrorMessage(axiosError({ message: 'Conta arquivada.' }, 422), FALLBACK)).toBe('Conta arquivada.')
+    expect(getApiErrorMessage(axiosError({ message: 'Não encontrado.' }, 404), FALLBACK)).toBe('Não encontrado.')
+  })
+
+  it('deve usar o fallback quando o corpo é uma página HTML (ex.: 413 do proxy)', () => {
+    const html = '<html><head><title>413 Request Entity Too Large</title></head><body>...</body></html>'
+
+    expect(getApiErrorMessage(axiosError(html, 413), FALLBACK)).toBe(FALLBACK)
   })
 
   it('deve usar o fallback quando o texto puro vem em branco', () => {
