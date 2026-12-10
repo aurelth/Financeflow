@@ -5,6 +5,7 @@ using System.Text;
 using FinanceFlow.Application.DTOs;
 using FinanceFlow.Application.DTOs.Accounts;
 using FinanceFlow.Application.DTOs.Imports;
+using FinanceFlow.Domain.Entities;
 using FinanceFlow.Domain.Enums;
 using FluentAssertions;
 
@@ -157,6 +158,68 @@ public class ImportOfxFormatEndpointsTests(FinanceFlowWebApplicationFactory fact
         response.StatusCode.Should().Be(HttpStatusCode.Created);
         var result = (await response.Content.ReadAsJsonAsync<BankImportDto>())!;
         result.TotalRecords.Should().Be(2);
+    }
+
+    [Fact]
+    public async Task Upload_DeveImportarOExtratoRealDoPagBank_NaContaEscolhida()
+    {
+        var client = await AuthenticatedClientAsync(factory, "ofx.pagbank.real@teste.com");
+        var pagbank = await CreateAccountAsync(client, "PagBank");
+
+        var response = await UploadAsync(client, PagBankSample.Statement, accountId: pagbank.Id);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
+        var import = (await response.Content.ReadAsJsonAsync<BankImportDto>())!;
+        import.TotalRecords.Should().Be(7);
+        import.AccountId.Should().Be(pagbank.Id);
+        import.BankName.Should().Be("PagBank");
+        import.StatementStart.Should().Be(new DateTime(2026, 10, 1));
+        import.StatementEnd.Should().Be(new DateTime(2026, 10, 31));
+
+        var previewResponse = await client.GetAsync($"/api/imports/{import.Id}/preview");
+        previewResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        var preview = (await previewResponse.Content.ReadAsJsonAsync<BankImportPreviewDto>())!;
+
+        // OUT vira despesa e IN vira receita; o valor fica positivo e o sentido vai no tipo
+        var byDate = preview.Transactions.OrderBy(t => t.Date).ThenBy(t => t.ExternalId).ToList();
+        byDate.Select(t => t.Amount).Should().Equal(28.30m, 30.00m, 120.16m, 130.00m, 7.00m, 63.00m, 64.90m);
+        byDate.Select(t => t.Type).Should().Equal(
+            TransactionType.Expense, TransactionType.Income, TransactionType.Expense, TransactionType.Income,
+            TransactionType.Expense, TransactionType.Income, TransactionType.Expense);
+        byDate.Should().OnlyContain(t => !t.IsDuplicate);
+    }
+
+    [Fact]
+    public async Task Upload_DeveImportarOExtratoRealDoPagBank_ComReconhecimentoAutomatico()
+    {
+        var client = await AuthenticatedClientAsync(factory, "ofx.pagbank.real.auto@teste.com");
+
+        var response = await UploadAsync(client, PagBankSample.Statement);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
+        (await response.Content.ReadAsJsonAsync<BankImportDto>())!.TotalRecords.Should().Be(7);
+    }
+
+    [Fact]
+    public async Task Preview_DeveSugerirOSaldoInicial_ComOSaldoEscritoComoOPagBankEscreve()
+    {
+        var client = await AuthenticatedClientAsync(factory, "ofx.pagbank.real.saldo@teste.com");
+        var pagbank = await CreateAccountAsync(client, "PagBank saldo");
+
+        var upload = await UploadAsync(client, PagBankSample.Statement, accountId: pagbank.Id);
+        upload.StatusCode.Should().Be(HttpStatusCode.Created, await upload.Content.ReadAsStringAsync());
+        var import = (await upload.Content.ReadAsJsonAsync<BankImportDto>())!;
+
+        var previewResponse = await client.GetAsync($"/api/imports/{import.Id}/preview");
+        var suggestion = (await previewResponse.Content.ReadAsJsonAsync<BankImportPreviewDto>())!.OpeningBalance;
+
+        // Saldo "R$ 2,74" em "25/10/2026" menos o movimento do arquivo (2,64) = 0,10 antes do primeiro lançamento
+        suggestion.Should().NotBeNull();
+        suggestion!.StatementBalance.Should().Be(2.74m);
+        suggestion.StatementDate.Should().Be(new DateTime(2026, 10, 25));
+        suggestion.TransactionsTotal.Should().Be(2.64m);
+        suggestion.Amount.Should().Be(0.10m);
+        suggestion.Date.Should().Be(new DateTime(2026, 10, 1));
     }
 
     [Theory]
