@@ -242,7 +242,7 @@ public class TransactionsController(
         CancellationToken cancellationToken)
     {
         if (file == null || file.Length == 0)
-            return UnprocessableEntity("Nenhum ficheiro enviado.");
+            return UnprocessableEntity("Nenhum arquivo enviado.");
 
         var query = new GetTransactionByIdQuery(id, CurrentUserId);
         var transaction = await Mediator.Send(query, cancellationToken);
@@ -292,7 +292,7 @@ public class TransactionsController(
         return NoContent();
     }
 
-    /// <summary>Retorna o ficheiro de anexo de uma transação.</summary>
+    /// <summary>Retorna o arquivo de anexo de uma transação.</summary>
     [HttpGet("{id:guid}/attachment")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -309,7 +309,7 @@ public class TransactionsController(
         var absolutePath = attachmentService.GetAbsolutePath(transaction.AttachmentPath);
 
         if (!System.IO.File.Exists(absolutePath))
-            return NotFound("Ficheiro não encontrado.");
+            return NotFound("Arquivo não encontrado.");
 
         var extension = Path.GetExtension(absolutePath).ToLowerInvariant();
         var contentType = extension switch

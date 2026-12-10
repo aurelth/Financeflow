@@ -267,7 +267,7 @@
   },
   "toast": {
     "uploaded": "File uploaded! Processing...",
-    "uploadError": "Error uploading the file. Check that it is a valid OFX.",
+    "uploadError": "Could not upload the file. Please try again in a moment.",
     "deleted": "Import deleted successfully.",
     "deletedWithTransactions": "Import and transactions deleted. You can import the file again now.",
     "deleteError": "Error deleting the import.",
