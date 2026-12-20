@@ -3,8 +3,8 @@ import { render } from '@testing-library/react'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
 
 describe('CategoryIcon', () => {
-  it('deve desenhar o ícone Lucide das categorias padrão, inclusive o avião de "Viagem"', () => {
-    for (const icon of ['utensils', 'gamepad-2', 'plane', 'arrow-left-right']) {
+  it('deve desenhar o ícone Lucide das categorias padrão, inclusive o avião de "Viagem" e a seta de "Reembolsos"', () => {
+    for (const icon of ['utensils', 'gamepad-2', 'plane', 'undo-2', 'arrow-left-right']) {
       const { container, unmount } = render(<CategoryIcon icon={icon} color="#0ea5e9" />)
 
       expect(container.querySelector('svg')).not.toBeNull()
