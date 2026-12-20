@@ -16,7 +16,7 @@ const ICONS = [
   'utensils', 'car', 'heart-pulse', 'house', 'graduation-cap',
   'gamepad-2', 'shirt', 'monitor', 'ellipsis', 'briefcase',
   'laptop', 'trending-up', 'star', 'shopping-cart', 'music',
-  'plane', 'coffee', 'dumbbell', 'pet', 'gift',
+  'plane', 'coffee', 'dumbbell', 'pet', 'gift', 'undo-2',
 ]
 
 const inputStyle: React.CSSProperties = {

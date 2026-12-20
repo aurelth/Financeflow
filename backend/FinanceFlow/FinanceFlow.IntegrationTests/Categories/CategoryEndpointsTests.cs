@@ -80,6 +80,26 @@ public class CategoryEndpointsTests(FinanceFlowWebApplicationFactory factory)
         result.Should().NotBeEmpty();
     }
 
+    [Fact]
+    public async Task GetAll_DeveListarReembolsosComoCategoriaPadraoDeReceita()
+    {
+        // Arrange
+        await AuthenticateAsync("reembolsos.lista@teste.com");
+
+        // Act
+        var response = await _client.GetAsync("/api/categories");
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var categories = (await response.Content.ReadAsJsonAsync<List<CategoryDto>>())!;
+        var reimbursements = categories.Where(c => c.Name == "Reembolsos").Should().ContainSingle().Subject;
+
+        reimbursements.IsDefault.Should().BeTrue();
+        reimbursements.Type.Should().Be(TransactionType.Income);
+        reimbursements.Icon.Should().Be("undo-2");
+    }
+
     // GET /api/categories/{id}
 
     [Fact]
