@@ -476,6 +476,82 @@ describe('ImportsPreviewPage', () => {
         })
     })
 
+    describe('importação já confirmada', () => {
+        const confirmed = () => ({ ...basePreview, imported: 2, accountName: 'Nubank' })
+
+        it('não deve oferecer confirmar de novo', () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            expect(screen.queryByRole('button', { name: /confirmar/i })).not.toBeInTheDocument()
+        })
+
+        it('deve avisar que a importação já foi confirmada e quantos lançamentos ela criou', () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            const notice = screen.getByRole('status')
+            expect(notice).toHaveTextContent('Esta importação já foi confirmada')
+            expect(notice).toHaveTextContent('Os 2 lançamentos já estão em Transações')
+        })
+
+        it('deve usar o singular quando a importação criou um só lançamento', () => {
+            mockPreview = { ...confirmed(), imported: 1 }
+            renderPage()
+
+            expect(screen.getByRole('status')).toHaveTextContent('O 1 lançamento já está em Transações')
+        })
+
+        it('deve levar para Transações pelo botão do aviso', async () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            await userEvent.setup().click(screen.getByRole('button', { name: 'Ir para Transações' }))
+
+            expect(mockNavigate).toHaveBeenCalledWith('/transactions')
+        })
+
+        it('deve mostrar a conta só para leitura, sem seletor para trocar', () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            expect(screen.queryByRole('combobox', { name: 'Conta' })).not.toBeInTheDocument()
+            expect(screen.getByText('Nubank')).toBeInTheDocument()
+        })
+
+        it('deve manter as linhas visíveis mas desabilitadas', () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            expect(screen.getByText('IFOOD RESTAURANTE')).toBeInTheDocument()
+            const checkboxes = screen.getAllByRole('checkbox')
+            expect(checkboxes.length).toBeGreaterThan(0)
+            for (const checkbox of checkboxes) expect(checkbox).toBeDisabled()
+        })
+
+        it('deve esconder a dica de marcar transferências, que não vale mais numa revisão só de consulta', () => {
+            mockPreview = confirmed()
+            renderPage()
+
+            expect(screen.queryByText(/clique para marcá-las como transferência/i)).not.toBeInTheDocument()
+        })
+
+        it('deve manter a dica de transferências numa importação ainda não confirmada', () => {
+            mockPreview = { ...basePreview, imported: 0 }
+            renderPage()
+
+            expect(screen.getByText(/clique para marcá-las como transferência/i)).toBeInTheDocument()
+        })
+
+        it('não deve mostrar o aviso numa importação ainda não confirmada', () => {
+            mockPreview = { ...basePreview, imported: 0 }
+            renderPage()
+
+            expect(screen.queryByText('Esta importação já foi confirmada')).not.toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /confirmar/i })).toBeInTheDocument()
+        })
+    })
+
     describe('conta de destino', () => {
         it('deve exibir a conta atual da importação', () => {
             renderPage()

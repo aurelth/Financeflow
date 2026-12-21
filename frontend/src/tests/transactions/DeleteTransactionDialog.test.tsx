@@ -47,11 +47,11 @@ const mockRecurringTransaction: Transaction = {
   description:       'Assinatura Mensal',
 }
 
-const renderDialog = (transaction: Transaction, onClose = vi.fn()) => {
+const renderDialog = (transaction: Transaction, onClose: () => void = vi.fn(), onDeleted?: () => void) => {
   const qc = new QueryClient()
   return render(
     <QueryClientProvider client={qc}>
-      <DeleteTransactionDialog transaction={transaction} onClose={onClose} />
+      <DeleteTransactionDialog transaction={transaction} onClose={onClose} onDeleted={onDeleted} />
     </QueryClientProvider>
   )
 }
@@ -65,6 +65,28 @@ describe('DeleteTransactionDialog', () => {
     renderDialog(mockTransaction)
     expect(screen.getByText('Remover transação')).toBeInTheDocument()
     expect(screen.getByText(/Mercado/)).toBeInTheDocument()
+  })
+
+  it('deve avisar que o lançamento foi excluído (para sair da seleção em lote) antes de fechar', async () => {
+    const calls: string[] = []
+    mockMutate.mockImplementation((_vars, options) => options.onSuccess())
+    renderDialog(mockTransaction, () => calls.push('closed'), () => calls.push('deleted'))
+
+    await userEvent.setup().click(screen.getByRole('button', { name: /^remover$/i }))
+
+    expect(calls).toEqual(['deleted', 'closed'])
+  })
+
+  it('não deve avisar a exclusão quando ela falha', async () => {
+    const onDeleted = vi.fn()
+    const onClose = vi.fn()
+    mockMutate.mockImplementation((_vars, options) => options.onError?.(new Error('falhou')))
+    renderDialog(mockTransaction, onClose, onDeleted)
+
+    await userEvent.setup().click(screen.getByRole('button', { name: /^remover$/i }))
+
+    expect(onDeleted).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
   })
 
   it('deve chamar onClose ao clicar em cancelar', async () => {

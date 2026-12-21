@@ -9,15 +9,10 @@ import {
 } from '../api/useAdmin'
 import type { AdminCategory, CreateDefaultCategoryRequest, UpdateDefaultCategoryRequest } from '../types/admin.types'
 import CategoryIcon from '@/features/categories/components/CategoryIcon'
+import { CATEGORY_ICON_CHOICES } from '@/features/categories/lib/categoryIconChoices'
 import Select from '@/components/ui/Select'
 import { useLocale } from '@/hooks/useLocale'
 
-const ICONS = [
-  'utensils', 'car', 'heart-pulse', 'house', 'graduation-cap',
-  'gamepad-2', 'shirt', 'monitor', 'ellipsis', 'briefcase',
-  'laptop', 'trending-up', 'star', 'shopping-cart', 'music',
-  'plane', 'coffee', 'dumbbell', 'pet', 'gift', 'undo-2',
-]
 
 const inputStyle: React.CSSProperties = {
   width:        '100%',
@@ -305,7 +300,7 @@ export default function AdminCategoriesPage() {
               <div>
                 <label style={labelStyle}>{t('categories.form.icon')}</label>
                 <div className="grid grid-cols-5 gap-2">
-                  {ICONS.map(icon => (
+                  {CATEGORY_ICON_CHOICES.map(icon => (
                     <button
                       key={icon}
                       type="button"

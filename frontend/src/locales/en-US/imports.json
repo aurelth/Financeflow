@@ -2,6 +2,7 @@
   "page": {
     "title": "Import statement",
     "subtitle": "Import bank statements in OFX or CSV format",
+    "subtitleOfxOnly": "Import bank statements in OFX format",
     "refresh": "Refresh",
     "newFile": "New file",
     "formatLabel": "File format",
@@ -74,6 +75,12 @@
     "importing": "Importing...",
     "recordsFound_one": "{{count}} transaction found",
     "recordsFound_other": "{{count}} transactions found",
+    "confirmed": {
+      "title": "This import was already confirmed",
+      "description_one": "The {{count}} transaction is already in Transactions and can no longer be changed here. To change the category, open Transactions, select the rows (they can be on different pages) and use Edit.",
+      "description_other": "The {{count}} transactions are already in Transactions and can no longer be changed here. To change the category, open Transactions, select the rows (they can be on different pages) and use Edit.",
+      "goToTransactions": "Go to Transactions"
+    },
     "targetAccount": "Destination account",
     "duplicatesDetected_one": "{{count}} duplicate detected",
     "duplicatesDetected_other": "{{count}} duplicates detected",
@@ -260,11 +267,14 @@
     "tab": "Paste text",
     "label": "Statement text",
     "placeholder": "Paste the OFX or CSV content here...",
+    "placeholderOfxOnly": "Paste the OFX content here...",
     "tip": "Tip: ask the AI to \"convert this statement to OFX\" and paste the whole answer. Code fences and extra text are ignored.",
     "fromClipboard": "Paste from clipboard",
     "clear": "Clear",
     "detected": "Detected format: {{format}}",
     "unknown": "We couldn't recognize OFX or CSV in this text.",
+    "unknownOfxOnly": "We couldn't recognize OFX in this text.",
+    "csvUnavailable": "CSV import isn't available for now. Use an OFX statement.",
     "tooBig": "The text is over 5 MB.",
     "continue": "Continue",
     "clipboardDenied": "Couldn't read the clipboard. Paste directly into the box."

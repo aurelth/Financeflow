@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCircle, Loader2, FileText } from "lucide-react";
+import { ArrowLeft, CheckCircle, Info, Loader2, FileText } from "lucide-react";
 import axios from "axios";
 import {
   useImportPreview,
@@ -52,10 +52,13 @@ export default function ImportsPreviewPage() {
   const isProcessing =
     preview?.status === "Pending" || preview?.status === "Processing";
   const hasFailed = preview?.status === "Failed";
+  // Importação já confirmada: os lançamentos existem em Transações, então a revisão vira só consulta
+  const isConfirmed = (preview?.imported ?? 0) > 0;
 
   const toImport = summary.selected + summary.importAnyway;
   const hasTransactions =
     !isLoading && !isProcessing && (preview?.transactions.length ?? 0) > 0;
+  const showConfirm = hasTransactions && !isConfirmed;
   const canConfirm =
     !isPending &&
     !isChangingAccount &&
@@ -161,7 +164,7 @@ export default function ImportsPreviewPage() {
           </div>
         </div>
 
-        {hasTransactions && (
+        {showConfirm && (
           <button
             onClick={handleConfirm}
             disabled={!canConfirm}
@@ -195,6 +198,36 @@ export default function ImportsPreviewPage() {
           </button>
         )}
       </div>
+
+      {/* Importação já confirmada: não há o que confirmar de novo; as mudanças são feitas em Transações */}
+      {isConfirmed && preview && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 px-5 py-4 rounded-xl"
+          style={{
+            background: "color-mix(in srgb, var(--ff-brand) 8%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--ff-brand) 25%, transparent)",
+          }}
+        >
+          <Info size={18} className="shrink-0" style={{ color: "var(--ff-brand-ink)" }} />
+          <div className="min-w-0 flex-1 basis-64">
+            <p className="text-sm font-medium" style={{ color: "var(--ff-text-primary)" }}>
+              {t("preview.confirmed.title")}
+            </p>
+            <p className="text-xs mt-0.5" style={{ color: "var(--ff-text-muted)" }}>
+              {t("preview.confirmed.description", { count: preview.imported })}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/transactions")}
+            className="h-9 px-4 rounded-xl text-sm font-medium transition-colors"
+            style={{ background: "var(--ff-brand)", color: "var(--ff-on-brand)" }}
+          >
+            {t("preview.confirmed.goToTransactions")}
+          </button>
+        </div>
+      )}
 
       {/* Resumo do arquivo */}
       {preview && (
@@ -231,16 +264,25 @@ export default function ImportsPreviewPage() {
               <span className="text-xs" style={{ color: "var(--ff-text-muted)" }}>
                 {t("preview.targetAccount")}
               </span>
-              <div className="min-w-[180px] flex-1 sm:flex-none">
-                <AccountSelect
-                  value={preview.accountId}
-                  onChange={handleChangeAccount}
-                  currentAccountId={preview.accountId}
-                  style={{ opacity: isChangingAccount ? 0.6 : 1 }}
-                />
-              </div>
-              {preview.accountName && (
-                <span className="sr-only">{preview.accountName}</span>
+              {isConfirmed ? (
+                // Importação confirmada não muda de conta: o servidor recusa
+                <span className="text-sm font-medium" style={{ color: "var(--ff-text-primary)" }}>
+                  {preview.accountName}
+                </span>
+              ) : (
+                <>
+                  <div className="min-w-[180px] flex-1 sm:flex-none">
+                    <AccountSelect
+                      value={preview.accountId}
+                      onChange={handleChangeAccount}
+                      currentAccountId={preview.accountId}
+                      style={{ opacity: isChangingAccount ? 0.6 : 1 }}
+                    />
+                  </div>
+                  {preview.accountName && (
+                    <span className="sr-only">{preview.accountName}</span>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -307,14 +349,18 @@ export default function ImportsPreviewPage() {
 
       {/* Tabela — recriada quando a conta muda, pois as duplicatas são recalculadas */}
       {hasTransactions && (
-        <ImportPreviewTable
-          key={`${preview!.accountId ?? "none"}:${preview!.status}`}
-          ref={tableRef}
-          transactions={preview!.transactions}
-          categories={[...categories, ...goalCategories]}
-          errorIds={errorIds}
-          onSummaryChange={setSummary}
-        />
+        // Confirmada: o fieldset desabilita as caixas e as listas da tabela, que fica só para consulta
+        <fieldset disabled={isConfirmed} className="m-0 min-w-0 border-0 p-0">
+          <ImportPreviewTable
+            key={`${preview!.accountId ?? "none"}:${preview!.status}`}
+            ref={tableRef}
+            transactions={preview!.transactions}
+            categories={[...categories, ...goalCategories]}
+            errorIds={errorIds}
+            readOnly={isConfirmed}
+            onSummaryChange={setSummary}
+          />
+        </fieldset>
       )}
 
       {/* Estado vazio */}

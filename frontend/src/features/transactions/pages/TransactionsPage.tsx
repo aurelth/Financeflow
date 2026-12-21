@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowLeftRight, Plus, Receipt, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useTransactions }           from '../api/useTransactions'
+import { useTransactionSelection }   from '../hooks/useTransactionSelection'
 import { useCategories }             from '../../categories/api/useCategories'
 import { useAccounts }               from '@/features/accounts/api/useAccounts'
 import TransactionTable              from '../components/TransactionTable'
@@ -20,6 +21,7 @@ import RecurringSuggestionsPanel     from '@/features/recurring/components/Recur
 import ExportButton                  from '@/features/reports/components/ExportButton'
 import EmptyState                    from '@/components/ui/EmptyState'
 import SkeletonTable                 from '@/components/ui/SkeletonTable'
+import { cn }                        from '@/lib/utils'
 import type { Transaction, GetTransactionsQuery } from '../types/transaction.types'
 import type { QuickEntryBatch } from '@/features/quick-entry/types/quickEntry.types'
 
@@ -48,8 +50,7 @@ export default function TransactionsPage() {
   // Fila de rascunhos da IA: o formulário abre um por vez, em ordem
   const [aiBatch, setAiBatch]       = useState<QuickEntryBatch | null>(null)
   const [aiIndex, setAiIndex]       = useState(0)
-  // Seleção para ações em lote: vale só para a página e os filtros atuais
-  const [selectedIds, setSelectedIds]       = useState<ReadonlySet<string>>(new Set())
+  // Seleção para ações em lote: continua ao trocar de página e é apagada ao mudar os filtros
   const [showBatchEdit, setShowBatchEdit]   = useState(false)
   const [showBatchDelete, setShowBatchDelete] = useState(false)
 
@@ -66,29 +67,11 @@ export default function TransactionsPage() {
 
   const isEmpty = !isLoading && transactions.length === 0
 
-  // Só conta o que ainda está na página: uma linha que sumiu do refetch não fica selecionada "fantasma"
-  const selectedTransactions = useMemo(
-    () => transactions.filter(tx => selectedIds.has(tx.id)),
-    [transactions, selectedIds],
-  )
-
-  function clearSelection() {
-    setSelectedIds(new Set())
-  }
-
-  function handleToggleSelected(id: string) {
-    setSelectedIds(prev => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
-
-  function handleToggleAll() {
-    const allSelected = transactions.length > 0 && transactions.every(tx => selectedIds.has(tx.id))
-    setSelectedIds(allSelected ? new Set() : new Set(transactions.map(tx => tx.id)))
-  }
+  const {
+    selectedIds, selectedTransactions,
+    toggle: handleToggleSelected, toggleAll: handleToggleAll,
+    remove: removeFromSelection, clear: clearSelection,
+  } = useTransactionSelection(transactions)
 
   function handleEdit(tx: Transaction) {
     setEditingTx(tx)
@@ -118,12 +101,12 @@ export default function TransactionsPage() {
   }
 
   function handlePageChange(page: number) {
-    clearSelection()
     setFilters(f => ({ ...f, page }))
   }
 
   return (
-    <div className="space-y-6">
+    // Com lançamentos marcados, a barra de ações fica fixa no pé da janela: o espaço extra deixa a paginação rolar para cima dela
+    <div className={cn('space-y-6', selectedTransactions.length > 0 && 'pb-24')}>
 
       {/* Cabeçalho */}
       {/* Quebra o cabeçalho inteiro (título em cima, botões embaixo) em vez de espremer os botões:
@@ -331,7 +314,11 @@ export default function TransactionsPage() {
       )}
 
       {deletingTx && (
-        <DeleteTransactionDialog transaction={deletingTx} onClose={() => setDeletingTx(null)} />
+        <DeleteTransactionDialog
+          transaction={deletingTx}
+          onDeleted={() => removeFromSelection(deletingTx.id)}
+          onClose={() => setDeletingTx(null)}
+        />
       )}
 
       {showBatchEdit && selectedTransactions.length > 0 && (
