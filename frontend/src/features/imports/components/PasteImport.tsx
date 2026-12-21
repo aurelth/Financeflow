@@ -10,9 +10,11 @@ import { CSV_IMPORT_ENABLED } from '../lib/importFormats'
 interface Props {
   // Entrega o texto como arquivo ao fluxo do formato detectado (OFX ou CSV)
   onReady: (format: Exclude<PastedFormat, 'unknown'>, file: File) => void
+  // Texto colado nunca é reconhecido pelo banco: só segue adiante com a conta de destino escolhida
+  accountChosen?: boolean
 }
 
-export default function PasteImport({ onReady }: Props) {
+export default function PasteImport({ onReady, accountChosen = true }: Props) {
   const { t } = useTranslation('imports')
   const [text, setText] = useState('')
 
@@ -33,13 +35,14 @@ export default function PasteImport({ onReady }: Props) {
   const hasText = normalized.length > 0
   // Com o CSV desligado, um texto em CSV é reconhecido mas não segue adiante
   const csvBlocked = format === 'csv' && !CSV_IMPORT_ENABLED
-  const canContinue = hasText && format !== 'unknown' && !tooBig && !csvBlocked
+  const canContinue = hasText && format !== 'unknown' && !tooBig && !csvBlocked && accountChosen
 
   let status: { message: string; color: string } | null = null
   if (hasText) {
     if (tooBig)                  status = { message: t('paste.tooBig'), color: 'var(--ff-expense)' }
     else if (csvBlocked)         status = { message: t('paste.csvUnavailable'), color: 'var(--ff-pending)' }
     else if (format === 'unknown') status = { message: t(CSV_IMPORT_ENABLED ? 'paste.unknown' : 'paste.unknownOfxOnly'), color: 'var(--ff-pending)' }
+    else if (!accountChosen)     status = { message: t('paste.chooseAccount'), color: 'var(--ff-pending)' }
     else                          status = { message: t('paste.detected', { format: format.toUpperCase() }), color: 'var(--ff-income)' }
   }
 

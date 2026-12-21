@@ -43,6 +43,18 @@ describe('AccountSelect', () => {
     expect(screen.getByRole('option', { name: 'Reconhecer automaticamente' })).toBeInTheDocument()
   })
 
+  it('deve mostrar o placeholder e não oferecer opção vazia quando a escolha é obrigatória', async () => {
+    mockAccounts = [makeAccount(), nubank]
+    render(<AccountSelect value="" onChange={vi.fn()} placeholder="Escolha a conta" />)
+
+    const trigger = screen.getByRole('combobox')
+    expect(trigger).toHaveTextContent('Escolha a conta')
+
+    await userEvent.setup().click(trigger)
+    const options = within(screen.getByRole('listbox')).getAllByRole('option')
+    expect(options.map(o => o.textContent?.trim())).toEqual(['Conta principal', 'Nubank'])
+  })
+
   describe('destaque de "Reconhecer automaticamente"', () => {
     const hasSparkles = (el: HTMLElement) => !!el.querySelector('svg.lucide-sparkles')
 

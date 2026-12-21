@@ -275,6 +275,7 @@
     "unknown": "Impossible de reconnaître OFX ou CSV dans ce texte.",
     "unknownOfxOnly": "Impossible de reconnaître OFX dans ce texte.",
     "csvUnavailable": "L'importation CSV n'est pas disponible pour le moment. Utilisez un relevé OFX.",
+    "chooseAccount": "Choisissez le compte de destination ci-dessus pour continuer.",
     "tooBig": "Le texte dépasse 5 Mo.",
     "continue": "Continuer",
     "clipboardDenied": "Impossible de lire le presse-papiers. Collez directement dans la zone."

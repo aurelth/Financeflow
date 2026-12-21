@@ -66,8 +66,10 @@
   "import": {
     "question": "De quel compte provient ce relevé ?",
     "hint": "Si le fichier a déjà été reconnu, le bon compte est utilisé automatiquement.",
+    "pasteHint": "Le texte collé n'est pas reconnu automatiquement : choisissez le compte de destination.",
     "auto": "Reconnaître automatiquement",
     "default": "Compte principal",
+    "choose": "Choisissez le compte",
     "recognized": "Compte reconnu à partir du fichier : {{name}}",
     "learned": "Compte {{name}} lié à cette banque. Les prochains relevés seront reconnus automatiquement.",
     "defaulted": "Aucun compte indiqué — nous avons utilisé {{name}}. Vous pouvez en choisir un autre avant d'importer.",
