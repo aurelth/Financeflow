@@ -50,6 +50,8 @@ interface Props {
   categories: Category[];
   /** Linhas recusadas pela API na confirmação (destacadas em vermelho) */
   errorIds?: string[];
+  /** Importação já confirmada: tabela só para consulta, sem a dica de como marcar transferências */
+  readOnly?: boolean;
   onSummaryChange?: (summary: ImportPreviewSummary) => void;
 }
 
@@ -151,7 +153,7 @@ function SectionTitle({ text, tone }: { text: string; tone: "transfer" | "sugges
 }
 
 const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
-  ({ transactions: initialTransactions, categories, errorIds = [], onSummaryChange }, ref) => {
+  ({ transactions: initialTransactions, categories, errorIds = [], readOnly = false, onSummaryChange }, ref) => {
     // `t` é a linha nos callbacks abaixo; o tradutor ganha outro nome
     const { t: translate } = useTranslation("imports");
     const {
@@ -841,22 +843,24 @@ const ImportPreviewTable = forwardRef<ImportPreviewTableHandle, Props>(
           </div>
         )}
 
-        {/* Aviso sobre transferências */}
-        <div
-          className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
-          style={{
-            background: "color-mix(in srgb, var(--ff-scheduled) 6%, transparent)",
-            border: "1px solid color-mix(in srgb, var(--ff-scheduled) 15%, transparent)",
-            color: "var(--ff-transfer)",
-          }}
-        >
-          <ArrowLeftRight size={13} className="flex-shrink-0 mt-0.5" />
-          <span>
-            {translate("preview.transferNotice.before")}{" "}
-            <ArrowLeftRight size={11} className="inline" />{" "}
-            {translate("preview.transferNotice.after")}
-          </span>
-        </div>
+        {/* Aviso sobre transferências (some na revisão só de consulta, onde nada mais se marca) */}
+        {!readOnly && (
+          <div
+            className="flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs"
+            style={{
+              background: "color-mix(in srgb, var(--ff-scheduled) 6%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--ff-scheduled) 15%, transparent)",
+              color: "var(--ff-transfer)",
+            }}
+          >
+            <ArrowLeftRight size={13} className="flex-shrink-0 mt-0.5" />
+            <span>
+              {translate("preview.transferNotice.before")}{" "}
+              <ArrowLeftRight size={11} className="inline" />{" "}
+              {translate("preview.transferNotice.after")}
+            </span>
+          </div>
+        )}
 
         {/* Tabela */}
         <div

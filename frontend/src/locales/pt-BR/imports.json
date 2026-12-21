@@ -2,6 +2,7 @@
   "page": {
     "title": "Importar extrato",
     "subtitle": "Importe extratos bancários em OFX ou CSV",
+    "subtitleOfxOnly": "Importe extratos bancários em OFX",
     "refresh": "Atualizar",
     "newFile": "Novo arquivo",
     "formatLabel": "Formato do arquivo",
@@ -74,6 +75,12 @@
     "importing": "Importando...",
     "recordsFound_one": "{{count}} transação encontrada",
     "recordsFound_other": "{{count}} transações encontradas",
+    "confirmed": {
+      "title": "Esta importação já foi confirmada",
+      "description_one": "O {{count}} lançamento já está em Transações e não pode mais ser alterado por aqui. Para mudar a categoria, abra Transações, marque os lançamentos (podem estar em páginas diferentes) e use Editar.",
+      "description_other": "Os {{count}} lançamentos já estão em Transações e não podem mais ser alterados por aqui. Para mudar a categoria, abra Transações, marque os lançamentos (podem estar em páginas diferentes) e use Editar.",
+      "goToTransactions": "Ir para Transações"
+    },
     "targetAccount": "Conta de destino",
     "duplicatesDetected_one": "{{count}} duplicada detectada",
     "duplicatesDetected_other": "{{count}} duplicadas detectadas",
@@ -260,11 +267,14 @@
     "tab": "Colar texto",
     "label": "Texto do extrato",
     "placeholder": "Cole aqui o conteúdo OFX ou CSV...",
+    "placeholderOfxOnly": "Cole aqui o conteúdo OFX...",
     "tip": "Dica: peça à IA \"converta este extrato para OFX\" e cole a resposta inteira. Cercas de código e textos extras são ignorados.",
     "fromClipboard": "Colar da área de transferência",
     "clear": "Limpar",
     "detected": "Formato detectado: {{format}}",
     "unknown": "Não reconhecemos OFX nem CSV neste texto.",
+    "unknownOfxOnly": "Não reconhecemos OFX neste texto.",
+    "csvUnavailable": "A importação por CSV não está disponível por enquanto. Use um extrato OFX.",
     "tooBig": "O texto passa de 5 MB.",
     "continue": "Continuar",
     "clipboardDenied": "Não foi possível ler a área de transferência. Cole direto na caixa."

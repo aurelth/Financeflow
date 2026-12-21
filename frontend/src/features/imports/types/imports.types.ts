@@ -121,6 +121,8 @@ export interface BankImportPreviewDto {
   accountId?: string | null
   accountName?: string | null
   openingBalance?: OpeningBalanceSuggestionDto | null
+  // Lançamentos que a importação já criou: maior que zero = importação já confirmada
+  imported?: number
   transactions: BankImportTransactionDto[]
 }
 

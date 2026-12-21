@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -11,6 +11,13 @@ import { makeAccount, nubank } from './../accounts/fixtures'
 import { chooseOption } from '../selectOption'
 
 vi.mock('react-i18next', async () => (await import('../ptBRI18nMock')).ptBRI18nMock)
+
+// O CSV está escondido no app (lib/importFormats.ts). Os testes ligam a chave para cobrir a aba CSV e a desligam
+// no bloco "CSV desligado", que cobre o que o usuário vê hoje.
+const csvFlag = vi.hoisted(() => ({ enabled: true }))
+vi.mock('@/features/imports/lib/importFormats', () => ({
+    get CSV_IMPORT_ENABLED() { return csvFlag.enabled },
+}))
 
 vi.mock('sonner', () => ({
     toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
@@ -411,6 +418,74 @@ describe('ImportsPage', () => {
 
             expect(mockUploadMutate.mock.calls[0][0].file).toBe(file)
             expect(mockUploadMutate.mock.calls[0][0].pasted).toBeUndefined()
+        })
+    })
+
+    describe('CSV desligado', () => {
+        const CSV_TEXT = 'Data;Descrição;Valor\n01/12/2026;MERCADO;-10,00'
+
+        beforeEach(() => { csvFlag.enabled = false })
+        afterEach(() => { csvFlag.enabled = true })
+
+        it('não deve oferecer a aba CSV, só OFX e texto colado', () => {
+            renderPage()
+
+            expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['OFX', 'Colar texto'])
+            expect(screen.queryByRole('tab', { name: 'CSV' })).not.toBeInTheDocument()
+        })
+
+        it('deve falar só de OFX no subtítulo da página', () => {
+            renderPage()
+
+            expect(screen.getByText('Importe extratos bancários em OFX')).toBeInTheDocument()
+            expect(screen.queryByText(/OFX ou CSV/)).not.toBeInTheDocument()
+        })
+
+        it('deve manter o envio de OFX funcionando', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            const file = new File(['ofx content'], 'extrato.ofx', { type: 'application/octet-stream' })
+            await user.upload(document.getElementById('ofx-input') as HTMLInputElement, file)
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            expect(mockUploadMutate).toHaveBeenCalledWith({ file }, expect.any(Object))
+        })
+
+        it('deve reconhecer um CSV colado mas avisar que ele não está disponível e não deixar continuar', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            fireEvent.change(screen.getByLabelText('Texto do extrato'), { target: { value: CSV_TEXT } })
+
+            expect(screen.getByRole('status')).toHaveTextContent('A importação por CSV não está disponível por enquanto')
+            expect(screen.getByRole('button', { name: 'Continuar' })).toBeDisabled()
+        })
+
+        it('deve pedir só OFX quando o texto colado não é reconhecido', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            fireEvent.change(screen.getByLabelText('Texto do extrato'), { target: { value: 'qualquer coisa' } })
+
+            expect(screen.getByRole('status')).toHaveTextContent('Não reconhecemos OFX neste texto.')
+            expect(screen.getByPlaceholderText('Cole aqui o conteúdo OFX...')).toBeInTheDocument()
+        })
+    })
+
+    describe('CSV ligado', () => {
+        it('deve voltar a oferecer a aba CSV e aceitar CSV colado', async () => {
+            renderPage()
+            const user = userEvent.setup()
+
+            expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['OFX', 'CSV', 'Colar texto'])
+
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            fireEvent.change(screen.getByLabelText('Texto do extrato'), { target: { value: 'Data;Valor\n01/12/2026;-10,00' } })
+
+            expect(screen.getByRole('button', { name: 'Continuar' })).toBeEnabled()
         })
     })
 

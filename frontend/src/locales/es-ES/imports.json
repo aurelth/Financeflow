@@ -2,6 +2,7 @@
   "page": {
     "title": "Importar extracto",
     "subtitle": "Importa extractos bancarios en OFX o CSV",
+    "subtitleOfxOnly": "Importa extractos bancarios en OFX",
     "refresh": "Actualizar",
     "newFile": "Nuevo archivo",
     "formatLabel": "Formato del archivo",
@@ -74,6 +75,12 @@
     "importing": "Importando...",
     "recordsFound_one": "{{count}} transacción encontrada",
     "recordsFound_other": "{{count}} transacciones encontradas",
+    "confirmed": {
+      "title": "Esta importación ya fue confirmada",
+      "description_one": "El {{count}} movimiento ya está en Transacciones y ya no se puede cambiar desde aquí. Para cambiar la categoría, abre Transacciones, marca los movimientos (pueden estar en páginas distintas) y usa Editar.",
+      "description_other": "Los {{count}} movimientos ya están en Transacciones y ya no se pueden cambiar desde aquí. Para cambiar la categoría, abre Transacciones, marca los movimientos (pueden estar en páginas distintas) y usa Editar.",
+      "goToTransactions": "Ir a Transacciones"
+    },
     "targetAccount": "Cuenta de destino",
     "duplicatesDetected_one": "{{count}} duplicada detectada",
     "duplicatesDetected_other": "{{count}} duplicadas detectadas",
@@ -260,11 +267,14 @@
     "tab": "Pegar texto",
     "label": "Texto del extracto",
     "placeholder": "Pega aquí el contenido OFX o CSV...",
+    "placeholderOfxOnly": "Pega aquí el contenido OFX...",
     "tip": "Consejo: pide a la IA \"convierte este extracto a OFX\" y pega la respuesta completa. Los bloques de código y el texto extra se ignoran.",
     "fromClipboard": "Pegar del portapapeles",
     "clear": "Limpiar",
     "detected": "Formato detectado: {{format}}",
     "unknown": "No reconocemos OFX ni CSV en este texto.",
+    "unknownOfxOnly": "No reconocemos OFX en este texto.",
+    "csvUnavailable": "La importación por CSV no está disponible por ahora. Usa un extracto OFX.",
     "tooBig": "El texto supera los 5 MB.",
     "continue": "Continuar",
     "clipboardDenied": "No se pudo leer el portapapeles. Pega directamente en el cuadro."
