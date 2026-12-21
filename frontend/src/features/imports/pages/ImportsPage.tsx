@@ -10,6 +10,7 @@ import AccountChip from '../components/AccountChip'
 import AccountSelect from '@/features/accounts/components/AccountSelect'
 import { useAccounts } from '@/features/accounts/api/useAccounts'
 import { defaultImportName, importDisplayName } from '../lib/importName'
+import { CSV_IMPORT_ENABLED } from '../lib/importFormats'
 import type { BankImportDto, BankImportStatus } from '../types/imports.types'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
@@ -18,6 +19,9 @@ import { useLocale } from '@/hooks/useLocale'
 import { getApiErrorMessage } from '@/lib/apiError'
 
 type ImportMode = 'ofx' | 'csv' | 'paste'
+
+// A aba CSV só existe com o CSV ligado (ver lib/importFormats.ts)
+const importModes = (): readonly ImportMode[] => (CSV_IMPORT_ENABLED ? ['ofx', 'csv', 'paste'] : ['ofx', 'paste'])
 
 const REFRESH_MIN_MS = 600
 
@@ -231,7 +235,7 @@ export default function ImportsPage() {
             {tImports('page.title')}
           </h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-            {tImports('page.subtitle')}
+            {tImports(CSV_IMPORT_ENABLED ? 'page.subtitle' : 'page.subtitleOfxOnly')}
           </p>
         </div>
         <button
@@ -275,7 +279,7 @@ export default function ImportsPage() {
             className="inline-flex p-0.5 rounded-xl"
             style={{ background: 'var(--ff-bg-elevated)', border: '1px solid var(--ff-border)' }}
           >
-            {(['ofx', 'csv', 'paste'] as const).map(m => (
+            {importModes().map(m => (
               <button
                 key={m}
                 type="button"

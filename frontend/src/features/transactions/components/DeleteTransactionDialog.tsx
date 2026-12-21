@@ -6,16 +6,21 @@ import type { Transaction } from '../types/transaction.types'
 interface DeleteTransactionDialogProps {
   transaction: Transaction
   onClose:     () => void
+  // Chamado quando a exclusão deu certo, antes de fechar (a página tira o lançamento da seleção em lote)
+  onDeleted?:  () => void
 }
 
-export default function DeleteTransactionDialog({ transaction, onClose }: DeleteTransactionDialogProps) {
+export default function DeleteTransactionDialog({ transaction, onClose, onDeleted }: DeleteTransactionDialogProps) {
   const { t } = useTranslation('transactions')
   const deleteTransaction = useDeleteTransaction()
   const isParcela         = !!transaction.installmentGroupId
   const isRecorrente      = !!transaction.recurrenceGroupId || isParcela
 
   function handleDelete(deleteFuture: boolean) {
-    deleteTransaction.mutate({ id: transaction.id, deleteFuture }, { onSuccess: onClose })
+    deleteTransaction.mutate(
+      { id: transaction.id, deleteFuture },
+      { onSuccess: () => { onDeleted?.(); onClose() } },
+    )
   }
 
   // Modal de escolha para recorrentes

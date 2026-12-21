@@ -2,6 +2,7 @@
   "page": {
     "title": "Importer un relevé",
     "subtitle": "Importez vos relevés bancaires en OFX ou CSV",
+    "subtitleOfxOnly": "Importez vos relevés bancaires en OFX",
     "refresh": "Actualiser",
     "newFile": "Nouveau fichier",
     "formatLabel": "Format du fichier",
@@ -74,6 +75,12 @@
     "importing": "Importation...",
     "recordsFound_one": "{{count}} transaction trouvée",
     "recordsFound_other": "{{count}} transactions trouvées",
+    "confirmed": {
+      "title": "Cette importation a déjà été confirmée",
+      "description_one": "L'{{count}} écriture est déjà dans Transactions et ne peut plus être modifiée ici. Pour changer la catégorie, ouvrez Transactions, cochez les écritures (elles peuvent être sur plusieurs pages) et utilisez Modifier.",
+      "description_other": "Les {{count}} écritures sont déjà dans Transactions et ne peuvent plus être modifiées ici. Pour changer la catégorie, ouvrez Transactions, cochez les écritures (elles peuvent être sur plusieurs pages) et utilisez Modifier.",
+      "goToTransactions": "Aller aux Transactions"
+    },
     "targetAccount": "Compte de destination",
     "duplicatesDetected_one": "{{count}} doublon détecté",
     "duplicatesDetected_other": "{{count}} doublons détectés",
@@ -260,11 +267,14 @@
     "tab": "Coller le texte",
     "label": "Texte du relevé",
     "placeholder": "Collez ici le contenu OFX ou CSV...",
+    "placeholderOfxOnly": "Collez ici le contenu OFX...",
     "tip": "Astuce : demandez à l'IA « convertis ce relevé en OFX » et collez toute la réponse. Les blocs de code et le texte superflu sont ignorés.",
     "fromClipboard": "Coller depuis le presse-papiers",
     "clear": "Effacer",
     "detected": "Format détecté : {{format}}",
     "unknown": "Impossible de reconnaître OFX ou CSV dans ce texte.",
+    "unknownOfxOnly": "Impossible de reconnaître OFX dans ce texte.",
+    "csvUnavailable": "L'importation CSV n'est pas disponible pour le moment. Utilisez un relevé OFX.",
     "tooBig": "Le texte dépasse 5 Mo.",
     "continue": "Continuer",
     "clipboardDenied": "Impossible de lire le presse-papiers. Collez directement dans la zone."

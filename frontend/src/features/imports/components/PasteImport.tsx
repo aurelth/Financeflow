@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import {
   MAX_PASTED_BYTES, byteLength, detectFormat, normalizePasted, toStatementFile, type PastedFormat,
 } from '../lib/pastedStatement'
+import { CSV_IMPORT_ENABLED } from '../lib/importFormats'
 
 interface Props {
   // Entrega o texto como arquivo ao fluxo do formato detectado (OFX ou CSV)
@@ -30,12 +31,15 @@ export default function PasteImport({ onReady }: Props) {
   }
 
   const hasText = normalized.length > 0
-  const canContinue = hasText && format !== 'unknown' && !tooBig
+  // Com o CSV desligado, um texto em CSV é reconhecido mas não segue adiante
+  const csvBlocked = format === 'csv' && !CSV_IMPORT_ENABLED
+  const canContinue = hasText && format !== 'unknown' && !tooBig && !csvBlocked
 
   let status: { message: string; color: string } | null = null
   if (hasText) {
     if (tooBig)                  status = { message: t('paste.tooBig'), color: 'var(--ff-expense)' }
-    else if (format === 'unknown') status = { message: t('paste.unknown'), color: 'var(--ff-pending)' }
+    else if (csvBlocked)         status = { message: t('paste.csvUnavailable'), color: 'var(--ff-pending)' }
+    else if (format === 'unknown') status = { message: t(CSV_IMPORT_ENABLED ? 'paste.unknown' : 'paste.unknownOfxOnly'), color: 'var(--ff-pending)' }
     else                          status = { message: t('paste.detected', { format: format.toUpperCase() }), color: 'var(--ff-income)' }
   }
 
@@ -53,7 +57,7 @@ export default function PasteImport({ onReady }: Props) {
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          placeholder={t('paste.placeholder')}
+          placeholder={t(CSV_IMPORT_ENABLED ? 'paste.placeholder' : 'paste.placeholderOfxOnly')}
           aria-describedby="paste-hint"
           className="w-full rounded-xl p-3 font-mono text-base md:text-xs resize-y min-h-[10rem] max-h-[28rem] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ff-brand)]"
           style={{

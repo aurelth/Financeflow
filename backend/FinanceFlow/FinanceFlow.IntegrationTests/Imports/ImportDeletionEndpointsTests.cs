@@ -414,6 +414,23 @@ public class ImportDeletionEndpointsTests(FinanceFlowWebApplicationFactory facto
     // ── GET /api/imports/{id}/preview ─────────────────────────────────────────
 
     [Fact]
+    public async Task Preview_DeveInformarQuantosLancamentosAImportacaoCriou_SoDepoisDeConfirmada()
+    {
+        await AuthenticateAsync("import.preview.imported@teste.com");
+        var account = await CreateAccountAsync("Conta A", 0m);
+
+        var preview = await ImportAndConfirmStatementAsync(account.Id, "11111");
+
+        // Antes de confirmar (o preview do upload) a importação ainda não criou nada
+        preview.Imported.Should().Be(0);
+
+        // Depois de confirmada, reabrir a revisão informa os 3 lançamentos criados
+        var reopened = await _client.GetAsync($"/api/imports/{preview.ImportId}/preview");
+        reopened.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await reopened.Content.ReadAsJsonAsync<BankImportPreviewDto>())!.Imported.Should().Be(3);
+    }
+
+    [Fact]
     public async Task Preview_DeveExporAChaveDoEstabelecimento_EOParCompraEstorno()
     {
         await AuthenticateAsync("import.preview.reversal@teste.com");

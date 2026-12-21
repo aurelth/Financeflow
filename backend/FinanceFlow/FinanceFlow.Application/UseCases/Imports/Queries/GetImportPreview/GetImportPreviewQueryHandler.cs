@@ -83,7 +83,8 @@ public class GetImportPreviewQueryHandler(
             Status: bankImport.Status.ToString(),
             AutoTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Auto)),
             SuggestedTransfers: transferMatches.Values.Count(m => m.Status == nameof(TransferMatchStatus.Suggested)),
-            OpeningBalance: await SuggestOpeningBalanceAsync(bankImport, request.UserId, cancellationToken));
+            OpeningBalance: await SuggestOpeningBalanceAsync(bankImport, request.UserId, cancellationToken),
+            Imported: bankImport.Imported);
     }
 
     /// <summary>
