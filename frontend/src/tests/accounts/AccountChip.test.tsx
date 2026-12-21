@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import AccountChip from '@/features/imports/components/AccountChip'
+import AccountChip from '@/features/accounts/components/AccountChip'
 
 describe('AccountChip', () => {
   it('deve mostrar o nome da conta', () => {

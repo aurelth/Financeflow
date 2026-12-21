@@ -59,6 +59,8 @@ export default function TransactionsPage() {
   const { data: accounts = [] }   = useAccounts()
 
   const transactions = useMemo(() => data?.items ?? [], [data])
+  // Cor cadastrada de cada conta, para a etiqueta do nome na lista
+  const accountColors = useMemo(() => new Map(accounts.map(a => [a.id, a.color])), [accounts])
   const totalPages   = data?.totalPages ?? 1
   const currentPage  = filters.page     ?? 1
 
@@ -183,6 +185,7 @@ export default function TransactionsPage() {
           onUnlink={tx => setUnlinkingTx(tx)}
           onShowInstallments={tx => setPlanGroupId(tx.installmentGroupId ?? null)}
           showAccount={accounts.length > 1}
+          accountColors={accountColors}
           selection={{
             selectedIds,
             onToggle:    handleToggleSelected,
