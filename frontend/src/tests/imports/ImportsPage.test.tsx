@@ -394,16 +394,111 @@ describe('ImportsPage', () => {
             expect(vars.file.name).toMatch(/^colado-\d{8}-\d{4}\.ofx$/)
         })
 
-        it('deve avisar que é texto colado também quando a conta fica em "Reconhecer automaticamente"', async () => {
+        const ACCOUNT_LABEL = 'A qual conta pertence este extrato?'
+
+        async function openPasteTab(user: ReturnType<typeof userEvent.setup>) {
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            fireEvent.change(screen.getByLabelText('Texto do extrato'), { target: { value: OFX_TEXT } })
+        }
+
+        it('não deve oferecer "Reconhecer automaticamente" na aba Colar texto e deve pedir a conta', async () => {
+            mockAccounts = [makeAccount(), nubank]
             renderPage()
             const user = userEvent.setup()
 
-            await pasteAndContinue(user)
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+
+            const select = screen.getByLabelText(ACCOUNT_LABEL)
+            expect(select).toHaveTextContent('Escolha a conta')
+            expect(screen.getByText('Texto colado não é reconhecido automaticamente: escolha a conta de destino.')).toBeInTheDocument()
+
+            await user.click(select)
+            const options = within(await screen.findByRole('listbox')).getAllByRole('option')
+            expect(options.map(o => o.textContent?.trim())).toEqual(['Conta principal', 'Nubank'])
+        })
+
+        it('deve manter o Continuar desabilitado até escolher a conta e enviar o texto para ela', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await openPasteTab(user)
+
+            expect(screen.getByRole('button', { name: 'Continuar' })).toBeDisabled()
+            expect(screen.getByRole('status')).toHaveTextContent('Escolha a conta de destino acima para continuar.')
+
+            await chooseOption(user, screen.getByLabelText(ACCOUNT_LABEL), 'acc-2')
+
+            expect(screen.getByRole('button', { name: 'Continuar' })).toBeEnabled()
+            expect(screen.getByRole('status')).toHaveTextContent('Formato detectado: OFX')
+
+            await user.click(screen.getByRole('button', { name: 'Continuar' }))
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            const vars = mockUploadMutate.mock.calls[0][0]
+            expect(vars.accountId).toBe('acc-2')
+            expect(vars.pasted).toBe(true)
+        })
+
+        it('deve usar a única conta quando só existe uma, sem pedir a escolha', async () => {
+            mockAccounts = [makeAccount()]
+            renderPage()
+            const user = userEvent.setup()
+
+            await openPasteTab(user)
+
+            expect(screen.getByLabelText(ACCOUNT_LABEL)).toHaveTextContent('Conta principal')
+            expect(screen.getByRole('button', { name: 'Continuar' })).toBeEnabled()
+
+            await user.click(screen.getByRole('button', { name: 'Continuar' }))
+            await user.click(screen.getByRole('button', { name: /enviar/i }))
+
+            const vars = mockUploadMutate.mock.calls[0][0]
+            expect(vars.accountId).toBe('acc-1')
+            expect(vars.pasted).toBe(true)
+        })
+
+        it('deve deixar continuar quando ainda não há nenhuma conta cadastrada', async () => {
+            mockAccounts = []
+            renderPage()
+            const user = userEvent.setup()
+
+            await openPasteTab(user)
+            await user.click(screen.getByRole('button', { name: 'Continuar' }))
             await user.click(screen.getByRole('button', { name: /enviar/i }))
 
             const vars = mockUploadMutate.mock.calls[0][0]
             expect(vars.accountId).toBeUndefined()
             expect(vars.pasted).toBe(true)
+        })
+
+        it('deve manter a escolha obrigatória enquanto o texto colado espera para ser enviado', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await openPasteTab(user)
+            await chooseOption(user, screen.getByLabelText(ACCOUNT_LABEL), 'acc-2')
+            await user.click(screen.getByRole('button', { name: 'Continuar' }))
+
+            const select = screen.getByLabelText(ACCOUNT_LABEL)
+            expect(select).toHaveTextContent('Nubank')
+            await user.click(select)
+            const options = within(await screen.findByRole('listbox')).getAllByRole('option')
+            expect(options.map(o => o.textContent?.trim())).toEqual(['Conta principal', 'Nubank'])
+        })
+
+        it('deve voltar a oferecer "Reconhecer automaticamente" ao sair do texto colado para a aba OFX', async () => {
+            mockAccounts = [makeAccount(), nubank]
+            renderPage()
+            const user = userEvent.setup()
+
+            await user.click(screen.getByRole('tab', { name: 'Colar texto' }))
+            await user.click(screen.getByRole('tab', { name: 'OFX' }))
+
+            await user.click(screen.getByLabelText(ACCOUNT_LABEL))
+            const options = within(await screen.findByRole('listbox')).getAllByRole('option')
+            expect(options.map(o => o.textContent?.trim())).toEqual(['Reconhecer automaticamente', 'Conta principal', 'Nubank'])
         })
 
         it('deve voltar a enviar como arquivo comum depois de trocar o texto colado por um arquivo', async () => {

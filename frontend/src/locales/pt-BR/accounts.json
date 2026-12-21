@@ -66,8 +66,10 @@
   "import": {
     "question": "A qual conta pertence este extrato?",
     "hint": "Se o arquivo já foi reconhecido antes, a conta certa é usada automaticamente.",
+    "pasteHint": "Texto colado não é reconhecido automaticamente: escolha a conta de destino.",
     "auto": "Reconhecer automaticamente",
     "default": "Conta principal",
+    "choose": "Escolha a conta",
     "recognized": "Conta reconhecida pelo arquivo: {{name}}",
     "learned": "Conta {{name}} vinculada a este banco. Os próximos extratos serão reconhecidos sozinhos.",
     "defaulted": "Nenhuma conta informada — usamos {{name}}. Você pode escolher outra antes de importar.",

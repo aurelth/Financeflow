@@ -275,6 +275,7 @@
     "unknown": "We couldn't recognize OFX or CSV in this text.",
     "unknownOfxOnly": "We couldn't recognize OFX in this text.",
     "csvUnavailable": "CSV import isn't available for now. Use an OFX statement.",
+    "chooseAccount": "Choose the destination account above to continue.",
     "tooBig": "The text is over 5 MB.",
     "continue": "Continue",
     "clipboardDenied": "Couldn't read the clipboard. Paste directly into the box."
