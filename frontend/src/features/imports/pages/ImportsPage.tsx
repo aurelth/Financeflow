@@ -169,6 +169,16 @@ export default function ImportsPage() {
   // Importação aguardando a confirmação do usuário para ser excluída
   const [importToDelete, setImportToDelete]        = useState<BankImportDto | null>(null)
 
+  // Texto colado nunca é reconhecido pelo banco (o servidor ignora o código da conta que vem no texto), então
+  // "Reconhecer automaticamente" não vale para ele: a conta é obrigatória na aba "Colar texto" e depois, na aba
+  // do formato, enquanto o texto colado espera para ser enviado.
+  const accountRequired = mode === 'paste' || (mode === 'ofx' && !!pastedFile)
+  // Com uma conta só não há o que escolher
+  const onlyAccountId   = accounts.length === 1 ? accounts[0].id : ''
+  const destinationId   = accountId || (accountRequired ? onlyAccountId : '')
+  // Sem nenhuma conta cadastrada o seletor nem aparece e o servidor usa a conta principal
+  const accountChosen   = accounts.length === 0 || destinationId !== ''
+
   // Informa como a conta foi decidida, para o utilizador poder corrigir antes de confirmar, e abre o preview
   function openPreview(result: BankImportDto) {
     const name = result.accountName ?? ''
@@ -185,7 +195,7 @@ export default function ImportsPage() {
     setUploading(true)
     // O texto colado vira um arquivo em memória (pastedFile): é ele que o servidor não deve reconhecer por código
     const pasted = !!pastedFile && file === pastedFile
-    upload({ file, accountId: accountId || undefined, pasted: pasted || undefined }, {
+    upload({ file, accountId: destinationId || undefined, pasted: pasted || undefined }, {
       onSuccess: (result) => {
         setUploading(false)
         toast.success(tImports('toast.uploaded'))
@@ -307,13 +317,14 @@ export default function ImportsPage() {
             </label>
             <AccountSelect
               id="import-account"
-              value={accountId}
+              value={destinationId}
               onChange={setAccountId}
-              emptyOption={mode === 'csv' ? 'default' : 'auto'}
+              emptyOption={accountRequired ? undefined : mode === 'csv' ? 'default' : 'auto'}
+              placeholder={accountRequired ? t('import.choose') : undefined}
               disabled={isPending || uploading}
             />
             <p className="text-xs" style={{ color: 'var(--ff-text-muted)' }}>
-              {mode === 'csv' ? tImports('csv.accountHint') : t('import.hint')}
+              {mode === 'csv' ? tImports('csv.accountHint') : t(accountRequired ? 'import.pasteHint' : 'import.hint')}
             </p>
           </div>
         )}
@@ -328,6 +339,7 @@ export default function ImportsPage() {
         {mode === 'csv' && <CsvImport onImported={openPreview} accountId={accountId} initialFile={pastedFile} />}
         {mode === 'paste' && (
           <PasteImport
+            accountChosen={accountChosen}
             onReady={(format, file) => {
               setPastedFile(file)
               setMode(format)

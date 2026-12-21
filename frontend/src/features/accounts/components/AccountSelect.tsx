@@ -14,6 +14,8 @@ interface AccountSelectProps {
   currentAccountId?: string
   // Esconde o seletor quando o utilizador só tem uma conta (evita ruído para quem não precisa)
   hideWhenSingle?: boolean
+  // Texto do campo enquanto nenhuma conta está escolhida (sem emptyOption: a escolha é obrigatória)
+  placeholder?: string
   style?:     React.CSSProperties
   id?:        string
   disabled?:  boolean
@@ -21,7 +23,7 @@ interface AccountSelectProps {
 }
 
 export default function AccountSelect({
-  value, onChange, emptyOption, currentAccountId, hideWhenSingle = false, style, id, disabled, size = 'md',
+  value, onChange, emptyOption, currentAccountId, hideWhenSingle = false, placeholder, style, id, disabled, size = 'md',
 }: AccountSelectProps) {
   const { t } = useTranslation('accounts')
   const { data: accounts = [] } = useAccounts(!!currentAccountId)
@@ -67,6 +69,7 @@ export default function AccountSelect({
       value={value}
       onChange={onChange}
       options={options}
+      placeholder={placeholder}
       size={size}
       style={{ ...autoStyle, ...style }}
     />

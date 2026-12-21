@@ -275,6 +275,7 @@
     "unknown": "No reconocemos OFX ni CSV en este texto.",
     "unknownOfxOnly": "No reconocemos OFX en este texto.",
     "csvUnavailable": "La importación por CSV no está disponible por ahora. Usa un extracto OFX.",
+    "chooseAccount": "Elige la cuenta de destino arriba para continuar.",
     "tooBig": "El texto supera los 5 MB.",
     "continue": "Continuar",
     "clipboardDenied": "No se pudo leer el portapapeles. Pega directamente en el cuadro."
