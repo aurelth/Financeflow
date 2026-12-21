@@ -69,6 +69,61 @@ describe('TransactionTable — transferências entre contas', () => {
     expect(screen.getByText('sem par')).toBeInTheDocument()
   })
 
+  describe('etiqueta "sem par"', () => {
+    const paid: Transaction = {
+      ...base,
+      id: 'tx-paid',
+      type: TransactionType.Expense,
+      description: 'MERCADO',
+      categoryName: 'Alimentação',
+      categoryIcon: 'utensils',
+      categoryColor: '#f97316',
+    }
+
+    it('deve ter o desenho das etiquetas de status (arredondada, como "Pago")', () => {
+      renderTable([{ ...base, transferDirection: 'Out', transferLinkId: null }, paid])
+
+      const unpaired = screen.getByTestId('unpaired-pill')
+      const status = screen.getByText('Pago')
+      for (const cls of ['text-xs', 'px-2', 'py-0.5', 'rounded-full', 'font-medium']) {
+        expect(unpaired).toHaveClass(cls)
+        expect(status).toHaveClass(cls)
+      }
+    })
+
+    it('deve manter a cor âmbar (pendente) com fundo e borda na mesma proporção das outras etiquetas', () => {
+      renderTable([{ ...base, transferDirection: 'Out', transferLinkId: null }])
+
+      const style = screen.getByTestId('unpaired-pill').getAttribute('style') ?? ''
+      expect(style).toContain('var(--ff-pending)')
+      expect(style).toContain('color-mix(in srgb, var(--ff-pending) 10%, transparent)')
+      expect(style).toContain('1px solid color-mix(in srgb, var(--ff-pending) 20%, transparent)')
+    })
+
+    it('não deve quebrar a etiqueta em duas linhas', () => {
+      renderTable([{ ...base, transferDirection: 'Out', transferLinkId: null }])
+
+      expect(screen.getByTestId('unpaired-pill')).toHaveClass('whitespace-nowrap')
+    })
+
+    it('não deve virar etiqueta quando a transferência tem par (continua texto "para <conta>")', () => {
+      renderTable([{ ...base, transferDirection: 'Out', transferLinkId: 'link-1', counterpartAccountName: 'Conta B' }])
+
+      expect(screen.queryByTestId('unpaired-pill')).not.toBeInTheDocument()
+      expect(screen.getByText('para Conta B')).not.toHaveClass('rounded-full')
+    })
+
+    it('deve manter a etiqueta "Transferência" da coluna de status com o mesmo desenho de antes', () => {
+      renderTable([{ ...base, transferDirection: 'Out', transferLinkId: null }])
+
+      const statusPill = screen.getAllByText('Transferência').find(el => el.classList.contains('rounded-full'))
+      expect(statusPill).toBeDefined()
+      const style = statusPill!.getAttribute('style') ?? ''
+      expect(style).toContain('color-mix(in srgb, var(--ff-transfer) 10%, transparent)')
+      expect(style).toContain('1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)')
+    })
+  })
+
   it('não deve indicar par em transferência antiga, sem sentido definido', () => {
     renderTable([{ ...base, transferDirection: null }])
 

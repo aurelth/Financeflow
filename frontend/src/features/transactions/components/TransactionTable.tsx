@@ -1,9 +1,11 @@
+import type { CSSProperties } from 'react'
 import { Pencil, Trash2, RefreshCw, ArrowLeftRight, Unlink, CreditCard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { TransactionStatus, RecurrenceType, type Transaction } from '../types/transaction.types'
 import { TransactionType } from '../../categories/types/category.types'
 import CategoryIcon  from '../../categories/components/CategoryIcon'
 import AttachmentViewer from './AttachmentViewer'
+import AccountChip from '@/features/accounts/components/AccountChip'
 import { resolveType, resolveStatus } from '@/lib/enumUtils'
 import { useLocale } from '@/hooks/useLocale'
 
@@ -17,6 +19,8 @@ interface TransactionTableProps {
   onShowInstallments?: (transaction: Transaction) => void
   // Mostra o nome da conta sob a descrição (útil quando o utilizador tem mais de uma conta)
   showAccount?: boolean
+  // Cor cadastrada de cada conta (id → cor), para pintar a etiqueta do nome; sem cor, vale a da marca
+  accountColors?: ReadonlyMap<string, string | null>
   // Seleção múltipla para as ações em lote (sem isso a tabela não mostra caixas de seleção)
   selection?:   TransactionSelection
 }
@@ -50,6 +54,15 @@ const statusConfig: Record<TransactionStatus, { labelKey: string; bg: string; co
   },
 }
 
+// Etiqueta arredondada na cor de destaque (fundo 10%, borda 20%): Pago, Transferência e "sem par"
+function pillStyle(color: string): CSSProperties {
+  return {
+    background: `color-mix(in srgb, ${color} 10%, transparent)`,
+    color,
+    border:     `1px solid color-mix(in srgb, ${color} 20%, transparent)`,
+  }
+}
+
 const recurrenceKey: Record<RecurrenceType, string> = {
   [RecurrenceType.None]:    '',
   [RecurrenceType.Daily]:   'recurrence.daily',
@@ -72,7 +85,7 @@ function getAmountColor(type: TransactionType): string {
   return 'var(--ff-expense)'
 }
 
-export default function TransactionTable({ transactions, onEdit, onDelete, onUnlink, onShowInstallments, showAccount = false, selection }: TransactionTableProps) {
+export default function TransactionTable({ transactions, onEdit, onDelete, onUnlink, onShowInstallments, showAccount = false, accountColors, selection }: TransactionTableProps) {
   const { t } = useTranslation('transactions')
   const { formatCurrency, formatDate } = useLocale()
 
@@ -233,22 +246,27 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
                         {t('table.transfer')}
                       </span>
                     )}
-                    {/* Outra ponta da transferência: para onde foi / de onde veio, ou "sem par" */}
+                    {/* Outra ponta da transferência: para onde foi / de onde veio, ou a etiqueta "sem par" */}
                     {type === TransactionType.Transfer && tx.transferDirection && (
-                      <span
-                        className="text-xs flex-shrink-0"
-                        style={{ color: tx.transferLinkId ? 'var(--ff-text-muted)' : 'var(--ff-pending)' }}
-                      >
-                        {tx.transferLinkId
-                          ? t(tx.transferDirection === 'Out' ? 'table.directionTo' : 'table.directionFrom', { account: tx.counterpartAccountName ?? t('form.otherAccount') })
-                          : t('table.unpaired')}
-                      </span>
+                      tx.transferLinkId ? (
+                        <span className="text-xs flex-shrink-0" style={{ color: 'var(--ff-text-muted)' }}>
+                          {t(tx.transferDirection === 'Out' ? 'table.directionTo' : 'table.directionFrom', { account: tx.counterpartAccountName ?? t('form.otherAccount') })}
+                        </span>
+                      ) : (
+                        <span
+                          data-testid="unpaired-pill"
+                          className="text-xs px-2 py-0.5 rounded-full font-medium flex-shrink-0 whitespace-nowrap"
+                          style={pillStyle('var(--ff-pending)')}
+                        >
+                          {t('table.unpaired')}
+                        </span>
+                      )
                     )}
                   </div>
                   {showAccount && tx.accountName && (
-                    <p className="text-xs mt-0.5" style={{ color: 'var(--ff-text-muted)' }}>
-                      {tx.accountName}
-                    </p>
+                    <div className="mt-1">
+                      <AccountChip name={tx.accountName} color={accountColors?.get(tx.accountId)} />
+                    </div>
                   )}
                   {tx.tags.length > 0 && (
                     <div className="flex gap-1 mt-1 flex-wrap">
@@ -313,10 +331,10 @@ export default function TransactionTable({ transactions, onEdit, onDelete, onUnl
 
                 {/* Status */}
                 <td className={`px-4 py-3 max-md:p-0 ${col1} max-md:row-start-3 max-md:self-center`}>
-                  {type === TransactionType.Transfer ? (                    
+                  {type === TransactionType.Transfer ? (
                     <span
                       className="text-xs px-2 py-0.5 rounded-full font-medium"
-                      style={{ background: 'color-mix(in srgb, var(--ff-transfer) 10%, transparent)', color: 'var(--ff-transfer)', border: '1px solid color-mix(in srgb, var(--ff-transfer) 20%, transparent)' }}
+                      style={pillStyle('var(--ff-transfer)')}
                     >
                       {t('table.transfer')}
                     </span>
