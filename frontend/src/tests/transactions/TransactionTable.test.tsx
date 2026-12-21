@@ -59,7 +59,12 @@ const mockTransactions = [
   },
 ]
 
-const renderTable = (onEdit = vi.fn(), onDelete = vi.fn(), showAccount = false) => {
+const renderTable = (
+  onEdit = vi.fn(),
+  onDelete = vi.fn(),
+  showAccount = false,
+  accountColors?: ReadonlyMap<string, string | null>,
+) => {
   const qc = new QueryClient()
   return render(
     <QueryClientProvider client={qc}>
@@ -68,6 +73,7 @@ const renderTable = (onEdit = vi.fn(), onDelete = vi.fn(), showAccount = false) 
         onEdit={onEdit}
         onDelete={onDelete}
         showAccount={showAccount}
+        accountColors={accountColors}
       />
     </QueryClientProvider>
   )
@@ -82,6 +88,44 @@ describe('TransactionTable', () => {
   it('deve mostrar o nome da conta de cada lançamento quando showAccount está ligado', () => {
     renderTable(vi.fn(), vi.fn(), true)
     expect(screen.getAllByText('Conta principal')).toHaveLength(mockTransactions.length)
+  })
+
+  it('deve mostrar o nome da conta como etiqueta, a mesma do histórico de importações', () => {
+    renderTable(vi.fn(), vi.fn(), true)
+
+    const chips = screen.getAllByTestId('account-chip')
+    expect(chips).toHaveLength(mockTransactions.length)
+    for (const chip of chips) expect(chip).toHaveTextContent('Conta principal')
+  })
+
+  it('deve pintar a etiqueta com a cor cadastrada da conta', () => {
+    renderTable(vi.fn(), vi.fn(), true, new Map([['acc-1', '#8b5cf6']]))
+
+    for (const chip of screen.getAllByTestId('account-chip')) {
+      expect(chip.firstElementChild).toHaveStyle({ background: '#8b5cf6' })
+    }
+  })
+
+  it('deve usar a cor da marca quando a conta não tem cor cadastrada', () => {
+    renderTable(vi.fn(), vi.fn(), true, new Map([['acc-1', null]]))
+
+    for (const chip of screen.getAllByTestId('account-chip')) {
+      expect(chip.innerHTML).toContain('var(--ff-brand)')
+    }
+  })
+
+  it('deve usar a cor da marca quando o mapa de cores não traz a conta (conta arquivada, por exemplo)', () => {
+    renderTable(vi.fn(), vi.fn(), true, new Map([['outra-conta', '#8b5cf6']]))
+
+    for (const chip of screen.getAllByTestId('account-chip')) {
+      expect(chip.innerHTML).toContain('var(--ff-brand)')
+    }
+  })
+
+  it('não deve mostrar a etiqueta da conta quando showAccount está desligado', () => {
+    renderTable(vi.fn(), vi.fn(), false, new Map([['acc-1', '#8b5cf6']]))
+
+    expect(screen.queryByTestId('account-chip')).not.toBeInTheDocument()
   })
 
   it('deve renderizar as transações', () => {
