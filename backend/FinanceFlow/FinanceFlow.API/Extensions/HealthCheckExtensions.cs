@@ -10,9 +10,10 @@ public static class HealthCheckExtensions
     {
         services
             .AddHealthChecks()
-            .AddSqlServer(
-                connectionString: configuration.GetConnectionString("DefaultConnection")!,
-                name: "sql-server",
+            .AddNpgSql(
+                connectionStringFactory: sp => sp.GetRequiredService<IConfiguration>()
+                    .GetConnectionString("DefaultConnection")!,
+                name: "postgres",
                 failureStatus: HealthStatus.Unhealthy,
                 tags: ["db", "sql"])
             .AddRedis(

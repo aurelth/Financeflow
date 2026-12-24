@@ -69,6 +69,9 @@ public class TransactionRepository(FinanceFlowDbContext context) : ITransactionR
         var items = await query
             .OrderByDescending(t => t.Date)
             .ThenByDescending(t => t.CreatedAt)
+            // Desempate: lançamentos de uma mesma importação podem ter data e criação iguais, e sem uma ordem
+            // única o PostgreSQL pode repetir ou pular linhas de uma página para a outra
+            .ThenBy(t => t.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .AsNoTracking()

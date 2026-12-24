@@ -1,4 +1,5 @@
 using FinanceFlow.Domain.Entities;
+using FinanceFlow.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,7 +14,8 @@ public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
         builder.Property(t => t.Amount).IsRequired().HasColumnType("decimal(18,2)");
         builder.Property(t => t.Type).IsRequired();
         builder.Property(t => t.Date).IsRequired();
-        builder.Property(t => t.Description).HasMaxLength(500);
+        builder.Property(t => t.Description).HasMaxLength(500)
+               .UseCollation(FinanceFlowDbContext.CaseInsensitiveCollation);
         builder.Property(t => t.Status).IsRequired();
         builder.Property(t => t.Tags).HasMaxLength(500).HasDefaultValue("[]");
         builder.Property(t => t.AttachmentPath).HasMaxLength(1000);
@@ -38,13 +40,13 @@ public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
 
         // Compras parceladas: busca do grupo (plano de parcelas, cancelamento, propagação)
         builder.HasIndex(t => new { t.InstallmentGroupId, t.InstallmentNumber })
-               .HasFilter("[InstallmentGroupId] IS NOT NULL");
+               .HasFilter("\"InstallmentGroupId\" IS NOT NULL");
 
         // Índices usados pela deduplicação de importações (por conta)
         builder.HasIndex(t => new { t.AccountId, t.ImportHash })
-               .HasFilter("[ImportHash] IS NOT NULL");
+               .HasFilter("\"ImportHash\" IS NOT NULL");
         builder.HasIndex(t => new { t.AccountId, t.ExternalId })
-               .HasFilter("[ExternalId] IS NOT NULL");
+               .HasFilter("\"ExternalId\" IS NOT NULL");
 
         builder.HasOne(t => t.Category)
                .WithMany(c => c.Transactions)

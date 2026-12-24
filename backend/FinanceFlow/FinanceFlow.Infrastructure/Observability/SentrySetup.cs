@@ -8,7 +8,7 @@ namespace FinanceFlow.Infrastructure.Observability;
 /// Regras do Sentry compartilhadas pela API e pelos Workers.
 /// O Sentry só é ligado quando existe um DSN (configuração "Sentry:Dsn"); sem DSN nada é enviado.
 /// Privacidade: nenhum dado pessoal padrão do SDK é enviado, e e-mails que apareçam dentro de mensagens
-/// de erro (ex.: violação de chave única do SQL Server) são mascarados antes do envio.
+/// de erro (ex.: violação de chave única do PostgreSQL) são mascarados antes do envio.
 /// </summary>
 public static class SentrySetup
 {

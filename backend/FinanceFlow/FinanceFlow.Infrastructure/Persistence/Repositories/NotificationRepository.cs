@@ -67,11 +67,13 @@ public class NotificationRepository(FinanceFlowDbContext context) : INotificatio
         Guid userId,
         CancellationToken cancellationToken = default)
     {
+        var now = DateTime.UtcNow;
+
         await context.Notifications
             .Where(n => n.UserId == userId && n.IsRead == false)
             .ExecuteUpdateAsync(
                 s => s.SetProperty(n => n.IsRead, true)
-                      .SetProperty(n => n.UpdatedAt, DateTime.UtcNow),
+                      .SetProperty(n => n.UpdatedAt, now),
                 cancellationToken);
     }
 }

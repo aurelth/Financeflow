@@ -1,4 +1,5 @@
 using FinanceFlow.Domain.Entities;
+using FinanceFlow.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,7 +12,8 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
         builder.ToTable("Accounts");
         builder.HasKey(a => a.Id);
 
-        builder.Property(a => a.Name).IsRequired().HasMaxLength(100);
+        builder.Property(a => a.Name).IsRequired().HasMaxLength(100)
+               .UseCollation(FinanceFlowDbContext.CaseInsensitiveCollation);
         builder.Property(a => a.Type).IsRequired();
         builder.Property(a => a.BankId).HasMaxLength(20);
         builder.Property(a => a.BankName).HasMaxLength(100);
@@ -30,12 +32,13 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
         // Reconhecimento da conta pelo OFX: no máximo uma conta por (usuário, banco, chave)
         builder.HasIndex(a => new { a.UserId, a.BankId, a.AccountKeyHash })
                .IsUnique()
-               .HasFilter("[AccountKeyHash] IS NOT NULL AND [DeletedAt] IS NULL");
+               .AreNullsDistinct(false)
+               .HasFilter("\"AccountKeyHash\" IS NOT NULL AND \"DeletedAt\" IS NULL");
 
         // No máximo uma "Conta principal" por usuário (também protege contra corrida na criação lazy)
         builder.HasIndex(a => a.UserId)
                .IsUnique()
                .HasDatabaseName("IX_Accounts_UserId_Default")
-               .HasFilter("[IsDefault] = 1 AND [DeletedAt] IS NULL");
+               .HasFilter("\"IsDefault\" AND \"DeletedAt\" IS NULL");
     }
 }

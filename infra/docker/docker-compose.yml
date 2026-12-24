@@ -1,26 +1,26 @@
 services:
 
-  # ─── SQL Server 2022 ───────────────────────────────
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: financeflow-sqlserver
+  # ─── PostgreSQL 18 ─────────────────────────────────
+  # A busca sem diferenciar maiúsculas de minúsculas depende da versão 18 ou mais nova
+  postgres:
+    image: postgres:18
+    container_name: financeflow-postgres
     restart: unless-stopped
     ports:
-      - "1433:1433"
+      - "${POSTGRES_PORT:-5432}:5432"
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD}
-      MSSQL_PID: Developer
+      POSTGRES_USER: financeflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
+      POSTGRES_DB: financeflow
     volumes:
-      - sqlserver_data:/var/opt/mssql
+      # A partir da versão 18 o volume é a pasta de cima (os dados ficam em /var/lib/postgresql/18/docker)
+      - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost",
-             "-U", "sa", "-P", "${SQL_SA_PASSWORD}",
-             "-Q", "SELECT 1", "-C"]
-      interval: 15s
-      timeout: 10s
+      test: ["CMD-SHELL", "pg_isready -U financeflow -d financeflow"]
+      interval: 10s
+      timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 20s
 
   # ─── Zookeeper ─────────────────────────────────────
   zookeeper:
@@ -81,7 +81,7 @@ services:
 
 # ─── Volumes persistentes ───────────────────────────
 volumes:
-  sqlserver_data:
+  postgres_data:
   zookeeper_data:
   zookeeper_logs:
   kafka_data:
