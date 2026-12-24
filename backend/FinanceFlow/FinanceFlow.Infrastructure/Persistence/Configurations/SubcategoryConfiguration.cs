@@ -1,4 +1,5 @@
 using FinanceFlow.Domain.Entities;
+using FinanceFlow.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,7 +11,8 @@ public class SubcategoryConfiguration : IEntityTypeConfiguration<Subcategory>
     {
         builder.ToTable("Subcategories");
         builder.HasKey(s => s.Id);
-        builder.Property(s => s.Name).IsRequired().HasMaxLength(100);
+        builder.Property(s => s.Name).IsRequired().HasMaxLength(100)
+               .UseCollation(FinanceFlowDbContext.CaseInsensitiveCollation);
         builder.HasOne(s => s.Category)
                .WithMany(c => c.Subcategories)
                .HasForeignKey(s => s.CategoryId)

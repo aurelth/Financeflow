@@ -1,5 +1,6 @@
 using FinanceFlow.Domain.Entities;
 using FinanceFlow.Domain.Enums;
+using FinanceFlow.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,15 +16,17 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(u => u.Name)
                .IsRequired()
-               .HasMaxLength(100);
+               .HasMaxLength(100)
+               .UseCollation(FinanceFlowDbContext.CaseInsensitiveCollation);
 
         builder.Property(u => u.Email)
                .IsRequired()
-               .HasMaxLength(200);
+               .HasMaxLength(200)
+               .UseCollation(FinanceFlowDbContext.CaseInsensitiveCollation);
 
         builder.HasIndex(u => u.Email)
                .IsUnique()
-               .HasFilter("[DeletedAt] IS NULL");
+               .HasFilter("\"DeletedAt\" IS NULL");
 
         builder.Property(u => u.PasswordHash)
                .IsRequired();
@@ -34,7 +37,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasIndex(u => u.Cpf)
                .IsUnique()
-               .HasFilter("[Cpf] <> '' AND [DeletedAt] IS NULL");
+               .HasFilter("\"Cpf\" <> '' AND \"DeletedAt\" IS NULL");
 
         builder.Property(u => u.Gender)
                .IsRequired()

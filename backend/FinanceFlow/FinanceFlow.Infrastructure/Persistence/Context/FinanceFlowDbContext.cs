@@ -6,6 +6,13 @@ namespace FinanceFlow.Infrastructure.Persistence.Context;
 public class FinanceFlowDbContext(DbContextOptions<FinanceFlowDbContext> options)
     : DbContext(options)
 {
+    /// <summary>
+    /// Comparação de texto que ignora maiúsculas e minúsculas, mas respeita acentos. O PostgreSQL diferencia
+    /// "Uber" de "uber" por padrão; as colunas de nome, e-mail e descrição usam esta regra na busca, na ordenação
+    /// e nos índices únicos.
+    /// </summary>
+    public const string CaseInsensitiveCollation = "ff_ignore_case";
+
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Subcategory> Subcategories => Set<Subcategory>();
@@ -25,9 +32,24 @@ public class FinanceFlowDbContext(DbContextOptions<FinanceFlowDbContext> options
     public DbSet<DismissedRecurrence> DismissedRecurrences => Set<DismissedRecurrence>();
     public DbSet<TwoFactorRecoveryCode> TwoFactorRecoveryCodes => Set<TwoFactorRecoveryCode>();
 
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // O sistema grava as datas em UTC, sem fuso na coluna. O "timestamp with time zone" do Npgsql devolveria
+        // Kind = Utc e a API passaria a mandar as datas com "Z": no navegador (UTC-3) um lançamento do dia 30
+        // apareceria no dia 29.
+        configurationBuilder.Properties<DateTime>()
+            .HaveConversion<UnspecifiedDateTimeConverter>()
+            .HaveColumnType("timestamp without time zone");
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // ICU nível 2: compara letras e acentos, ignora maiúsculas/minúsculas. Só colações não determinísticas fazem isso.
+        // A busca por trecho (LIKE) com elas exige PostgreSQL 18 ou mais novo.
+        modelBuilder.HasCollation(
+            CaseInsensitiveCollation, locale: "und-u-ks-level2", provider: "icu", deterministic: false);
 
         // Aplica todas as configurações Fluent API da pasta Configurations
         modelBuilder.ApplyConfigurationsFromAssembly(

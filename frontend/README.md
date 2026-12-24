@@ -44,7 +44,7 @@ FinanceFlow é uma aplicação web de gestão financeira pessoal construída com
 ### Backend
 - **.NET 9** — Clean Architecture (Domain, Application, Infrastructure, API, Workers)
 - **CQRS** com MediatR
-- **Entity Framework Core** — SQL Server 2022
+- **Entity Framework Core** — PostgreSQL 18
 - **Apache Kafka** — eventos assíncronos (alertas de orçamento)
 - **Redis** — cache e deduplicação de notificações
 - **SignalR** — notificações e progresso de relatórios em tempo real
@@ -63,11 +63,11 @@ FinanceFlow é uma aplicação web de gestão financeira pessoal construída com
 - **i18next** — internacionalização (PT, EN, ES, FR)
 
 ### Infraestrutura Local
-- **Docker Compose** — SQL Server 2022, Apache Kafka, Zookeeper, Redis
+- **Docker Compose** — PostgreSQL 18, Apache Kafka, Zookeeper, Redis
 
 ### Testes
 - **xUnit** — testes unitários e de integração (backend)
-- **TestContainers** — SQL Server e Redis em containers para testes de integração
+- **TestContainers** — PostgreSQL e Redis em containers para testes de integração
 - **Vitest** + **Testing Library** — testes de componentes (frontend)
 - **Playwright** — 31 testes E2E (Chromium)
 
@@ -100,7 +100,7 @@ Cria o ficheiro `backend/FinanceFlow.API/appsettings.Development.json`:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost,1433;Database=FinanceFlow;User Id=sa;Password=YourPassword123!;TrustServerCertificate=True"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=financeflow;Username=financeflow;Password=your-postgres-password"
   },
   "Jwt": {
     "Key": "your-secret-key-min-32-chars",
@@ -131,6 +131,14 @@ Cria o ficheiro `frontend/.env.development`:
 VITE_API_URL=https://localhost:7195
 ```
 
+Cria o ficheiro `infra/docker/.env`:
+
+```env
+POSTGRES_PASSWORD=your-postgres-password
+KAFKA_EXTERNAL_PORT=9092
+REDIS_PORT=6379
+```
+
 ### 3. Subir a infraestrutura
 
 ```bash
@@ -138,7 +146,7 @@ cd infra/docker
 docker compose up -d
 ```
 
-Aguarda os containers ficarem prontos (SQL Server, Kafka, Redis).
+Aguarda os containers ficarem prontos (PostgreSQL, Kafka, Redis).
 
 ### 4. Rodar o backend
 

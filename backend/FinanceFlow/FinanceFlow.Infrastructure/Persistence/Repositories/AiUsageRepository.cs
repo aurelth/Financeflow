@@ -57,23 +57,31 @@ public class AiUsageRepository(FinanceFlowDbContext context) : IAiUsageRepositor
     public async Task ReleaseAsync(
         Guid userId,
         DateOnly day,
-        CancellationToken cancellationToken = default) =>
+        CancellationToken cancellationToken = default)
+    {
+        var now = DateTime.UtcNow;
+
         await context.AiUsages
             .Where(u => u.UserId == userId && u.Day == day && u.Count > 0)
             .ExecuteUpdateAsync(s => s
                 .SetProperty(u => u.Count, u => u.Count - 1)
-                .SetProperty(u => u.UpdatedAt, DateTime.UtcNow),
+                .SetProperty(u => u.UpdatedAt, now),
                 cancellationToken);
+    }
 
     private async Task<bool> IncrementAsync(
         Guid userId,
         DateOnly day,
         int limit,
-        CancellationToken cancellationToken) =>
-        await context.AiUsages
+        CancellationToken cancellationToken)
+    {
+        var now = DateTime.UtcNow;
+
+        return await context.AiUsages
             .Where(u => u.UserId == userId && u.Day == day && u.Count < limit)
             .ExecuteUpdateAsync(s => s
                 .SetProperty(u => u.Count, u => u.Count + 1)
-                .SetProperty(u => u.UpdatedAt, DateTime.UtcNow),
+                .SetProperty(u => u.UpdatedAt, now),
                 cancellationToken) > 0;
+    }
 }

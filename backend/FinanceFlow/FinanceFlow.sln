@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceFlow.UnitTests", "Fi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceFlow.IntegrationTests", "FinanceFlow.IntegrationTests\FinanceFlow.IntegrationTests.csproj", "{95C49433-CA86-4C3D-B685-8E80C8E8EC99}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceFlow.DataMigrator", "FinanceFlow.DataMigrator\FinanceFlow.DataMigrator.csproj", "{6946C286-A51C-497D-8737-6530FFA44EEF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,10 @@ Global
 		{95C49433-CA86-4C3D-B685-8E80C8E8EC99}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{95C49433-CA86-4C3D-B685-8E80C8E8EC99}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{95C49433-CA86-4C3D-B685-8E80C8E8EC99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6946C286-A51C-497D-8737-6530FFA44EEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6946C286-A51C-497D-8737-6530FFA44EEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6946C286-A51C-497D-8737-6530FFA44EEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6946C286-A51C-497D-8737-6530FFA44EEF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

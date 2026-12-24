@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using StackExchange.Redis;
 using System.Text;
-using Testcontainers.MsSql;
+using Testcontainers.PostgreSql;
 using Testcontainers.Redis;
 
 namespace FinanceFlow.IntegrationTests;
@@ -22,21 +22,21 @@ public class FinanceFlowWebApplicationFactory
     private readonly RedisContainer _redisContainer = new RedisBuilder("redis:7.2-alpine")
         .Build();
 
-    private readonly MsSqlContainer _sqlContainer = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
-        .WithPassword("Test@12345!")
+    // Mesma versão da produção: a busca sem diferenciar maiúsculas depende do PostgreSQL 18
+    private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder("postgres:18")
         .Build();
 
     public async Task InitializeAsync()
     {
         await Task.WhenAll(
-            _sqlContainer.StartAsync(),
+            _dbContainer.StartAsync(),
             _redisContainer.StartAsync());
     }
 
     public new async Task DisposeAsync()
     {
         await Task.WhenAll(
-            _sqlContainer.StopAsync(),
+            _dbContainer.StopAsync(),
             _redisContainer.StopAsync());
     }
 
@@ -54,7 +54,7 @@ public class FinanceFlowWebApplicationFactory
                 ["Kafka:BootstrapServers"] = "localhost:9092",
                 ["Kafka:GroupId"] = "financeflow-test-group",
                 ["Storage:BasePath"] = "storage",
-                ["ConnectionStrings:DefaultConnection"] = _sqlContainer.GetConnectionString(),
+                ["ConnectionStrings:DefaultConnection"] = _dbContainer.GetConnectionString(),
                 ["Frontend:BaseUrl"] = "http://localhost:3000",
                 ["Brevo:ApiKey"] = "test-key-noop",
                 ["Brevo:FromEmail"] = "test@financeflow.com",
@@ -96,7 +96,7 @@ public class FinanceFlowWebApplicationFactory
                 services.Remove(dbDescriptor);
 
             services.AddDbContext<FinanceFlowDbContext>(options =>
-                options.UseSqlServer(_sqlContainer.GetConnectionString()));
+                options.UseNpgsql(_dbContainer.GetConnectionString()));
 
             // Substitui o Redis pelo container de teste
             var redisDescriptor = services.SingleOrDefault(d =>

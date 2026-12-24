@@ -24,8 +24,7 @@ public class CategoryRuleConfiguration : IEntityTypeConfiguration<CategoryRule>
         builder.HasIndex(r => new { r.UserId, r.Type, r.Key })
                .IsUnique();
 
-        // Sem FK para User (como TransferRejection): a regra pertence ao usuário só por UserId, e um
-        // segundo caminho em cascata User → Category → Rule faria o SQL Server recusar a migração.
+        // Sem FK para User (como TransferRejection): a regra pertence ao usuário só por UserId.
         // A categoria excluída fisicamente leva suas regras junto.
         builder.HasOne(r => r.Category)
                .WithMany()
