@@ -23,11 +23,11 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // EF Core + SQL Server
+        // EF Core + PostgreSQL
         services.AddDbContext<FinanceFlowDbContext>(options =>
-            options.UseSqlServer(
+            options.UseNpgsql(
                 configuration.GetConnectionString("DefaultConnection"),
-                sql => sql.MigrationsAssembly(
+                npgsql => npgsql.MigrationsAssembly(
                     typeof(FinanceFlowDbContext).Assembly.FullName)));
 
         // Redis

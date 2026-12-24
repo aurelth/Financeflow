@@ -123,6 +123,7 @@ public class UserRepository(FinanceFlowDbContext context) : IUserRepository
 
         var users = await query
             .OrderBy(u => u.Name)
+            .ThenBy(u => u.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);

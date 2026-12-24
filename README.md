@@ -6,7 +6,7 @@ Sistema de gestão financeira pessoal — controle de receitas, despesas, orçam
 
 - **Backend**: .NET 10, EF Core, MediatR, Kafka, SignalR, Quartz.NET
 - **Frontend**: React 19, Vite, TypeScript, shadcn/ui, Recharts
-- **Infra**: SQL Server 2022, Apache Kafka, Redis (Docker)
+- **Infra**: PostgreSQL 18, Apache Kafka, Redis (Docker)
 
 ## Pré-requisitos
 
@@ -142,7 +142,7 @@ financeflow/
 ├── backend/     → Solução .NET 10 (Clean Architecture)
 ├── frontend/    → React 19 + Vite
 ├── infra/
-│   └── docker/  → Docker Compose (SQL Server, Kafka, Redis)
+│   └── docker/  → Docker Compose (PostgreSQL, Kafka, Redis)
 └── docs/        → Diagramas e documentação
 ```
 

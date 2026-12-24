@@ -20,9 +20,9 @@ public class FinanceFlowDbContextFactory
 
         var optionsBuilder = new DbContextOptionsBuilder<FinanceFlowDbContext>();
 
-        optionsBuilder.UseSqlServer(
+        optionsBuilder.UseNpgsql(
             configuration.GetConnectionString("DefaultConnection"),
-            sql => sql.MigrationsAssembly(
+            npgsql => npgsql.MigrationsAssembly(
                 typeof(FinanceFlowDbContext).Assembly.FullName));
 
         return new FinanceFlowDbContext(optionsBuilder.Options);

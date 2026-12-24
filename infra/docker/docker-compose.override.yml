@@ -1,9 +1,8 @@
 services:
 
-  sqlserver:
-    environment:
-      # Habilita logs detalhados no dev
-      MSSQL_AGENT_ENABLED: "true"
+  postgres:
+    # No dev, registra as consultas que passam de 200 ms
+    command: postgres -c log_min_duration_statement=200
 
   kafka:
     environment:

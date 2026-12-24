@@ -1,0 +1,13 @@
+# Imagem de uso único da cópia SQL Server → PostgreSQL. Não entra no deploy: é construída à mão na VPS.
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY FinanceFlow.Domain/ FinanceFlow.Domain/
+COPY FinanceFlow.Application/ FinanceFlow.Application/
+COPY FinanceFlow.Infrastructure/ FinanceFlow.Infrastructure/
+COPY FinanceFlow.DataMigrator/ FinanceFlow.DataMigrator/
+RUN dotnet publish "FinanceFlow.DataMigrator/FinanceFlow.DataMigrator.csproj" -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "FinanceFlow.DataMigrator.dll"]
